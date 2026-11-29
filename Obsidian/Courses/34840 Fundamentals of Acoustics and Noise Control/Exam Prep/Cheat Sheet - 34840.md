@@ -10,7 +10,7 @@ tags: [Acoustics, exam-prep, cheat-sheet, formulas]
 > [!info] The exam
 > **Fri 11 Dec 2026, written, 4 h, individual. All aids, no internet.** Part 1 = problems like the hand-in (answer as a PDF, 40 %). Part 2 = multiple choice (≈15 questions, 60 %; the last 3–4 are hearing).
 > Printable version: [[Cheat Sheet - 34840.pdf]] (source `5. Semester/Acoustics and Noise Control/Exam/cheatsheet_34840.tex`).
-> MATLAB templates: `5. Semester/Acoustics and Noise Control/Exam/toolkit/` (T01–T15, `run_all_checks` = 116/116 pass). Exam-day plan: [[Exam Day Checklist - 34840]]. Old exams worked: [[Old Exams 2022-2024 - Worked]].
+> MATLAB templates: `5. Semester/Acoustics and Noise Control/Exam/toolkit/` (T01–T20, `run_all_checks` = 174/174 pass since 29-Nov). Exam-day plan: [[Exam Day Checklist - 34840]]. Old exams worked: [[Old Exams 2022-2024 - Worked]]. Look-up tables: [[Quick Tables - 34840]] ([[Quick Tables - 34840.pdf|PDF]]). MC practice: [[MC Bank - 34840]].
 
 ## 0. Constants and conventions
 
@@ -170,7 +170,7 @@ A at third octaves: 20 −50.5 · 25 −44.7 · 40 −34.6 · 50 −30.2 · 80 �
 - Closed box K_box = ρc²S²/V; f_c = (1/2π)√((K+K_box)/M). Internal pressure p = ρc²Sx/V.
 - **Headphone/cavity:** C_A = V/(ρc²), p = Q/(jωC_A) (follows displacement, flat below resonance). Off the head: p = ρωQ/(4πr).
 
-## 8. Hearing: selectivity and masking (L9) → `T12`
+## 8. Hearing: selectivity and masking (L9) → `T12`, `T19`
 
 [[Lecture 9 - Hearing - Frequency Selectivity and Masking]] · [[Week 9 - Psychological Acoustics]]
 
@@ -179,7 +179,8 @@ A at third octaves: 20 −50.5 · 25 −44.7 · 40 −34.6 · 50 −30.2 · 80 �
 - Combination tones (f₁ < f₂): f₁ − n(f₂ − f₁), strongest 2f₁ − f₂ (below f₁, moves opposite to f₂). DPOAE at 2f₁ − f₂.
 - Two tones in one ERB → one tone beating at |Δf|; in separate filters → two tones.
 - Loudness N = 2^{(L−40)/10} sone (+10 phon = ×2). Wider than ERB at same power → louder (summation).
-- roex W(g) = (1+pg)e^{−pg}, g = |f−f_c|/f_c, ERB = 4f_c/p. Notched noise avoids off-frequency listening.
+- roex W(g) = (1+pg)e^{−pg}, g = |f−f_c|/f_c, ERB = 4f_c/p (1 kHz: p = 30.2), −3 dB at pg = 1.68 (3 dB width 0.84 ERB). A narrow masker at f masks a tone at f_c down to L_s = L_m + 10 log W(g) + 10 log k. Notched noise avoids off-frequency listening.
+- ERB number E = 21.4 log₁₀(4.37F + 1), F in kHz (20 kHz → 41.6 ERBs ≈ 37 mm at 0.89 mm per ERB).
 - **MC facts:** base = high f (stiff, narrow), apex = low f. OHC = amplifier (level-dependent gain, compression 0.18 dB/dB ≈ 5.6:1, only near CF), IHC = sensor. Filters broaden with level on the **low** side → masking spreads **upward**. Sensorineural (OHC) loss: higher threshold, broader filters, less compression, **loudness recruitment** (faster growth), weaker combination tones. Forward masking ≈ 200 ms, backward ≈ 20 ms.
 
 ## 9. Physiological acoustics (L10) → `T13`
@@ -192,7 +193,7 @@ A at third octaves: 20 −50.5 · 25 −44.7 · 40 −34.6 · 50 −30.2 · 80 �
 - Middle ear: area 14 × lever 1.3 ≈ 18 → **≈ 25 dB**; bare air→fluid ≈ −29.5 dB. Stapedius reflex > 70 dB, too slow for impulses. Ear canal λ/4 ≈ 3.4 kHz.
 - OAE tests OHCs (cochlea), ABR tests the neural path. Wave V: latency up, amplitude down at lower level. DPOAE = distortion source (flat phase); SFOAE/CEOAE = reflection source (rotating phase).
 
-## 10. Vibration isolation (L11) → `T14`
+## 10. Vibration isolation (L11) → `T14`, `T16`, `T17`
 
 [[Lecture 11 - Structure-borne Sound and Vibration Isolation]] · [[Week 11 - Structure-borne Sound and Vibration Isolation]]
 
@@ -204,8 +205,10 @@ A at third octaves: 20 −50.5 · 25 −44.7 · 40 −34.6 · 50 −30.2 · 80 �
 - Springs: parallel add s; series add 1/s. Mobilities: mass 1/(jωm), spring jω/s, damper 1/r.
 - Source on receiver: **F = v_free/(Y_S + Y_R)** (rigid floor Y_R = 0). With isolator: E_iso = |1 + (jω/s)/(Y_S + Y_R)|². Infinite plate Y = 1/(8√(B'm'')).
 - Accelerometer output = **charge** ∝ acceleration. Rubber dynamic stiffness > static.
+- **Design for X dB at f** (undamped): f₀ = f/√(1 + 10^{X/20}), then s = m(2πf₀)², ξ₀ = g/(2πf₀)² (Week 11 P4: 20 dB at 25 Hz → 7.54 Hz, 4.4 mm). At resonance T ≈ 1/(2ζ).
+- **Waves in solids:** c_L = √(E/ρ_M) rod, √(E/(ρ_M(1−ν²))) plate; c_S = √(E/(2ρ_M(1+ν))); c_B = √ω (B'/m'')^{1/4} ≈ √(1.8 c_L h f), λ_B = c_B/f. Mobility: plate edge 1/(3.5√(B'm'')), rod end 1/(m'c_L), beam end (1−j)/(m'c_B). 140 mm concrete Y∞ = 2.8·10⁻⁶ m/(N s).
 
-## 11. Sound insulation (L12) → `T15`
+## 11. Sound insulation (L12) → `T15`, `T18`
 
 [[Lecture 12 - Sound Insulation]] · [[Week 12 - Sound Insulation]]
 

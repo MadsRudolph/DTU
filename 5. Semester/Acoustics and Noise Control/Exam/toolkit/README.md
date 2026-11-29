@@ -11,9 +11,9 @@ Fill-in templates for every problem type in the 34840 written exam
 Every template is pre-filled with a real exam or sheet problem, so running it
 unchanged reproduces a known official answer. That is your test that nothing is broken.
 
-`run_all_checks` runs all 15 templates and compares 116 pre-filled results with the
-official answers. Run it once on the exam laptop **with Wi-Fi off** the day before.
-Last run (26-Nov-2026, R2026a): **116 of 116 checks passed**.
+`run_all_checks` runs all 20 templates and compares 174 pre-filled results with the
+official answers (a few T16–T19 checks are own worked examples, labelled `own:`, recomputed independently in Python). Run it once on the exam laptop **with Wi-Fi off** the day before.
+Last run (29-Nov-2026, R2026a): **174 of 174 checks passed** (T01–T15: 116, T16–T20 added 29-Nov: 58).
 
 ```
 cd "5. Semester/Acoustics and Noise Control/Exam/toolkit"
@@ -39,6 +39,11 @@ matlab -batch run_all_checks        # or just type run_all_checks in MATLAB
 | Greenwood map, OAE latency → frequency, ABR averaging, ear canal, middle ear | `T13_physiology_greenwood_ABR` | Week 10 exercise |
 | Mass on springs: f0, static deflection, transmissibility, forced response, base excitation, mobility force | `T14_vibration_isolation` | 2022 MC11, 2023 MC (4.1 Hz, j3.14 N), 2024 MC (7.04 Hz), Week 11 P3–P4 |
 | Mass law, two rooms (L2), door/window/crack, f_c, stacking, double wall, flanking, L_n | `T15_sound_insulation` | 2022 MC8–9, 2023 MC8, 2024 MC8/MC11, sheet P3 |
+| Springs in parallel/series, mass between two springs, payload on a suspension, damping ratio, Q, T at resonance, **which spring gives X dB at f** | `T16_vibration_springs_design` | Week 11 P1, P2, P4 (7.54 Hz, 4.4 mm) |
+| Wave speeds in solids (c_L rod/plate, c_S, c_B, λ_B), f_c from c_L, input mobility of rod/beam/plate, isolator on a mobile floor (E_iso), power into a structure | `T17_solids_waves_mobility` | Table 6.3.1, L11 §6, §9–10 (2.8e-6, 52.1/51.9 dB) |
+| Wall band by band → dB(A) next door, factory → outside with background and ceiling, R_w (ISO 717), random incidence, thick-wall limit, double wall in all three ranges, enclosure, L_W → room → wall → room | `T18_insulation_chains_rating` | Sheet 11 P1 (33.7 dB(A)), P2 (21 dB), slide 26, Week 12 E2/E12 |
+| roex filter (p, attenuation off-frequency, 3 dB width), masking by an off-frequency tone, ERB number (Cam) and mm on the BM, loudness summation, phon ↔ sone | `T19_hearing_roex_erbnumber` | L9 §5.2/§6, Week 9 P2 |
+| Warm-ups: λ, u, ξ of a plane wave, coherent pair with a lag, cavity pressure, c(T), helium, 1/n-octave width, air↔water T_p, lossy tube, distance from levels, L_p from W, pair in phase/antiphase, sirens | `T20_basics_sheet_problems` | Weeks 1–5 sheet answers (note: those weeks use ρ 1.204 / ρc 413 / c 344) |
 
 ## Known differences from the official solutions (all inside the checks' tolerance)
 

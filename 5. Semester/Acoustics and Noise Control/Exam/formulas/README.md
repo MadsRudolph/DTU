@@ -10,12 +10,13 @@ results chain. Fields take arithmetic (`2*(5*8+5*3)`, `4*pi`, `10^(3/10)`, `2k`)
 - **MATLAB:** every formula shows its MATLAB line (element-wise, so vectors work); click it to copy.
   The line is always solved for the unknown: when the page works something out from a row, the line switches
   to that variable (`R = sqrt(1 - alpha)`), and "MATLAB for" lets you pick any variable by hand.
-  The rearranged forms come from MATLAB's symbolic solve (289 closed forms, 9 via `fzero`).
+  The rearranged forms come from MATLAB's symbolic solve (453 closed forms, 9 via `fzero`; 462 lines in all since 29-Nov).
   **Copy as MATLAB** (top of each page) copies the constants, your given values and every formula used, in order,
   ready to paste into a live script. The sidebar copies the constants line alone.
 - **Copy working:** copies the given values and each worked step as plain text for the hand-in.
 - **Topics:** levels, plane waves and tubes, point sources, two sources, room modes, reverberation,
-  absorbers, bands and weighting, hearing, vibration isolation, sound insulation, loudspeakers.
+  absorbers, bands and weighting, hearing, vibration isolation, sound insulation, loudspeakers,
+  structure-borne sound (added 29-Nov), and a **Quick tables** page (look-up tables, Print button).
   Extra tools: combine/subtract levels and L_eq, band levels to L_A, list of room modes, composite wall.
 - **Constants:** c and ρ are editable at the bottom of the sidebar (exam default 343 m/s, 1.2 kg/m³).
 
@@ -26,4 +27,11 @@ Edit the formulas in `src/formulas.js` (residual form, one line each), then:
     # after adding or changing a formula, regenerate the rearranged MATLAB lines:
     node gen_inverses.js > gen_inverses_run.m && matlab -batch gen_inverses_run   # writes src/inverses.json
     node gen_post.js                                                              # writes src/inverses.js
-    node matlab_check.js > check_matlab_lines.m && matlab -batch check_matlab_lines   # all 298 lines = the page
+    node matlab_check.js > check_matlab_lines.m && matlab -batch check_matlab_lines   # all 462 lines = the page
+
+Quick tables: the data lives in `src/tables.js` (shown on the app's Quick tables page). After editing it:
+
+    node gen_tables.js     # writes ../quicktables_34840.tex and the Obsidian note Exam Prep/Quick Tables - 34840.md
+    cd .. && tectonic -X compile quicktables_34840.tex   # 2-page A4 PDF; copy it to Exam Prep/Quick Tables - 34840.pdf
+
+Last gate run (29-Nov-2026): `node test.js` 1083 passed, 0 failed; MATLAB 462 of 462 lines match.

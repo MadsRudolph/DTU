@@ -41,6 +41,16 @@
   "LW": "LW = 10*log10(W./W0)",
   "W": "W = 10.^(LW/10).*W0"
  },
+ "levels_10": {
+  "xi": "xi = u./w",
+  "u": "u = w.*xi",
+  "w": "w = u./xi"
+ },
+ "levels_11": {
+  "Leq": "Leq = Lon + 10*log10(frac)",
+  "Lon": "Lon = Leq - 10*log10(frac)",
+  "frac": "frac = 10.^(Leq/10 - Lon/10)"
+ },
  "plane_0": {
   "R": "R = (Z - rho.*c)./(Z + rho.*c)",
   "Z": "Z = -c.*rho.*(R + 1)./(R - 1)"
@@ -91,6 +101,25 @@
   "Lt": "Lt = c.*(2*n - 1)./(4*fq)"
  },
  "plane_11": {
+  "R12": "R12 = (Z2 - Z1)./(Z2 + Z1)",
+  "Z1": "Z1 = -Z2.*(R12 - 1)./(R12 + 1)",
+  "Z2": "Z2 = -Z1.*(R12 + 1)./(R12 - 1)"
+ },
+ "plane_12": {
+  "Tp": "Tp = 2*Z2./(Z1 + Z2)",
+  "Z1": "Z1 = -Z2.*(Tp - 2)./Tp",
+  "Z2": "Z2 = -Tp.*Z1./(Tp - 2)"
+ },
+ "plane_13": {
+  "cT": "cT = 20.05*sqrt(TK)",
+  "TK": "TK = cT.^2/402.0025"
+ },
+ "plane_14": {
+  "pc": "pc = 1.4*Ps.*dVV",
+  "Ps": "Ps = pc./(1.4*dVV)",
+  "dVV": "dVV = pc./(1.4*Ps)"
+ },
+ "plane_15": {
   "dmin": "dmin = c./(4*f)",
   "f": "f = c./(4*dmin)"
  },
@@ -151,6 +180,11 @@
   "L1": "L1 = 20*log10(r2) - 20*log10(r1) + L2",
   "r2": "r2 = 10.^(L1/20 - L2/20).*r1",
   "r1": "r1 = 10.^(L2/20 - L1/20).*r2"
+ },
+ "sources_12": {
+  "Qv": "Qv = 4*pi*a.^2.*Ua",
+  "a": "a = sqrt(Qv)./(2*sqrt(Ua).*sqrt(pi))",
+  "Ua": "Ua = Qv./(4*a.^2*pi)"
  },
  "interference_0": {
   "k": "k = 2*pi*f./c",
@@ -260,6 +294,22 @@
   "S": "S = 4*V./mfp"
  },
  "reverb_9": {
+  "Atot": "Atot = A + 4*mair.*V",
+  "A": "A = Atot - 4*V.*mair",
+  "mair": "mair = -(A - Atot)./(4*V)",
+  "V": "V = -(A - Atot)./(4*mair)"
+ },
+ "reverb_10": {
+  "Dr": "Dr = 60./T",
+  "T": "T = 60./Dr"
+ },
+ "reverb_11": {
+  "LWr": "LWr = Lpm + 10*log10(V) - 10*log10(T) - 14",
+  "Lpm": "Lpm = 14 + 10*log10(T) - 10*log10(V) + LWr",
+  "V": "V = 10.^(LWr/10 - Lpm/10 + 1.4).*T",
+  "T": "T = 10.^(Lpm/10 - LWr/10 - 1.4).*V"
+ },
+ "reverb_12": {
   "alpha_s": "alpha_s = 55.3*V./(c.*Ss).*(1./T2 - 1./T1)",
   "V": "V = Ss.*T1.*T2.*alpha_s.*c./(55.3*(T1 - T2))",
   "Ss": "Ss = 55.3*V.*(T1 - T2)./(T1.*T2.*alpha_s.*c)",
@@ -306,6 +356,11 @@
  "absorbers_7": {
   "fq": "fq = c./(4*Dp)",
   "Dp": "Dp = c./(4*fq)"
+ },
+ "absorbers_8": {
+  "Lref": "Lref = Linc + 10*log10(1 - alpha)",
+  "Linc": "Linc = Lref - 10*log10(1 - alpha)",
+  "alpha": "alpha = 1 - 10.^(Lref/10 - Linc/10)"
  },
  "bands_0": {
   "fl": "fl = fc.*2.^(-1./(2*b))",
@@ -375,6 +430,34 @@
   "SNR1": "SNR1 = SNRn - 10*log10(nav)",
   "nav": "nav = 10.^(SNRn/10 - SNR1/10)"
  },
+ "hearing_9": {
+  "pr": "pr = 4*f./ERB",
+  "f": "f = ERB.*pr/4",
+  "ERB": "ERB = 4*f./pr"
+ },
+ "hearing_10": {
+  "gr": "gr = abs(fo - f)./f",
+  "fo": "fo = -f.*(gr - 1)",
+  "f": "f = -fo./(gr - 1)"
+ },
+ "hearing_11": {
+  "Wdb": "Wdb = 10*log10((1 + pr.*gr).*exp(-pr.*gr))",
+  "pr": "pr = fzero(@(pr) 10*log10((1 + pr.*gr).*exp(-pr.*gr)) - Wdb, GUESS)",
+  "gr": "gr = fzero(@(gr) 10*log10((1 + pr.*gr).*exp(-pr.*gr)) - Wdb, GUESS)"
+ },
+ "hearing_12": {
+  "Cam": "Cam = 21.4*log10(4.37*f./1000 + 1)",
+  "f": "f = 10.^(Cam/21.4)/0.00437 - 1/0.00437"
+ },
+ "hearing_13": {
+  "Gme": "Gme = 20*log10(ar.*lv)",
+  "ar": "ar = 10.^(Gme/20)./lv",
+  "lv": "lv = 10.^(Gme/20)./ar"
+ },
+ "hearing_14": {
+  "fec": "fec = c./(4*Lec)",
+  "Lec": "Lec = c./(4*fec)"
+ },
  "vibration_0": {
   "s": "s = m.*g./dl",
   "m": "m = dl.*s./g",
@@ -404,6 +487,35 @@
   "F": "F = s.*xi.*abs(r.^2 - 1)",
   "s": "s = F./(xi.*abs(r.^2 - 1))",
   "r": "r = sqrt(F + s.*xi)./(sqrt(s).*sqrt(xi))"
+ },
+ "vibration_6": {
+  "spar": "spar = s1 + s2",
+  "s1": "s1 = spar - s2",
+  "s2": "s2 = spar - s1"
+ },
+ "vibration_7": {
+  "sser": "sser = s1.*s2./(s1 + s2)",
+  "s1": "s1 = s2.*sser./(s2 - sser)",
+  "s2": "s2 = s1.*sser./(s1 - sser)"
+ },
+ "vibration_8": {
+  "zeta": "zeta = rd./(2*sqrt(m.*s))",
+  "rd": "rd = 2*sqrt(m).*sqrt(s).*zeta",
+  "m": "m = rd.^2./(4*s.*zeta.^2)",
+  "s": "s = rd.^2./(4*m.*zeta.^2)"
+ },
+ "vibration_9": {
+  "eta": "eta = 2*zeta",
+  "zeta": "zeta = eta/2"
+ },
+ "vibration_10": {
+  "Tres": "Tres = sqrt(1 + (2*zeta).^2)./(2*zeta)",
+  "zeta": "zeta = 1./(2*sqrt(Tres.^2 - 1))"
+ },
+ "vibration_11": {
+  "f0": "f0 = fv./sqrt(1 + 10.^(iso./20))",
+  "fv": "fv = f0.*sqrt(10.^(iso/20) + 1)",
+  "iso": "iso = 20*(log10(fv.^2 - f0.^2) - 2*log10(f0))"
  },
  "insulation_0": {
   "R0": "R0 = 20*log10(2*pi*f.*m./(2*rho.*c))",
@@ -455,6 +567,67 @@
   "V2": "V2 = A2.*T2.*c/55.3",
   "T2": "T2 = 55.3*V2./(A2.*c)"
  },
+ "insulation_9": {
+  "Rr": "Rr = R0 - 10*log10(0.23*R0)",
+  "R0": "R0 = -10*lambertw(-1, -log(10)./(2.3*10.^(Rr/10)))/log(10)"
+ },
+ "insulation_10": {
+  "R1": "R1 = 20*log10(2*pi*f.*m1./(2*rho.*c)) - 5",
+  "f": "f = 10.^(R1/20 + 1/4).*c.*rho./(m1*pi)",
+  "m1": "m1 = 10.^(R1/20 + 1/4).*c.*rho./(f*pi)"
+ },
+ "insulation_11": {
+  "R2": "R2 = 20*log10(2*pi*f.*m2./(2*rho.*c)) - 5",
+  "f": "f = 10.^(R2/20 + 1/4).*c.*rho./(m2*pi)",
+  "m2": "m2 = 10.^(R2/20 + 1/4).*c.*rho./(f*pi)"
+ },
+ "insulation_12": {
+  "fd": "fd = c./(2*pi*d)",
+  "d": "d = c./(2*fd*pi)"
+ },
+ "insulation_13": {
+  "k": "k = 2*pi*f./c",
+  "f": "f = c.*k/(2*pi)"
+ },
+ "insulation_14": {
+  "Rmid": "Rmid = R1 + R2 + 20*log10(2*k.*d)",
+  "R1": "R1 = Rmid - R2 - 20*log10(2*d.*k)",
+  "R2": "R2 = Rmid - R1 - 20*log10(2*d.*k)",
+  "k": "k = 10.^(Rmid/20 - R2/20 - R1/20)./(2*d)",
+  "d": "d = 10.^(Rmid/20 - R2/20 - R1/20)./(2*k)"
+ },
+ "insulation_15": {
+  "Rhi": "Rhi = R1 + R2 + 6",
+  "R1": "R1 = Rhi - R2 - 6",
+  "R2": "R2 = Rhi - R1 - 6"
+ },
+ "insulation_16": {
+  "Lout": "Lout = L1 - R - 10*log10(8*pi*r.^2./S)",
+  "L1": "L1 = Lout + R + 10*log10(8*r.^2*pi./S)",
+  "R": "R = L1 - Lout - 10*log10(8*r.^2*pi./S)",
+  "r": "r = 2.^(L1/20 - Lout/20 - R/20 - 1.5).*5.^(L1/20 - Lout/20 - R/20).*sqrt(S)./sqrt(pi)",
+  "S": "S = 8*10.^(Lout/10 - L1/10 + R/10).*r.^2*pi"
+ },
+ "insulation_17": {
+  "Ln": "Ln = Li2 + 10*log10(A2./10)",
+  "Li2": "Li2 = Ln - 10*log10(A2/10)",
+  "A2": "A2 = 10*10.^(Ln/10 - Li2/10)"
+ },
+ "insulation_18": {
+  "dLe": "dLe = R + 10*log10(alin)",
+  "R": "R = dLe - 10*log10(alin)",
+  "alin": "alin = 10.^(dLe/10 - R/10)"
+ },
+ "insulation_19": {
+  "Rmax": "Rmax = 20*log10(rhoM.*cL./(2*rho.*c))",
+  "rhoM": "rhoM = 2*10.^(Rmax/20).*c.*rho./cL",
+  "cL": "cL = 2*10.^(Rmax/20).*c.*rho./rhoM"
+ },
+ "insulation_20": {
+  "fco": "fco = fc./sind(th).^2",
+  "fc": "fc = fco.*sind(th).^2",
+  "th": "th = 180*asin(sqrt(fc)./sqrt(fco))/pi"
+ },
  "speaker_0": {
   "Sd": "Sd = pi*a.^2",
   "a": "a = sqrt(Sd)./sqrt(pi)"
@@ -499,6 +672,101 @@
  "speaker_7": {
   "th": "th = asind(3.83./ka)",
   "ka": "ka = 3.83./sind(th)"
+ },
+ "speaker_8": {
+  "w": "w = 2*pi*f",
+  "f": "f = w/(2*pi)"
+ },
+ "speaker_9": {
+  "ZM": "ZM = sqrt(Rt.^2 + (w.*M - K./w).^2)",
+  "Rt": "Rt = sqrt((K + ZM.*w - M.*w.^2).*(ZM.*w - K + M.*w.^2))./w",
+  "w": "w = (sqrt(ZM.^2 - Rt.^2 + 4*K.*M) + sqrt(ZM.^2 - Rt.^2))./(2*M)",
+  "M": "M = (K + w.*sqrt(ZM.^2 - Rt.^2))./w.^2",
+  "K": "K = w.*(M.*w - sqrt(ZM.^2 - Rt.^2))"
+ },
+ "speaker_10": {
+  "Qs": "Qs = Sd.*Bl.*eg./(Re.*ZM)",
+  "Sd": "Sd = Qs.*Re.*ZM./(Bl.*eg)",
+  "Bl": "Bl = Qs.*Re.*ZM./(Sd.*eg)",
+  "eg": "eg = Qs.*Re.*ZM./(Bl.*Sd)",
+  "Re": "Re = Bl.*Sd.*eg./(Qs.*ZM)",
+  "ZM": "ZM = Bl.*Sd.*eg./(Qs.*Re)"
+ },
+ "speaker_11": {
+  "pq": "pq = rho.*w.*Qs./(Om.*r)",
+  "w": "w = Om.*pq.*r./(Qs.*rho)",
+  "Qs": "Qs = Om.*pq.*r./(rho.*w)",
+  "Om": "Om = Qs.*rho.*w./(pq.*r)",
+  "r": "r = Qs.*rho.*w./(Om.*pq)"
+ },
+ "speaker_12": {
+  "Wr": "Wr = Om.*r.^2.*pq.^2./(rho.*c)",
+  "Om": "Om = Wr.*c.*rho./(pq.^2.*r.^2)",
+  "r": "r = sqrt(Wr).*sqrt(c).*sqrt(rho)./(sqrt(Om).*pq)",
+  "pq": "pq = sqrt(Wr).*sqrt(c).*sqrt(rho)./(sqrt(Om).*r)"
+ },
+ "speaker_13": {
+  "th3": "th3 = asind(1.62./ka)",
+  "ka": "ka = 1.62./sind(th3)"
+ },
+ "solids_0": {
+  "cL2": "cL2 = sqrt(E./rhoM)",
+  "E": "E = cL2.^2.*rhoM",
+  "rhoM": "rhoM = E./cL2.^2"
+ },
+ "solids_1": {
+  "cL1": "cL1 = sqrt(E./(rhoM.*(1 - nu.^2)))",
+  "E": "E = -cL1.^2.*rhoM.*(nu.^2 - 1)",
+  "rhoM": "rhoM = -E./(cL1.^2.*(nu.^2 - 1))",
+  "nu": "nu = sqrt(cL1.^2.*rhoM - E)./(cL1.*sqrt(rhoM))"
+ },
+ "solids_2": {
+  "cS": "cS = sqrt(E./(2*rhoM.*(1 + nu)))",
+  "E": "E = 2*cS.^2.*rhoM.*(nu + 1)",
+  "rhoM": "rhoM = E./(2*cS.^2.*(nu + 1))",
+  "nu": "nu = E./(2*cS.^2.*rhoM) - 1"
+ },
+ "solids_3": {
+  "Bp": "Bp = E.*h.^3./(12*(1 - nu.^2))",
+  "E": "E = -Bp.*(12*nu.^2 - 12)./h.^3",
+  "h": "h = 12^(1/3).*Bp.^(1/3).*(1 - nu.^2).^(1/3)./E.^(1/3)",
+  "nu": "nu = sqrt(3)*sqrt(12*Bp - E.*h.^3)./(6*sqrt(Bp))"
+ },
+ "solids_4": {
+  "mpp": "mpp = rhoM.*h",
+  "rhoM": "rhoM = mpp./h",
+  "h": "h = mpp./rhoM"
+ },
+ "solids_5": {
+  "cB": "cB = sqrt(2*pi*f).*(Bp./mpp).^(1./4)",
+  "f": "f = cB.^2.*sqrt(mpp)./(2*sqrt(Bp)*pi)",
+  "Bp": "Bp = cB.^4.*mpp./(4*f.^2.*pi.^2)",
+  "mpp": "mpp = 4*Bp.*f.^2.*pi.^2./cB.^4"
+ },
+ "solids_6": {
+  "lamB": "lamB = cB./f",
+  "cB": "cB = f.*lamB",
+  "f": "f = cB./lamB"
+ },
+ "solids_7": {
+  "fc": "fc = c.^2./(2*pi).*sqrt(mpp./Bp)",
+  "mpp": "mpp = 4*Bp.*fc.^2.*pi.^2./c.^4",
+  "Bp": "Bp = c.^4.*mpp./(4*fc.^2.*pi.^2)"
+ },
+ "solids_8": {
+  "fcr": "fcr = c.^2./(1.8*cL1.*h)",
+  "cL1": "cL1 = c.^2./(1.8*fcr.*h)",
+  "h": "h = c.^2./(1.8*cL1.*fcr)"
+ },
+ "solids_9": {
+  "Yinf": "Yinf = 1./(8*sqrt(Bp.*mpp))",
+  "Bp": "Bp = 1./(64*Yinf.^2.*mpp)",
+  "mpp": "mpp = 1./(64*Bp.*Yinf.^2)"
+ },
+ "solids_10": {
+  "Yedge": "Yedge = 1./(3.5*sqrt(Bp.*mpp))",
+  "Bp": "Bp = 1./(12.25*Yedge.^2.*mpp)",
+  "mpp": "mpp = 1./(12.25*Bp.*Yedge.^2)"
  }
 };
 if (typeof module === 'object' && module.exports) module.exports = INVERSES; else root.INVERSES = INVERSES; })(typeof self !== 'undefined' ? self : this);

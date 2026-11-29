@@ -36,7 +36,7 @@
 \begin{multicols*}{3}
 
 {\color{sec}\bfseries\large 34840 Acoustics \& Noise Control --- exam cheat sheet}\\
-{\scriptsize Exam Fri 11 Dec 2026, 4 h, all aids, no internet. Part 1 problems (40\,\%), part 2 MC (60\,\%). MATLAB: \texttt{Exam/toolkit/T01--T15}, \texttt{run\_all\_checks}.}
+{\scriptsize Exam Fri 11 Dec 2026, 4 h, all aids, no internet. Part 1 problems (40\,\%), part 2 MC (60\,\%). MATLAB: \texttt{Exam/toolkit/T01--T20}, \texttt{run\_all\_checks} (174). Look-ups: Quick Tables PDF.}
 
 \section{0. Constants and conventions}
 \begin{tabular}{@{}ll@{}}
@@ -152,13 +152,13 @@ Mass-controlled: $p=\rho SBl\,e/(\Omega rR_eM)$, flat. Below $f_s$ $-12$\,dB/oct
 $x=U/j\omega$. $Z_e=R_e+j\omega L_e+(Bl)^2/Z_M$. Box $K_b=\rho c^2S^2/V$.\\
 Cavity (headphone): $C_A=V/\rho c^2$, $p=Q/j\omega C_A$ (follows displacement).
 
-\section{8. Hearing: masking \quad\T{T12}}
+\section{8. Hearing: masking \quad\T{T12 T19}}
 $\boxed{\mathrm{ERB}=24.7(4.37F+1)}$, $F$ kHz: 0.1k 35.5, 0.5k 78.7, 1k 132.6, 2k 240.6, 4k 456.5, 10k 1104. Bark $25+75(1+1.4F^2)^{0.69}$. 1/3-oct $0.232f$.\\
 Power-spectrum model: $P_s=k\!\int\!W(f)N(f)\,df$, rectangular filter:\\
 \hspace*{6pt}$\boxed{L_s=N_{0,dB}+10\log k+10\log\min(\Delta f,\mathrm{ERB})}$\\
 CT ($f_1<f_2$): $f_1-n(f_2-f_1)$, strongest $2f_1-f_2$. One ERB $\to$ one beating tone.\\
 $N=2^{(L-40)/10}$ sone. Wider than ERB, same power $\to$ louder.\\
-roex $(1+pg)e^{-pg}$, ERB $=4f_c/p$. Notched noise: no off-frequency listening.\\
+roex $(1+pg)e^{-pg}$, $g=|f-f_c|/f_c$, $p=4f_c/\mathrm{ERB}$ (1k: 30.2), $-3$\,dB at $pg=1.68$. Off-freq.\ masker: $L_s=L_m+10\log W+10\log k$. ERB no.\ $21.4\log(4.37F+1)$, 0.89\,mm each. Notched noise: no off-frequency listening.\\
 \textbf{MC:} base = high $f$, apex = low. OHC amplify (compressive 5.6:1, near CF), IHC sense. Filters broaden on \textbf{low} side $\Rightarrow$ masking spreads \textbf{upward}. OHC loss: higher threshold, broad filters, less compression, \textbf{recruitment}, weaker CTs. Forward masking 200\,ms, backward 20\,ms.
 
 \section{9. Physiology \quad\T{T13}}
@@ -167,15 +167,16 @@ OAE $x=c_{BM}t_{rt}/2$. DPOAE at $2f_1-f_2$ (distortion, flat phase).\\
 ABR: $\mathrm{SNR}_n=20\log\frac{EP}{N}+10\log n$ (+3/doubling). $N^2_{eff}=\sum w_iN_i^2$. Rejection: $n/(1-\text{bad})$.\\
 Middle ear $20\log(14\cdot1.3)\approx25\dB$; air$\to$fluid $-29.5$. Reflex $>70$\,dB, slow.
 
-\section{10. Vibration isolation \quad\T{T14}}
+\section{10. Vibration isolation \quad\T{T14 T16 T17}}
 $\omega_0=\sqrt{s/m}$, $\zeta=\frac{r}{2\sqrt{ms}}$, $\eta=2\zeta$. $\boxed{f_0=\frac1{2\pi}\sqrt{\frac g{\xi_0}}\approx\frac{0.5}{\sqrt{\xi_0}}}$ (m): 1\,cm 5.0, 1.5\,cm 4.1.\\
 $x=\frac{F}{s-\omega^2m+j\omega r}$: below $f_0$ stiffness, at $f_0$ damping, above mass.\\
 $\boxed{T=\sqrt{\frac{1+(2\zeta\Omega)^2}{(1-\Omega^2)^2+(2\zeta\Omega)^2}}}$, $T(\sqrt2)=1$. Undamped $1/|1-\Omega^2|$: $\Omega$=3 $-18$, 10 $-40$\,dB. Damping hurts above $\sqrt2$.\\
-Isolation $=-20\log T=10\log E$. Base excitation same $T$ (negative above $f_0$).\\
+Isolation $=-20\log T=10\log E$. Base excitation same $T$ (negative above $f_0$). \textbf{Design} for $\Delta L$ at $f$: $f_0=f/\sqrt{1+10^{\Delta L/20}}$, then $\xi_0=g/(2\pi f_0)^2$. $T_{res}\approx1/2\zeta$.\\
 Parallel $s_1+s_2$, series $(1/s_1+1/s_2)^{-1}$. $Y$: mass $\frac1{j\omega m}$, spring $\frac{j\omega}s$, damper $\frac1r$.\\
-$F=v_{free}/(Y_S+Y_R)$; $E=|1+\frac{j\omega/s}{Y_S+Y_R}|^2$. Plate $Y=\frac1{8\sqrt{B'm''}}$. Accelerometer: \textbf{charge}.
+$F=v_{free}/(Y_S+Y_R)$; $E=|1+\frac{j\omega/s}{Y_S+Y_R}|^2$. Plate $Y=\frac1{8\sqrt{B'm''}}$ (edge $\frac1{3.5\sqrt{B'm''}}$), rod end $\frac1{m'c_L}$, beam $\frac{1-j}{m'c_B}$. Accelerometer: \textbf{charge}.\\
+Solids: $c_L=\sqrt{E/\rho_M}$ (plate $/(1-\nu^2)$ inside), $c_S=\sqrt{E/2\rho_M(1+\nu)}$, $c_B=\sqrt\omega\,(B'/m'')^{1/4}\approx\sqrt{1.8c_Lhf}$.
 
-\section{11. Sound insulation \quad\T{T15}}
+\section{11. Sound insulation \quad\T{T15 T18}}
 $R=-10\log\tau$. \trap{Combine via $\tau$.}\\
 $\boxed{R_0=20\log\frac{\omega m}{2\rho c}\approx20\log fm-42.4}$, field $R_0-5$, random $R_0-10\log0.23R_0$.\\
 $\boxed{R=L_1-L_2+10\log\frac S{A_2}}$, $S$ wall, $A_2=0.16V_2/T_2$.\\
@@ -184,7 +185,7 @@ $R_x=-10\log\frac{S10^{-R_{res}/10}-S_{rest}10^{-R_{rest}/10}}{S_x}$.\\
 $\boxed{f_c=\frac{c^2}{2\pi}\sqrt{\frac mB}}$, $B=\frac{Eh^3}{12(1-\nu^2)}$, $m=\rho_Mh$ $\Rightarrow f_c\propto\frac1h$; $\approx\frac{c^2}{1.8c_Lh}$. Stacked: same. $f_{co}=f_c/\sin^2\theta$.\\
 $f>f_c$: $R_0+10\log\frac{2\eta f}{\pi f_c}$ (9\,dB/oct). Limit $20\log\frac{\rho_Mc_L}{2\rho c}$.\\
 \textbf{Double:} $f_0=\frac c{2\pi}\sqrt{\frac\rho d(\frac1{m_1}+\frac1{m_2})}$, $f_d=\frac c{2\pi d}$; $R_{1+2}$ $|$ $R_1+R_2+20\log2kd$ $|$ $R_1+R_2+6$.\\
-$R'=-10\log(10^{-R/10}+\sum10^{-R_{F}/10})$. $L_n=L_2+10\log\frac{A_2}{10}$. Enclosure $\Delta L=R+10\log\alpha$. Outside, half space: $L_2=L_1-R-10\log\frac{8\pi r^2}{S}$.
+$R'=-10\log(10^{-R/10}+\sum10^{-R_{F}/10})$. $L_n=L_2+10\log\frac{A_2}{10}$. Enclosure $\Delta L=R+10\log\alpha$. Outside, half space: $L_2=L_1-R-10\log\frac{8\pi r^2}{S}$. $R_w$: shift ISO 717 curve (33\dots52\dots56), shortfalls $\le32$\,dB, read at 500\,Hz.
 
 \section{12. Traps}
 \begin{itemize}

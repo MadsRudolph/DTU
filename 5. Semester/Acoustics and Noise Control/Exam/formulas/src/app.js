@@ -82,11 +82,11 @@
           h('h1', {}, t.title),
           h('p', { class: 'blurb' }, t.blurb),
           t.notes ? h('p', { class: 'notes' }, 'In Obsidian: ', ...t.notes.flatMap(([label, rel], j) => [j ? ' · ' : '', h('a', { href: obsidian(rel), title: rel.split('/').pop().replace(/\.md$/, '') }, label)])) : null),
-        h('div', { class: 'actions' },
+        t.formulas.length ? h('div', { class: 'actions' },
           h('button', { onclick: copyMatlab, title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
           h('button', { onclick: copyWorking, title: 'Copy the given values and every worked step as plain text' }, 'Copy working'),
-          h('button', { onclick: clearTopic }, 'Clear'))),
-      h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 2*(5*8 + 5*3) or 4*pi.')
+          h('button', { onclick: clearTopic }, 'Clear')) : null),
+      t.formulas.length ? h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 2*(5*8 + 5*3) or 4*pi.') : null
     );
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
@@ -338,6 +338,16 @@
   const out = (label, value, unit) => h('div', { class: 'out' }, h('span', { class: 'o-label' }, label), h('span', { class: 'o-val' }, value), unit ? h('span', { class: 'unit' }, unit) : null);
 
   const WIDGETS = {
+    quicktables() {
+      const w = h('section', { class: 'widget qt' },
+        h('div', { class: 'qt-bar' }, h('button', { onclick: () => window.print(), title: 'Print this page (or save it as PDF)' }, 'Print tables')));
+      window.TABLES.build().forEach(T => {
+        const tbl = h('table', { class: 'bands qt-table' }, h('tr', {}, ...T.head.map(x => h('th', {}, x))));
+        T.rows.forEach((r, i) => tbl.append(h('tr', { class: T.bold && T.bold[i] ? 'hit' : '' }, ...r.map((x, j) => h('td', { class: j ? 'num' : '' }, x)))));
+        w.append(h('div', { class: 'qt-block', id: 'qt-' + T.id }, h('h3', {}, T.title), T.note ? h('p', { class: 'note' }, T.note) : null, tbl));
+      });
+      return w;
+    },
     combine(t) {
       const st = wstate(t, 'combine');
       const res = h('div', { class: 'outs' });

@@ -16,6 +16,9 @@ for (const T of TOPICS) T.formulas.forEach((F, i) => {
     const vals = {};
     F.vars.slice(1).forEach(k => vals[k] = SAMPLE[T.vars[k][3] || 'pos']());
     if (T.id === 'speaker' && F.vars[0] === 'th') vals.ka = 4 + 5 * Math.random();
+    if (F.vars[0] === 'th3') vals.ka = 2 + 5 * Math.random();
+    if (F.vars[0] === 'Rr') vals.R0 = 20 + 50 * Math.random();
+    if (F.vars[0] === 'Lref') vals.alpha = 0.05 + 0.9 * Math.random();
     if (T.id === 'hearing' && F.vars[0] === 'fct') { vals.f1 = 800; vals.f2 = 900; }
     if (T.id === 'vibration' && F.vars[0] === 'xi') vals.r = 2 + Math.random();
     if (F.vars[0] === 'Wd') { vals.k = 0.5 + Math.random(); vals.d = 0.1 + Math.random(); }   // kd < 2: where the formula is used
@@ -77,6 +80,39 @@ const { COURSE_DIR, EXAM_NOTES } = require('./src/formulas.js');
 for (const T of TOPICS) for (const [, rel] of T.notes || []) ok(fs.existsSync(COURSE_DIR + rel), `missing note ${rel}`);
 for (const [, rel] of EXAM_NOTES) ok(fs.existsSync(COURSE_DIR + rel), `missing note ${rel}`);
 ok(TOPICS.every(T => (T.notes || []).length), 'every topic has notes');
+
+
+// 6. new topics and quick tables (29-Nov)
+close(run('vibration', { fv: 25, iso: 20 }).f0, 7.5378, 1e-4, 'mount for 20 dB at 25 Hz (Week 11 P4)');
+close(run('vibration', { s1: 1000, s2: 1000 }).sser, 500, 1e-9, 'series springs');
+close(run('solids', { E: 2.6e10, rhoM: 2300, nu: 0.2, h: 0.1 }).fc, 189.02, 1e-4, 'f_c 100 mm concrete (2024 MC8)');
+close(run('solids', { E: 2.6e10, rhoM: 2300, nu: 0.2, h: 0.14 }).Yinf, 2.7992e-6, 1e-3, 'Y_inf 140 mm slab');
+close(run('solids', { E: 2.0e11, rhoM: 7800, nu: 0.28 }).cS, 3164.8, 1e-4, 'shear speed steel');
+close(run('insulation', { R0: 52.46 }).Rr, 41.64, 1e-3, 'random incidence');
+close(run('insulation', { L1: 89, R: 17, r: 40, S: 32 }).Lout, 41.01, 1e-3, 'factory window path (sheet 11 P2)');
+close(run('insulation', { f: 600, m1: 15.6, m2: 15.6, d: 0.1 }).Rhi, 70.17, 1e-3, 'double wall above f_d (2024 MC11 = 2*32.08 + 6)');
+close(run('insulation', { rhoM: 2300, cL: 3500 }).Rmax, 79.81, 1e-3, 'thick-wall limit concrete');
+close(run('hearing', { f: 1000 }).pr, 30.157, 1e-4, 'roex p 1 kHz');
+close(run('hearing', { f: 20000 }).Cam, 41.654, 1e-4, 'ERB number 20 kHz');
+close(run('hearing', { ar: 14, lv: 1.3 }).Gme, 25.2, 2e-3, 'middle-ear gain');
+close(run('speaker', { f: 200, Rt: 2.5, M: 0.01, K: 1500, Sd: Math.PI * 0.06 ** 2, Bl: 2, eg: 4, Re: 5 }).Qs * Math.SQRT2, 2.20e-3, 5e-3, '2022 P1 Q amplitude');
+close(run('levels', { Lon: 74, frac: 4 / 24 }).Leq, 66.2, 1e-3, '2022 MC3 Leq');
+close(run('plane', { Z1: 1.204 * 343, Z2: 1.48e6 }).Tp, 1.99944, 1e-4, 'air to water T_p (Week 2)');
+close(run('reverb', { V: 120, A: 48, mair: 0.006 }).Atot, 50.88, 1e-6, 'air absorption');
+const TB = require('./src/tables.js');
+const { cWeight } = require('./src/formulas.js');
+// the table is computed at exact (base-10) band centres, the IEC line here at the nominal ones: up to 0.16 dB apart
+for (const [f, a, cw] of TB.WEIGHT) { ok(Math.abs(aWeight(f) - a) <= 0.2, `A table ${f} Hz: ${a} vs IEC ${aWeight(f).toFixed(2)}`); ok(Math.abs(cWeight(f) - cw) <= 0.2, `C table ${f} Hz: ${cw} vs IEC ${cWeight(f).toFixed(2)}`); }
+const tabs = Object.fromEntries(TB.build().map(t => [t.id, t]));
+ok(tabs.dbadd.rows[0][1] === '3.0' && tabs.dbadd.rows[10][1] === '0.4', 'dB addition 0 -> 3.0, 10 -> 0.4');
+ok(tabs.dbsub.rows[2][1] === '3.0', 'background 3 dB -> 3.0');
+ok(tabs.weight.rows.find(r => r[0] === '50')[3] === '44.5' && tabs.weight.rows.find(r => r[0] === '50')[4] === '56.1', '50 Hz third octave 44.5-56.1 (2023 MC3)');
+ok(tabs.oct.rows.find(r => r[0] === '1k')[1] === '707' && tabs.oct.rows.find(r => r[0] === '1k')[2] === '1414', '1 kHz octave 707-1414');
+ok(tabs.masslaw.rows.find(r => r[0] === '200')[3] === r1x(20 * Math.log10(2 * Math.PI * 500 * 200 / (2 * 411.6))), 'mass law 200 kg/m^2 500 Hz');
+ok(tabs.mat.rows.find(r => r[0].startsWith('Concrete, dense'))[6] === '189', 'f_c 100 mm dense concrete 189 Hz');
+ok(tabs.leq.rows[3][1] === '-7.8', 'Leq 4 h of 24 = -7.8');
+ok(TOPICS.some(t => t.id === 'tables' && t.widgets.includes('quicktables')), 'tables topic present');
+function r1x(x) { return (Math.round(x * 10) / 10).toFixed(1); }
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

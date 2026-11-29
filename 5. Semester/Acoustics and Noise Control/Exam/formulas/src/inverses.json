@@ -40,6 +40,16 @@
     "LW": "-(10*(log(W0_v) - log(W_v)))/log(10)",
     "W": "10^(LW_v/10)*W0_v"
   },
+  "levels_10": {
+    "xi": "u_v/w_v",
+    "u": "w_v*xi_v",
+    "w": "u_v/xi_v"
+  },
+  "levels_11": {
+    "Leq": "Lon_v + (10*log(frac_v))/log(10)",
+    "Lon": "Leq_v - (10*log(frac_v))/log(10)",
+    "frac": "10^(Leq_v/10 - Lon_v/10)"
+  },
   "plane_0": {
     "R": "(Z_v - c_v*rho_v)/(Z_v + c_v*rho_v)",
     "Z": "-(c_v*rho_v*(R_v + 1))/(R_v - 1)"
@@ -90,6 +100,25 @@
     "Lt": "(c_v*(2*n_v - 1))/(4*fq_v)"
   },
   "plane_11": {
+    "R12": "-(Z1_v - Z2_v)/(Z1_v + Z2_v)",
+    "Z1": "-(Z2_v*(R12_v - 1))/(R12_v + 1)",
+    "Z2": "-(Z1_v*(R12_v + 1))/(R12_v - 1)"
+  },
+  "plane_12": {
+    "Tp": "(2*Z2_v)/(Z1_v + Z2_v)",
+    "Z1": "-(Z2_v*(Tp_v - 2))/Tp_v",
+    "Z2": "-(Tp_v*Z1_v)/(Tp_v - 2)"
+  },
+  "plane_13": {
+    "cT": "(401*TK_v^(1/2))/20",
+    "TK": "(400*cT_v^2)/160801"
+  },
+  "plane_14": {
+    "pc": "(7*Ps_v*dVV_v)/5",
+    "Ps": "(5*pc_v)/(7*dVV_v)",
+    "dVV": "(5*pc_v)/(7*Ps_v)"
+  },
+  "plane_15": {
     "dmin": "c_v/(4*f_v)",
     "f": "c_v/(4*dmin_v)"
   },
@@ -150,6 +179,11 @@
     "L1": "(20*log(r2_v) - 20*log(r1_v) + L2_v*log(10))/log(10)",
     "r2": "10^(L1_v/20 - L2_v/20)*r1_v",
     "r1": "10^(L2_v/20 - L1_v/20)*r2_v"
+  },
+  "sources_12": {
+    "Qv": "4*Ua_v*a_v^2*pi",
+    "a": "Qv_v^(1/2)/(2*Ua_v^(1/2)*pi^(1/2))",
+    "Ua": "Qv_v/(4*a_v^2*pi)"
   },
   "interference_0": {
     "k": "(2*f_v*pi)/c_v",
@@ -255,6 +289,22 @@
     "S": "(4*V_v)/mfp_v"
   },
   "reverb_9": {
+    "Atot": "A_v + 4*V_v*mair_v",
+    "A": "Atot_v - 4*V_v*mair_v",
+    "mair": "-(A_v - Atot_v)/(4*V_v)",
+    "V": "-(A_v - Atot_v)/(4*mair_v)"
+  },
+  "reverb_10": {
+    "Dr": "60/T_v",
+    "T": "60/Dr_v"
+  },
+  "reverb_11": {
+    "LWr": "-(14*log(10) + 10*log(T_v) - 10*log(V_v) - Lpm_v*log(10))/log(10)",
+    "Lpm": "(14*log(10) + 10*log(T_v) - 10*log(V_v) + LWr_v*log(10))/log(10)",
+    "V": "10^(LWr_v/10 - Lpm_v/10 + 7/5)*T_v",
+    "T": "10^(Lpm_v/10 - LWr_v/10 - 7/5)*V_v"
+  },
+  "reverb_12": {
     "alpha_s": "-(553*V_v*(1/T1_v - 1/T2_v))/(10*Ss_v*c_v)",
     "V": "(10*Ss_v*T1_v*T2_v*alpha_s_v*c_v)/(553*(T1_v - T2_v))",
     "Ss": "(553*V_v*(T1_v - T2_v))/(10*T1_v*T2_v*alpha_s_v*c_v)",
@@ -301,6 +351,11 @@
   "absorbers_7": {
     "fq": "c_v/(4*Dp_v)",
     "Dp": "c_v/(4*fq_v)"
+  },
+  "absorbers_8": {
+    "Lref": "Linc_v + (10*log(1 - alpha_v))/log(10)",
+    "Linc": "Lref_v - (10*log(1 - alpha_v))/log(10)",
+    "alpha": "1 - 10^(Lref_v/10 - Linc_v/10)"
   },
   "bands_0": {
     "fl": "fc_v/2^(1/(2*b_v))",
@@ -364,6 +419,32 @@
     "SNR1": "SNRn_v - (10*log(nav_v))/log(10)",
     "nav": "10^(SNRn_v/10 - SNR1_v/10)"
   },
+  "hearing_9": {
+    "pr": "(4*f_v)/ERB_v",
+    "f": "(ERB_v*pr_v)/4",
+    "ERB": "(4*f_v)/pr_v"
+  },
+  "hearing_10": {
+    "gr": "abs(f_v - fo_v)/f_v",
+    "fo": "-f_v*(gr_v - 1)",
+    "f": "-fo_v/(gr_v - 1)"
+  },
+  "hearing_11": {
+    "Wdb": "(10*(log(gr_v*pr_v + 1) - gr_v*pr_v))/log(10)"
+  },
+  "hearing_12": {
+    "Cam": "(107*log((437*f_v)/100000 + 1))/(5*log(10))",
+    "f": "(100000*10^((5*Cam_v)/107))/437 - 100000/437"
+  },
+  "hearing_13": {
+    "Gme": "(20*log(ar_v*lv_v))/log(10)",
+    "ar": "10^(Gme_v/20)/lv_v",
+    "lv": "10^(Gme_v/20)/ar_v"
+  },
+  "hearing_14": {
+    "fec": "c_v/(4*Lec_v)",
+    "Lec": "c_v/(4*fec_v)"
+  },
   "vibration_0": {
     "s": "(g_v*m_v)/dl_v",
     "m": "(dl_v*s_v)/g_v",
@@ -392,6 +473,35 @@
     "F": "s_v*xi_v*abs(r_v^2 - 1)",
     "s": "F_v/(xi_v*abs(r_v^2 - 1))",
     "r": "(F_v + s_v*xi_v)^(1/2)/(s_v^(1/2)*xi_v^(1/2))"
+  },
+  "vibration_6": {
+    "spar": "s1_v + s2_v",
+    "s1": "spar_v - s2_v",
+    "s2": "spar_v - s1_v"
+  },
+  "vibration_7": {
+    "sser": "(s1_v*s2_v)/(s1_v + s2_v)",
+    "s1": "(s2_v*sser_v)/(s2_v - sser_v)",
+    "s2": "(s1_v*sser_v)/(s1_v - sser_v)"
+  },
+  "vibration_8": {
+    "zeta": "rd_v/(2*m_v^(1/2)*s_v^(1/2))",
+    "rd": "2*m_v^(1/2)*s_v^(1/2)*zeta_v",
+    "m": "rd_v^2/(4*s_v*zeta_v^2)",
+    "s": "rd_v^2/(4*m_v*zeta_v^2)"
+  },
+  "vibration_9": {
+    "eta": "2*zeta_v",
+    "zeta": "eta_v/2"
+  },
+  "vibration_10": {
+    "Tres": "(4*zeta_v^2 + 1)^(1/2)/(2*zeta_v)",
+    "zeta": "1/(2*(Tres_v^2 - 1)^(1/2))"
+  },
+  "vibration_11": {
+    "f0": "fv_v/(10^(iso_v/20) + 1)^(1/2)",
+    "fv": "f0_v*(10^(iso_v/20) + 1)^(1/2)",
+    "iso": "(20*(log(fv_v^2 - f0_v^2) - 2*log(f0_v)))/log(10)"
   },
   "insulation_0": {
     "R0": "(20*log((f_v*m_v*pi)/(c_v*rho_v)))/log(10)",
@@ -443,6 +553,67 @@
     "V2": "(10*A2_v*T2_v*c_v)/553",
     "T2": "(553*V2_v)/(10*A2_v*c_v)"
   },
+  "insulation_9": {
+    "Rr": "R0_v - (10*log((23*R0_v)/100))/log(10)",
+    "R0": "-(10*lambertw(-1, -(10*log(10))/(23*10^(Rr_v/10))))/log(10)"
+  },
+  "insulation_10": {
+    "R1": "(20*log((f_v*m1_v*pi)/(c_v*rho_v)))/log(10) - 5",
+    "f": "(10^(R1_v/20 + 1/4)*c_v*rho_v)/(m1_v*pi)",
+    "m1": "(10^(R1_v/20 + 1/4)*c_v*rho_v)/(f_v*pi)"
+  },
+  "insulation_11": {
+    "R2": "(20*log((f_v*m2_v*pi)/(c_v*rho_v)))/log(10) - 5",
+    "f": "(10^(R2_v/20 + 1/4)*c_v*rho_v)/(m2_v*pi)",
+    "m2": "(10^(R2_v/20 + 1/4)*c_v*rho_v)/(f_v*pi)"
+  },
+  "insulation_12": {
+    "fd": "c_v/(2*d_v*pi)",
+    "d": "c_v/(2*fd_v*pi)"
+  },
+  "insulation_13": {
+    "k": "(2*f_v*pi)/c_v",
+    "f": "(c_v*k_v)/(2*pi)"
+  },
+  "insulation_14": {
+    "Rmid": "R1_v + R2_v + (20*log(2*d_v*k_v))/log(10)",
+    "R1": "Rmid_v - R2_v - (20*log(2*d_v*k_v))/log(10)",
+    "R2": "Rmid_v - R1_v - (20*log(2*d_v*k_v))/log(10)",
+    "k": "10^(Rmid_v/20 - R2_v/20 - R1_v/20)/(2*d_v)",
+    "d": "10^(Rmid_v/20 - R2_v/20 - R1_v/20)/(2*k_v)"
+  },
+  "insulation_15": {
+    "Rhi": "R1_v + R2_v + 6",
+    "R1": "Rhi_v - R2_v - 6",
+    "R2": "Rhi_v - R1_v - 6"
+  },
+  "insulation_16": {
+    "Lout": "L1_v - R_v - (10*log((8*r_v^2*pi)/S_v))/log(10)",
+    "L1": "Lout_v + R_v + (10*log((8*r_v^2*pi)/S_v))/log(10)",
+    "R": "L1_v - Lout_v - (10*log((8*r_v^2*pi)/S_v))/log(10)",
+    "r": "(2^(L1_v/20 - Lout_v/20 - R_v/20 - 3/2)*5^(L1_v/20 - Lout_v/20 - R_v/20)*S_v^(1/2))/pi^(1/2)",
+    "S": "8*10^(Lout_v/10 - L1_v/10 + R_v/10)*r_v^2*pi"
+  },
+  "insulation_17": {
+    "Ln": "Li2_v + (10*log(A2_v/10))/log(10)",
+    "Li2": "Ln_v - (10*log(A2_v/10))/log(10)",
+    "A2": "10*10^(Ln_v/10 - Li2_v/10)"
+  },
+  "insulation_18": {
+    "dLe": "R_v + (10*log(alin_v))/log(10)",
+    "R": "dLe_v - (10*log(alin_v))/log(10)",
+    "alin": "10^(dLe_v/10 - R_v/10)"
+  },
+  "insulation_19": {
+    "Rmax": "(20*log((cL_v*rhoM_v)/(2*c_v*rho_v)))/log(10)",
+    "rhoM": "(2*10^(Rmax_v/20)*c_v*rho_v)/cL_v",
+    "cL": "(2*10^(Rmax_v/20)*c_v*rho_v)/rhoM_v"
+  },
+  "insulation_20": {
+    "fco": "fc_v/sin((pi*th_v)/180)^2",
+    "fc": "fco_v*sin((th_v*pi)/180)^2",
+    "th": "(180*asin(fc_v^(1/2)/fco_v^(1/2)))/pi"
+  },
   "speaker_0": {
     "Sd": "a_v^2*pi",
     "a": "Sd_v^(1/2)/pi^(1/2)"
@@ -487,5 +658,100 @@
   "speaker_7": {
     "th": "(180*asin(383/(100*ka_v)))/pi",
     "ka": "383/(100*sin((th_v*pi)/180))"
+  },
+  "speaker_8": {
+    "w": "2*f_v*pi",
+    "f": "w_v/(2*pi)"
+  },
+  "speaker_9": {
+    "ZM": "((M_v*w_v - K_v/w_v)^2 + Rt_v^2)^(1/2)",
+    "Rt": "((K_v + ZM_v*w_v - M_v*w_v^2)*(ZM_v*w_v - K_v + M_v*w_v^2))^(1/2)/w_v",
+    "w": "((ZM_v^2 - Rt_v^2 + 4*K_v*M_v)^(1/2) + (ZM_v^2 - Rt_v^2)^(1/2))/(2*M_v)",
+    "M": "(K_v + w_v*(ZM_v^2 - Rt_v^2)^(1/2))/w_v^2",
+    "K": "w_v*(M_v*w_v - (ZM_v^2 - Rt_v^2)^(1/2))"
+  },
+  "speaker_10": {
+    "Qs": "(Bl_v*Sd_v*eg_v)/(Re_v*ZM_v)",
+    "Sd": "(Qs_v*Re_v*ZM_v)/(Bl_v*eg_v)",
+    "Bl": "(Qs_v*Re_v*ZM_v)/(Sd_v*eg_v)",
+    "eg": "(Qs_v*Re_v*ZM_v)/(Bl_v*Sd_v)",
+    "Re": "(Bl_v*Sd_v*eg_v)/(Qs_v*ZM_v)",
+    "ZM": "(Bl_v*Sd_v*eg_v)/(Qs_v*Re_v)"
+  },
+  "speaker_11": {
+    "pq": "(Qs_v*rho_v*w_v)/(Om_v*r_v)",
+    "w": "(Om_v*pq_v*r_v)/(Qs_v*rho_v)",
+    "Qs": "(Om_v*pq_v*r_v)/(rho_v*w_v)",
+    "Om": "(Qs_v*rho_v*w_v)/(pq_v*r_v)",
+    "r": "(Qs_v*rho_v*w_v)/(Om_v*pq_v)"
+  },
+  "speaker_12": {
+    "Wr": "(Om_v*pq_v^2*r_v^2)/(c_v*rho_v)",
+    "Om": "(Wr_v*c_v*rho_v)/(pq_v^2*r_v^2)",
+    "r": "(Wr_v^(1/2)*c_v^(1/2)*rho_v^(1/2))/(Om_v^(1/2)*pq_v)",
+    "pq": "(Wr_v^(1/2)*c_v^(1/2)*rho_v^(1/2))/(Om_v^(1/2)*r_v)"
+  },
+  "speaker_13": {
+    "th3": "(180*asin(81/(50*ka_v)))/pi",
+    "ka": "81/(50*sin((th3_v*pi)/180))"
+  },
+  "solids_0": {
+    "cL2": "E_v^(1/2)/rhoM_v^(1/2)",
+    "E": "cL2_v^2*rhoM_v",
+    "rhoM": "E_v/cL2_v^2"
+  },
+  "solids_1": {
+    "cL1": "(E_v^(1/2)*(-1/(nu_v^2 - 1))^(1/2))/rhoM_v^(1/2)",
+    "E": "-cL1_v^2*rhoM_v*(nu_v^2 - 1)",
+    "rhoM": "-E_v/(cL1_v^2*(nu_v^2 - 1))",
+    "nu": "(cL1_v^2*rhoM_v - E_v)^(1/2)/(cL1_v*rhoM_v^(1/2))"
+  },
+  "solids_2": {
+    "cS": "(2^(1/2)*E_v^(1/2))/(2*rhoM_v^(1/2)*(nu_v + 1)^(1/2))",
+    "E": "2*cS_v^2*rhoM_v*(nu_v + 1)",
+    "rhoM": "E_v/(2*cS_v^2*(nu_v + 1))",
+    "nu": "E_v/(2*cS_v^2*rhoM_v) - 1"
+  },
+  "solids_3": {
+    "Bp": "-(E_v*h_v^3)/(12*(nu_v^2 - 1))",
+    "E": "-(Bp_v*(12*nu_v^2 - 12))/h_v^3",
+    "h": "(12^(1/3)*Bp_v^(1/3)*(1 - nu_v^2)^(1/3))/E_v^(1/3)",
+    "nu": "(3^(1/2)*(12*Bp_v - E_v*h_v^3)^(1/2))/(6*Bp_v^(1/2))"
+  },
+  "solids_4": {
+    "mpp": "h_v*rhoM_v",
+    "rhoM": "mpp_v/h_v",
+    "h": "mpp_v/rhoM_v"
+  },
+  "solids_5": {
+    "cB": "(2^(1/2)*Bp_v^(1/4)*f_v^(1/2)*pi^(1/2))/mpp_v^(1/4)",
+    "f": "(cB_v^2*mpp_v^(1/2))/(2*Bp_v^(1/2)*pi)",
+    "Bp": "(cB_v^4*mpp_v)/(4*f_v^2*pi^2)",
+    "mpp": "(4*Bp_v*f_v^2*pi^2)/cB_v^4"
+  },
+  "solids_6": {
+    "lamB": "cB_v/f_v",
+    "cB": "f_v*lamB_v",
+    "f": "cB_v/lamB_v"
+  },
+  "solids_7": {
+    "fc": "(c_v^2*mpp_v^(1/2))/(2*Bp_v^(1/2)*pi)",
+    "mpp": "(4*Bp_v*fc_v^2*pi^2)/c_v^4",
+    "Bp": "(c_v^4*mpp_v)/(4*fc_v^2*pi^2)"
+  },
+  "solids_8": {
+    "fcr": "(5*c_v^2)/(9*cL1_v*h_v)",
+    "cL1": "(5*c_v^2)/(9*fcr_v*h_v)",
+    "h": "(5*c_v^2)/(9*cL1_v*fcr_v)"
+  },
+  "solids_9": {
+    "Yinf": "1/(8*Bp_v^(1/2)*mpp_v^(1/2))",
+    "Bp": "1/(64*Yinf_v^2*mpp_v)",
+    "mpp": "1/(64*Bp_v*Yinf_v^2)"
+  },
+  "solids_10": {
+    "Yedge": "2/(7*Bp_v^(1/2)*mpp_v^(1/2))",
+    "Bp": "4/(49*Yedge_v^2*mpp_v)",
+    "mpp": "4/(49*Bp_v*Yedge_v^2)"
   }
 }
