@@ -1,0 +1,29 @@
+case,quantity,simulated,reference,diff_pct,verdict
+"rect 2022 Q2","I0 at wt=0 (A)",62.5195,62.53,-0.017,PASS
+"rect 2022 Q2","Vdc (V)",207.055,207.073,-0.009,PASS
+"rect 2022 Q2","Idc = (Vdc-E)/R (A)",78.822,78.8291,-0.009,PASS
+"rect 2022 Q2","Irms (A)",81.4508,NaN,NaN,info
+"rect 2022 Q2","PIV (V)",325.248,325.269,-0.006,PASS
+"chopper 2023 Q3b","I1 min (A)",15.5707,15.577,-0.040,PASS
+"chopper 2023 Q3b","I2 max (A)",15.618,15.623,-0.032,PASS
+"chopper 2023 Q3b","Ia (A)",15.5944,15.6,-0.036,PASS
+"chopper 2023 Q3b","ripple I2-I1 (A)",0.0472794,0.046,2.781,PASS
+"chopper 2023 Q3b","Ri = Vs/Is (ohm)",17.6481,17.6282,0.113,PASS
+"chopper 2022 Q3","I1 min (A)",11.2062,11.213,-0.061,PASS
+"chopper 2022 Q3","I2 max (A)",11.7833,11.787,-0.031,PASS
+"chopper 2022 Q3","Ia (A)",11.495,11.5,-0.044,PASS
+"chopper 2022 Q3","ripple I2-I1 (A)",0.577128,0.574,0.545,PASS
+"chopper 2022 Q3","Ri = Vs/Is (ohm)",40.0386,40,0.097,PASS
+"inverter 2023 Q4c","Io1 rms (A)",20.7024,20.7,0.012,PASS
+"inverter 2023 Q4c","Io rms (A)",20.7748,20.78,-0.025,PASS
+"inverter 2023 Q4c","THD of io (%)",8.37246,8.37,0.029,PASS
+"inverter 2023 Q4c","P0 (W)",4315.93,4316,-0.002,PASS
+"inverter 2023 Q4c","Is avg (A)",18.7634,18.77,-0.035,PASS
+"inverter 2023 Q4c","transistor rms Io/sqrt2 (A)",14.69,14.69,0.000,PASS
+"inverter 2023 Q4c","io peak (A)",29.2686,29.3,-0.107,PASS
+"ctrl1 R load a=45 (2023 Q3d)","Vdc (V)",169.099,169.063,0.021,PASS
+"ctrl1 R load a=45 (2023 Q3d)","Vrms (V)",209.782,209.769,0.006,PASS
+"ctrl1 R load a=45 (2023 Q3d)","Idc (A)",16.9013,16.9063,-0.030,PASS
+"ctrl1 R+0.5 H a=45 (continuous)","Vdc (V)",140.137,140.056,0.057,PASS
+"ctrl1 R+0.5 H a=45 (continuous)","Vrms (V)",219.995,220,-0.002,PASS
+"ctrl1 R+0.5 H a=45 (continuous)","Ia (A)",14.0049,14.0056,-0.005,PASS

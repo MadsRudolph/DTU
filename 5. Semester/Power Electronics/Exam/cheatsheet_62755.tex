@@ -1,0 +1,161 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=7mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\definecolor{sec}{HTML}{1F4E79}
+\definecolor{trap}{HTML}{A61B1B}
+\setlength{\columnsep}{4mm}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8pt}
+\setlist{nosep,leftmargin=8pt,labelsep=3pt}
+\titleformat{\section}{\color{sec}\bfseries\normalsize}{}{0pt}{}[\vspace{-1pt}\color{sec}\titlerule]
+\titlespacing*{\section}{0pt}{3pt}{1.5pt}
+\titleformat{\subsection}{\color{sec}\bfseries\footnotesize}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.5pt}{0pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{2.2pt}
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\tiny 62755 cheat sheet --- page \thepage}
+\setlength{\footskip}{3.5mm}
+\newcommand{\T}[1]{\textcolor{sec}{\texttt{#1}}}
+\newcommand{\trap}[1]{\textcolor{trap}{#1}}
+
+\begin{document}
+\small
+\begin{multicols*}{3}
+
+{\color{sec}\bfseries\large 62755 Power Electronics --- exam cheat sheet}\\
+{\scriptsize Mon 7 Dec 2026, 4 h, all aids, no internet. 4 questions $\approx$25\,\% each: theory + numbers. Tools: \texttt{Exam/formulas/power-formulas.html} (offline), MATLAB \texttt{Exam/toolkit/T01--T12}. Rashid 4th ed.\ notation. \trap{Write every assumption down.}}
+
+\section{1. Switches, losses, protection}
+\textbf{Ideal}: $I_F\to\infty$, $V_{ON},R_{ON}\to0$; $V_{BR},R_{OFF}\to\infty$, $I_{OFF}\to0$; $t_d,t_r,t_s,t_f\to0$; gate power/voltage/current $\to0$; controllable on \emph{and} off; $dv/dt,di/dt,I^2t\to\infty$; $R_{JA}\to0$; cheap.
+\textbf{Practical}: finite times ($t_{on}=t_d+t_r$, $t_{off}=t_s+t_f$), $V_{on}\approx1$--3\,V, leakage, limited $V,I,dv/dt,di/dt$, SOA, $T_J\le150$--$200^\circ$C, gate drive costs power $\Rightarrow$ conduction + switching loss, $f_s$ limit.
+$P_D=P_{ON}+P_{SW}+P_G$, \quad $P_{ON}=V_0I_{av}+R_{on}I_{rms}^2$\\
+$P_{SW}\approx\tfrac12V_{sw}I_{sw}(t_{on}+t_{off})f_s$ (inductive), $\tfrac16$ (resistive)\\
+$T_J=T_A+P(R_{JC}+R_{CS}+R_{SA})$
+\textbf{Protection}: \emph{current} --- fast fuse ($I^2t_{fuse}<I^2t_{dev}$), current sense + gate shut-down/desat, series $L$ limits $di/dt$ ($L_s=V_s/(di/dt)_{max}$), crowbar. \emph{Voltage} --- RC snubber ($dv/dt$), MOV/TVS, clamp/freewheeling diode for inductive kick, rating margin, series devices with sharing R+C. \emph{Temperature} --- heat sink ($R_{SA}$), fan/liquid, thermal paste, NTC + shutdown, derating, SOA.
+\textbf{Si vs SiC}: SiC 3$\times$ band gap (3.26 vs 1.12 eV), $\sim$10$\times$ breakdown field $\Rightarrow$ thinner drift, lower $R_{on}$ at high V, 3$\times$ thermal conductivity, $T_J$ to 200$^\circ$C+, tiny $Q_{rr}$ (Schottky), faster $\Rightarrow$ higher $f_s$, smaller L/C; costlier, gate oxide, EMI from fast $dv/dt$. GaN: highest $f$ (MHz), lower V.
+
+\subsection{Waveforms (pulse $I_p$, width $T_0$, period $T$)}
+\begin{tabular}{@{}lll@{}}
+& average & rms\\\midrule
+rectangle & $I_pT_0/T$ & $I_p\sqrt{T_0/T}$\\
+half-sine & $\frac{2I_p}{\pi}\frac{T_0}{T}$ & $I_p\sqrt{T_0/(2T)}$\\
+triangle & $\frac{I_p}{2}\frac{T_0}{T}$ & $I_p\sqrt{T_0/(3T)}$\\
+ramp $I_1\!\to\!I_2$ & $\frac{I_1+I_2}{2}\frac{T_0}{T}$ & $\sqrt{\frac{T_0}{T}\frac{I_1^2+I_1I_2+I_2^2}{3}}$\\
+\end{tabular}\\
+$FF=X_{rms}/X_{av}$, $RF=\sqrt{FF^2-1}$, $CF=X_{pk}/X_{rms}$. \trap{2023 Q1c: text says one pulse/period (31.83/50.0 A), figure shows pulses back to back (63.66/70.71 A): give both.}
+
+\section{2. Power diodes}
+$I_D=I_S(e^{V_D/nV_T}-1)$, $V_T=kT/q=25.7$\,mV @25$^\circ$C. $V_{on},R_{on}$: line through two points of the curve (or tangent: $r_d=nV_T/I$). 2022 Q1d ($n=1$, $10^{-15}$, 25\,mV): $I(0.6)=26.5\,\mu$A, $I(0.8)=0.079$, $I(1)=235.4$\,A.\\
+Recovery: $t_{rr}=t_a+t_b$, $SF=t_b/t_a$, $I_{RR}=t_a\,di/dt$, $Q_{RR}=\tfrac12I_{RR}t_{rr}$. Abrupt ($t_b\!\approx\!0$): $I_{RR}=\sqrt{2Q_{RR}di/dt}$. 2023 Q1d: $t_a=t_{rr}/(1+SF)=4\,\mu$s, $I_{RR}=320$\,A, $Q_{RR}=960\,\mu$C. \textbf{Why it matters}: reverse current spike + $L\,di/dt$ overshoot, switching loss in the diode \emph{and} the opposite switch, EMI, limits $f_s$; use fast/soft/SiC Schottky.\\
+Series: $V_{D1}=\frac{V_D+R(I_{S2}-I_{S1})}{2}$ (static R) + C across (transient). Parallel: equal L / small R / coupled L.\\
+Diode + RC: $I_p=V/R$, $W_R=\frac12CV^2$. RL: $I=V_s/R$, $W=\frac12LI^2$, $di/dt=V_s/L$. LC: $I_p=V\sqrt{C/L}$, $t_1=\pi\sqrt{LC}$, $V_c\!\to\!2V_s-V_{c0}$. RLC: $\alpha=R/2L$, $\omega_0=1/\sqrt{LC}$, $\omega_r=\sqrt{\omega_0^2-\alpha^2}$. Freewheeling diode: path for $L$'s current when the switch opens.
+
+\section{3. Diode rectifiers}
+$\eta=P_{dc}/P_{ac}$, $FF=V_{rms}/V_{dc}$, $RF=V_{ac}/V_{dc}$, $TUF=P_{dc}/(V_sI_s)$, $PF=P_{ac}/(V_sI_s)$, $CF=I_{s,pk}/I_s$, $HF=\sqrt{(I_s/I_{s1})^2-1}$, $DF=\cos\phi$, $PF=\frac{I_{s1}}{I_s}\cos\phi$, $THD=\sqrt{\sum_{n\ge2}I_n^2}/I_1$.
+{\footnotesize\begin{tabular}{@{}lccc@{}}
+R load & 1$\phi$ full & 3$\phi$ bridge & $q$ star\\\midrule
+$V_{dc}/V_m$ & $2/\pi$=0.6366 & $3\sqrt3/\pi$=1.654 & $\frac q\pi\sin\frac\pi q$\\
+$V_{rms}/V_m$ & 0.7071 & 1.6554 & \\
+$\eta$ / FF / RF & 81\,\% / 1.11 / 48.3\,\% & 99.8\,\% / 1.0008 / 4\,\% &\\
+TUF & 0.8106 (CT 0.5732) & 0.9542 &\\
+PIV & $V_m$ (CT $2V_m$) & $\sqrt3V_m$ & \\
+\end{tabular}}\\
+Half-wave: $V_{dc}=V_m/\pi$, $V_{rms}=V_m/2$, $\eta$ 40.5\,\%, RF 121\,\%. Bridge+R: $PF=1$, $CF=\sqrt2$. 3$\phi$ bridge: diodes 120$^\circ$ each, order D1D2, D3D2, D3D4, D5D4, D5D6, D1D6 (60$^\circ$ each), the pair on the largest line voltage conducts; $I_{D,av}=I_{dc}/3$, $I_{D,rms}=0.5518I_m$, $I_s=0.7804I_m$.\\
+\textbf{RLE} (1$\phi$ bridge), $Z,\theta=\tan^{-1}\frac{\omega L}{R}$:\\
+$I_0=\frac{\sqrt2V_s}{Z}\frac{1+e^{-(R/L)(\pi/\omega)}}{1-e^{-(R/L)(\pi/\omega)}}\sin\theta-\frac ER$ (continuous if $\ge0$)\\
+$i_0=\frac{\sqrt2V_s}{Z}\sin(\omega t-\theta)+\big(I_0+\frac ER+\frac{\sqrt2V_s}{Z}\sin\theta\big)e^{-\frac{R}{\omega L}\omega t}-\frac ER$. Discontinuous: solve $\beta$ numerically (T03). Boundary $x=E/V_m<\frac{1+e^{-\pi/\tan\theta}}{1-e^{-\pi/\tan\theta}}\sin\theta\cos\theta$. 2022 Q2: $I_0=62.53$\,A, PIV $=325.3$\,V.\\
+\textbf{Highly inductive}: $i_s$ square wave, $I_{s1}=0.9003I_a$, HF 48.34\,\%, DF 1, PF 0.9003.\\
+\textbf{Filters}: C: $V_{r(pp)}=\frac{V_m}{2fRC}$, $V_{dc}=V_m-\frac{V_m}{4fRC}$, $RF=\frac{1}{\sqrt2(4fRC-1)}$; output = peaks with exponential sag, current in short spikes. LC: $RF=\frac{\sqrt2/3}{|(2\omega)^2L_eC_e-1|}$, pick $X_{Ce}\approx R/10$.\\
+\textbf{Source L}: overlap $\mu$, $V_x=4fL_cI_{dc}$ (1$\phi$), $6fL_cI_{dc}$ (3$\phi$). Effects (2022 Q2f): load L smooths $i_o$, can make it continuous, distorts $i_s$ to a square wave; E lowers $I_{dc}$, shortens conduction (discontinuous); source L $\Rightarrow$ overlap, lower $V_{dc}$, notches.
+
+\section{4. Power transistors}
+BJT: current driven, $\beta_F$ low (power), saturation $\Rightarrow$ storage time $t_s$; second breakdown. MOSFET: voltage driven, majority carrier (fast, no $t_s$), $R_{DS(on)}$ rises with $V$ and $T$ (parallels well), body diode, $P_{on}=I_{rms}^2R_{DS}$. IGBT: MOS gate + bipolar conduction, $V_{CE(sat)}$ 1.5--3\,V, tail current at turn-off, medium $f$ (kHz--tens of kHz), high V/I. SiC MOSFET/GaN HEMT: fast, low loss. Gate driver: isolation (bootstrap, opto), dead time in a leg. RC snubber; series L for $di/dt$.
+
+\section{5. DC-DC converters}
+\textbf{Principle}: a switch chops $V_s$ at $f=1/T$; on $kT$, off $(1-k)T$; the average output is set by the duty cycle $k=t_1/T$ (PWM: fixed $f$; FM: variable $f$); L/C filter. Lossless ideally.\\
+R load: $V_a=kV_s$, $V_o=\sqrt kV_s$, $R_i=R/k$, $RF=\sqrt{1/k-1}$, $V_1=\frac{\sqrt2V_s}{\pi}\sin\pi k$, $\eta=(V_s-v_{ch})/V_s$.\\
+\textbf{RLE}, $z=TR/L$:\\
+$I_1=\frac{V_s}{R}\frac{e^{kz}-1}{e^z-1}-\frac ER$\\
+$I_2=\frac{V_s}{R}\frac{e^{-kz}-1}{e^{-z}-1}-\frac ER$\\
+$\Delta I=I_2-I_1$, $\Delta I_{max}=\frac{V_s}{R}\tanh\frac{R}{4fL}\approx\frac{V_s}{4fL}$ ($k=0.5$)\\
+$I_a=\frac{kV_s-E}{R}$, $I_o\approx\sqrt{I_1^2+I_1\Delta I+\Delta I^2/3}$, $I_R=\sqrt kI_o$, $I_s=kI_a$, $R_i=V_s/I_s$ (\trap{slide: $V_s/I_a$ for R load}). Continuous if $E/V_s\le\frac{e^{kz}-1}{e^z-1}$; \trap{$E=0$: always continuous} (Q3g: no finite $L_{crit}$; linear approx.\ $L_c=(1-k)R/2f$).\\
+2023 Q3b: $I_1$ 15.577, $I_2$ 15.623, $\Delta I$ 0.047 (max 0.073), $I_a=I_o$ 15.60 A, $R_i$ 17.63\,$\Omega$, CCM. 2022 Q3: 11.213 / 11.787 / 0.575 / 11.50 A, $R_i$ 40.0\,$\Omega$.\\
+Step-up: $V_o=\frac{V_s}{1-k}$, $\Delta I=\frac{V_skT}{L}$.\par
+{\scriptsize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}llll@{}}
+ & buck & boost & buck-boost\\\midrule
+$V_a/V_s$ & $k$ & $\frac1{1-k}$ & $-\frac{k}{1-k}$\\
+$\Delta I$ & $\frac{V_sk(1-k)}{fL}$ & $\frac{V_sk}{fL}$ & $\frac{V_sk}{fL}$\\
+$\Delta V_c$ & $\frac{\Delta I}{8fC}$ & $\frac{I_ak}{fC}$ & $\frac{I_ak}{fC}$\\
+$L_c$ & $\frac{(1-k)R}{2f}$ & $\frac{k(1-k)^2R}{2f}$ & $\frac{(1-k)^2R}{2f}$\\
+$C_c$ & $\frac{1-k}{16Lf^2}$ & $\frac{k}{2fR}$ & $\frac{k}{2fR}$\\
+DCM $M$ & $\frac{2}{1+\sqrt{1+4K/k^2}}$ & $\frac{1+\sqrt{1+4k^2/K}}2$ & $\frac{k}{\sqrt K}$\\
+\end{tabular}}\\
+$K=2Lf/R$. \trap{Slides 32/36 print boost/buck-boost $L_c$ one $(1-k)$ short.}\\
+\textbf{Quadrants} ($v_L$, $i_L$): I $+,+$ forward motoring (S1/D4); II $+,-$ forward regenerative braking, energy back to $V_s$ (S4/D1); III $-,-$ reverse motoring (S3/D2); IV $-,+$ reverse braking (S2/D3). H-bridge = 4-quadrant drive. \trap{Never fire both switches of a leg (dead time).}
+
+\section{6. Inverters}
+LOH: first harmonic $\ge3\,\%$ of $V_1$. $HF_n=V_n/V_1$, $THD=\sqrt{\sum V_n^2}/V_1$, $DF=\sqrt{\sum (V_n/n^2)^2}/V_1$.\\
+\textbf{Square wave}, height $V_{sq}$ ($V_s/2$ half, $V_s$ full bridge): $v_o=\sum_{odd}\frac{4V_{sq}}{n\pi}\sin n\omega t$, $V_o=V_{sq}$, $V_{o1}=0.9V_{sq}$, THD 48.34\,\%, DF 3.8\,\%, LOH 3rd. Blocking voltage $V_s$. Full bridge: Q1+Q2 $\to+V_s$, Q3+Q4 $\to-V_s$.\\
+Load: $Z_n=\sqrt{R^2+(n\omega L-\frac1{n\omega C})^2}$, $\theta_n=\tan^{-1}\frac{n\omega L-1/n\omega C}{R}$, $i_o=\sum\frac{4V_{sq}}{n\pi Z_n}\sin(n\omega t-\theta_n)$, $P_o=I_o^2R$, $I_s=P_o/V_s$, $I_{Q,rms}=I_o/\sqrt2$. \textbf{Current shape}: R --- square wave in phase; RL --- exponential rise/fall, lags, diodes conduct after each reversal ($v_o$ and $i_o$ opposite signs: energy back to the dc side); RLC near resonance --- almost sinusoidal.\\
+2023 Q4c: $I_{o1}$ 20.70, $I_o$ 20.78 A, THD 8.37\,\%, $P_0$ 4316, $P_{01}$ 4286\,W, $I_s$ 18.77, $I_Q$ 14.69 rms, peak 29.3 (Rashid $\sum$ 32.9) A.\\
+2022 Q4c (full, 48 V, 5\,$\Omega$): $V_{o1}$ 43.22, $P_o$ 460.8\,W, $I_{Q,av}$ 4.8, $I_p$ 9.6, $V_{BR}$ 48, $I_s$ 9.6\,A (half bridge: 21.61 V, 115.2 W, 2.4/4.8, 2.4 A).\\
+\textbf{3$\phi$ 180$^\circ$}: $V_L=0.8165V_s$, $V_{L1}=0.7797V_s$, $V_p=V_L/\sqrt3$, $V_{Ln}=\frac{4V_s\cos(n\pi/6)}{\sqrt2n\pi}$, no triplens, THD 31\,\%. 120$^\circ$: $V_L=0.7071V_s$.\\
+\textbf{PQ improvement}: single-pulse ($V_o=V_s\sqrt{\delta/\pi}$), multiple-pulse ($p=m_f/2$, $V_o=V_s\sqrt{p\delta/\pi}$), \textbf{SPWM} ($M=A_r/A_c$, $m_f=f_c/f_0$, $V_{o1}=MV_s/\sqrt2$, harmonics around $m_f$), modified SPWM, phase-displacement, harmonic elimination by notches ($\alpha_1$ 23.62$^\circ$, $\alpha_2$ 33.30$^\circ$ kill 3rd \& 5th), SVPWM, multilevel, output LC filter.\\
+\textbf{SVPWM}: 8 states (6 active, 000/111 zero), sectors of 60$^\circ$; $T_1=\sqrt3T_s\frac{V_{ref}}{V_s}\sin(60^\circ-\theta)$, $T_2=\sqrt3T_s\frac{V_{ref}}{V_s}\sin\theta$, $T_0=T_s-T_1-T_2$; max $V_{ref}=V_s/\sqrt3$ vs $V_s/2$ (SPWM): +15.5\,\%.\\
+\textbf{Multilevel} ($m$ levels): $E_m=V_{dc}/(m-1)$, $m-1$ caps, $2(m-1)$ switches/leg, $(m-1)(m-2)$ clamping diodes; line $2m-1$ levels. Cascaded: $s$ H-bridges (separate dc sources) $\Rightarrow m=2s+1$ (5-level: 2, 7-level: 3); each bridge $+E,0,-E$; staircase $B_n=\frac{4E}{n\pi}\sum\cos n\alpha_k$. Diode-clamped 5-level leg: $V_{dc}$: Sa1--Sa4; $\tfrac34$: Sa2--Sa4+S'a1; $\tfrac12$: Sa3,Sa4,S'a1,S'a2; $\tfrac14$: Sa4+S'a1--S'a3; 0: S'a1--S'a4 (4 on, complementary pairs).
+
+\section{7. Thyristors, controlled rectifiers}
+PNPN, J1 J2 J3; forward blocking (J2 reverse), $V_{BO}$; latches if $I_A>I_L$, turns off if $I_A<I_H$ ($I_L>I_H$). $I_A=\frac{\alpha_2I_G+I_{CBO1}+I_{CBO2}}{1-(\alpha_1+\alpha_2)}$. \textbf{vs diode}: needs a gate pulse to start (forward blocking), cannot be turned off by the gate (natural/forced commutation). \textbf{Turn-on}: gate current (normal), $V>V_{BO}$, $dv/dt$, temperature, light. SCR (one way, gate on), TRIAC (two antiparallel SCRs, one gate, $\pm$ pulse, ac control), DIAC (no gate, breaks over either way, triggers TRIACs), GTO (gate on \emph{and} off with a large negative pulse, non-latching). Q5d circuit: $L_s$ limits $di/dt$, $R_2C_2$ snubber limits $dv/dt$ (R limits discharge), $D_m$ freewheels. $t_{on}=t_d+t_r$, $t_q=t_{rr}+t_{rc}$.\\
+\textbf{1$\phi$ full converter} (continuous $I_a$): $V_{dc}=\frac{2V_m}\pi\cos\alpha$, $V_n=\cos\alpha$, $V_{rms}=V_s$, $I_{s1}=0.9003I_a$, HF 48.34\,\%, $DF=\cos\alpha$, $PF=0.9003\cos\alpha$. $\alpha>90^\circ$: inversion (two quadrants). \textbf{R load} ($L\!=\!0$): $V_{dc}=\frac{V_m}{\pi}(1+\cos\alpha)$, $V_{rms}=\frac{V_m}{\sqrt2}\sqrt{\frac{\pi-\alpha+\frac12\sin2\alpha}{\pi}}$; output = $|v_s|$ from $\alpha$ to $\pi$, zero $0\ldots\alpha$. 2023 Q3d ($45^\circ$, 220 V): 169.06 / 209.77 V; 2022 Q5f ($30^\circ$): 184.80 / 216.81 V. 2022 Q6c (2:1 $\Rightarrow$ 110 V, $45^\circ$): $V_{dc}$ 70.03, $V_{rms}$ 110 V, HF 48.34\,\%, DF 0.7071, PF 0.6366. Semi: $DF=\cos\frac\alpha2$. RLE: $I_{Lo}=\frac{\sqrt2V_s}{Z}\frac{-\sin(\alpha-\theta)(1+e^{-(R/L)(\pi/\omega)})}{1-e^{-(R/L)(\pi/\omega)}}-\frac ER$, $\alpha_c$ at $I_{Lo}=0$.\\
+3$\phi$ full: $V_{dc}=\frac{3\sqrt3V_m}{\pi}\cos\alpha$, $PF=\frac3\pi\cos\alpha$. Overlap: $\cos(\alpha+\mu)=\cos\alpha-\frac{2\omega L_cI_a}{V_m}$ (1$\phi$; 3$\phi$: $\sqrt3V_m$).
+
+
+\section{8. Waveforms to sketch (say it in words too)}
+\begin{itemize}
+\item \textbf{1$\phi$ bridge, R}: $v_o=|V_m\sin\omega t|$; D1+D2 conduct $0\ldots\pi$, D3+D4 $\pi\ldots2\pi$; $i_s$ sinusoidal; each diode current = half-sine every other half cycle. \textbf{+C}: $v_o$ rides the peaks, decays $V_me^{-t/RC}$ between them; diode current in narrow spikes near the peaks.
+\item \textbf{3$\phi$ bridge, R}: $v_o$ = top envelope of the six line voltages, ripple between $1.5V_m$ and $\sqrt3V_m$ at $6f$; each diode 120$^\circ$ blocks.
+\item \textbf{Chopper RLE}: $v_o$ pulses $V_s$/0; $i$ rises exponentially $I_1\to I_2$ during $kT$ (switch current), falls $I_2\to I_1$ during $(1-k)T$ (diode current).
+\item \textbf{Full bridge square wave}: $v_o=\pm V_s$, 50\,\%. R: $i_o$ square. RL: exponential, after each reversal D1D2 / D3D4 carry the current until it crosses zero, then the transistors.
+\item \textbf{Controlled R load}: zero $0\ldots\alpha$, sine $\alpha\ldots\pi$ (repeats every half cycle). \textbf{Continuous $I_a$}: $v_o$ follows $v_s$ from $\alpha$ to $\pi+\alpha$ (goes negative after $\pi$); $i_s=\pm I_a$ shifted by $\alpha$.
+\item \textbf{Cascaded 7-level}: 3 bridges, steps at $\alpha_1<\alpha_2<\alpha_3$: $0\to E\to2E\to3E$ and back, mirror for negative half.
+\end{itemize}
+
+\section{9. Exam traps}
+\begin{itemize}
+\item $V_m$ peak vs $V_s$ rms: ``220 V supply'' = rms; ``$V_m=230$'' = peak.
+\item Transformer ``2:1'' = $N_p{:}N_s$ (step down). Say it.
+\item ``Maximum ripple'' = $\Delta I$ at the given $k$ \emph{or} the worst case at $k=0.5$: give both.
+\item $R_i$: $V_s/I_s$ with $I_s=kI_a$ (RLE). Slide: $V_s/I_a=R/k$ (R load only).
+\item Inverter peak current: true time peak vs Rashid's sum of harmonic peaks.
+\item Angles: MATLAB \texttt{sind/cosd} take degrees, \texttt{sin/cos} radians.
+\item Rashid examples are 60 Hz, the course uses 50 Hz: book answers differ.
+\item rms of sums: $\sqrt{\sum I_n^2}$, never add rms values linearly.
+\end{itemize}
+
+\section{10. Sample exam map}
+{\footnotesize\begin{tabular}{@{}lp{0.52\columnwidth}@{}}
+2023 Q1 / 2022 Q1 & switches, protection, SiC, diode, recovery\\
+2023 Q2 / 2022 Q2 & diode rectifiers (1$\phi$ R, RLE; 3$\phi$ bridge)\\
+2023 Q3a,b / 2022 Q3 & chopper RLE, quadrants\\
+2023 Q3c / 2022 Q6a,b & multilevel (cascaded, diode-clamped)\\
+2023 Q3d / 2022 Q5e,f, Q6c & controlled rectifier\\
+2023 Q4 / 2022 Q4 & square-wave bridge inverter, PWM\\
+2023 Q4d / 2022 Q5a--d & thyristor basics, types, snubber\\
+\end{tabular}}
+
+\end{multicols*}
+\end{document}
