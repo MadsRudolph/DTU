@@ -103,28 +103,7 @@ function benchIso11() {
   renderMath(b.note);
 }
 
-function benchBending11() {
-  const b = bench("bench-bend11", "Bending waves and the critical frequency of a plate", "lecture 11 · deck + course text ch. 6"); if (!b) return;
-  const mats = [["4 mm glass", 0.004, 5151], ["100 mm concrete", 0.1, 3360], ["200 mm concrete", 0.2, 3360], ["13 mm gypsum", 0.013, 2000]];
-  const st = { h: 0.004, cL: 5151 };
-  const chips = h("div", { class: "chips" });
-  const pick = (e, hh, c) => { st.h = hh; st.cL = c; sh.set(hh * 1000); sc.set(c); chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === e.target)); upd(); };
-  for (const [n, hh, c] of mats) chips.append(h("button", { type: "button", class: "chip me" + (hh === st.h ? " on" : ""), onclick: (e) => pick(e, hh, c) }, n));
-  b.ctl.append(chips);
-  const sh = slider(b.ctl, { label: "thickness <b>h</b>", min: 1, max: 300, value: st.h * 1000, log: true, unit: "mm", dom: "me", fmt: v => v.toFixed(1), onchange: v => { st.h = v / 1000; upd(); } });
-  const sc = slider(b.ctl, { label: "longitudinal speed <b>c_L</b>", min: 500, max: 6000, step: 10, value: st.cL, unit: "m/s", dom: "me", fmt: v => v.toFixed(0), onchange: v => { st.cL = v; upd(); } });
-  const ro = readouts(b.ctl, [{ id: "fc", label: "f_c = c²/(1.8·c_L·h)", dom: "ac" }, { id: "cb", label: "c_B at 1 kHz = √(1.8·c_L·h·f)", dom: "me" }]);
-  const plot = new Plot(b.plot, { h: 260, xmin: 20, xmax: 20000, ymin: 0, ymax: 1000, xlabel: "frequency", ylabel: "wave speed (m/s)", yfmt: v => v.toFixed(0), yunit: " m/s" });
-  function upd() {
-    const fc = critFreq(st.h, st.cL), fs = logspace(20, 20000, 300);
-    plot.set({ series: [{ name: "bending wave c_B (∝ √f)", color: DOMC.me, pts: fs.map(f => [f, Math.sqrt(1.8 * st.cL * st.h * f)]) }, { name: "sound in air, 344 m/s", color: DOMC.ac, pts: [[20, 344], [20000, 344]] }],
-      vlines: [{ x: fc, label: "f_c", color: DOMC.warn }] });
-    ro({ fc: hz(fc), cb: `${Math.sqrt(1.8 * st.cL * st.h * 1000).toFixed(0)} m/s` });
-  }
-  upd();
-  b.note.innerHTML = `<p>Bending waves are dispersive: <span class="m">c_B = \\sqrt{1.8\\,c_L h f}</span> grows with √f. Where c_B reaches the speed of sound in air the plate couples perfectly to the air: the <b>critical (coincidence) frequency</b> <span class="m">f_c = c^2/(1.8\\,c_L h)</span>. 4 mm glass: <b>3190 Hz</b>; 100 mm concrete: <b>196 Hz</b>; 200 mm: <b>98 Hz</b>. Thick heavy walls have f_c low; thin light panels high. This is the dip in the sound-insulation curve of lecture 12.</p>`;
-  renderMath(b.note);
-}
+/* benchBending11 moved to exam_benches.js (29-Nov): now built from E, ρ_M, ν and the course's Table 6.3.1. */
 
 /* ===== L12 · sound insulation (ρ = 1.2, c = 343, as the Week 12 note) ===== */
 const SI = { rho: 1.2, c: 343 };
@@ -173,19 +152,25 @@ function benchWall12() {
 function benchDouble12() {
   const b = bench("bench-double12", "Two leaves with air between: the double wall", "lecture 12 · deck pp. 28–33 · 2024 Q8, Q11"); if (!b) return;
   const st = { m1: 15.6, m2: 15.6, d: 0.10 };
-  slider(b.ctl, { label: "leaf 1 <b>m₁</b>", min: 2, max: 100, step: 0.1, value: st.m1, unit: "kg/m²", dom: "me", fmt: v => v.toFixed(1), onchange: v => { st.m1 = v; upd(); } });
-  slider(b.ctl, { label: "leaf 2 <b>m₂</b>", min: 2, max: 100, step: 0.1, value: st.m2, unit: "kg/m²", dom: "me", fmt: v => v.toFixed(1), onchange: v => { st.m2 = v; upd(); } });
-  slider(b.ctl, { label: "cavity <b>d</b>", min: 10, max: 300, step: 1, value: st.d * 1000, unit: "mm", dom: "ac", fmt: v => v.toFixed(0), onchange: v => { st.d = v / 1000; upd(); } });
-  const ro = readouts(b.ctl, [{ id: "f0", label: "mass-air-mass f₀", dom: "warn" }, { id: "fd", label: "f_d = c/2πd", dom: "ac" }, { id: "g", label: "gain over one wall of m₁+m₂ at 500 Hz", dom: "el" }]);
+  const sl = {}, chips = h("div", { class: "chips" });
+  [["2 × 15.6 kg/m² gypsum, 10 cm", { m1: 15.6, m2: 15.6, d: 0.10 }], ["T18 F: 2 × 10 kg/m², 10 cm", { m1: 10, m2: 10, d: 0.10 }]].forEach(([n, p], i) =>
+    chips.append(h("button", { type: "button", class: "chip me" + (i === 0 ? " on" : ""), onclick: (e) => { Object.assign(st, p); sl.m1.set(p.m1); sl.m2.set(p.m2); sl.d.set(p.d * 1000); chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === e.target)); upd(); } }, n)));
+  b.ctl.append(chips);
+  sl.m1 = slider(b.ctl, { label: "leaf 1 <b>m₁</b>", min: 2, max: 100, step: 0.1, value: st.m1, unit: "kg/m²", dom: "me", fmt: v => v.toFixed(1), onchange: v => { st.m1 = v; upd(); } });
+  sl.m2 = slider(b.ctl, { label: "leaf 2 <b>m₂</b>", min: 2, max: 100, step: 0.1, value: st.m2, unit: "kg/m²", dom: "me", fmt: v => v.toFixed(1), onchange: v => { st.m2 = v; upd(); } });
+  sl.d = slider(b.ctl, { label: "cavity <b>d</b>", min: 10, max: 300, step: 1, value: st.d * 1000, unit: "mm", dom: "ac", fmt: v => v.toFixed(0), onchange: v => { st.d = v / 1000; upd(); } });
+  const ro = readouts(b.ctl, [{ id: "f0", label: "mass-air-mass f₀", dom: "warn" }, { id: "fd", label: "f_d = c/2πd", dom: "ac" }, { id: "r3", label: "R at 50 / 250 / 1000 Hz (double)", dom: "el" }, { id: "r1", label: "… one leaf of m₁+m₂" }, { id: "g", label: "gain over one wall of m₁+m₂ at 500 Hz", dom: "el" }]);
   const plot = new Plot(b.plot, { h: 280, xmin: 20, xmax: 5000, ymin: 0, ymax: 120, xlabel: "frequency", ylabel: "R (dB, field incidence, no coincidence)", yfmt: v => v.toFixed(1), yunit: " dB" });
   function upd() {
     const fs = logspace(20, 5000, 400), a = doubleWall(500, st.m1, st.m2, st.d);
     plot.set({ series: [{ name: "double wall", color: DOMC.el, pts: fs.map(f => [f, doubleWall(f, st.m1, st.m2, st.d).R]) }, { name: "one wall of the same total mass", color: DOMC.ink3, pts: fs.map(f => [f, doubleWall(f, st.m1, st.m2, st.d).Rsum]) }],
+      regions: [{ from: 20, to: a.f0, label: "one mass", color: "var(--me-soft)" }, { from: a.f0, to: a.fd, label: "+18 dB/oct", color: "var(--el-soft)" }, { from: a.fd, to: 5000, label: "+12 dB/oct", color: "var(--ac-soft)" }],
       vlines: [{ x: a.f0, label: "f₀", color: DOMC.warn }, { x: a.fd, label: "f_d", color: DOMC.ac }] });
-    ro({ f0: hz(a.f0), fd: hz(a.fd), g: `${(a.R - a.Rsum).toFixed(1)} dB` });
+    const at = [50, 250, 1000].map(f => doubleWall(f, st.m1, st.m2, st.d));
+    ro({ f0: hz(a.f0), fd: hz(a.fd), r3: at.map(x => x.R.toFixed(1)).join(" / ") + " dB", r1: at.map(x => x.Rsum.toFixed(1)).join(" / ") + " dB", g: `${(a.R - a.Rsum).toFixed(1)} dB` });
   }
   upd();
-  b.note.innerHTML = `<p>The air in the cavity is a spring between two masses: <span class="m">f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{\\rho}{d}\\left(\\frac1{m_1}+\\frac1{m_2}\\right)}</span>. Below f₀ the leaves move together (one wall of mass m₁+m₂); at f₀ the wall is <i>worse</i> than a single leaf; above it R climbs 18 dB/octave, <span class="m">R_1+R_2+20\\log 2kd</span>, until the cavity stops being thin at <span class="m">f_d = c/2\\pi d</span>, then <span class="m">R_1+R_2+6</span> (12 dB/oct). Start values: two 15.6 kg/m² gypsum boards 10 cm apart: <b>f₀ = 67.7 Hz, f_d = 546 Hz</b>. A simplified model: no coincidence, no cavity absorption, no flanking.</p><p><b>Try:</b> halve d: f₀ rises by √2. The whole trick is to put f₀ below the range you care about (wide cavity, heavy leaves).</p>`;
+  b.note.innerHTML = `<p>The air in the cavity is a spring between two masses: <span class="m">f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{\\rho}{d}\\left(\\frac1{m_1}+\\frac1{m_2}\\right)}</span>. Below f₀ the leaves move together (one wall of mass m₁+m₂); at f₀ the wall is <i>worse</i> than a single leaf; above it R climbs 18 dB/octave, <span class="m">R_1+R_2+20\\log 2kd</span>, until the cavity stops being thin at <span class="m">f_d = c/2\\pi d</span>, then <span class="m">R_1+R_2+6</span> (12 dB/oct). Start values: two 15.6 kg/m² gypsum boards 10 cm apart: <b>f₀ = 67.7 Hz, f_d = 546 Hz</b>. The toolkit's T18 F example (2 × 10 kg/m², 10 cm): f₀ 84.6 Hz, f_d 546 Hz, and <b>12.7 / 40.5 / 71.3 dB</b> at 50 / 250 / 1000 Hz, one in each range. A simplified model: no coincidence, no cavity absorption, no flanking.</p><p><b>Try:</b> halve d: f₀ rises by √2. The whole trick is to put f₀ below the range you care about (wide cavity, heavy leaves).</p>`;
   renderMath(b.note);
 }
 

@@ -11,3 +11,12 @@
 .dom.pr { border-top-color: var(--el); } .dom.vel { border-top-color: var(--me); } .dom.lv { border-top-color: var(--ac); }
 td.pr { color: var(--el); } td.vel { color: var(--me); } td.lv { color: var(--ac); }
 .stage svg text { font-family: var(--font-mono); }
+.qt .tagx { display: inline-block; font: 500 0.72em/1.4 var(--font-mono); letter-spacing: 0.02em; color: var(--ac); background: var(--ac-soft); border-radius: 3px; padding: 0 6px; margin-right: 4px; vertical-align: 0.1em; }
+.qt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-top: 18px; }
+.qt-card { background: var(--surface); border: 1px solid var(--line, rgba(0,0,0,0.08)); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.qt-card h4 { margin: 0 0 4px; }
+.qt-card .small { margin: 0 0 8px; }
+.qt-card table { font-family: var(--font-mono); font-size: 12px; }
+.qt-card tr.bold td { font-weight: 600; }
+#qt-weight, #qt-mat, #qt-consts { grid-column: 1 / -1; }
+@media print { .qt-grid { display: block; } .qt-card { break-inside: avoid; margin-bottom: 10px; } }

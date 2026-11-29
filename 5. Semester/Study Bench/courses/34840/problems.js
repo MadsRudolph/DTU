@@ -491,14 +491,15 @@ window.PROBLEMS["11"] = [
     id: "1", title: "Problem 1 — Two springs, two masses", tag: "(1/2π)√(2s/m) · (1/2π)√(s/2m)",
     given: R5`<p>Two springs of stiffness s and two masses m in four arrangements (springs in parallel or series, masses together). Natural frequency of each?</p>`,
     hint: R5`<p>Parallel springs add (2s); series springs halve (s/2). Masses rigidly joined add (2m).</p>`,
-    sol: OFF + R5`<p>(a) two springs side by side, one mass: 2s → <span class="m">\frac1{2\pi}\sqrt{2s/m}</span>. (b) one spring, two masses: <span class="m">\frac1{2\pi}\sqrt{s/2m}</span>. (c) two springs in a chain: s/2 → <span class="m">\frac1{2\pi}\sqrt{s/2m}</span>. (d) mass between a spring to the ceiling and one to the floor: both push back, so it is <b>parallel</b> (2s) → <span class="m">\frac1{2\pi}\sqrt{2s/m}</span>. (d) looks like a chain but is not: the trap.</p>`
+    sol: OFF + R5`<p>(a) two springs side by side, one mass: 2s → <span class="m">\frac1{2\pi}\sqrt{2s/m}</span>. (b) one spring, two masses: <span class="m">\frac1{2\pi}\sqrt{s/2m}</span>. (c) two springs in a chain: s/2 → <span class="m">\frac1{2\pi}\sqrt{s/2m}</span>. (d) mass between a spring to the ceiling and one to the floor: both push back, so it is <b>parallel</b> (2s) → <span class="m">\frac1{2\pi}\sqrt{2s/m}</span>. (d) looks like a chain but is not: the trap.</p>`,
+    bench: "#bench-springs11", benchLabel: "P1 chips"
   },
   {
     id: "2", title: "Problem 2 — A small vibration exciter", tag: "53 Hz · ξ = 0.98 mm, 15.2 Hz",
     given: R5`<p>Four leaf springs of 500 N/m each carry a coil + table of 18 g. a) Natural frequency. b) A 200 g payload is added: static deflection and new natural frequency (g = 9.81).</p>`,
     hint: R5`<p><span class="m">f_0=\frac1{2\pi}\sqrt{s/m}</span> with s = 2000 N/m; then <span class="m">f_0=\frac1{2\pi}\sqrt{g/\xi_0}</span>.</p>`,
     sol: OFF + R5`<p>a) <b>53.05 Hz</b>. b) <span class="m">\xi=0.2\cdot9.81/2000=0.981</span> mm, <b>15.24 Hz</b>.</p>`,
-    bench: "#bench-iso11", benchLabel: "static deflection slider"
+    bench: "#bench-springs11", benchLabel: "start values"
   },
   {
     id: "3", title: "Problem 3 — A mass–spring driven by a force", tag: "20.05 Hz · 0.231 mm · 26.2 µm · 5.49 N / 0.625 N",
@@ -512,7 +513,7 @@ window.PROBLEMS["11"] = [
     given: R5`<p>The floor moves with <span class="m">u_f</span>; the instrument m = 1.5 kg sits on a spring s. 4.1 The ratio u/u_f. 4.2 Find s for u/u_f = −0.1 at 25 Hz, the static deflection, and the frequency to avoid (g = 9.82).</p>`,
     hint: R5`<p>Undamped base excitation: <span class="m">u/u_f=1/(1-(\omega/\omega_0)^2)</span>.</p>`,
     sol: OFF + R5`<p><span class="m">1-(\omega/\omega_0)^2=-10\Rightarrow\omega_0=157.1/\sqrt{11}=47.4</span> rad/s, <b>s = 3365 N/m</b>, static deflection <b>4.4 mm</b>, avoid <b>7.54 Hz</b> (the resonance).</p>`,
-    bench: "#bench-iso11", benchLabel: "same T curve"
+    bench: "#bench-isodesign11", benchLabel: "start values"
   }
 ];
 window.PROBLEMS["12"] = [
@@ -527,7 +528,8 @@ window.PROBLEMS["12"] = [
     id: "2", title: "Sheet problem 2 — Noise from factory windows", tag: "R = 21 dB",
     given: R5`<p>Hall 16×16×14 m, T = 2.5 s, 89 dB(A) inside; 32 m² of windows with R = 17 dB; 43 dB(A) at 40 m, limit 40 dB(A); absorbing ceiling proposed. What R do the new windows need? (2.1: show <span class="m">L_2=L_1-R-10\log(8\pi r^2/S)</span>.)</p>`,
     hint: R5`<p>Split the measured 43 dB into window and background; the ceiling (A 231 → 436 m²) lowers the inside level by 2.8 dB.</p>`,
-    sol: OFF + R5`<p>Windows 41.0 dB, background 38.7 dB, allowed window share 34.2 dB → 6.8 dB less needed; the ceiling gives 2.8 dB, so the windows must gain 4 dB: <b>R = 21 dB</b>.</p>`
+    sol: OFF + R5`<p>Windows 41.0 dB, background 38.7 dB, allowed window share 34.2 dB → 6.8 dB less needed; the ceiling gives 2.8 dB, so the windows must gain 4 dB: <b>R = 21 dB</b>.</p>`,
+    bench: "#bench-factory12", benchLabel: "start values"
   },
   {
     id: "3", title: "Sheet problem 3 — A window cut into a wall", tag: "28.5 dB (sheet prints 28.4)",

@@ -35,6 +35,7 @@
     <li><a href="#l11" data-quiz="11"><span class="n">L11</span><span>Vibration isolation<span class="sub">transmissibility, mobility, bending waves</span></span></a></li>
     <li><a href="#l12" data-quiz="12"><span class="n">L12</span><span>Sound insulation<span class="sub">mass law, coincidence, double &amp; composite walls</span></span></a></li>
     <li><a href="#lab" data-quiz="LAB"><span class="n">Lab</span><span>Lab — room exercise<span class="sub">modes, T20/T30, sound power</span></span></a></li>
+    <li><a href="#tables"><span class="n">Tab</span><span>Quick tables<span class="sub">dB add/subtract, A/C, mass law, materials, α, ρ/c</span></span></a></li>
     <li><a href="#exam" data-quiz="EX"><span class="n">Exam</span><span>Old exams 2022–24<span class="sub">topic map · 11 Dec · all aids, no internet</span></span></a></li>
     <li><a href="#cheat"><span class="n">∑</span><span>One-page summary<span class="sub">what to remember</span></span></a></li>
   </ul>
@@ -433,6 +434,7 @@
     <tr><td class="vel">cochlear nonlinearity</td><td>basilar-membrane compression about 5.6 : 1 at mid levels</td><td>creates combination tones <span class="m">f_1-n(f_2-f_1)</span></td></tr>
   </table></div></div>
   <div id="bench-erb9"></div>
+  <div id="bench-roex9"></div>
   <div class="callout trap"><span class="eyebrow">The traps</span><ul>
     <li><b>ERB is not a third octave.</b> Above about 200 Hz the ERB is narrower (132.6 vs 231.6 Hz at 1 kHz).</li>
     <li><b>Narrow noise masks the same everywhere.</b> If the noise band is narrower than the filter, frequency does not matter (exercise 1.3: 47.8 dB at all three).</li>
@@ -477,7 +479,9 @@
     <div class="fcard"><span class="eyebrow">from the static deflection</span><div class="M">f_0=\frac1{2\pi}\sqrt{\frac g{\xi_0}}\approx\frac{0.5}{\sqrt{\xi_0}}</div><p>10 mm → 4.98 Hz; isolation starts at 7.04 Hz.</p></div>
     <div class="fcard"><span class="eyebrow">flexible floor</span><div class="M">E_{iso}=\left|1+\frac{j\omega/s}{Y_S+Y_R}\right|^2</div><p>The isolator must be far more mobile than source and floor together.</p></div>
   </div></div>
+  <div id="bench-springs11"></div>
   <div id="bench-iso11"></div>
+  <div id="bench-isodesign11"></div>
   <div id="bench-bend11"></div>
   <div class="callout trap"><span class="eyebrow">The traps</span><ul>
     <li><b>Below √2·f₀ the mount amplifies.</b> A "stiff rubber pad" under a slow machine makes it worse.</li>
@@ -501,6 +505,8 @@
   <div id="bench-wall12"></div>
   <div id="bench-double12"></div>
   <div id="bench-comp12"></div>
+  <div id="bench-factory12"></div>
+  <div id="bench-rw12"></div>
   <div class="callout trap"><span class="eyebrow">The traps</span><ul>
     <li><b>Add τ·S, never R values.</b> A small leak or door dominates.</li>
     <li><b>10 log(S/A₂) can be positive</b> when the receiving room has less absorption than the wall area.</li>
@@ -544,6 +550,13 @@
     <li>The close mode pairs 52.2/54.9 and 65.3/67.4 Hz: sweep in about 0.2 Hz steps, and let the minima pattern decide.</li>
   </ul></div>
   <div id="quiz-LAB"></div>
+</section>
+
+<!-- ============================== TABLES ============================== -->
+<section class="lecture" id="tables">
+  <div class="lec-head"><div class="eyebrow">Exam prep · look-up tables · 11 Dec, all aids, no internet</div><h2>Quick tables</h2><div class="meta">course text Tables 1.3.2, 3.4.1–3.4.3, 6.3.1 · computed rows use ρ = 1.2, c = 343 (the exam paper) · same data as the formula sheets' Quick tables page and the 2-page PDF in the vault (Exam Prep/Quick Tables - 34840)</div></div>
+  <div class="one-idea"><span class="eyebrow">The one idea</span>Most exam numbers are one table look-up away: add or subtract levels, weight a band, check a mass-law value or a critical frequency before you trust the calculator.</div>
+  <div id="quick-tables" class="qt-grid"></div>
 </section>
 
 <!-- ============================== EXAM ============================== -->
@@ -612,5 +625,8 @@
 <script src="problems.js"></script>
 <script src="benches.js"></script>
 <script src="l9to12.js"></script>
+<script src="quiz_mcbank.js"></script>
+<script src="tables.js"></script>
+<script src="exam_benches.js"></script>
 </body>
 </html>
