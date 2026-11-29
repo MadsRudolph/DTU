@@ -53,10 +53,10 @@ tags: [PE, PowerElectronics, home]
 | 9   | Multilevel inverters     | —                                                       | **A4**     |           |      |
 | 10  | Thyristors               | `Lecture 7 Thyristors and Thyristorized Converters.pdf` |            |           |      |
 | 11  | Controlled rectifiers    | `Lecture 7 …`                                           |            |           |      |
-| 12  | AC voltage controllers   | —                                                       |            |           |      |
+| 12  | AC voltage controllers — [[Topic 9 - AC Voltage Controllers and Cycloconverters\|note]] | old `Lecture 7 …pdf` slides 67–90 (no separate deck) |            |           |      |
 
-> [!note] Slides for weeks 9 and 12 not handed out yet
-> Lectures 1–7 are in `Slides/`. Multilevel inverters (wk 9) and AC voltage controllers (wk 12) have no deck yet — check DTU Learn as the term progresses.
+> [!note] Weeks 9 and 12 (checked 29-Nov)
+> No separate decks came. Multilevel inverters (wk 9) are slides 31–57 of `_Learn/Lecture 6 Inverters/Inverters.pdf` ([[Topic 6 - Inverters]] §8); AC voltage controllers (wk 12) are slides 67–90 of the old `Slides/Lecture 7 Thyristors andThyristorized Converters.pdf` ([[Topic 9 - AC Voltage Controllers and Cycloconverters]]). The code-generation sessions (C2000) are in [[Topic 8 - Code Generation on the C2000 (MATLAB-Simulink)]].
 
 ---
 

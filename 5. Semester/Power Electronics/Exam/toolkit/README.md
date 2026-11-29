@@ -11,11 +11,11 @@ exam (Mon 7 Dec 2026, 4 h, all aids, **no internet**). Each template is a plain 
 Every template is pre-filled with a real assignment or sample-exam problem, so running it
 unchanged reproduces a known answer. That is your test that nothing is broken.
 
-`run_all_checks` runs all 13 templates and compares 185 pre-filled results with reference
+`run_all_checks` runs all 14 templates and compares 196 pre-filled results with reference
 answers: Rashid's printed answers for the assignments (Rashid's 60 Hz versions where the
 course moved to 50 Hz), the sample-exam numbers worked in the topic notes, and own examples
 recomputed independently in Python (labelled `own:`).
-Last run (29-Nov-2026, R2026a, headless): **185 of 185 checks passed** (13 templates).
+Last run (29-Nov-2026, R2026a, headless): **196 of 196 checks passed** (14 templates).
 
 ```
 cd "5. Semester/Power Electronics/Exam/toolkit"
@@ -46,6 +46,7 @@ matlab -batch run_all_checks        # or just type run_all_checks in MATLAB
 | Thyristor: two-transistor model, di/dt and dv/dt protection; full converter (continuous, R load), semiconverter, RLE + critical α, three-phase converter, overlap | `T11_thyristor_controlled` | A7.1, A7.2, 2022 Q5f, Q6c, 2023 Q3d |
 | Conduction/switching loss, junction temperature, heat-sink R_SA, transistor snubbers | `T12_losses_heatsink` | Topic 1/4 worked examples |
 | "Sketch / plot the waveforms": bridge R and R-L-E, C filter, chopper, square-wave inverter, SPWM, multilevel staircase, full converter at α, reverse recovery. Saves PNGs to `plots/` | `T13_waveform_plots` | 2023 Q1d, Q2b–c, Q3b–d, Q4c; 2022 Q2, Q5e–f, Q6 |
+| AC voltage controller: on-off control, single-phase R load (V_o, PF, I_A, I_R), RL load (β by `fzero`), three-phase star and delta | `T14_ac_voltage_controller` | A7.9 (old Lecture 7 deck slide 77), own RL example |
 
 ## Conventions and known differences
 

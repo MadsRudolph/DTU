@@ -15,11 +15,11 @@ tags: [PowerElectronics, exam-prep, checklist]
 > [!danger] MATLAB uses online licensing: it does not start offline
 > MATLAB R2026a on the Desktop PC is activated with **online licensing** (`licmode = onlinelicensing` in `/usr/local/MATLAB/R2026a/licenses/license_info.xml`), which checks the licence over the internet every time MATLAB starts.
 > **Tested 29-Nov-2026** by starting MATLAB in a network namespace with no internet (`unshare -rn matlab -batch ...`, see the box below): **MATLAB did not start.** `matlab -batch "disp(version)"` hung for 4 minutes without printing anything and was killed by the timeout (exit 124). Online licensing = **no MATLAB in the exam** unless you change the licence first. The HTML formula sheet worked offline in the same kind of test.
-> **Exam laptop (`omarchy`) tested 29-Nov over SSH:** its MATLAB R2026a Update 5 is **also on online licensing** (`licmode = onlinelicensing`). Inside `unshare -rn` (no network, loopback up) `matlab -batch "disp(version)"` hung for 200 s and a full `run_all_checks` for 500 s, both killed. With the network on, `run_all_checks` passes 185/185 there. So the re-activation below is needed **on the laptop**, not only on the Desktop PC. Simulink/Simscape do not load offline either.
+> **Exam laptop (`omarchy`) tested 29-Nov over SSH:** its MATLAB R2026a Update 5 is **also on online licensing** (`licmode = onlinelicensing`). Inside `unshare -rn` (no network, loopback up) `matlab -batch "disp(version)"` hung for 200 s and a full `run_all_checks` for 500 s, both killed. With the network on, `run_all_checks` passed 185/185 there (before T14 was added). So the re-activation below is needed **on the laptop**, not only on the Desktop PC. Simulink/Simscape do not load offline either.
 >
 > What to do **this week**, while you are online:
 > 1. Re-activate MATLAB on the exam laptop with an **offline licence file** instead of online licensing: run `/usr/local/MATLAB/R2026a/bin/activate_matlab.sh` (or *Help → Licensing → Activate Software*), sign in with the DTU MathWorks account, and choose the activation that gives a licence file for **this computer** (host ID + your Linux user name). The DTU campus licence allows it.
-> 2. Then repeat the offline test below. It must print the toolkit's pass line (185 of 185).
+> 2. Then repeat the offline test below. It must print the toolkit's pass line (196 of 196).
 > 3. Plan B if activation fails: install GNU Octave now (`sudo pacman -S octave`). The toolkit templates use base MATLAB (`integral`, `fzero`, vectors); they should mostly run in Octave, but this has **not** been tested.
 > 4. Plan C: the HTML formula sheet needs no MATLAB at all (it solves every formula for any unknown, sums inverter harmonics and finds multilevel angles), and the cheat sheet has every formula. Bring a calculator too.
 
@@ -43,7 +43,7 @@ tags: [PowerElectronics, exam-prep, checklist]
 ## 1. Before the exam (this week)
 
 - [ ] **Licence**: offline licence file activated (box above), offline test passes: `run_all_checks` prints all checks passed.
-- [ ] **Toolkit** offline: `run_all_checks` prints **185 of 185 checks passed**. (The Optimization Toolbox is *not* installed — `fsolve` fails — so the harmonic-elimination templates use `fminsearch`; nothing to do.)
+- [ ] **Toolkit** offline: `run_all_checks` prints **196 of 196 checks passed**. (The Optimization Toolbox is *not* installed — `fsolve` fails — so the harmonic-elimination templates use `fminsearch`; nothing to do.)
 - [ ] **Waveform plots** offline: run `T13_waveform_plots` with Wi-Fi off; nine PNGs appear in `toolkit/plots/`. (No Simulink: it does not load offline.)
 - [ ] **Formula sheet** opens offline: double-click `power-formulas.html` with Wi-Fi off; type `Vm = 230`, `R = 10` on *Single-phase rectifier, R load* and check V_dc = 146.4 V appears.
 - [ ] **Files are on the laptop**: `git pull` in `~/DTU`, and Syncthing has delivered the PDFs: `_Learn/Revision/Part 1–6.pdf`, `_Learn/Exam samples/*.pdf`, the lecture decks under `_Learn/Lecture */`, `Exercises/Assignment 1–4.pdf`. Open two of them with Wi-Fi off.

@@ -12,7 +12,7 @@ tags: [PowerElectronics, lecture-note, topic-note, exam-prep, thyristors, SCR, c
 > [!info] Sources
 > **Built from:** revision deck [[Courses/62755 Power Electronics/_Learn/Revision/Part 6.pdf|Revision Part 6]] (32 slides), lecture deck [[Courses/62755 Power Electronics/_Learn/Lecture 7 Thyristors and Thyristorized Converters/Controlled Rectifiers.pdf|Controlled Rectifiers.pdf]] (41 slides; `Controlled rectifier.pdf` is the same deck minus the ETO slide, 36 slides) and `Slides/Lecture 7 Thyristors andThyristorized Converters.pdf`. Simulink: `elec_thyristor_dynamic.zip` (`thyristor_ch.slx`, `thyristor_Lat.slx` = latching demo, `rectifier_Resistive_load.slx`, `rectifiergjr_rl.slx`, `elec_thyristor_dynamic.slx`). Book: Rashid 4th ed. ch. 9 (thyristors) and ch. 10 (controlled rectifiers).
 > **No assignment set** covers this topic (Assignment 4 is inverters); the revision deck has Assignments 7.1 and 7.2, both worked below.
-> **AC voltage controllers** (week 12 in the plan) have **no deck** on Learn and are not in the revision decks → not covered here.
+> **AC voltage controllers** (week 12 in the plan) are not on Learn or in the revision decks, but the old `Slides/Lecture 7 …pdf` covers them on slides 67–90 → see [[Topic 9 - AC Voltage Controllers and Cycloconverters]].
 > **Numbers:** computed in Python on 29-Nov-2026 (numerical integration for the RLE case). A7.1 and A7.2 reproduce Rashid's printed answers at his 60 Hz exactly, which checks the formulas.
 
 ## The one idea

@@ -197,6 +197,17 @@ checks = {
  'T13_waveform_plots',       'VrmsR_H_plot',  1, 209.77,    0.02,    'plot: 2023 Q3d Vrms [V]'
  'T13_waveform_plots',       'VdcL_H_plot',   1, 140.06,    0.02,    'plot: full converter, Ia const [V]'
  'T13_waveform_plots',       'QRR_I_plot',    1, 960e-6,    1e-9,    'plot: 2023 Q1d QRR [C]'
+ 'T14_ac_voltage_controller','Vo_A',          1, 115,       1e-9,    'own: on-off k = 0.25 Vo [V]'
+ 'T14_ac_voltage_controller','Vo',            1, 84.85,     0.01,    'A7.9 Vo [V]'
+ 'T14_ac_voltage_controller','PF',            1, 0.7071,    0.0001,  'A7.9 PF'
+ 'T14_ac_voltage_controller','IA',            1, 2.70,      0.01,    'A7.9 IA [A]'
+ 'T14_ac_voltage_controller','IR',            1, 6.00,      0.01,    'A7.9 IR [A]'
+ 'T14_ac_voltage_controller','beta_C',        1, 222.49,    0.01,    'own: RL beta [deg]'
+ 'T14_ac_voltage_controller','Vo_C',          1, 216.01,    0.01,    'own: RL Vo [V]'
+ 'T14_ac_voltage_controller','Io_C',          1, 14.91,     0.01,    'own: RL Io [A]'
+ 'T14_ac_voltage_controller','PF_C',          1, 0.6484,    0.0001,  'own: RL PF'
+ 'T14_ac_voltage_controller','ratio_D',       3, 0.8407,    0.0001,  'own: 3-ph star Vo/Vs at 60 deg'
+ 'T14_ac_voltage_controller','ratio_D',       4, 0.5415,    0.0001,  'own: 3-ph star Vo/Vs at 90 deg'
 };
 
 scripts = unique(checks(:,1), 'stable');
