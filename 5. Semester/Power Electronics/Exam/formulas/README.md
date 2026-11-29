@@ -1,0 +1,45 @@
+# Power electronics formulas (62755)
+
+One offline page per topic. Each formula is a live row: fill in what you know and every
+quantity that follows is worked out (in blue), with the substituted working underneath.
+Any quantity can be the unknown; values are shared between the formulas on a page, so
+results chain. Fields take arithmetic (`220*sqrt(2)`, `80e6`, `2.2k`, `15e-3`).
+**Angles are in degrees everywhere** (α, θ, μ, notch angles, SVPWM sector angle).
+
+- **Open:** double-click `power-formulas.html`. No internet, no install. Inputs are kept in the browser between visits.
+- **Keys:** `/` search, Enter opens the first hit, Esc clears a field.
+- **MATLAB:** every formula shows its MATLAB line (element-wise, so vectors work; `sind/cosd/atand` for angles); click it to copy.
+  The line is always solved for the unknown: when the page works something out from a row, the line switches
+  to that variable, and "MATLAB for" lets you pick any variable by hand.
+  The rearranged forms come from MATLAB's symbolic solve (785 closed forms, 20 via `fzero`).
+  **Copy as MATLAB** (top of each page) copies the constants, your given values and every formula used, in order,
+  ready to paste into a live script.
+- **Copy working:** copies the given values and each worked step as plain text.
+- **Topics (17 pages, 245 formulas):** waveforms/losses/heat sink, power diodes and diode circuits, single-phase
+  rectifier (R), single-phase bridge RL+E, rectifier filters, three-phase and q-phase rectifiers, DC chopper,
+  buck, boost, buck-boost (CCM, DCM, critical L/C), single-phase square-wave inverter, three-phase inverter,
+  PWM/SVPWM/notches, multilevel inverters, thyristor device and protection, single- and three-phase controlled rectifiers.
+- **Tables (widgets):** the inverter pages sum the load current over all harmonics (I_o1, I_o, THD, DF, P_o, P_01,
+  I_s, transistor rms and peak, both the true time-domain peak and Rashid's sum of harmonic peaks).
+  The multilevel page gives the staircase spectrum for any switching angles, and solves the angles that set the
+  fundamental and eliminate the 5th, 7th, 11th, … (A.6.7: 6.57°, 18.94°, 27.18°, 45.14°, 62.24°).
+- **Corrected formulas:** boost and buck-boost critical inductance (slides 32/36 are one (1 − k) short), step-up
+  ripple (slide 17 units), R_i = V_s/I_s for the R-L-E chopper (the slide's V_s/I_a is the R-load case).
+- **Constants:** q and k (Boltzmann) for V_T.
+
+Edit the formulas in `src/formulas.js` (residual form, one line each), then:
+
+    node build.js    # writes power-formulas.html (KaTeX inlined from vendor/katex)
+    node test.js     # every formula solved for every variable at a shared sample point, plus exam/Rashid spot values
+    # after adding or changing a formula, regenerate the rearranged MATLAB lines:
+    node gen_inverses.js > gen_inverses_run.m && matlab -batch gen_inverses_run   # writes src/inverses.json (~5 min)
+    node gen_post.js                                                              # writes src/inverses.js
+    node build.js
+    node matlab_check.js > check_matlab_lines.m && matlab -batch check_matlab_lines   # all 805 lines = the page
+
+`sample.js` picks one consistent sample point per formula (seeded), shared by the test, the symbolic solve and the
+MATLAB check. `src/calc.js` holds the harmonic sums behind the tables (also tested by `test.js`).
+
+Last checked 29-Nov-2026: `node test.js` 2396 passed / 0 failed; `check_matlab_lines` 805 of 805 match (R2026a);
+page smoke-tested in headless Chromium (no console errors, 2023 Q4c values reproduced in the table).
+Engine and UI are the 34840 formula sheets' (`5. Semester/Acoustics and Noise Control/Exam/formulas/`), adapted.

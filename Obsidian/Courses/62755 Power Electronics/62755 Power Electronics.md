@@ -13,16 +13,14 @@ tags: [PE, PowerElectronics, home]
 > **Placement:** E1A — **Mon 8–12**, Campus **Ballerup**
 > **Lecturer:** Ashraf Fathi Khalil Sulayman (`ashka@dtu.dk`), Ballerup — *same lecturer as 62768 Electrical Energy Systems*
 > **Department:** 62 — Engineering Technology and Didactics
-> **Exam:** **Written, 4 hours** + assessment of reports
+> **Exam:** **Written, 4 hours, Mon 7-Dec-2026** + assessment of reports (4 questions, ~25 % each; theory + calculations) · prep hub: [[00 Exam Hub - 62755]]
 > **Aids:** All aids, **no internet access** · 7-step scale, **internal** assessment
 > **Teaching:** Lectures, problem solving, exercises, company visits, group work / simulations
 > **Prerequisites:** 62760 *or* 34601 / **34722** / 62752 — may be taken concurrently
 > **Replaces:** 62816
 
-> [!bug] Exam placement conflict — check this in week 1
-> The [DTU course page](https://kurser.dtu.dk/course/62755) (updated 16 Apr 2026) says exam placement **E1A**. Slide 8 of `Slides/Lecture 1 Introduction.pdf` says **E2B**.
-> That matters: [[34870 Electroacoustics|34870]]'s oral exam is **E2-A/B on 9–10 December**. If 62755 really sits in E2B, the two collide.
-> **Action:** confirm with Ashraf at the first lecture, then fix this note.
+> [!success] Exam date settled: Mon 7-Dec-2026
+> The written exam is on **Monday 7 December 2026** (4 h, all aids, no internet). The old E1A/E2B worry is gone: it does not collide with the [[34870 Electroacoustics|34870]] oral on 9–10 Dec or the 34840 written exam on 11 Dec.
 
 > [!warning] Campus split — Monday is a Ballerup → Lyngby day
 > 62755 runs **Mon 8–12 in Ballerup**; [[34870 Electroacoustics|34870]] runs **Mon 13:00–17:00 in Lyngby** (first lecture 31 Aug). Every Monday this term needs a Ballerup→Lyngby transfer over lunch. Plan the commute before week 1.
