@@ -76,7 +76,8 @@ console.log('Staging in ' + STAGE);
     ["const obsidian = rel => 'obsidian://open?path=' + encodeURIComponent(COURSE_DIR + rel);",
      "const obsidian = rel => { const f = rel.split('/').pop().replace(/\\.md$/, '.pdf'); " +
      "const d = rel.startsWith('Lecture Notes/') ? '05_Lecture_notes' : rel.startsWith('Exercises/') ? '06_Worked_weeks' : " +
-     "/Cheat Sheet|Quick Tables/.test(f) ? '03_Cheat_sheets' : '04_Exam_prep'; return '../' + d + '/' + encodeURIComponent(f); };"],
+     "/Cheat Sheet|Quick Tables/.test(f) ? '03_Cheat_sheets' : '04_Exam_prep'; " +
+     "return '../' + d + '/' + encodeURIComponent(d === '03_Cheat_sheets' ? f.replace(/\\.pdf$/, '.html') : f); };"],
     ["'In Obsidian: '", "'Notes (PDF): '"],
   ], 'formula app');
   if (/\/home\/|obsidian:\/\//.test(html)) warn('formula app still contains a local path or obsidian:// link');
@@ -142,9 +143,7 @@ with zipfile.ZipFile(src) as zi, zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED)
   copy(path.join(wk, 'OldExams_Part1_2022_2024.m'), S('02_MATLAB/old_exams/OldExams_Part1_2022_2024.m'));
 }
 
-// 03 cheat sheets (already built PDFs)
-copy(path.join(E, 'Exam/cheatsheet_34840.pdf'), S('03_Cheat_sheets/Cheat Sheet - 34840.pdf'));
-copy(path.join(E, 'Exam/quicktables_34840.pdf'), S('03_Cheat_sheets/Quick Tables - 34840.pdf'));
+// 03 cheat sheets: built further down as screen pages (HTML), not the dense print PDFs.
 
 // ---------- 2. Markdown -> HTML ----------
 const allVaultFiles = (() => {
@@ -210,7 +209,7 @@ function renderMath(tex, display, where) {
   }
 }
 
-function mdToHtml(md, where) {
+function mdToHtml(md, where, opts = {}) {
   md = md.replace(/^---\n[\s\S]*?\n---\n/, '');
   for (const [re, to] of PATH_REWRITES) md = md.replace(re, to);
 
@@ -250,7 +249,8 @@ function mdToHtml(md, where) {
       const [target, alias] = inner.split(/\\?\|/);
       let label = alias;
       if (!label) { const [note, head] = target.split('#'); label = note ? (head ? `${note} › ${head}` : note) : head; }
-      return `<span class="wl">${label.replace(strayLt, '&lt;')}</span>`;
+      const href = opts.link && opts.link(target.trim());
+      return href ? `<a class="wl" href="${esc(href)}">${label.replace(strayLt, '&lt;')}</a>` : `<span class="wl">${label.replace(strayLt, '&lt;')}</span>`;
     });
     t = t.replace(strayLt, '&lt;');
     t = t.replace(/@@DOLLAR@@/g, '\\$');
@@ -398,6 +398,135 @@ try {
     console.log('PDF ' + path.relative(STAGE, out));
   }
 } finally { await browser.close(); fs.rmSync(TMP, { recursive: true, force: true }); }
+
+// ---------- 4b. cheat sheets as screen pages ----------
+// One self-contained HTML file each (KaTeX fonts inlined, no scripts from outside): sidebar with
+// the sections, a filter box, wide tables. Meant to sit next to MATLAB on a laptop, not to be printed.
+const katexCssInline = (() => {
+  const dir = path.dirname(require.resolve('katex/dist/katex.min.css'));
+  return fs.readFileSync(path.join(dir, 'katex.min.css'), 'utf8')
+    .replace(/src:url\(fonts\/([^)]+?\.woff2)\) format\("woff2"\)[^;}]*/g, (m, f) =>
+      `src:url(data:font/woff2;base64,${fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64')}) format("woff2")`);
+})();
+if (/url\(fonts\//.test(katexCssInline)) warn('KaTeX CSS still references font files');
+
+const kitHref = target => {
+  const name = target.split('#')[0].replace(/\.(pdf|md)$/i, '').trim();
+  if (/^(Cheat Sheet|Quick Tables) - 34840$/.test(name)) return encodeURIComponent(name) + '.html';
+  const d = docs.find(x => x.name === name && x.dir !== '.');
+  return d ? `../${d.dir}/${encodeURIComponent(name)}.pdf` : null;
+};
+
+const SCREEN_CSS = `
+:root { color-scheme: light dark; --bg:#fbfbfa; --fg:#1d1f23; --mut:#5d6470; --line:#d9dee6; --head:#16325c; --acc:#2b5797; --th:#eef2f8; --side:#f2f4f7; --zebra:#f7f8fa; --code:#eef0f3; --hit:#fff1a8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181c; --fg:#e4e6ea; --mut:#9aa3af; --line:#333a44; --head:#9cc0ff; --acc:#8ab4ff; --th:#232a35; --side:#1d2026; --zebra:#1b1e23; --code:#262b33; --hit:#5a4b00; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 'Noto Sans','Liberation Sans','Segoe UI',system-ui,sans-serif; }
+.wrap { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 16px 14px 24px; font-size: 14px; }
+nav .title { font-weight: 700; color: var(--head); font-size: 16px; margin: 0 0 4px; }
+nav .other { display: block; margin: 0 0 12px; font-size: 13px; }
+nav input { width: 100%; padding: 7px 9px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); margin-bottom: 10px; }
+nav ol { list-style: none; margin: 0; padding: 0; }
+nav li a { display: block; padding: 4px 8px; border-radius: 5px; color: var(--fg); text-decoration: none; line-height: 1.3; }
+nav li a:hover { background: var(--th); }
+nav li a.on { background: var(--acc); color: #fff; }
+nav li.hide { display: none; }
+nav .hint { color: var(--mut); font-size: 12px; margin-top: 12px; }
+main { padding: 22px 40px 80px; max-width: 1250px; }
+h1 { font-size: 28px; color: var(--head); margin: 0 0 14px; }
+section { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 18px; }
+section.hide { display: none; }
+h2 { font-size: 22px; color: var(--head); margin: 10px 0 10px; }
+h3 { font-size: 18px; color: var(--head); margin: 18px 0 8px; }
+p { margin: 6px 0 10px; }
+a { color: var(--acc); }
+.wl { color: var(--acc); }
+code { font-family: 'JetBrainsMono NF','Liberation Mono',Consolas,monospace; font-size: .88em; background: var(--code); padding: 1px 4px; border-radius: 4px; }
+table { border-collapse: collapse; margin: 8px 0 14px; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; vertical-align: top; text-align: left; }
+th { background: var(--th); position: sticky; top: 0; }
+tbody tr:nth-child(even) { background: var(--zebra); }
+.tw { overflow-x: auto; }
+blockquote { margin: 10px 0; padding: 4px 14px; border-left: 3px solid var(--line); }
+.callout { --c:#2f6fd6; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 9%, var(--bg)); border-radius: 6px; padding: 8px 14px 6px; margin: 12px 0; }
+.callout-title { font-weight: 700; color: var(--c); margin-bottom: 4px; }
+.callout-title p { display: inline; }
+.callout-tip, .callout-important { --c:#0f8a6a; } .callout-warning, .callout-todo { --c:#c26a00; } .callout-danger { --c:#c62f2f; }
+.callout-example { --c:#7349b8; } .callout-question { --c:#b4690e; } .callout-success { --c:#2f8a3a; } .callout-abstract, .callout-summary { --c:#138d90; }
+.katex { font-size: 1.08em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+mark { background: var(--hit); color: inherit; }
+ul, ol { padding-left: 24px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav { position: static; height: auto; } main { padding: 16px; } }
+`;
+
+const SCREEN_JS = `
+(() => {
+  const secs = [...document.querySelectorAll('main section')];
+  const links = [...document.querySelectorAll('nav li a')];
+  const box = document.getElementById('q');
+  const strip = () => document.querySelectorAll('mark').forEach(m => m.replaceWith(...m.childNodes));
+  function mark(el, q) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+      n.parentElement.closest('.katex, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const hits = []; let n; while ((n = w.nextNode())) if (n.data.toLowerCase().includes(q)) hits.push(n);
+    for (const t of hits) { const i = t.data.toLowerCase().indexOf(q); const r = t.splitText(i); r.splitText(q.length);
+      const m = document.createElement('mark'); r.replaceWith(m); m.appendChild(r); }
+  }
+  box.addEventListener('input', () => {
+    strip(); document.querySelectorAll('main').forEach(m => m.normalize());
+    const q = box.value.trim().toLowerCase();
+    secs.forEach((s, i) => { const hit = !q || s.textContent.toLowerCase().includes(q);
+      s.classList.toggle('hide', !hit); links[i]?.parentElement.classList.toggle('hide', !hit); if (hit && q) mark(s, q); });
+  });
+  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== box) { e.preventDefault(); box.focus(); box.select(); }
+    if (e.key === 'Escape') { box.value = ''; box.dispatchEvent(new Event('input')); box.blur(); } });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } }), { rootMargin: '0px 0px -75% 0px' });
+  secs.forEach(s => io.observe(s));
+})();
+`;
+
+function screenPage(name, md) {
+  let body = mdToHtml(md, name, { link: kitHref });
+  body = body.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>');
+  const h1 = (body.match(/<h1>([\s\S]*?)<\/h1>/) || [, name])[1];
+  body = body.replace(/<h1>[\s\S]*?<\/h1>/, '');
+  const parts = body.split(/(?=<h2>)/);
+  const toc = []; let n = 0;
+  const sections = parts.map(p => {
+    const m = p.match(/^<h2>([\s\S]*?)<\/h2>/);
+    const label = m ? m[1].replace(/<[^>]+>/g, '').trim() : 'Overview';
+    const id = 's' + n++;
+    toc.push(`<li><a href="#${id}">${esc(label)}</a></li>`);
+    return `<section id="${id}">${p}</section>`;
+  });
+  const other = /Cheat Sheet/.test(name) ? 'Quick Tables - 34840' : 'Cheat Sheet - 34840';
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(name)}</title>${body.includes('class="katex') ? `<style>${katexCssInline}</style>` : ''}<style>${SCREEN_CSS}</style></head><body>
+<div class="wrap"><nav><div class="title">${h1}</div>
+<a class="other" href="${encodeURIComponent(other)}.html">→ ${esc(other)}</a>
+<input id="q" type="search" placeholder="Filter sections…  ( / )" autocomplete="off">
+<ol>${toc.join('')}</ol>
+<div class="hint">Press <b>/</b> to filter, <b>Esc</b> to clear. Formula solver: <a href="../01_Formula_app/acoustics-formulas.html">01_Formula_app</a>.</div></nav>
+<main><h1>${h1}</h1>${sections.join('\n')}</main></div>
+<script>${SCREEN_JS}</script></body></html>`;
+}
+
+for (const name of ['Cheat Sheet - 34840', 'Quick Tables - 34840']) {
+  const md = replaceAll(fs.readFileSync(must(path.join(V, 'Exam Prep', name + '.md')), 'utf8'),
+    name.startsWith('Cheat') ? [[/^> Printable version: .*\n/m, ''], [' ([[Quick Tables - 34840.pdf|PDF]])', '']]
+      : [[/This note, the printable \[\[Quick Tables - 34840\.pdf\|PDF\]\] \(A4 landscape, 2 pages\) and the \*\*Quick tables\*\* page of the offline formula sheets \(`[^`]+`\)\. All three are generated from one file, `formulas\/src\/tables\.js`; rerun `node gen_tables\.js` after editing it\./,
+          'This page and the **Quick tables** page of the formula app (`01_Formula_app/acoustics-formulas.html`) hold the same tables.'],
+         [' Do not edit this note by hand.', ''], ['Same data in three places', 'Same data in two places']], name);
+  const html = screenPage(name, md);
+  if (/(?:src|href)=["']https?:/i.test(html)) warn(`${name}: screen page links to the web`);
+  mkdirp(S('03_Cheat_sheets'));
+  fs.writeFileSync(S('03_Cheat_sheets', name + '.html'), html);
+  console.log('HTML 03_Cheat_sheets/' + name + '.html');
+}
 
 // ---------- 5. zip ----------
 mkdirp(path.dirname(OUT));

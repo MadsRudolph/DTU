@@ -18,7 +18,7 @@ Everything one student built to prepare for the 34840 written exam, packed so it
 | `02_MATLAB/weeks/` | `Week1 … Week12` scripts: every weekly problem sheet solved, formula first, one MATLAB line per step, official answer in a comment | Run a section (Ctrl+Enter) to see the numbers. Figures they save go to `weeks/figures/` |
 | `02_MATLAB/old_exams/` | `OldExams_Part1_2022_2024.m`: part 1 of the 2022–2024 exams solved in MATLAB | Try the practice script first, then compare |
 | `02_MATLAB/offline_check.sh` | One-command offline rehearsal (Linux only) | See "Offline test" below |
-| `03_Cheat_sheets/` | `Cheat Sheet - 34840.pdf` (every formula, constants, decision table, traps) and `Quick Tables - 34840.pdf` (dB add/subtract, A/C weighting per third octave, mass law, f_c per material, ρ/c per week). Both 2 pages, A4 landscape | Print both |
+| `03_Cheat_sheets/` | `Cheat Sheet - 34840.html` (every formula, constants, decision table, traps) and `Quick Tables - 34840.html` (dB add/subtract, A/C weighting per third octave, mass law, f_c per material, ρ/c per week). Screen pages, not print sheets: a sidebar with every section, a filter box (press `/`, type e.g. `mass law`, `Esc` clears), wide tables, dark mode follows your system. Offline, one file each | Open both in a browser tab next to MATLAB |
 | `04_Exam_prep/` | `MC Bank` (all 45 official MC questions 2022–2024 + 58 made-up ones, answers in boxes), `Old Exams 2022-2024 - Worked` (topic map + every problem worked), `Exam Day Checklist` | Do the MC bank with the answer boxes covered |
 | `05_Lecture_notes/` | Lectures 1–12 as PDF | Reading and look-ups |
 | `06_Worked_weeks/` | Weeks 1–12 problem sheets, fully worked, as PDF | Same problems as `02_MATLAB/weeks/`, explained in words |
@@ -61,7 +61,7 @@ The full checklist with the time plan is `04_Exam_prep/Exam Day Checklist - 3484
 - [ ] This kit unzipped on that computer (not only in a cloud folder). Open the formula app and two PDFs with Wi-Fi off.
 - [ ] Official old exams and solutions downloaded from Learn, so they open offline.
 - [ ] Hand-in route rehearsed once: live script → `make_handin_pdf` → (photos) → one PDF.
-- [ ] Printed: cheat sheet, quick tables, maybe the worked old exams.
+- [ ] Browser tabs open: formula app, cheat sheet, quick tables (all from the kit folder, no internet needed).
 - [ ] Charger, extension lead, calculator.
 - [ ] On the morning: Wi-Fi off (as the invigilator says), MATLAB open in `02_MATLAB/toolkit`, `run_all_checks` once.
 
@@ -82,7 +82,7 @@ The full checklist with the time plan is `04_Exam_prep/Exam Day Checklist - 3484
 | Week 11 | – | – | g = 9.81 (P2) and 9.82 (P4) |
 | Week 12 | 1.2 | 343 | sheet uses 0.16 V/T or 55.3 V/(cT) |
 
-The full table, with the other reference values, is in `03_Cheat_sheets/Quick Tables - 34840.pdf` and in the formula app's Quick tables page.
+The full table, with the other reference values, is in `03_Cheat_sheets/Quick Tables - 34840.html` and in the formula app's Quick tables page.
 
 ## Good to know
 
