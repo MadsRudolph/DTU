@@ -127,6 +127,6 @@ Note on Q4 "vents": the vent changes only the bass (f_B 24.6 Hz), so the measure
 - Part C overall without test 2: Rp 8.2 Ω 7.17, Rp 3.3 Ω 8.00 (n = 6 each).
 
 **⚠ Flags for Mads**
-1. **Final woofer level:** the overview leaves it open: keep −5.8 dB, *or* move to −2.9 dB (the agreed midpoint rule) and confirm with one S run. The draft says "kept the design". **What did the group decide? Was −2.9 dB tried?** Change the sentence if so.
+1. **Final woofer level: settled 29-Nov.** Mads confirmed Out 1 = **−5.8 dB** (with Rp 8.2 Ω). The quiz text, figures and the answers PDF all use −5.8 dB.
 2. **Test 2, Part C: settled 29-Nov.** Mads confirmed that the group followed the operator sheet (test 2: X = Rp 3.3, Y = Rp 8.2), so the labels are right and test 2 counts as recorded. That session simply rated the design tweeter level low; it also had five track-4 playback failures. The draft no longer calls it provisional. (`listening-test/results_all/ListeningTests_Overview.pdf` still says provisional; that file is outside this agent's paths.)
 3. **"Trained listeners" (Q7):** ours were mostly untrained. Q10 doesn't need an apology, but if there is room, one clause ("untrained, so we used simple scales and a hidden repeat to check consistency") shows the point.
