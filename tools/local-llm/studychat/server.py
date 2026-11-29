@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""Study Chat: a local LLM (LM Studio) that answers from the course notes in the vault.
+
+    python3 server.py            serve http://127.0.0.1:8791 (the chat page + API)
+    python3 server.py --check    build every course index, print counts, exit
+
+Runs as a systemd user service (install.sh), so nothing has to be open in a terminal.
+Standard library only. Everything stays on this machine: the server binds to 127.0.0.1 and talks
+to LM Studio on 127.0.0.1:1234.
+
+API (used by the page, by ask.m in MATLAB and by eval.py):
+  GET  /api/status                      LM Studio reachable? model loaded? courses
+  GET  /api/find?course=34840&q=...     note search only (no model), instant
+  POST /api/chat  {course, messages, think, retrieval, exclude_exam}
+                                        streamed (text/event-stream): sources, think, text, done
+  POST /api/ask   same body             one JSON answer (for MATLAB)
+
+Retrieval: every Markdown note of the course is split at its headings (sections of at most
+~1400 characters), indexed with BM25, and the best sections are pasted in front of the question.
+The index is rebuilt automatically when a note changes.
+"""
+import http.server
+import json
+import math
+import os
+import re
+import shutil
+import socketserver
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from collections import Counter
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+VAULT = REPO / "Obsidian" / "Courses"
+CONFIG_FILE = Path(os.environ.get("STUDYCHAT_CONFIG", Path.home() / ".config" / "studychat" / "config.json"))
+
+DEFAULTS = {
+    "port": 8791,
+    "lmstudio": "http://127.0.0.1:1234",
+    # what the server loads into LM Studio if the model is not loaded yet (per machine: config.json)
+    "model": "qwen-local",                 # identifier used in requests
+    "model_key": "qwen/qwen3.5-9b",        # what `lms load` loads
+    "gpu": "0.6",                          # GPU offload ratio for `lms load` ("max", "off" or 0..1)
+    "context": 8192,
+    "parallel": 1,
+    "extra_load_args": [],
+    "temperature": 0.2,
+    "max_tokens_think": 9000,
+    "max_tokens_plain": 4000,
+    "top_k": 6,
+    "budget_chars": 7000,
+}
+
+BASE_PROMPT = (
+    "You help a DTU student prepare for and work through exam questions. "
+    "Work step by step in your answer: say what is asked (and in which form: peak or rms, dB or ratio, which unit), "
+    "write the formula, insert the numbers, compute, and check that the result is plausible. Read every given value in "
+    "the question; small details matter. "
+    "For multiple choice, compare your result with each option and end with a line 'Answer: <letter>'. "
+    "When a calculation is involved, give the MATLAB line that computes it. "
+    "Write maths in LaTeX between $...$ (inline) or $$...$$ (display)."
+)
+NOTES_PROMPT = (
+    " Each question comes with sections of the student's own course notes, numbered [1], [2], ...: "
+    "use their formulas and conventions where they fit, and cite the ones you used as [n]. The notes may contain worked "
+    "examples with other numbers: never copy their numbers, use the values given in the question. "
+    "If the notes do not cover the question, say so and answer from general knowledge."
+)
+
+COURSES = {
+    "34840": {
+        "folder": "34840 Fundamentals of Acoustics and Noise Control",
+        "name": "34840 Acoustics and Noise Control",
+        "prompt": "Course: 34840 Fundamentals of Acoustics and Noise Control. Use rho = 1.2 kg/m^3 and c = 343 m/s "
+                  "(rho*c = 411.6) unless the question says otherwise. Capital letters are peak amplitudes; "
+                  "p_rms = |P|/sqrt(2).",
+    },
+    "62755": {
+        "folder": "62755 Power Electronics",
+        "name": "62755 Power Electronics",
+        "prompt": "Course: 62755 Power Electronics (Rashid). Rectifiers, DC-DC converters, inverters, thyristors, "
+                  "AC voltage controllers. State whether values are average, rms or peak.",
+    },
+    "34870": {
+        "folder": "34870 Electroacoustics",
+        "name": "34870 Electroacoustics (oral)",
+        "prompt": "Course: 34870 Electroacoustics: lumped-element analogies, microphones, loudspeakers, enclosures, "
+                  "crossovers. The exam is oral, so explain clearly as well as computing.",
+    },
+}
+SKIP_DIRS = {"_Learn", "Transcripts", ".obsidian", "Images", "Slides", "Literature"}
+SKIP_FILE = re.compile(r"Agent brief|Coverage Audit|Exam Day Checklist|Tuning plan|Draft answers")
+EXAM_FILE = re.compile(r"MC Bank|Old Exams|Sample Exam|Worked\b|Quiz")
+EXAM_HEAD = re.compile(r"\b20[12]\d\b.*\b(exam|Q\d)|Official|\bexam part\b", re.I)
+STOP = set("the a an and or of to in is it for on at by be as that this with are from what which how if then so we you its "
+           "was not but use one two can do does when where why will would should there their than into over under".split())
+
+CFG = dict(DEFAULTS)
+
+
+def load_config():
+    if CONFIG_FILE.exists():
+        CFG.update(json.loads(CONFIG_FILE.read_text()))
+
+
+# ------------------------------------------------------------------ index
+def tokens(s):
+    s = s.lower()
+    s = re.sub(r"\\(frac|sqrt|left|right|mathrm|text|cdot|quad|qquad|mathbf|times|approx)", " ", s)
+    return [t for t in re.findall(r"\w+", s) if len(t) > 1 and t not in STOP]
+
+
+def note_files(course):
+    root = VAULT / COURSES[course]["folder"]
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
+        for f in filenames:
+            if f.endswith(".md") and not SKIP_FILE.search(f):
+                out.append(Path(dirpath) / f)
+    return sorted(out)
+
+
+def chunk_note(path):
+    name = path.stem
+    text = path.read_text(encoding="utf-8", errors="replace")
+    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    text = re.sub(r"!\[\[[^\]]*\]\]", "", text)                        # image embeds
+    text = re.sub(r"\[\[([^\]|#]*)(?:#[^\]|]*)?\|([^\]]*)\]\]", r"\2", text)  # [[note|alias]] -> alias
+    text = re.sub(r"\[\[([^\]]*)\]\]", r"\1", text)
+    chunks, head, buf = [], name, []
+
+    def flush():
+        body = "\n".join(buf).strip()
+        if len(body) < 60:
+            return
+        cur = ""
+        for para in re.split(r"\n\s*\n", body):
+            if cur and len(cur) + len(para) > 1400:
+                chunks.append((head, cur)); cur = ""
+            cur = para if not cur else cur + "\n\n" + para
+            while len(cur) > 2800:
+                chunks.append((head, cur[:1400])); cur = cur[1400:]
+        if len(cur) >= 60:
+            chunks.append((head, cur))
+
+    for line in text.split("\n"):
+        m = re.match(r"^(#{1,4})\s+(.*)", line)
+        if m:
+            flush(); buf = []
+            head = f"{name} › {m.group(2).strip()}"
+        else:
+            buf.append(line)
+    flush()
+    return [{"title": h, "text": t, "file": name} for h, t in chunks]
+
+
+class Index:
+    def __init__(self, course):
+        self.course, self.sig, self.lock = course, None, threading.Lock()
+
+    def signature(self):
+        return tuple((str(p), p.stat().st_mtime) for p in note_files(self.course))
+
+    def ensure(self):
+        sig = self.signature()
+        with self.lock:
+            if sig == self.sig:
+                return
+            docs = []
+            for p, _ in sig:
+                docs += chunk_note(Path(p))
+            self.docs = docs
+            self.tf = [Counter(tokens(d["title"] + " " + d["title"] + " " + d["text"])) for d in docs]
+            self.len = [sum(c.values()) for c in self.tf]
+            self.avg = sum(self.len) / max(1, len(self.len))
+            df = Counter()
+            for c in self.tf:
+                df.update(c.keys())
+            n = len(docs)
+            self.idf = {t: math.log(1 + (n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
+            self.sig = sig
+            self.files = len(sig)
+
+    def search(self, query, k=6, budget=7000, exclude_exam=False):
+        self.ensure()
+        q = set(tokens(query))
+        k1, b = 1.2, 0.75
+        scored = []
+        for i, c in enumerate(self.tf):
+            d = self.docs[i]
+            if exclude_exam and (EXAM_FILE.search(d["file"]) or EXAM_HEAD.search(d["title"])):
+                continue
+            s = 0.0
+            for t in q:
+                f = c.get(t)
+                if f:
+                    s += self.idf[t] * f * (k1 + 1) / (f + k1 * (1 - b + b * self.len[i] / self.avg))
+            if s > 0:
+                scored.append((s, i))
+        scored.sort(reverse=True)
+        hits, used = [], 0
+        for s, i in scored:
+            if len(hits) >= k:
+                break
+            d = self.docs[i]
+            if hits and used + len(d["text"]) > budget:
+                continue
+            hits.append({**d, "score": round(s, 1)})
+            used += len(d["text"])
+        return hits
+
+
+INDEX = {c: Index(c) for c in COURSES}
+
+
+# ------------------------------------------------------------------ LM Studio
+def lms_bin():
+    for p in (shutil.which("lms"), Path.home() / ".lmstudio" / "bin" / "lms"):
+        if p and Path(p).exists():
+            return str(p)
+    return None
+
+
+_ensure_lock = threading.Lock()
+
+
+def lm_get(path, timeout=5):
+    with urllib.request.urlopen(CFG["lmstudio"] + path, timeout=timeout) as r:
+        return json.load(r)
+
+
+def loaded_models():
+    lms = lms_bin()
+    if not lms:
+        return None
+    try:
+        out = subprocess.run([lms, "ps", "--json"], capture_output=True, text=True, timeout=30).stdout
+        # only models on THIS machine: LM Studio silently hands a request for a model that is not loaded to any
+        # loaded model, including one on another machine over LM Link
+        return [m.get("identifier") for m in json.loads(out or "[]") if not m.get("deviceIdentifier")]
+    except Exception:
+        return None
+
+
+def ensure_lmstudio(load=True):
+    """Start the LM Studio server and load the configured model if needed. Returns a status dict."""
+    with _ensure_lock:
+        st = {"server": False, "model": CFG["model"], "loaded": False, "note": ""}
+        lms = lms_bin()
+        try:
+            lm_get("/v1/models"); st["server"] = True
+        except Exception:
+            if lms:
+                subprocess.run([lms, "server", "start"], capture_output=True, timeout=60)
+                try:
+                    lm_get("/v1/models", timeout=10); st["server"] = True
+                except Exception as e:
+                    st["note"] = f"LM Studio server did not start: {e}"
+            else:
+                st["note"] = "lms not found: install LM Studio"
+        if not st["server"]:
+            return st
+        ids = loaded_models() or []
+        st["loaded"] = CFG["model"] in ids
+        if not st["loaded"] and load and lms:
+            cmd = [lms, "load", CFG["model_key"], "-y", "--identifier", CFG["model"], "-c", str(CFG["context"]),
+                   "--gpu", str(CFG["gpu"]), "--parallel", str(CFG["parallel"])] + list(CFG["extra_load_args"])
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+            st["loaded"] = CFG["model"] in (loaded_models() or [])
+            if not st["loaded"]:
+                st["note"] = "lms load failed: " + (r.stdout + r.stderr).strip()[-400:]
+        return st
+
+
+# ------------------------------------------------------------------ prompting
+def build_messages(body):
+    course = body.get("course") or "34840"
+    if course not in COURSES:
+        raise ValueError(f"unknown course {course}")
+    msgs = [m for m in body.get("messages", []) if m.get("role") in ("user", "assistant") and m.get("content")]
+    if not msgs or msgs[-1]["role"] != "user":
+        raise ValueError("the last message must be the user's question")
+    msgs = msgs[-9:]
+    question = msgs[-1]["content"]
+    use_notes = body.get("retrieval", True)
+    hits = []
+    system = BASE_PROMPT + " " + COURSES[course]["prompt"]
+    if use_notes:
+        prev = next((m["content"] for m in reversed(msgs[:-1]) if m["role"] == "user"), "")
+        hits = INDEX[course].search(question + " " + prev, CFG["top_k"], CFG["budget_chars"], bool(body.get("exclude_exam")))
+        system += NOTES_PROMPT
+        if hits:
+            notes = "\n\n".join(f"[{i + 1}] {h['title']}\n{h['text']}" for i, h in enumerate(hits))
+            msgs = msgs[:-1] + [{"role": "user", "content": f"Course notes:\n\n{notes}\n\n---\nQuestion: {question}"}]
+    think = bool(body.get("think", False))
+    req = {"model": CFG["model"], "messages": [{"role": "system", "content": system}] + msgs,
+           "temperature": float(body.get("temperature", CFG["temperature"])),
+           "max_tokens": CFG["max_tokens_think"] if think else CFG["max_tokens_plain"]}
+    if not think:
+        req["reasoning_effort"] = "none"
+    return req, hits
+
+
+def public_hits(hits):
+    return [{"n": i + 1, "title": h["title"], "score": h["score"], "text": h["text"]} for i, h in enumerate(hits)]
+
+
+# ------------------------------------------------------------------ HTTP
+class Handler(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, fmt, *args):
+        sys.stderr.write("%s %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+
+    def send_json(self, obj, code=200):
+        data = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        if u.path in ("/", "/index.html"):
+            return self.static(HERE / "chat.html")
+        if u.path.startswith("/vendor/"):
+            p = (HERE / u.path.lstrip("/")).resolve()
+            if HERE / "vendor" in p.parents and p.is_file():
+                return self.static(p)
+        if u.path == "/api/status":
+            st = ensure_lmstudio(load=False)
+            st["courses"] = [{"code": c, "name": v["name"]} for c, v in COURSES.items()]
+            st["config"] = {k: CFG[k] for k in ("model", "model_key", "gpu", "context")}
+            return self.send_json(st)
+        if u.path == "/api/find":
+            q = parse_qs(u.query)
+            course = q.get("course", ["34840"])[0]
+            if course not in COURSES:
+                return self.send_json({"error": "unknown course"}, 400)
+            hits = INDEX[course].search(q.get("q", [""])[0], int(q.get("k", [8])[0]), 20000)
+            return self.send_json({"hits": public_hits(hits)})
+        self.send_error(404)
+
+    def static(self, path):
+        data = path.read_bytes()
+        ctype = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
+                 ".woff2": "font/woff2"}.get(path.suffix, "application/octet-stream")
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-cache" if path.suffix == ".html" else "max-age=86400")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def read_body(self):
+        n = int(self.headers.get("Content-Length", 0))
+        return json.loads(self.rfile.read(n) or b"{}")
+
+    def do_POST(self):
+        u = urlparse(self.path)
+        if u.path not in ("/api/chat", "/api/ask"):
+            return self.send_error(404)
+        try:
+            body = self.read_body()
+            req, hits = build_messages(body)
+        except Exception as e:
+            return self.send_json({"error": str(e)}, 400)
+        st = ensure_lmstudio(load=True)
+        if not st["loaded"]:
+            return self.send_json({"error": "model not loaded: " + st.get("note", "")}, 503)
+        if u.path == "/api/ask":
+            return self.ask(req, hits)
+        return self.stream(req, hits)
+
+    def upstream(self, req):
+        return urllib.request.urlopen(urllib.request.Request(
+            CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
+            {"Content-Type": "application/json"}), timeout=3600)
+
+    def ask(self, req, hits):
+        t0 = time.time()
+        try:
+            with self.upstream(req) as r:
+                out = json.load(r)
+        except urllib.error.HTTPError as e:
+            return self.send_json({"error": f"LM Studio {e.code}: {e.read()[:300].decode(errors='replace')}"}, 502)
+        msg = out["choices"][0]["message"]
+        u = out.get("usage", {})
+        self.send_json({"answer": (msg.get("content") or "").strip(), "sources": public_hits(hits),
+                        "seconds": round(time.time() - t0, 1), "completion_tokens": u.get("completion_tokens"),
+                        "reasoning_tokens": (u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                        "finish_reason": out["choices"][0].get("finish_reason")})
+
+    def stream(self, req, hits):
+        req = dict(req, stream=True, stream_options={"include_usage": True})
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+
+        def emit(obj):
+            self.wfile.write(b"data: " + json.dumps(obj).encode() + b"\n\n")
+            self.wfile.flush()
+
+        t0, usage, finish = time.time(), {}, None
+        try:
+            emit({"type": "sources", "sources": public_hits(hits)})
+            with self.upstream(req) as r:
+                for raw in r:
+                    line = raw.decode("utf-8", errors="replace").strip()
+                    if not line.startswith("data:") or line == "data: [DONE]":
+                        continue
+                    ev = json.loads(line[5:])
+                    if ev.get("usage"):
+                        usage = ev["usage"]
+                    for ch in ev.get("choices", []):
+                        d = ch.get("delta", {})
+                        if d.get("reasoning_content"):
+                            emit({"type": "think", "t": d["reasoning_content"]})
+                        if d.get("content"):
+                            emit({"type": "text", "t": d["content"]})
+                        finish = ch.get("finish_reason") or finish
+            emit({"type": "done", "seconds": round(time.time() - t0, 1), "finish_reason": finish,
+                  "completion_tokens": usage.get("completion_tokens"),
+                  "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")})
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # the page pressed Stop; closing the upstream connection stops the generation
+        except Exception as e:
+            try:
+                emit({"type": "error", "error": str(e)})
+            except Exception:
+                pass
+
+
+class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
+def main():
+    load_config()
+    if "--check" in sys.argv:
+        for c, ix in INDEX.items():
+            t0 = time.time(); ix.ensure()
+            print(f"{c}: {len(ix.docs)} sections from {ix.files} notes ({time.time() - t0:.2f} s)")
+        return
+    for ix in INDEX.values():
+        ix.ensure()
+    threading.Thread(target=ensure_lmstudio, daemon=True).start()   # warm up: load the model in the background
+    srv = Server(("127.0.0.1", int(CFG["port"])), Handler)
+    print(f"Study Chat on http://127.0.0.1:{CFG['port']}  (model {CFG['model']}, config {CONFIG_FILE})", flush=True)
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

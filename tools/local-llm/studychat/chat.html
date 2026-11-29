@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Chat</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%232b5797%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/vendor/katex.min.css">
+<script src="/vendor/katex.min.js"></script>
+<script src="/vendor/markdown-it.min.js"></script>
+<style>
+:root { color-scheme: light dark; --bg:#fbfbfa; --fg:#1d1f23; --mut:#6b7280; --line:#dde2e9; --acc:#2b5797; --accfg:#fff;
+  --card:#fff; --me:#eef3fb; --think:#f4f5f7; --src:#f2f6f2; --warn:#b45309; --code:#eef0f3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181c; --fg:#e4e6ea; --mut:#9aa3af; --line:#30363f; --acc:#8ab4ff; --accfg:#0d1117;
+  --card:#1d2026; --me:#1f2937; --think:#20242b; --src:#1c2620; --warn:#f0a050; --code:#262b33; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15.5px/1.55 'Noto Sans','Liberation Sans','Segoe UI',system-ui,sans-serif;
+  display: grid; grid-template-rows: auto 1fr auto; }
+header { display: flex; gap: 12px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0 8px 0 0; }
+select, button, textarea, input { font: inherit; color: var(--fg); }
+select, .btn { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.btn.primary { background: var(--acc); color: var(--accfg); border-color: var(--acc); }
+.btn:disabled { opacity: .5; cursor: default; }
+label.tog { display: flex; gap: 6px; align-items: center; font-size: 14px; cursor: pointer; user-select: none; }
+#status { margin-left: auto; font-size: 13px; color: var(--mut); display: flex; gap: 6px; align-items: center; }
+#dot { width: 9px; height: 9px; border-radius: 50%; background: #aaa; display: inline-block; }
+#log { overflow-y: auto; padding: 18px; }
+.inner { max-width: 980px; margin: 0 auto; }
+.msg { margin: 0 0 16px; }
+.msg.user .bubble { background: var(--me); border-radius: 10px; padding: 9px 14px; white-space: pre-wrap; }
+.msg.bot .bubble { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; }
+.meta { font-size: 12.5px; color: var(--mut); margin-top: 6px; }
+.meta .warn { color: var(--warn); }
+details.think { background: var(--think); border-radius: 7px; padding: 4px 10px; margin: 0 0 8px; font-size: 13.5px; }
+details.think pre { white-space: pre-wrap; font: 12.5px/1.45 'JetBrainsMono NF','Liberation Mono',monospace; max-height: 340px; overflow: auto; color: var(--mut); }
+details.think summary { cursor: pointer; color: var(--mut); }
+.sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.chip { background: var(--src); border: 1px solid var(--line); border-radius: 14px; padding: 2px 10px; font-size: 12.5px; cursor: pointer; }
+.chip.open { border-color: var(--acc); }
+.srctext { background: var(--src); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; margin: 0 0 8px; max-height: 340px; overflow: auto; }
+.answer p { margin: 6px 0; }
+.answer table { border-collapse: collapse; margin: 6px 0; }
+.answer th, .answer td { border: 1px solid var(--line); padding: 3px 8px; }
+.answer code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-family: 'JetBrainsMono NF','Liberation Mono',monospace; font-size: .9em; }
+.answer pre { background: var(--code); padding: 8px 12px; border-radius: 7px; overflow-x: auto; position: relative; }
+.answer pre code { background: none; padding: 0; }
+.copy { position: absolute; top: 4px; right: 6px; font-size: 12px; padding: 1px 7px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+.cursor::after { content: '▍'; animation: blink 1s steps(1) infinite; color: var(--acc); }
+@keyframes blink { 50% { opacity: 0; } }
+footer { border-top: 1px solid var(--line); padding: 10px 18px 12px; }
+footer .inner { display: flex; gap: 8px; align-items: flex-end; }
+textarea { flex: 1; resize: none; min-height: 46px; max-height: 260px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); }
+.hint { font-size: 12px; color: var(--mut); max-width: 980px; margin: 6px auto 0; }
+.empty { color: var(--mut); text-align: center; margin-top: 12vh; line-height: 1.8; }
+.find h4 { margin: 10px 0 2px; font-size: 14px; }
+.find .t { font-size: 13.5px; border-left: 3px solid var(--line); padding-left: 10px; }
+.find .t blockquote, .srctext blockquote { margin: 4px 0; padding-left: 8px; border-left: 2px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Study Chat</h1>
+  <select id="course"></select>
+  <label class="tog" title="Thinking: the model reasons step by step before answering. Slower (minutes) and sometimes runs out of room; usually not needed with the notes."><input type="checkbox" id="think"> Thinking</label>
+  <label class="tog" title="Paste the best-matching sections of your notes in front of each question"><input type="checkbox" id="notes" checked> Use notes</label>
+  <button class="btn" id="newchat" title="Start a new conversation (Ctrl+L)">New chat</button>
+  <span id="status"><span id="dot"></span><span id="stxt">…</span></span>
+</header>
+<div id="log"><div class="inner" id="msgs"></div></div>
+<footer>
+  <div class="inner">
+    <textarea id="q" rows="1" placeholder="Ask a question, or paste an exam question with its options…"></textarea>
+    <button class="btn" id="find" title="Search the notes only: instant, no model (Ctrl+Enter)">Search notes</button>
+    <button class="btn primary" id="send">Ask</button>
+  </div>
+  <div class="hint">Enter = ask · Shift+Enter = new line · Ctrl+Enter = search notes only · Esc = stop. A 9B model slips on arithmetic: check numbers with the toolkit or the formula app.</div>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const md = window.markdownit({ html: false, linkify: true, breaks: true });
+let courses = [], busy = null;
+const KEY = c => 'studychat:' + c;
+const state = { course: localStorage.getItem('studychat:course') || '34840', msgs: [] };
+
+// ---------- maths + markdown ----------
+function render(src) {
+  const store = [];
+  const ph = html => `@@M${store.push(html) - 1}@@`;
+  const tex = (t, d) => { try { return katex.renderToString(t, { displayMode: d, throwOnError: false, strict: 'ignore' }); } catch (e) { return t; } };
+  // protect code first so $ inside code stays literal
+  const codes = [];
+  src = src.replace(/```[\s\S]*?(```|$)|`[^`\n]*`/g, m => `@@C${codes.push(m) - 1}@@`);
+  src = src.replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => ph(tex(t, true)))
+           .replace(/\\\[([\s\S]+?)\\\]/g, (m, t) => ph(tex(t, true)))
+           .replace(/\\\(([\s\S]+?)\\\)/g, (m, t) => ph(tex(t, false)))
+           .replace(/\$(?=\S)([^$\n]+?)(?<=\S)\$(?!\d)/g, (m, t) => ph(tex(t, false)));
+  src = src.replace(/@@C(\d+)@@/g, (m, i) => codes[+i]);
+  let html = md.render(src);
+  return html.replace(/@@M(\d+)@@/g, (m, i) => store[+i]);
+}
+function addCopyButtons(el) {
+  el.querySelectorAll('pre').forEach(pre => {
+    if (pre.querySelector('.copy')) return;
+    const b = document.createElement('button'); b.className = 'btn copy'; b.textContent = 'copy';
+    b.onclick = () => { navigator.clipboard.writeText(pre.innerText.replace(/copy$/, '').trim()); b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1200); };
+    pre.appendChild(b);
+  });
+}
+
+// ---------- UI pieces ----------
+const clean = s => s.replace(/^(>\s*)\[!(\w+)\][-+]?\s*/gm, (m, p, t) => p + '**' + t[0].toUpperCase() + t.slice(1) + ':** ');
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+function scrollDown() { const l = $('log'); if (l.scrollHeight - l.scrollTop - l.clientHeight < 200) l.scrollTop = l.scrollHeight; }
+function userBubble(text) {
+  const d = document.createElement('div'); d.className = 'msg user'; d.innerHTML = `<div class="bubble">${esc(text)}</div>`;
+  $('msgs').appendChild(d); return d;
+}
+function botBubble() {
+  const d = document.createElement('div'); d.className = 'msg bot';
+  d.innerHTML = `<div class="bubble"><div class="sources"></div><div class="srcbox"></div><details class="think" hidden><summary>thinking…</summary><pre></pre></details><div class="answer cursor"></div></div><div class="meta"></div>`;
+  $('msgs').appendChild(d); return d;
+}
+function showSources(el, sources) {
+  const box = el.querySelector('.sources'), tb = el.querySelector('.srcbox');
+  box.innerHTML = ''; tb.innerHTML = '';
+  for (const s of sources || []) {
+    const c = document.createElement('span'); c.className = 'chip'; c.textContent = `[${s.n}] ${s.title}`; c.title = 'show this note section';
+    c.onclick = () => {
+      const open = c.classList.toggle('open');
+      tb.innerHTML = open ? `<div class="srctext"><b>[${s.n}] ${esc(s.title)}</b>${render(clean(s.text))}</div>` : '';
+      box.querySelectorAll('.chip').forEach(o => o !== c && o.classList.remove('open'));
+    };
+    box.appendChild(c);
+  }
+}
+function finishBubble(el, m) {
+  const a = el.querySelector('.answer'); a.classList.remove('cursor');
+  a.innerHTML = render(m.content || ''); addCopyButtons(a);
+  if (m.sources) showSources(el, m.sources);
+  if (m.thinking) { const t = el.querySelector('.think'); t.hidden = false; t.querySelector('pre').textContent = m.thinking;
+    t.querySelector('summary').textContent = `thinking (${m.reasoning_tokens ?? '?'} tokens)`; }
+  const meta = [];
+  if (m.seconds != null) meta.push(`${m.seconds} s`);
+  if (m.completion_tokens != null) meta.push(`${m.completion_tokens} tokens`);
+  if (m.mode) meta.push(m.mode);
+  let warn = '';
+  if (m.finish_reason === 'length') warn = ' · <span class="warn">ran out of room before finishing: try again with Thinking off</span>';
+  if (m.stopped) warn = ' · <span class="warn">stopped</span>';
+  if (m.error) warn = ` · <span class="warn">${esc(m.error)}</span>`;
+  el.querySelector('.meta').innerHTML = meta.join(' · ') + warn;
+}
+function redraw() {
+  $('msgs').innerHTML = '';
+  if (!state.msgs.length) {
+    const c = courses.find(c => c.code === state.course);
+    $('msgs').innerHTML = `<div class="empty">${c ? esc(c.name) : ''}<br>Questions are answered from your notes for this course.<br>Thinking off answers in about a minute; on takes several.</div>`;
+  }
+  for (const m of state.msgs) m.role === 'user' ? userBubble(m.content) : finishBubble(botBubble(), m);
+  $('log').scrollTop = $('log').scrollHeight;
+}
+function save() { localStorage.setItem(KEY(state.course), JSON.stringify(state.msgs.slice(-40))); }
+function load() { try { state.msgs = JSON.parse(localStorage.getItem(KEY(state.course)) || '[]'); } catch (e) { state.msgs = []; } redraw(); }
+
+// ---------- actions ----------
+async function ask() {
+  const text = $('q').value.trim(); if (!text || busy) return;
+  $('q').value = ''; autosize();
+  if ($('msgs').querySelector('.empty')) $('msgs').innerHTML = '';
+  state.msgs.push({ role: 'user', content: text }); save(); userBubble(text);
+  const el = botBubble(); scrollDown();
+  const m = { role: 'assistant', content: '', thinking: '', mode: ($('notes').checked ? 'notes' : 'no notes') + ($('think').checked ? ' · thinking' : '') };
+  const ctrl = new AbortController(); busy = ctrl; setBusy(true);
+  const ans = el.querySelector('.answer'), th = el.querySelector('.think');
+  let lastDraw = 0;
+  try {
+    const res = await fetch('/api/chat', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ course: state.course, think: $('think').checked, retrieval: $('notes').checked,
+        messages: state.msgs.filter(x => !x.error).map(x => ({ role: x.role, content: x.content })) }) });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.error || res.statusText); }
+    const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { value, done } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf('\n\n')) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 2);
+        if (!line.startsWith('data: ')) continue;
+        const ev = JSON.parse(line.slice(6));
+        if (ev.type === 'sources') { m.sources = ev.sources; showSources(el, ev.sources); }
+        else if (ev.type === 'think') { m.thinking += ev.t; th.hidden = false; th.querySelector('pre').textContent = m.thinking;
+          th.querySelector('summary').textContent = `thinking… (${m.thinking.length} characters)`; }
+        else if (ev.type === 'text') { m.content += ev.t; const now = performance.now();
+          if (now - lastDraw > 250) { ans.innerHTML = render(m.content); lastDraw = now; } }
+        else if (ev.type === 'done') Object.assign(m, { seconds: ev.seconds, completion_tokens: ev.completion_tokens, reasoning_tokens: ev.reasoning_tokens, finish_reason: ev.finish_reason });
+        else if (ev.type === 'error') m.error = ev.error;
+        scrollDown();
+      }
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') m.stopped = true; else m.error = String(e.message || e);
+  }
+  busy = null; setBusy(false);
+  if (!m.content && !m.error && !m.stopped) m.error = 'no answer (the model may have used all its room thinking)';
+  state.msgs.push(m); save(); finishBubble(el, m); scrollDown(); $('q').focus();
+}
+async function findNotes() {
+  const text = $('q').value.trim(); if (!text) return;
+  const r = await fetch(`/api/find?course=${state.course}&q=${encodeURIComponent(text)}&k=8`).then(r => r.json());
+  const d = document.createElement('div'); d.className = 'msg bot';
+  d.innerHTML = `<div class="bubble find"><b>Notes matching “${esc(text)}”</b>${(r.hits || []).map(h =>
+    `<h4>[${h.n}] ${esc(h.title)} <span style="color:var(--mut);font-weight:400">(${h.score})</span></h4><div class="t">${render(clean(h.text))}</div>`).join('') || '<p>nothing found</p>'}</div>`;
+  if ($('msgs').querySelector('.empty')) $('msgs').innerHTML = '';
+  $('msgs').appendChild(d); d.scrollIntoView({ behavior: 'smooth' });
+}
+function setBusy(b) { $('send').textContent = b ? 'Stop' : 'Ask'; $('send').classList.toggle('primary', !b); $('course').disabled = b; $('newchat').disabled = b; }
+function autosize() { const t = $('q'); t.style.height = 'auto'; t.style.height = Math.min(260, t.scrollHeight + 2) + 'px'; }
+
+$('send').onclick = () => busy ? busy.abort() : ask();
+$('find').onclick = findNotes;
+$('newchat').onclick = () => { state.msgs = []; save(); redraw(); $('q').focus(); };
+$('course').onchange = () => { state.course = $('course').value; localStorage.setItem('studychat:course', state.course); load(); };
+$('think').onchange = () => localStorage.setItem('studychat:think', $('think').checked ? '1' : '');
+$('notes').onchange = () => localStorage.setItem('studychat:notes', $('notes').checked ? '1' : '0');
+$('q').addEventListener('input', autosize);
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.ctrlKey) { e.preventDefault(); findNotes(); }
+  else if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && busy) busy.abort();
+  if (e.key === 'l' && e.ctrlKey && !busy) { e.preventDefault(); $('newchat').click(); }
+});
+$('think').checked = localStorage.getItem('studychat:think') === '1';
+$('notes').checked = localStorage.getItem('studychat:notes') !== '0';
+
+async function status() {
+  try {
+    const s = await fetch('/api/status').then(r => r.json());
+    if (!courses.length) {
+      courses = s.courses; $('course').innerHTML = courses.map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join('');
+      if (!courses.some(c => c.code === state.course)) state.course = courses[0].code;
+      $('course').value = state.course; load();
+    }
+    const ok = s.server && s.loaded;
+    $('dot').style.background = ok ? '#2f9e44' : s.server ? '#e8a23a' : '#d9480f';
+    $('stxt').textContent = ok ? `${s.model} ready` : s.server ? `${s.model} loads on the first question` : (s.note || 'LM Studio not running');
+  } catch (e) { $('dot').style.background = '#d9480f'; $('stxt').textContent = 'Study Chat server not reachable'; }
+}
+status(); setInterval(() => { if (!busy) status(); }, 15000);
+$('q').focus();
+</script>
+</body>
+</html>
