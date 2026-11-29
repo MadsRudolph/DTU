@@ -29,7 +29,7 @@ Phasor convention: p(t) = Re{P e^{jωt}}, capital letters are peak amplitudes. p
 | 20 log or 10 log? | p, u, v, F, Q → 20 log. I, W, p², τ, E → 10 log |
 | Free field or baffle/wall? | free (small box in air): 4πr, power over 4πr². Infinite baffle / on a rigid plane: 2πr, 2πr² |
 | Wall at distance h | kh ≪ 1: pressure ×2 (+6 dB), power ×2 (+3 dB). kh > π/2: wall hardly matters |
-| Near field? | kr < 1: u has extra 1/(jkr) term, p leads u by atan(1/kr). Intensity still p²_rms/ρc for one monopole |
+| Near field? | kr < 1: u has extra 1/(jkr) term, p leads u by atan(1/kr). kr ≪ 1: u ∝ 1/r² (halving r: u +12 dB) while p ∝ 1/r (+6 dB). Intensity still p²_rms/ρc for one monopole |
 | Sabine or Eyring? | ᾱ < 0.3 Sabine; ᾱ > 0.3 or "high absorption" Eyring. Eyring always shorter |
 | Below / above f_s (loudspeaker) | below: stiffness controlled, −12 dB/oct. above: mass controlled, flat |
 | Below / above √2 f₀ (isolation) | T > 1 below √2 f₀ (amplifies!), isolation only above |
@@ -153,7 +153,7 @@ Weight each tone (or band) first, then add mean squares: p_A = p_rms 10^{K/20}.
 - Loudness N = 2^{(L−40)/10} sone (+10 phon = ×2). Wider than ERB at same power → louder (summation).
 - roex W(g) = (1+pg)e^{−pg}, g = |f−f_c|/f_c, ERB = 4f_c/p (1 kHz: p = 30.2), −3 dB at pg = 1.68 (3 dB width 0.84 ERB). A narrow masker at f masks a tone at f_c down to L_s = L_m + 10 log W(g) + 10 log k. Notched noise avoids off-frequency listening.
 - ERB number E = 21.4 log₁₀(4.37F + 1), F in kHz (20 kHz → 41.6 ERBs ≈ 37 mm at 0.89 mm per ERB).
-- MC facts: base = high f (stiff, narrow), apex = low f. OHC = amplifier (level-dependent gain, compression 0.18 dB/dB ≈ 5.6:1, only near CF), IHC = sensor. Filters broaden with level on the low side → masking spreads upward. Sensorineural (OHC) loss: higher threshold, broader filters, less compression, loudness recruitment (faster growth), weaker combination tones. Forward masking ≈ 200 ms, backward ≈ 20 ms.
+- MC facts: base = high f (stiff, narrow), apex = low f. OHC = amplifier (level-dependent gain, compression 0.18 dB/dB ≈ 5.6:1, only near CF), IHC = sensor. Filters broaden with level on the low side → masking spreads upward: a tone masks frequencies ABOVE it much more than below it (upward spread of masking), and more so at high levels. Sensorineural (OHC) loss: higher threshold, broader filters, less compression, loudness recruitment (faster growth), weaker combination tones. Forward masking ≈ 200 ms, backward ≈ 20 ms.
 
 ## 9. Physiological acoustics (L10)
 
