@@ -97,6 +97,9 @@ TOOLS_PROMPT = (
 )
 TOOLS_SUFFIX = ("\n\nWork it out step by step: list the given values and the formula, then use the calc tool for every "
                 "numeric computation, check the result, then state it. For multiple choice end with \"Answer: X\".")
+EXPLAIN_SUFFIX = ("\n\nExplain it clearly, as at an oral exam: the key idea first, then the physics behind it and the formula "
+                  "that shows it, then what it means in practice. Use the calc tool if you compute a number.")
+MC_OR_NUMBER = re.compile(r"\d|^\s*\(?[A-D][).:]", re.M)
 
 COURSES = {
     "34840": {
@@ -472,8 +475,9 @@ def build_messages(body):
         if hits:
             notes = "\n\n".join(f"[{i + 1}] {h['title']}\n{h['text']}" for i, h in enumerate(hits))
             msgs = msgs[:-1] + [{"role": "user", "content": f"Course notes:\n\n{notes}\n\n---\nQuestion: {question}"}]
-    if use_tools:
-        msgs = msgs[:-1] + [dict(msgs[-1], content=msgs[-1]["content"] + TOOLS_SUFFIX)]
+    if use_tools:   # a calculation or multiple choice gets the step-by-step recipe, a "why" question the oral style
+        suffix = TOOLS_SUFFIX if MC_OR_NUMBER.search(question) else EXPLAIN_SUFFIX
+        msgs = msgs[:-1] + [dict(msgs[-1], content=msgs[-1]["content"] + suffix)]
     if use_sheet:
         system += SHEET_PROMPT + "\n\nCourse reference sheet:\n\n" + sheet(course)
     think = bool(body.get("think", False))
