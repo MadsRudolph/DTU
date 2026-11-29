@@ -236,7 +236,7 @@ flowchart LR
 1. Direct field: $I_d = \dfrac{Q P}{4\pi r^2}$.
 2. Diffuse field: $p_{rev}^2 = 4\rho c P/A$, i.e. $I_{rev} = 4P/A$.
 3. Equal at $r_c$: $\dfrac{Q}{4\pi r_c^2} = \dfrac{4}{A} \Rightarrow r_c = \sqrt{\dfrac{QA}{16\pi}}$. Higher $Q$, longer reach.
-4. Room modes (rigid box): $f = \dfrac c2\sqrt{(n_x/l_x)^2 + (n_y/l_y)^2 + (n_z/l_z)^2}$; a corner excites them all.
+4. Room modes (rigid box): $f = \frac{c}{2}\big[(n_x/l_x)^2 + (n_y/l_y)^2 + (n_z/l_z)^2\big]^{1/2}$; a corner excites them all.
 
 ---
 

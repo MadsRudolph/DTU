@@ -2,14 +2,15 @@
 \usepackage[a4paper,margin=11mm]{geometry}
 \usepackage{fontspec}
 \setmainfont{Noto Sans}
-\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem}
+\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem,needspace}
+\raggedcolumns
 \definecolor{acc}{HTML}{1F4E9C}\definecolor{soft}{HTML}{EEF2F9}\definecolor{grey}{HTML}{555555}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\columnsep}{6mm}
 \setlist{nosep,leftmargin=13pt,itemsep=1.5pt}
 \pagestyle{plain}
 \newcommand{\topictitle}[1]{{\Large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osec}[1]{\par\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osubsec}[1]{\par\smallskip{\bfseries\color{acc}#1\par}}
+\newcommand{\osec}[1]{\par\needspace{5\baselineskip}\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
+\newcommand{\osubsec}[1]{\par\needspace{4\baselineskip}\smallskip{\bfseries\color{acc}#1\par}}
 \newcommand{\osubsubsec}[1]{\par{\bfseries #1\par}}
 \newcommand{\callout}[1]{\par\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
 \begin{document}
@@ -291,7 +292,7 @@ Each derivation is a short list of steps that fits on one board panel. Practise 
 \item Direct field: $I_d = \dfrac{Q P}{4\pi r^2}$.
 \item Diffuse field: $p_{rev}^2 = 4\rho c P/A$, i.e. $I_{rev} = 4P/A$.
 \item Equal at $r_c$: $\dfrac{Q}{4\pi r_c^2} = \dfrac{4}{A} \Rightarrow r_c = \sqrt{\dfrac{QA}{16\pi}}$. Higher $Q$, longer reach.
-\item Room modes (rigid box): $f = \dfrac c2\sqrt{(n_x/l_x)^2 + (n_y/l_y)^2 + (n_z/l_z)^2}$; a corner excites them all.
+\item Room modes (rigid box): $f = \frac{c}{2}\big[(n_x/l_x)^2 + (n_y/l_y)^2 + (n_z/l_z)^2\big]^{1/2}$; a corner excites them all.
 \end{enumerate}
 
 \medskip\hrule\medskip

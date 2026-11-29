@@ -2,14 +2,15 @@
 \usepackage[a4paper,margin=10mm]{geometry}
 \usepackage{fontspec}
 \setmainfont{Noto Sans}
-\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem}
+\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem,needspace}
+\raggedcolumns
 \definecolor{acc}{HTML}{1F4E9C}\definecolor{soft}{HTML}{EEF2F9}\definecolor{grey}{HTML}{555555}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\columnsep}{6mm}
 \setlist{nosep,leftmargin=13pt,itemsep=1.5pt}
 \pagestyle{plain}
 \newcommand{\topictitle}[1]{{\Large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osec}[1]{\par\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osubsec}[1]{\par\smallskip{\bfseries\color{acc}#1\par}}
+\newcommand{\osec}[1]{\par\needspace{5\baselineskip}\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
+\newcommand{\osubsec}[1]{\par\needspace{4\baselineskip}\smallskip{\bfseries\color{acc}#1\par}}
 \newcommand{\osubsubsec}[1]{\par{\bfseries #1\par}}
 \newcommand{\callout}[1]{\par\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
 \begin{document}
@@ -158,7 +159,7 @@ Topic 4 and 7 are this chain run in the two directions; topic 5 is the electrost
 \begin{enumerate}
 \item \textbf{(0:45) Construction}: diaphragm, coil in a magnet gap, back cavity, felt/screen damping, often a vent or tube.
 \item \textbf{(1:00) Circuit}: $p_i$ $\to$ front air mass $M_{A1}$ $\to$ transformer $S_D$ $\to$ $M_{MD}$, $C_{MS}$, $R_{MS}$ $\to$ gyrator $Bl$ $\to$ $R_E$, load $R_L$. Back cavity adds stiffness $C_{AB}$, felt adds $R_{AF}$.
-\item \textbf{(1:00) Transfer function}: $\dfrac{e}{p} = \dfrac{-Bl\,S_D}{j\omega M_{MT} + R_{MT} + 1/(j\omega C_{MT})}$: a 2nd-order \textbf{band-pass}, flat only where $R_{MT}$ dominates, level $Bl S_D/R_{MT}$.
+\item \textbf{(1:00) Transfer function}: $e/p = -Bl\,S_D/Z_{MT}$ with $Z_{MT} = j\omega M_{MT} + R_{MT} + 1/(j\omega C_{MT})$: a 2nd-order \textbf{band-pass}, flat only where $R_{MT}$ dominates, level $Bl S_D/R_{MT}$.
 \item \textbf{(1:00) Sensitivity $\times$ bandwidth}: more damping lowers $Q = \omega_0 M_{MT}/R_{MT}$, widens the band $f_0/Q$ and lowers the level. Extend the band with an extra resonance: a split back cavity (HF, with the diaphragm mass) and a vent/tube on the big cavity (Helmholtz, LF).
 \item \textbf{(1:15) Directional mics and the proximity effect}: a gradient mic responds to $\partial p/\partial x$. Near a point source the gradient has an extra $1/(jkr)$ term, so the bass rises 6 dB/oct below $c/(2\pi r)$; strongest for a pure gradient (figure 8, ribbon), about half for a cardioid, and stronger the closer you get.
 \end{enumerate}
@@ -200,7 +201,7 @@ Topic 3 (same chain), topic 7 (the loudspeaker is the reverse; reciprocity), top
 \item \textbf{(0:45) Wants}: measurement mic: flat, stable, known sensitivity, small (does not disturb the field), high $f_0$, low noise. Audio mic: high sensitivity, low self-noise, a chosen directivity, robust.
 \item \textbf{(1:00) Transduction}: $Q + q = C_E(t)(E + e)$, $C_E = \varepsilon_0 S/(x_0 + x)$. Linearise around $E$: $e = q/C_{E0} + E x/x_0$. The \textbf{bias} makes the output linear in $x$ and sets its size $E/x_0$; without it the force $\propto (E+e)^2$ gives output at $2f$ and tiny. Electret = built-in charge.
 \item \textbf{(1:00) Circuit}: three domains: $C_{E0}$ with source $E u/(j\omega x_0)$; diaphragm $M_{MD}$, $C_{MD}$, $R_{MD}$; air gap $C_{AB1}$, backplate holes $R_{AS}$, $M_{AS}$, back volume $C_{AB2}$; front $M_{A1}$ and $T(s)p_i$.
-\item \textbf{(1:00) Response}: $e_{OC} = -\dfrac{E S_D C_{MT}}{x_0}\,\dfrac{T p_i}{1 - (\omega/\omega_0)^2 + j\omega/(\omega_0 Q)}$: sensitivity $E S_D C_{MT}/x_0$ below $f_0$. The air film (mostly the front gap, not the holes) sets $Q$.
+\item \textbf{(1:00) Response}: $e_{OC} = -(E S_D C_{MT}/x_0)\,T p_i\,H$ with $H = 1/[1 - (\omega/\omega_0)^2 + j\omega/(\omega_0 Q)]$: sensitivity $E S_D C_{MT}/x_0$ below $f_0$. The air film (mostly the front gap, not the holes) sets $Q$.
 \item \textbf{(1:15) The body}: once $kR \gtrsim 0.3$ the microphone scatters. Plane-reflection model $T = 1 + Z_{AR}/(\rho c/S) \to 2$ (+6 dB); with rim diffraction up to +10 dB at $kR \approx 3$. \textbf{Free-field} mics are over-damped so that capsule $\times$ body is flat; \textbf{pressure} mics are flat in pressure (couplers, walls, diffuse field).
 \end{enumerate}
 

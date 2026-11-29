@@ -64,6 +64,29 @@ flowchart LR
 
 ---
 
+## Study order for the oral (speaking practice first where it is weakest)
+
+The content is written down for all ten topics. What the oral tests is whether you can **say it** for five minutes and then field follow-ups, so the order below is about speaking. It is not about reading. Topics come first when there is no own measurement to lean on, when the lecture was missed, or when the quiz feedback found a habit to fix. Strong topics still get practised, but for timing and crispness rather than content.
+
+| Order | Topic | Why it comes here | What to practise out loud |
+|---|---|---|---|
+| 1 | **6 Metrology** | Lecture 6 was not attended and the recording never watched; the Lab C type A/B question is still open; it is mostly vocabulary, which is the hardest thing to say smoothly | Define measurand, uncertainty, repeatability vs reproducibility, traceability in one sentence each; the reciprocity three-pair argument at the board (D16); Lab C f_s and Q from the phase |
+| 2 | **10 Directivity / diffraction / room** | Thinnest topic, checked against the deck only on 26-Nov, many separate ideas (D(θ), Q/DI, coverage, edge waves, baffle step, critical distance, modes) | The piston integral → 2J₁(v)/v (D26), Q from the radiation resistance (D27), Lab E circle dips 1059/2115 Hz; [directivity-factor bench](https://study.madsrudolph.dev/34870/#bench-dirfactor) |
+| 3 | **4 Dynamic microphones** | No lab of our own, so the whole five minutes rests on reasoning; proximity effect is the examiners' own example | The one-loop circuit e/p = −Bl·S_D/Z_MT, the damping-controlled band-pass, the proximity boost 1/(kr) with a number (5 cm → +20.8 dB at 100 Hz) |
+| 4 | **1 Analogies** | Lab A lost points here on habits, not physics: resonance = impedance minimum, magnitude **and** phase, no H/F on mechanical elements | The 1-DOF system in both analogies, read the three regions off \|Z\| and phase; say "impedance minimum", never "velocity peak" |
+| 5 | **2 Elements** | "Why" questions: why a length correction, why a closed volume goes to ground, where lumped stops | Radiation impedance → end correction 0.85a / 0.61a (D6), Helmholtz (D5), Lab A part 2 silencer peaks |
+| 6 | **5 Condenser microphones** | Solid notes and Lab B, but the body effect / free-field vs pressure argument is easy to muddle | Stiffness-controlled low-pass, T = 1 + Z_AR/(ρc/S), Lab B +8.6 dB at 1155 Hz, why a free-field mic is over-damped |
+| 7 | **3 Coupling** | Clear chain, own Lab D curve; practise the gyrator inversion so it comes out in one go | Z_E = R_E + jωL_E + (Bl)²/Z_M, mechanical resonance = electrical peak |
+| 8–10 | **7, 8, 9** (loudspeaker, enclosures, crossovers) | Strongest: our own Lab D/E data and the System D project are full of numbers | Timing only: stop at five minutes; T-S read-off (f_S 22.7 Hz, Q_TS 0.49, V_AS 213 L), f_B from the dip, LR4 = all-pass, the L-pad change 3.3 → 8.2 Ω |
+
+**Schedule (oral 9–10 Dec, book a slot by Fri 4 Dec):**
+- **30 Nov – 2 Dec:** orders 1–3, two mock runs per day each (mock tool or the site's `#oral` drawer: pick the topic instead of drawing). Say it aloud with the timer, then the follow-ups.
+- **3 – 5 Dec:** orders 4–7, one run each per day, plus one random draw per day.
+- **6 – 8 Dec:** only random draws (the drawer favours topics you have practised least and your weakest ratings); re-do anything rated "not yet". Once a day, answer the five connection questions without notes.
+- **9 Dec morning:** read the ten opening lines and the traps on the printed topic pages; nothing new.
+
+---
+
 ## 1. Analogies: impedance and mobility
 
 **Examiners' example questions**

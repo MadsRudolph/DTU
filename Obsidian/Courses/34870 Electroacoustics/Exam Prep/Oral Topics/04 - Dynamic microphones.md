@@ -13,7 +13,7 @@ tags: [Electroacoustics, exam, oral, topic-page]
 ## 5-minute story arc
 1. **(0:45) Construction**: diaphragm, coil in a magnet gap, back cavity, felt/screen damping, often a vent or tube.
 2. **(1:00) Circuit**: $p_i$ → front air mass $M_{A1}$ → transformer $S_D$ → $M_{MD}$, $C_{MS}$, $R_{MS}$ → gyrator $Bl$ → $R_E$, load $R_L$. Back cavity adds stiffness $C_{AB}$, felt adds $R_{AF}$.
-3. **(1:00) Transfer function**: $\dfrac{e}{p} = \dfrac{-Bl\,S_D}{j\omega M_{MT} + R_{MT} + 1/(j\omega C_{MT})}$: a 2nd-order **band-pass**, flat only where $R_{MT}$ dominates, level $Bl S_D/R_{MT}$.
+3. **(1:00) Transfer function**: $e/p = -Bl\,S_D/Z_{MT}$ with $Z_{MT} = j\omega M_{MT} + R_{MT} + 1/(j\omega C_{MT})$: a 2nd-order **band-pass**, flat only where $R_{MT}$ dominates, level $Bl S_D/R_{MT}$.
 4. **(1:00) Sensitivity × bandwidth**: more damping lowers $Q = \omega_0 M_{MT}/R_{MT}$, widens the band $f_0/Q$ and lowers the level. Extend the band with an extra resonance: a split back cavity (HF, with the diaphragm mass) and a vent/tube on the big cavity (Helmholtz, LF).
 5. **(1:15) Directional mics and the proximity effect**: a gradient mic responds to $\partial p/\partial x$. Near a point source the gradient has an extra $1/(jkr)$ term, so the bass rises 6 dB/oct below $c/(2\pi r)$; strongest for a pure gradient (figure 8, ribbon), about half for a cardioid, and stronger the closer you get.
 

@@ -14,7 +14,7 @@ tags: [Electroacoustics, exam, oral, topic-page]
 1. **(0:45) Wants**: measurement mic: flat, stable, known sensitivity, small (does not disturb the field), high $f_0$, low noise. Audio mic: high sensitivity, low self-noise, a chosen directivity, robust.
 2. **(1:00) Transduction**: $Q + q = C_E(t)(E + e)$, $C_E = \varepsilon_0 S/(x_0 + x)$. Linearise around $E$: $e = q/C_{E0} + E x/x_0$. The **bias** makes the output linear in $x$ and sets its size $E/x_0$; without it the force $\propto (E+e)^2$ gives output at $2f$ and tiny. Electret = built-in charge.
 3. **(1:00) Circuit**: three domains: $C_{E0}$ with source $E u/(j\omega x_0)$; diaphragm $M_{MD}$, $C_{MD}$, $R_{MD}$; air gap $C_{AB1}$, backplate holes $R_{AS}$, $M_{AS}$, back volume $C_{AB2}$; front $M_{A1}$ and $T(s)p_i$.
-4. **(1:00) Response**: $e_{OC} = -\dfrac{E S_D C_{MT}}{x_0}\,\dfrac{T p_i}{1 - (\omega/\omega_0)^2 + j\omega/(\omega_0 Q)}$: sensitivity $E S_D C_{MT}/x_0$ below $f_0$. The air film (mostly the front gap, not the holes) sets $Q$.
+4. **(1:00) Response**: $e_{OC} = -(E S_D C_{MT}/x_0)\,T p_i\,H$ with $H = 1/[1 - (\omega/\omega_0)^2 + j\omega/(\omega_0 Q)]$: sensitivity $E S_D C_{MT}/x_0$ below $f_0$. The air film (mostly the front gap, not the holes) sets $Q$.
 5. **(1:15) The body**: once $kR \gtrsim 0.3$ the microphone scatters. Plane-reflection model $T = 1 + Z_{AR}/(\rho c/S) \to 2$ (+6 dB); with rim diffraction up to +10 dB at $kR \approx 3$. **Free-field** mics are over-damped so that capsule × body is flat; **pressure** mics are flat in pressure (couplers, walls, diffuse field).
 
 ## Draw this at the board

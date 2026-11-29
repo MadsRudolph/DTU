@@ -151,14 +151,15 @@ PRE = r"""\documentclass[%(size)s]{extarticle}
 \usepackage[a4paper,margin=%(margin)s]{geometry}
 \usepackage{fontspec}
 \setmainfont{Noto Sans}
-\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem}
+\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem,needspace}
+\raggedcolumns
 \definecolor{acc}{HTML}{1F4E9C}\definecolor{soft}{HTML}{EEF2F9}\definecolor{grey}{HTML}{555555}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\columnsep}{6mm}
 \setlist{nosep,leftmargin=13pt,itemsep=1.5pt}
 \pagestyle{plain}
 \newcommand{\topictitle}[1]{{\Large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osec}[1]{\par\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osubsec}[1]{\par\smallskip{\bfseries\color{acc}#1\par}}
+\newcommand{\osec}[1]{\par\needspace{5\baselineskip}\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
+\newcommand{\osubsec}[1]{\par\needspace{4\baselineskip}\smallskip{\bfseries\color{acc}#1\par}}
 \newcommand{\osubsubsec}[1]{\par{\bfseries #1\par}}
 \newcommand{\callout}[1]{\par\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
 \begin{document}
@@ -193,9 +194,12 @@ def build(stem, tex):
     pages = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
     n = re.search(r"Pages:\s+(\d+)", pages).group(1)
     shutil.copy(pdf, PREP / pdf.name)
-    warn = [l for l in (HERE / f"{stem}.log").read_text(errors="ignore").splitlines() if "Missing character" in l]
+    log = (HERE / f"{stem}.log").read_text(errors="ignore").splitlines()
+    warn = [l for l in log if "Missing character" in l]
+    over = [l for l in log if l.startswith("Overfull \\hbox") and float(re.search(r"\((\d+\.?\d*)pt", l).group(1)) > 2]
     (HERE / f"{stem}.log").unlink()
-    print(f"{pdf.name}: {n} pages{'' if not warn else f', {len(set(warn))} missing glyphs: ' + str(sorted(set(warn))[:5])}")
+    print(f"{pdf.name}: {n} pages, {len(over)} overfull boxes > 2 pt{'' if not warn else f', {len(set(warn))} missing glyphs: ' + str(sorted(set(warn))[:5])}")
+    for l in over[:8]: print("   ", l)
     return int(n)
 
 

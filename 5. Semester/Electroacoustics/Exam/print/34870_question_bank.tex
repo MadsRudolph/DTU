@@ -2,14 +2,15 @@
 \usepackage[a4paper,margin=11mm]{geometry}
 \usepackage{fontspec}
 \setmainfont{Noto Sans}
-\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem}
+\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem,needspace}
+\raggedcolumns
 \definecolor{acc}{HTML}{1F4E9C}\definecolor{soft}{HTML}{EEF2F9}\definecolor{grey}{HTML}{555555}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\columnsep}{6mm}
 \setlist{nosep,leftmargin=13pt,itemsep=1.5pt}
 \pagestyle{plain}
 \newcommand{\topictitle}[1]{{\Large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osec}[1]{\par\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
-\newcommand{\osubsec}[1]{\par\smallskip{\bfseries\color{acc}#1\par}}
+\newcommand{\osec}[1]{\par\needspace{5\baselineskip}\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
+\newcommand{\osubsec}[1]{\par\needspace{4\baselineskip}\smallskip{\bfseries\color{acc}#1\par}}
 \newcommand{\osubsubsec}[1]{\par{\bfseries #1\par}}
 \newcommand{\callout}[1]{\par\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
 \begin{document}
