@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,600;9..144,700,0..100&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+.ls-bars { padding: 8px 6px 2px; font-size: 12.5px; }
+.ls-bars-t { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+.ls-bar { display: grid; grid-template-columns: 74px minmax(0, 1fr) 64px; gap: 10px; align-items: center; padding: 2px 0; color: var(--ink-2); }
+.ls-bar .k, .ls-bar .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ls-bar .trk { height: 10px; background: var(--rule); border-radius: 5px; overflow: hidden; }
+.ls-bar .trk i { display: block; height: 100%; background: var(--ac); }
+.ls-bar.on { color: var(--ink); } .ls-bar.on .trk i { background: var(--el); }
+.verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+.verdict-grid .callout { margin: 0; max-width: none; }
+</style>
 <!-- KATEX_CSS -->
 <script src="katex.min.js"></script>
 </head>
@@ -18,7 +29,7 @@
   <div class="brand">
     <a class="hub-link" href="../">← all courses</a>
     <div class="brand-name">The Analogy Bench</div>
-    <div class="brand-sub">34870 Electroacoustics · lectures 0–11 · problems · Labs A–E</div>
+    <div class="brand-sub">34870 Electroacoustics · lectures 0–11 · problems · Labs A–E · listening tests</div>
   </div>
   <ul class="wire">
     <li><a href="#l0"><span class="n">L0</span><span>The rules of the game<span class="sub">what this course actually is</span></span></a></li>
@@ -39,6 +50,7 @@
     <li><a href="#labC" data-quiz="C"><span class="n">Lab C</span><span>Microphone calibration<span class="sub">measured 29 Sep, f_s and Q, LTspice</span></span></a></li>
     <li><a href="#labD" data-quiz="D"><span class="n">Lab D</span><span>Loudspeaker impedance &amp; near field<span class="sub">6 Oct · T-S, V_AS, f_B</span></span></a></li>
     <li><a href="#labE" data-quiz="E"><span class="n">Lab E</span><span>Loudspeaker in free field<span class="sub">20 Oct · baffles, directivity, phase</span></span></a></li>
+    <li><a href="#listen"><span class="n">Listen</span><span>Listening tests, System D<span class="sub">9 listeners · 18 &amp; 26 Nov · woofer, tweeter</span></span></a></li>
     <li><a href="#feedback" data-quiz="FB"><span class="n">FB</span><span>Quiz feedback → oral drill<span class="sub">A 89 % · B/C 98 % · D/E 98 %</span></span></a></li>
     <li><a href="#oral"><span class="n">Oral</span><span>The ten exam topics<span class="sub">mock drawer · 10 stories · book by 4 Dec</span></span></a></li>
     <li><a href="#cheat"><span class="n">∑</span><span>One-page summary<span class="sub">what to remember</span></span></a></li>
@@ -1416,6 +1428,67 @@
   <div id="quiz-E"></div>
 </section>
 
+<section class="lecture" id="listen">
+  <div class="lec-head">
+    <div class="eyebrow">Listening tests · IEC listening room · 18 and 26 Nov 2026 · three blind sessions, nine listeners</div>
+    <h2>Does System D sound right? Asking nine people</h2>
+    <div class="meta">labs repo: Project/Final design/listening-test/results_all (ListeningTests_Overview) · data exported by tools/export_listening.py</div>
+  </div>
+  <div class="one-idea"><span class="eyebrow">The one idea</span>The anechoic chamber tells us the curve is flat to 5.5 dB. Only a listening room tells us whether people <b>like</b> it, and with nine untrained listeners the honest answer is: the design is rated good (7.9 of 10), <b>do not turn the woofer down</b>, and everything else is too close to call.</div>
+
+  <div class="block">
+    <h3><span class="eyebrow">The setup</span>What we asked, and how</h3>
+    <p>One speaker at the marked position in the IEC listening room, three chairs (left, middle on axis, right), three listeners per session. Chain: PC &rarr; Schiit Modi &rarr; MiniDSP (LR4 at 325 Hz, Out 1 = woofer, design &minus;5.8 dB) &rarr; amplifier &rarr; woofer and the passive mid/tweeter board (tweeter L-pad Rp 8.2 &Omega;); one vent open at 160 mm. Four tracks, loudness-matched to &minus;23 LUFS. Everything was <b>blind</b>: the listeners saw sample numbers, the order came from a table, and the phone form filled in the conditions afterwards.</p>
+    <table>
+      <tr><th>Part</th><th>What was played</th><th>Questions</th></tr>
+      <tr><td><b>A</b></td><td>the design, all four tracks</td><td>bass amount and treble amount (&minus;2 too little &hellip; 0 just right &hellip; +2 too much); bass quality, midrange naturalness, treble smoothness, clarity (1&ndash;5); overall (0&ndash;10)</td></tr>
+      <tr><td><b>B</b></td><td>tracks 2 and 3 at three woofer levels L, D (design, played twice as a hidden repeat) and H</td><td>bass amount, overall, which sample was best</td></tr>
+      <tr><td><b>C</b></td><td>tracks 4 and 2 with the tweeter pad at Rp 8.2 &Omega; and at 3.3 &Omega; (tweeter 2.9 dB lower)</td><td>treble amount, treble smoothness, overall, which was preferred</td></tr>
+    </table>
+    <table>
+      <tr><th>Session</th><th>Part B levels (Out 1)</th><th>What happened</th></tr>
+      <tr><td>Test 1 &middot; 18 Nov</td><td>&minus;7.8 / &minus;5.8 / &minus;3.8 dB</td><td>Woofer left at H for Part C. Afterwards the group listened informally (not blind) and preferred 0 dB.</td></tr>
+      <tr><td>Test 2 &middot; 26 Nov am</td><td>&minus;7.8 / &minus;5.8 / &minus;3.8 dB</td><td>One group member among the listeners. Track 4 failed to start five times (Spotify jumped forward; the control panel was fixed afterwards). Part C ratings point the wrong way: <b>provisional</b>.</td></tr>
+      <tr><td>Test 3 &middot; 26 Nov pm</td><td>&minus;11.6 / &minus;5.8 / 0 dB</td><td>Changed before the session: track 2 became Sade (Superstition's bass was "too low to compare"), and the Part B steps became 5.8 dB because 2 dB was "too small to hear". No playback log.</td></tr>
+    </table>
+  </div>
+
+  <div id="bench-listenA"></div>
+  <div id="bench-listenB"></div>
+  <div id="bench-listenC"></div>
+
+  <div class="block">
+    <h3><span class="eyebrow">What the listeners wrote</span>In their own words</h3>
+    <ul>
+      <li><b>Treble:</b> "for me the treble is too much &hellip; kind of annoying in track 3"; "when treble is high it is so annoying". Test 3: "in some songs the sounds were more intense and less smooth".</li>
+      <li><b>Bass amount:</b> "the bass quality was genuinely good, but it lacked volume &hellip; you could only hear it, not feel it".</li>
+      <li><b>Woofer level, heard as clarity (test 3):</b> the design level "a bit blurry"; the 0 dB sample "much better", "again blurry but better. A bit more than needed"; the &minus;11.6 dB sample "not very clear".</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3><span class="eyebrow">Verdict</span>What this says about the design</h3>
+    <div class="verdict-grid">
+      <div class="callout real"><span class="eyebrow">As designed</span><p>Rated <b>7.89 / 10</b> over nine listeners (sd 1.39), with bass amount &minus;0.08 and treble amount +0.22 both close to "just right". The weakest attribute is treble smoothness (3.61 of 5).</p></div>
+      <div class="callout real"><span class="eyebrow">Woofer: not lower</span><p>&minus;11.6 dB is clearly worse. From &minus;7.8 to 0 dB the test cannot pick a winner. Keep &minus;5.8 dB, or follow the agreed rule ("if H wins, try the midpoint") and move to <b>&minus;2.9 dB</b>, which keeps the on-axis spread at 5.5 dB; then confirm it with one S run in the chamber.</p></div>
+      <div class="callout real"><span class="eyebrow">Tweeter: keep Rp 8.2 &Omega;</span><p>The lean to 3.3 &Omega; rests mostly on provisional test 2 and on test 1 (wrong woofer level); test 3 shows no preference, and 3.3 &Omega; worsens the on-axis spread. If the treble is to be touched, the 12&ndash;13 kHz rise is the target.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3><span class="eyebrow">Method</span>What we would do differently</h3>
+    <ol>
+      <li><b>"Bass amount" is not a level meter with untrained listeners.</b> It tracked a 2 dB step in test 1 but not an 11.6 dB range in test 3. Overall score, best-sample choice and the comments carried the woofer result better.</li>
+      <li><b>2 dB steps were too small</b> for most listeners; 5.8 dB steps were heard, as clarity.</li>
+      <li><b>Order matters:</b> the second play of the design level scored about 0.8 higher. With one fixed order per session and three listeners, every Part B and C comparison carries that bias; more sessions with different orders would average it out.</li>
+      <li><b>Reset between parts:</b> test 1's Part C ran with the woofer left at H. Set Out 1 back after Part B, and write it down.</li>
+      <li><b>Log the playback:</b> the panel logged only to its terminal, so test 2's track-4 failures cannot be matched to samples and test 3 has no record at all.</li>
+      <li><b>Music choice:</b> a track with little bass (Superstition) cannot judge the woofer; Sade worked.</li>
+    </ol>
+    <div class="callout trap"><span class="eyebrow">Limits</span><p>Nine listeners, three per session, one per seat (so seat and listener are confounded), one fixed order per session, mostly untrained, one group member (test 2). Test 2's Part C is provisional, test 1's Part C ran with the woofer at &minus;3.8 dB, and the Part C woofer levels in tests 2 and 3 are assumed. The response curves are estimates from anechoic data, on axis, valid above about 120 Hz; the room is not in them. No significance test is meaningful at these numbers: read the results as directions for the design discussion, together with the measurements.</p></div>
+  </div>
+</section>
+
 <section class="lecture" id="feedback">
   <div class="lec-head">
     <div class="eyebrow">Quiz feedback · read 8 Nov 2026 · Lab A 89 %, Lab B/C 98 %, Lab D/E 98 % · oral exam 9–10 Dec</div>
@@ -1584,7 +1657,7 @@
 </section>
 
 <footer>
-  Built from the 34870 lecture notes, slides and problem sets in the vault (Lecture 0–8 notes, Problems 4–8 (4–6 with official solutions), Lab A runthrough); last extended 1 Oct 2026 with lecture 8. Numbers in the benches reproduce the worked answers: Problem 4.4b 7.2 Ω at 50.3 Hz, Problems 4 design 126 Hz – 7.9 kHz at 1 mV/Pa, Problem 5.1 10.6 kHz, Q ≈ 2.4, 9.8 mV/Pa; Problems 7 on the 315 SWR −12.4 dB re 1 Pa/V, η = 0.47 %, 0.76 mm at 50 Hz; Lab C on the group's 29 Sep data, 4134 f<sub>s</sub> = 20.2 kHz, Q = 0.84, M<sub>AS</sub> = 420.5 kg/m⁴, 4133 f<sub>s</sub> = 22.9 kHz, Q = 0.34, model 11.14 mV/Pa. Labs B and C extended with the theory behind them on 29 Sep 2026. Lecture 8 added 1 Oct 2026: Problems 8 closed box 38.8 L / 51.2 Hz and 40 L 51.2 / 40.5 / 75.0 Hz; vented 90 L / 31 Hz and vent 9.8 cm (sheet 10.4). Lab D added 5 Oct 2026 (before the lab): the benches run the synthetic woofer of test_labD.m and reproduce its numbers, f<sub>S</sub> 39.99 Hz, Q<sub>MS</sub> 4.01, Q<sub>ES</sub> 0.452, f<sub>C</sub> 59.88 Hz, V<sub>AS</sub> 25.00 L, f<sub>B</sub> 43.3 / 33.5 / 28.3 Hz. Lumped-element crash course and lecture 10 added 26 Oct 2026: ear drum 1191 / 3502 Hz and 1.99×10⁹ Pa·s/m³ at 20 Hz, five-layer wall −31.4 dB at 20 Hz, 189 Hz, 2731 Hz (LEM) vs 2393 Hz (TMM), local-resonance gap 0.484–0.707 ω₀, identical to p10.py and the MATLAB script. Lecture 11 added 28 Oct 2026 as a pre-read (before the lecture, no slides): piston ka = 1 at 517 Hz, first 90° null 1983 Hz, beamwidth ±50/±35/±22° at 1.5/2/3 kHz; walls +6/+12/+18 dB, baffle step 243 Hz, r<sub>c</sub> 0.80 m; micro-speaker 2.45 mm at 200 Hz, 0.098 mm at 1 kHz, f<sub>c</sub> 1057 Hz, front Helmholtz 4306 Hz; nonlinear woofer RK4 20 Hz 10 V x 8.97 mm, H3 36.7 %, THD 37.3 %, 40 Hz 10 V THD 3.66 %, IMD 14.34/4.43 %, identical to p11.py. Theory beyond the slides follows Leach and Beranek &amp; Mellow; where the lecturer contradicted the books, the lecturer wins.
+  Built from the 34870 lecture notes, slides and problem sets in the vault (Lecture 0–8 notes, Problems 4–8 (4–6 with official solutions), Lab A runthrough); last extended 1 Oct 2026 with lecture 8. Numbers in the benches reproduce the worked answers: Problem 4.4b 7.2 Ω at 50.3 Hz, Problems 4 design 126 Hz – 7.9 kHz at 1 mV/Pa, Problem 5.1 10.6 kHz, Q ≈ 2.4, 9.8 mV/Pa; Problems 7 on the 315 SWR −12.4 dB re 1 Pa/V, η = 0.47 %, 0.76 mm at 50 Hz; Lab C on the group's 29 Sep data, 4134 f<sub>s</sub> = 20.2 kHz, Q = 0.84, M<sub>AS</sub> = 420.5 kg/m⁴, 4133 f<sub>s</sub> = 22.9 kHz, Q = 0.34, model 11.14 mV/Pa. Labs B and C extended with the theory behind them on 29 Sep 2026. Lecture 8 added 1 Oct 2026: Problems 8 closed box 38.8 L / 51.2 Hz and 40 L 51.2 / 40.5 / 75.0 Hz; vented 90 L / 31 Hz and vent 9.8 cm (sheet 10.4). Lab D added 5 Oct 2026 (before the lab): the benches run the synthetic woofer of test_labD.m and reproduce its numbers, f<sub>S</sub> 39.99 Hz, Q<sub>MS</sub> 4.01, Q<sub>ES</sub> 0.452, f<sub>C</sub> 59.88 Hz, V<sub>AS</sub> 25.00 L, f<sub>B</sub> 43.3 / 33.5 / 28.3 Hz. Lumped-element crash course and lecture 10 added 26 Oct 2026: ear drum 1191 / 3502 Hz and 1.99×10⁹ Pa·s/m³ at 20 Hz, five-layer wall −31.4 dB at 20 Hz, 189 Hz, 2731 Hz (LEM) vs 2393 Hz (TMM), local-resonance gap 0.484–0.707 ω₀, identical to p10.py and the MATLAB script. Lecture 11 added 28 Oct 2026 as a pre-read (before the lecture, no slides): piston ka = 1 at 517 Hz, first 90° null 1983 Hz, beamwidth ±50/±35/±22° at 1.5/2/3 kHz; walls +6/+12/+18 dB, baffle step 243 Hz, r<sub>c</sub> 0.80 m; micro-speaker 2.45 mm at 200 Hz, 0.098 mm at 1 kHz, f<sub>c</sub> 1057 Hz, front Helmholtz 4306 Hz; nonlinear woofer RK4 20 Hz 10 V x 8.97 mm, H3 36.7 %, THD 37.3 %, 40 Hz 10 V THD 3.66 %, IMD 14.34/4.43 %, identical to p11.py. Listening tests added 26 Nov 2026 (tests 1–3, nine listeners): Part A 7.89 / 10, −11.6 dB the only clearly worse woofer level, estimated spread 5.5 dB at −5.8 to −2.9 dB, identical to analyze_all.py. Theory beyond the slides follows Leach and Beranek &amp; Mellow; where the lecturer contradicted the books, the lecturer wins.
 </footer>
 </main>
 </div>
@@ -1600,6 +1673,8 @@
 <script src="labB_measured.js"></script>
 <script src="labC_measured.js"></script>
 <script src="labE_measured.js"></script>
+<script src="listening_data.js"></script>
+<script src="listening.js"></script>
 <script src="labs.js"></script>
 <script src="problems.js"></script>
 </body>
