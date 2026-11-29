@@ -1,0 +1,226 @@
+# Cheat Sheet — 34870 Electroacoustics (oral, 10 topics)
+
+## 0. Constants and conventions
+
+| Quantity | Value | Note |
+|---|---|---|
+| ρ (air) | 1.2 kg/m³ (oral notes) | problem sheets 1.18 |
+| c (air) | 343 m/s (oral notes) | problem sheets 344 |
+| ρc | 411.6 Pa·s/m (1.2·343) | |
+| ρc² = γp_s | 1.41·10⁵ Pa | air spring, pistonphone |
+| p_ref | 20 µPa; 94 dB = 1 Pa, 114 dB = 10 Pa, 124 dB = 31.7 Pa | SPL uses rms |
+| sensitivity level | 20 log(M / 1 V/Pa): 10 mV/Pa = −40 dB re 1 V/Pa | |
+
+Phasors e^{jωt}, peak amplitudes; power P = ½Re{f u*} = ½R|u|². rms = peak/√2. ka = 1 at f = c/(2πa).
+
+Network variables (across × through = power):
+
+| Domain | across | through | impedance | units of Z |
+|---|---|---|---|---|
+| electrical | v (V) | i (A) | v/i | Ω |
+| mechanical | f (N) | u (m/s) | Z_M = f/u | N·s/m = kg/s |
+| acoustic | p (Pa) | U (m³/s) | Z_A = p/U | Pa·s/m³ = kg/(m⁴·s) |
+
+Units: M_M kg, C_M m/N (= 1/k), R_M N·s/m; M_A kg/m⁴, C_A m⁵/N, R_A Pa·s/m³; Z_M = S²Z_A. Write powers of ten (1.125·10⁻¹⁰ m⁵/N), no LTspice prefixes, no H/F/Ω on mechanical/acoustic elements.
+
+## 0.5 Decision points
+
+| Question | Choose |
+|---|---|
+| Impedance analogy (IA) or mobility (MA)? | IA: f↔v, u↔i, mass = L, compliance = C, same velocity → series. MA: u↔v, f↔i, mass = C to ground, compliance = L, R → 1/R, circuit looks like the sketch. Acoustics always IA (p↔v) |
+| Transformer or gyrator? | S with mech IA + acoust IA: transformer (Z_M = S²Z_A). Bl in IA: gyrator (Z_E = (Bl)²/Z_M, inversion). Bl in MA: transformer. S with mech MA + acoust IA: gyrator |
+| Open or closed tube? | open short tube = acoustic MASS; closed cavity = COMPLIANCE to ground. Boundary decides, not the shape |
+| Lumped valid? | every part < λ/10 (kl ≲ 0.3), linear, small amplitude. Else transmission line / FEM / BEM |
+| Which transducer is controlled how? | dynamic mic: damping-controlled BAND-PASS (e ∝ velocity). Condenser: stiffness-controlled LOW-PASS (e ∝ displacement). Loudspeaker: mass-controlled HIGH-PASS (p ∝ acceleration) |
+| Resonance in Z_M or Z_E? | series mech resonance = Z_M minimum = Z_E PEAK (gyrator inverts). Read it from impedance min/max + phase zero, not a velocity peak |
+| Baffle or free air? | infinite baffle: 2π space, air load 2·S_D²·M_A1. Free air: about half → f_S slightly higher. Box at LF: 4π (−6 dB baffle step) |
+| T-S Q's from an impedance curve? | only free air, baffle or closed box (one peak). NEVER a vented box (two peaks) |
+| Closed box target? | Q_TC = 0.707 gives the lowest f_3 (= f_C). Q_TS > 0.707: no closed box can reach it |
+| Crossover polarity | BW2: same polarity → NULL at f_c; one inverted → +3 dB. LR2: invert one → flat. LR4: same polarity → flat (all-pass) |
+| Calibrator or pistonphone? | calibrator (1 kHz, 94 dB) = FIELD VERIFICATION; pistonphone (250 Hz, 124 dB) = LAB REFERENCE. Reciprocity = primary (absolute) |
+| Type A or B uncertainty? | A = statistics of repeated readings, s/√n. B = everything else (certificate, rectangular ±a → a/√3) |
+
+---
+
+## 1. Analogies: impedance and mobility (L1–L2)
+
+- 1-DOF: f = M du/dt + R u + (1/C)∫u dt → Z_M = jωM + R + 1/(jωC).
+- ω0 = 1/√(MC) = √(k/M). |Z_M| min = R, phase 0 at ω0. Below: stiffness-controlled (−90°); at: damping-controlled; above: mass-controlled (+90°).
+- Q = ω0M/R = (1/R)√(M/C); −3 dB bandwidth Δf = f0/Q = R/(2πM); f_a·f_b = f0².
+- IA: series L-R-C driven by a voltage (force) source. MA: parallel, current (force) source, mass is a capacitor to ground (inertial frame).
+- Duality: across↔through, series↔parallel, L↔C, Z↔Y, R↔1/R.
+- Anti-resonance (parallel) = |Z| maximum.
+- Examiner wants: across/through variables and power; element mapping in BOTH analogies with the mass-to-ground reason; resonance = impedance min (magnitude AND phase); limits of lumped models (≪ λ, linear).
+
+## 2. Acoustic and mechanical elements (L2–L3)
+
+| Element | Formula | Unit |
+|---|---|---|
+| rigid mass | M_M = ρV | kg |
+| elastic rod | C_M = L/(ES) | m/N |
+| viscous gap | R_M = μA/g | N·s/m |
+| acoustic mass (open tube, kl ≪ 1) | M_A = ρl/S (l = effective length) | kg/m⁴ |
+| acoustic compliance (cavity) | C_A = V/(ρc²), one end to ground | m⁵/N |
+| Helmholtz | f0 = (c/2π)√(S/(V l*)), ρ cancels | Hz |
+
+- Derivations: M_A from Newton on the air slug pS = ρSl·jωu, U = Su. C_A from mass conservation + adiabatic p = c²Δρ.
+- Radiation impedance, baffled piston (per face): Z_AR = (ρc/πa²)[1 − J1(2ka)/ka + j H1(2ka)/ka].
+  - Low ka: R = (ρc/πa²)(ka)²/2 = ρω²/(2πc) (∝ f²); mass M_A1 = 8ρ/(3π²a) = 0.270ρ/a.
+  - High ka: Z_AR → ρc/(πa²) (pure resistance).
+- End corrections: flanged Δl = 8a/(3π) = 0.85a; unflanged 0.61a (0.6133a); one of each (vent) 1.46a. Unflanged tube radiation mass 0.6133ρ/(πa).
+- Lumped radiation network: M_A1 ∥ [R_A2 + (R_A1 ∥ C_A1)]. Baffled: M_A1 = 8ρ/(3π²a), R_A1 = 0.441ρc/(πa²), R_A2 = ρc/(πa²), C_A1 = 5.94a³/(ρc²). Within ~1 dB of the exact curve.
+- Mechanical air load per face: S²·M_A1 (a = 10.55 cm: 3.8 g).
+- Examiner wants: element values from real geometry; open tube = mass / closed = compliance (to ground); radiation impedance = air mass + resistance ∝ (ka)², its mass IS the end correction; no double counting of end correction and radiation network.
+
+## 3. Coupling between domains (L4)
+
+| Transducer | Law | Equations | Factor |
+|---|---|---|---|
+| diaphragm | pressure on area | f = Sp, U = Su | S (m²) |
+| moving coil | Lorentz + Faraday | f = Bl·i, e = Bl·u | Bl (T·m = N/A = V·s/m) |
+| condenser | electrostatics, linearised at bias E | e = i/(jωC_E0) + (E/x0)u/(jω) | E/x0 (V/m) |
+
+- Controlled sources: E = VCVS (across→across), F = CCCS, G = VCCS (across→through), H = CCVS. f = Bl·i is H in IA, F in MA.
+- Z_E = R_E + jωL_E + (Bl)²/Z_M. Mechanical resonance (Z_M min) → electrical peak; mass ↔ capacitor, compliance ↔ inductor on the electrical side (parallel RLC: C_MES = M_MS/(Bl)², L_CES = (Bl)²C_MS, R_ES = (Bl)²/R_MS).
+- Voltage drive adds electrical damping (Bl)²/R_E to the mechanical resistance (source impedance R_g → (Bl)²/(R_g+R_E)).
+- Two faces of a diaphragm: front and back acoustic loads in SERIES in the mechanical loop (same u).
+- One-domain totals: M_MT = M_MD + S_D²(M_A,front + M_A,back), R_MT = R_MS + (Bl)²/R_E + S_D²R_A, 1/C_MT = 1/C_MS + S_D²/C_AB.
+- Examiner wants: transducer = reversible two-port with one constant; S = transformer, Bl = gyrator in IA (inversion); reflect into one domain and read totals; electrical damping from the amplifier.
+
+## 4. Dynamic microphones (L4–L5)
+
+- Circuit: p_i → front air mass → S_D → M_MD, C_MS, R_MS (+ back cavity C_AB, felt R_AF reflected by S_D²) → gyrator Bl → R_E, load R_L.
+- e/p = −Bl·S_D/Z_MT, Z_MT = jωM_MT + R_MT + 1/(jωC_MT): 2nd-order BAND-PASS, flat only where R_MT dominates.
+- Sensitivity at f0: M = Bl·S_D/R_MT (× R_L/(R_E+R_L)); R_MT includes (Bl)²/(R_E+R_L), so the preamp load matters.
+- Bandwidth f0/Q = R_MT/(2πM_MT); sensitivity × bandwidth = Bl·S_D/(2πM_MT), independent of damping. More felt → wider band, lower level. Useful Q ≈ 0.13–0.4.
+- f_a,b = f0[√(1 + 1/(4Q²)) ∓ 1/(2Q)].
+- Extending the band: split back cavity (extra HF resonance with the diaphragm mass), vent/tube on the large cavity (LF Helmholtz).
+- Gradient (ribbon) mic: p_D = jkΔl·p·cosθ, figure-8, driving force rises 6 dB/oct → diaphragm must be mass-controlled.
+- Proximity effect: ∂p/∂r = −jk p (1 + 1/(jkr)) → boost √(1 + (c/(2πfr))²), +6 dB/oct below f = c/(2πr). r = 5 cm → corner 1.09 kHz, +20.8 dB at 100 Hz. Strongest for pure gradient, ~6 dB less for a cardioid, grows as r shrinks. Near-field property of the source, not a resonance.
+- Examiner wants: e = Bl·u so it must be damping (resistance) controlled to be flat; Q–bandwidth–sensitivity trade-off; proximity effect and what makes it stronger (closer, more gradient, lower f).
+
+## 5. Condenser microphones and directivity patterns (L5–L6)
+
+- C_E0 = ε0 S/x0, ε0 = 8.85·10⁻¹² F/m (tens of pF). Charge Q + q = C_E(E + e), C_E = ε0S/(x0 + x).
+- Linearised: e = q/C_E0 + E·x/x0; open circuit e = E·x/x0. The BIAS linearises (otherwise output ∝ (E+e)², at 2f) and sets E/x0. Electret = built-in charge.
+- Below f0 stiffness-controlled: x = C_MT S_D p → M = E·S_D·C_MT/x0 (V/Pa). H = 1/(1 − (f/f0)² + j(f/f0)/Q): LOW-PASS.
+- Totals: M_MT = M_MD + S_D²(M_A1 + M_AS); 1/C_MT = 1/C_MD + S_D²/C_AB2; R_MT = R_MD + S_D²R_AS. f0 typically 10–50 kHz, Q 0.3–2.5, M 3–50 mV/Pa. Air film/backplate holes set Q.
+- Preamp droop: f_c = 1/(2πR_L C_E0): 68 pF with 1 GΩ → 2.3 Hz, with 10 MΩ → 234 Hz. Needs GΩ input.
+- Body scattering: T = 1 + Z_AR/(ρc/S): 1 at low ka, 2 (+6 dB) high ka; with rim diffraction ≈ +4 dB at kR = 1, +10 dB at kR ≈ 3. ½″ (R = 6.35 mm): kR = 1 at 8.6 kHz.
+- Free-field mic: over-damped so capsule × body boost is flat at 0° (4133: Q 0.34). Pressure mic: flat to pressure on diaphragm (couplers, walls, diffuse; 4134: Q 0.84). Difference = body compensation, not capsule type.
+- Directional (combination) mic: R(θ) = (1 + B cosθ)/(1 + B), B = Δl/Δl'. Null at cosθ = −1/B.
+
+| Pattern | B | R(90°) | R(180°) | null | DI |
+|---|---|---|---|---|---|
+| omni | 0 | 0 dB | 0 dB | none | 0 dB |
+| cardioid | 1 | −6.0 | null | 180° | 4.8 dB |
+| supercardioid | √3 | −8.7 | −11.4 | 125.3° | 5.7 dB |
+| hypercardioid | 3 | −12.0 | −6.0 (antiphase) | 109.5° | 6.0 dB |
+| figure-8 | ∞ | null | 0 dB (antiphase) | 90° | 4.8 dB |
+
+- Examiner wants: why bias (linearisation), displacement-following → stiffness-controlled low-pass flat below f0; M = E S_D C_MT/x0; free-field vs pressure mic (body boost compensation); why it is the measurement mic (flat, stable, small).
+
+## 6. Metrology, uncertainty, calibration (L6)
+
+- Error = result − true value (unknown); uncertainty = spread parameter. Repeatability = same conditions; reproducibility = changed operator/lab/instrument (larger). Traceability = unbroken documented chain of calibrations to the SI, each with its uncertainty.
+- GUM: u_c² = Σ (∂f/∂x_i)² u²(x_i) (+ covariances). For products/quotients relative uncertainties add in quadrature: (u_c/M)² = (u_e/e)² + (u_p/p)².
+- Type A: u = s/√n. Type B rectangular ±a: u = a/√3. Expanded U = k·u_c, k = 2 ≈ 95 %.
+- ±0.2 dB rectangular → 0.115 dB → 1.34 % in pressure.
+- Hierarchy: primary (reciprocity, DFM) → secondary → working → instrument; uncertainty grows downward.
+- Reciprocity: Z_e,12 = e2/i1 = M1·M2·Z_a,12, coupler Z_a ≈ γp_s/(jωV). Three pairs → M1 = √((M1M2)(M1M3)/(M2M3)). Absolute, no reference mic.
+- Pistonphone: |p| = γp_s ΔV/V. 124 dB (31.7 Pa) needs ΔV/V = 2.2·10⁻⁴. Barometer correction 20 log(p_s/p_ref): 990 vs 1013.25 hPa → −0.20 dB.
+- Calibrator: 1 kHz, 94 dB, feedback mic; low source impedance → mic loading negligible.
+- Electrostatic actuator (grid, ~800 V DC + AC): gives the SHAPE without scattering; LEVEL from calibrator/pistonphone.
+- Read-off: H = G/(1 − x² + jx/Q): at f_s phase −90°, |H| = G·Q → f_s at −90°, Q = |H(f_s)|/|H(f ≪ f_s)|.
+- Examiner wants: the vocabulary in one sentence each (uncertainty ≠ error, repeatability vs reproducibility, traceability); GUM propagation with type A/B and k = 2; reciprocity three-pair argument; calibrator = verification, pistonphone = reference.
+
+## 7. Electrodynamic loudspeaker (L7)
+
+| T-S parameter | Formula |
+|---|---|
+| f_S | 1/(2π√(M_MS C_MS)) |
+| Q_MS | ω_S M_MS / R_MS |
+| Q_ES | ω_S M_MS R_E / (Bl)² |
+| Q_TS | Q_MS Q_ES/(Q_MS + Q_ES) = (1/R_MT)√(M_MS/C_MS), R_MT = R_MS + (Bl)²/R_E |
+| V_AS | ρc² S_D² C_MS (air volume with the suspension's compliance) |
+| η_0 | (ρ/(2πc R_E))·(Bl·S_D/M_MS)² = 4π² f_S³ V_AS/(c³ Q_ES) |
+
+- M_MS = M_MD + 2S_D²M_A1 (baffled). Data-sheet M_MS includes air; circuit with its own radiation load uses dry M_MD.
+- Pressure (half space, far field): p = (ρ/2πr)·jω S_D u = ρ·(volume acceleration)/(2πr). Above f_S mass-controlled: u ≈ Bl e_g/(jωM_MS R_E) → p = (ρ/2πr)·Bl S_D e_g/(R_E M_MS): FLAT. Below f_S: 2nd-order high-pass (−12 dB/oct), poles from f_S and Q_TS.
+- "Mass-controlled" = cone velocity ∝ 1/ω; pressure flat because p ∝ ωu.
+- SPL for 2.83 V (or 1 W) at 1 m: p_rms = ρ Bl S_D e_rms/(2π r R_E M_MS), SPL = 20 log(p_rms/20 µPa). Typical 85–92 dB.
+- Z_E = R_E + jωL_E + (Bl)²/Z_M; peak Z_max = R_E + (Bl)²/R_MS at f_S (woofer 117 Ω, mid 19 Ω, tweeter 6.7 Ω).
+- T-S from impedance: r0 = Z_max/R_E; f1, f2 where |Z| = √(R_E Z_max) (not −3 dB points), f1f2 = f_S²; Q_MS = f_S√r0/(f2 − f1); Q_ES = Q_MS/(r0 − 1); Q_TS = Q_MS/r0.
+- Added mass ΔM: M_MS = ΔM/((f_S/f_S1)² − 1); Bl = √(2πf_S R_E M_MS/Q_ES).
+- Added closed box V_B (unfilled): V_AS = V_B[(f_C/f_S)² − 1]. Lab D: 88·[(42.0/22.7)² − 1] = 213 L.
+- Excursion: x = (Bl C_MS e_g/R_E)/(1 − (f/f_S)² + j(f/f_S)/Q_TS): low-pass, big at LF. Overhung X_max = (l_coil − h_gap)/2; underhung (h_gap − l_coil)/2. Max SPL: |p| = ω²ρS_D X_max/(2πr) (peak), +12 dB/oct; LF excursion-limited, HF thermal.
+- η typical 0.3–2 %; ours 0.42 %. Raising Bl raises η but lowers Q_ES.
+- Nonlinear: Bl(x), C_MS(x), L_E(x), L_E(i), R_E(T) compression, Doppler. Symmetric → odd harmonics; asymmetric → even + DC; two tones → IMD.
+- Lab D woofer: f_S 22.7 Hz, R_E 5.7 Ω, Z_max 117 Ω, Q_TS 0.49, Bl 8.28 T·m.
+- Examiner wants: circuit and why it is flat above f_S (mass control, p ∝ acceleration); Z_max = R_E + (Bl)²/R_MS; T-S read-off from |Z| + second measurement for V_AS; Q_ES ≪ Q_MS (amplifier damps); nonlinearities and their signatures.
+
+## 8. Enclosures: closed and vented (L8)
+
+- Closed box: C_AB = V_AB/(ρc²) in series with suspension. α = V_AS/V_AB.
+- f_C = f_S√(1 + α), Q_TC = Q_TS√(1 + α); Q_TC/f_C = Q_TS/f_S fixed by the driver. Box of V_AS (α = 1) → f × 1.414.
+- f_3 = f_C√(x + √(x² + 1)), x = 1/(2Q_TC²) − 1. Q_TC = 0.707 → f_3 = f_C (lowest). Q_TC > 0.707 → peak; < 0.707 → early droop.
+- Design for Butterworth: α = (0.707/Q_TS)² − 1, V_AB = V_AS/α, f_3 = f_S·0.707/Q_TS.
+- Filling: near-isothermal → effective V_AB 10–20 % larger + damping R_AB. Include the back air mass M_AB.
+- Efficiency/iron law: η = 4π² f_C³ V_AT/(c³ Q_EC), V_AT = V_AB V_AS/(V_AB + V_AS). For fixed response: one octave lower costs 9 dB, smaller box less efficient.
+- Vented box: M_AP ∥ C_AB ∥ R_AL (same box pressure). f_B = 1/(2π√(M_AP C_AB)) = (c/2π)√(S_P/(V_B(L_P + 1.46a_P))). Vent length L_P = M_AP S_P/ρ − 1.46a_P with M_AP = 1/((2πf_B)² C_AB).
+- At f_B the parallel M_AP–C_AB is (ideally) infinite: cone hardly moves (minimum excursion), vent radiates. Below f_B cone and vent in antiphase → 24 dB/oct (4th-order high-pass). Below f_B the cone is unloaded: subsonic filter.
+- Impedance: closed = one peak moved up to f_C; vented = TWO peaks, f_B at the DIP between them (phase zero crossing is more accurate than |Z| min).
+- Q_L = R_AL√(C_AB/M_AP), typical 7. h = f_B/f_S. Alignments: QB3 (low Q_TS, f_3 > f_S), B4 (Q_TS ≈ 0.40 at Q_L 7, 0.414 at Q_L 5: f_B = f_S = f_3), C4 (high Q_TS, ripple, f_3 < f_S).
+- Near field → far field (Keele): p_N ≈ jωρau, p_F/p_N = a/(2r); p_far ∝ a_D·p_cone + a_P·p_vent (complex, phase-coherent, ka < 1). Cone shows a minimum at f_B, vent a maximum.
+- Lab D: 88 L, f_C 42.0 Hz; vent L 160/200/240 mm → f_B 23.4/22.8/21.5 Hz (half the tube-formula shift).
+- Examiner wants: why a box (acoustic short circuit); f_C = f_S√(1+α) from compliances in series; why the cone stops at f_B (parallel resonance, vent radiates); two-peak impedance with f_B at the dip; real boxes ≠ textbook (baffle step, leaks, port losses).
+
+## 9. Systems and crossovers (L9)
+
+- Why: excursion (∝ 1/f² at constant SPL), beaming (ka > 1), break-up, IMD, power.
+- 1st order: L = R/ω0, C = 1/(Rω0); −3 dB, 90° apart, LP + HP = 1 exactly; 6 dB/oct.
+- 2nd order (into R): L = R/(ω0Q), C = Q/(ω0R). BW2 Q = 0.707 (−3 dB at f0); LR2 Q = 0.5 (−6 dB at f0). 12 dB/oct.
+- LR4 = BW2², −6 dB at f_c, 24 dB/oct; BW4 (Q 0.541/1.307) is NOT LR4 (course DigitalCrossover.m makes Butterworth biquads).
+- Sums: BW2 same (1 + s²)/(s² + √2s + 1) → null at f_c; inverted +3 dB. LR2 inverted (1 − s)/(1 + s), all-pass. LR4 same (s² − √2s + 1)/(s² + √2s + 1), all-pass 0 → −360°. BW halves add in power, LR halves in pressure.
+
+| Pair | f/f_c 0.5 | 1 | 2 |
+|---|---|---|---|
+| BW2 same | −2.8 | null | −2.8 |
+| BW2 inverted | +1.7 | +3.0 | +1.7 |
+| LR2 same | −4.4 | null | −4.4 |
+| LR2 inverted / LR4 same / BW1 | 0 | 0 | 0 |
+
+- L-pad (constant load R, attenuation κ = 10^(dB/20)): R_s = (1 − κ)R, R_p = κR/(1 − κ). 6 Ω, −6 dB → 2.99 / 6.03 Ω. Not on a woofer (raises Q_ES, retunes box).
+- Passive: one amp, filter sees the real driver impedance (f_S peak, L_E rise), losses; higher order = more load-sensitive. Active/DSP: amp per driver, exact slopes, delay, EQ, gain, no interaction.
+- Real drivers: sensitivity (L-pad/gain), acoustic-centre offset (delay), own phase (order/polarity), directivity match, cross a tweeter ~1 octave above its resonance.
+- Phase: measured H contains e^{−jωτ}; unwrap, remove ONE common τ = d/c for all units of the same run (H·e^{+jωd/c}). Check by inverting one unit: deep notch = units in phase.
+- Examiner wants: why multi-way; ideal sums (BW2 null, LR4 all-pass, polarity rules); passive vs active trade-offs; real-driver effects and phase/distance compensation with phase-coherent data.
+
+## 10. Directivity, box diffraction, room (L11)
+
+- Baffled piston far field: p = (jωρu a²/2r) e^{−jkr}·2J1(v)/v, v = ka sinθ. −3 dB at v = 1.62, −6 dB at 2.215, first null at 3.832. Omni for ka < 1.
+- −6 dB half-angle θ = arcsin(2.215/ka) (exists if ka > 2.215); null θ0 = arcsin(3.832/ka) (if ka > 3.832).
+- Directivity factor Q = 4π/∮D² dΩ = on-axis intensity / omni intensity at the same power. DI = 10 log Q. Piston: Q = (ka)²/(1 − J1(2ka)/ka): 2 at LF (DI 3 dB, half space), ≈ (ka)² at HF.
+- Power P = ½R_AR|U|²: mass-controlled U ∝ 1/ω, R_AR ∝ ω² → flat power below ka ≈ √2; above, power falls 6 dB/oct while on-axis stays (beaming lowers POWER). Reverberant field ∝ power: power response as important as on-axis.
+- Solid angle at constant U (ka < 1): p = jωρU/(Ωr). Free 4π: 0; wall 2π: +6 dB SPL, +3 dB power; wall + floor π: +12/+6; corner π/2: +18/+9. Image source doubles Re Z_rad.
+- Box diffraction: each edge re-radiates an INVERTED, delayed copy. Path difference Δ = a + √(r² + a²) − r (≈ a): peaks at Δ = (n − ½)λ, dips at Δ = nλ → f_n = nc/Δ. Centred driver on a round baffle = worst case. Fixes: offset driver, rounded edges, baffle-step EQ. Model: Terai, diffrac.m.
+- Baffle step: below f ≈ c/(πW) (W = front width) radiation goes 2π → 4π: −6 dB. W = 0.45 m → 243 Hz.
+- Room: modes f = (c/2)√((nx/lx)² + (ny/ly)² + (nz/lz)²), a corner excites all. Diffuse p² = 4ρcP/A. Critical distance r_c = √(QA/(16π)): higher Q → longer reach.
+- Reciprocity: mic body scattering (Lab B) = box diffraction (same physics).
+- Examiner wants: piston directivity from summing point sources (2J1(v)/v, ka); D(θ) shape vs Q number vs coverage; power response; edge waves inverted → peaks/dips, baffle step 6 dB; room: power + directivity, r_c, modes.
+
+---
+
+## 11. Traps (one list)
+
+- Resonance = impedance min/max (with phase), not a velocity peak. Always magnitude AND phase.
+- Data-sheet M_MS includes air; don't add the radiation mass twice. Don't add end correction AND radiation network.
+- f1, f2 for Q_MS are at √(R_E Z_max), not −3 dB.
+- Q_TS ≈ Q_ES because Q_ES ≪ Q_MS. 1/Q_TS = 1/Q_MS + 1/Q_ES (not a sum of Q's).
+- Free air f_S > baffled f_S (less air mass).
+- Q_TC = 0.707 gives f_3 = f_C; f_C and Q_TC both scale by √(1 + α).
+- Vented: f_B at the dip between peaks; equal peaks ≠ B4; 24 dB/oct, not 12.
+- Filling raises effective volume (lowers α) and adds damping; measure T-S without filling.
+- L-pad R_s = (1−κ)R, R_p = κR/(1−κ); κ is a voltage ratio (20 log).
+- Near wall: +6 dB SPL, +3 dB power. Separate runs are not phase-coherent. Same offset on every instrument = systematic.
+- Baffle step is −6 dB below c/(πW) (4π vs 2π).

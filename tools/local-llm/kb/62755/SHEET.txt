@@ -1,0 +1,206 @@
+# Cheat Sheet — 62755 Power Electronics (Rashid notation, course uses 50 Hz)
+
+## 0. Conventions and constants
+
+| Symbol | Meaning | Note |
+|---|---|---|
+| V_m, I_m, I_p | PEAK value. v_s = V_m sin(wt) | figure label "V_m = 230 V" = peak |
+| V_s, I_s | RMS supply (secondary) voltage / rms input current | "230 V, 50 Hz" = rms, V_m = sqrt(2)*230 = 325.3 V |
+| V_dc, I_dc, V_a, I_a | AVERAGE over one period | |
+| V_rms, I_rms, V_o, I_o | rms of the output | |
+| I_s1, V_o1 | rms of the FUNDAMENTAL | |
+| w = 2*pi*f | rad/s, f = 50 Hz unless stated | Rashid examples are 60 Hz: book answers differ |
+| 3-phase V_m | PEAK PHASE voltage; line peak = sqrt(3)*V_m; V_LL(rms) = sqrt(3)*V_ph(rms) | V_m = sqrt(2)*V_LL/sqrt(3) |
+| k | duty cycle t_on/T (DC-DC) | D in some books |
+| alpha | firing (delay) angle; beta = extinction angle; mu = overlap angle | |
+| "turns ratio 2:1" | N_p:N_s, step-down (secondary = primary/2) | state it |
+
+Waveform maths: avg = (1/T) int i dt; rms = sqrt((1/T) int i^2 dt). FF = rms/avg (>= 1). RF = sqrt(FF^2 - 1) = V_ac/V_dc (NOT FF - 1). CF = peak/rms (sine: sqrt(2)). rms of a sum of harmonics = sqrt(sum I_n^2), never add rms values linearly.
+THD = sqrt(sum_{n>=2} I_n^2)/I_1 = sqrt(I_rms^2 - I_1^2)/I_1. HF = sqrt((I_s/I_s1)^2 - 1) (same thing as THD for the input current). HF_n = V_n/V_1 (one harmonic).
+DF (displacement factor) = cos(phi_1), phi_1 = angle between v_s and the FUNDAMENTAL of i_s. PF = P/(V_s I_s) = (I_s1/I_s) cos(phi_1) = cos(phi_1)/sqrt(1 + THD^2).
+Inverter DF (distortion factor, different meaning!) = sqrt(sum (V_n/n^2)^2)/V_1. LOH = lowest-order harmonic with V_n >= 3 % of V_1.
+
+| Pulse (peak I_p, width T_0, period T) | average | rms |
+|---|---|---|
+| rectangle | I_p T_0/T | I_p sqrt(T_0/T) |
+| half-sine pulse | 2 I_p T_0/(pi T) | I_p sqrt(T_0/(2T)) |
+| triangle / ramp 0 -> I_p | I_p T_0/(2T) | I_p sqrt(T_0/(3T)) |
+| trapezoid I_1 -> I_2 over T_0 | (T_0/T)(I_1+I_2)/2 | sqrt((T_0/T)(I_1^2 + I_1 I_2 + I_2^2)/3) |
+| full sine | 0 | I_p/sqrt(2) = 0.7071 I_p |
+| full-wave rectified sine | 2 I_p/pi = 0.6366 I_p | I_p/sqrt(2) |
+| half-wave rectified sine | I_p/pi = 0.3183 I_p | I_p/2 |
+
+## 0.5 Decision points (read the question for these first)
+
+| Question says | Choose |
+|---|---|
+| "230 V supply", "220 V 50 Hz" | rms: V_m = sqrt(2) V_s. Ratios (eta, FF, RF, TUF, PF, CF) don't change; V_dc, PIV do |
+| "V_m = ..." or v_s = V_m sin wt | peak, use directly |
+| Diode bridge, pure R | V_dc = 2V_m/pi, V_rms = V_m/sqrt(2), PF = 1 |
+| Diode bridge, R-L-E | I_0 formula (sec 3); continuous if I_0 >= 0 |
+| "highly inductive", "ripple-free", "motor", "continuous I_a" | load current = constant I_a; input current square wave +-I_a |
+| Thyristor full converter, L = 0 (R load) | V_dc = (V_m/pi)(1 + cos a) (current stops at zero) |
+| Thyristor full converter, continuous current | V_dc = (2V_m/pi) cos a (negative for a > 90 deg = inversion) |
+| Semiconverter / freewheeling diode | V_dc = (V_m/pi)(1 + cos a) even with L; DF = cos(a/2) |
+| AC voltage controller (antiparallel SCR / TRIAC) | output is AC, average 0: give V_o rms, never V_dc |
+| Chopper R-L-E "I_1, I_2" vs "buck/boost regulator" | exact exponential formulas (z = TR/L) vs linear-ripple table (sec 5) |
+| L > L_c | CCM: gain depends only on k. L < L_c: DCM, gain depends on load too |
+| Square-wave inverter: half bridge or full bridge? | half: +-V_s/2; full (diagonal pairs Q1Q2 / Q3Q4): +-V_s. Use V_sq = height |
+| Unclear / ambiguous | write the assumption, give the other reading too |
+
+## 1. Switches, losses, protection, heat
+
+- Ideal switch: V_on = 0, R_on = 0, infinite current; blocks any voltage, zero leakage; zero switching times; zero drive power; on AND off controllable; infinite dv/dt, di/dt, I^2t; zero thermal resistance; cheap.
+- Practical: V_on 1-3 V (or R_on) -> conduction loss; finite V_BR, leakage; t_on = t_d + t_r, t_off = t_s + t_f -> switching loss, limits f_s; drive power; limited dv/dt, di/dt, SOA, T_J <= 150-200 C.
+- P_D = P_on + P_sw + P_gate. P_on = V_on I_avg + R_on I_rms^2 (independent of f_s). MOSFET: P_on = I_rms^2 R_DS(on).
+- P_sw (inductive, clamped) = 0.5 V I (t_r + t_f) f_s; resistive = (1/6) V I (t_r + t_f) f_s. P_sw proportional to f_s.
+- Thermal: T_J = T_A + P (R_JC + R_CS + R_SA) (C/W, resistances in series). Max R_SA = (T_J,max - T_A)/P - R_JC - R_CS.
+- Protection current: fast fuse with I^2t(fuse) < I^2t(device), current sensing/desaturation -> gate off, crowbar, series L. Voltage: RC snubber (dv/dt, overshoot), MOV/TVS, RCD clamp, freewheeling diode, rating 1.5-2x working voltage, sharing R/C for series devices. Temperature: heat sink, paste, fan, NTC + shutdown, derating.
+- SiC vs Si: band gap 3.26 vs 1.12 eV, ~10x breakdown field -> lower R_on at high V; ~3x thermal conductivity; T_J 200 C+; ~no reverse recovery -> higher f_s; costlier.
+
+## 2. Power diodes and diode circuits
+
+- Shockley: I_D = I_S (exp(V_D/(n V_T)) - 1), V_T = kT/q = 25.7 mV at 25 C (exams often 25 mV). One decade per n V_T ln10 = 57.6 mV (n=1, 25 mV). Small-signal r_d = n V_T/I_D. Linear model: V_on, R_on from a line through two points.
+- Reverse recovery: t_rr = t_a + t_b, SF = t_b/t_a, I_RR = t_a di/dt, Q_RR = 0.5 I_RR t_rr. Abrupt (t_b ~ 0): I_RR = sqrt(2 Q_RR di/dt). Why it matters: reverse current spike through the switch turning on, recovery loss ~ Q_RR V_R f_s, L di/dt overvoltage + EMI when snappy (low SF), limits f_s -> fast/soft/Schottky/SiC diodes.
+- Series diodes: sharing R across each, V_D1 = (V_D + R(I_S2 - I_S1))/2, plus C for transients.
+- Diode + RC (switch on at t=0): i = (V_s/R) e^(-t/RC), I_peak = V_s/R, energy (1/2) C V_s^2. Diode + RL: i = (V_s/R)(1 - e^(-tR/L)), di/dt(0) = V_s/L, stored (1/2) L I^2.
+- Diode + LC: i = V_s sqrt(C/L) sin(w0 t), w0 = 1/sqrt(LC), conducts t_1 = pi sqrt(LC); capacitor ends at 2V_s (from V_c0: 2V_s - V_c0).
+
+## 3. Diode rectifiers
+
+Definitions: eta = P_dc/P_ac, P_dc = V_dc I_dc, P_ac = V_rms I_rms. TUF = P_dc/(V_s I_s) with V_s, I_s rms of the transformer secondary. PIV = peak inverse voltage per diode.
+
+| R load (V_m peak secondary) | Half wave | Centre tap (V_m per half) | Bridge | 3-ph bridge | q-phase star |
+|---|---|---|---|---|---|
+| V_dc | V_m/pi = 0.318 V_m | 0.6366 V_m | 0.6366 V_m | 3sqrt(3)/pi V_m = 1.654 V_m | V_m (q/pi) sin(pi/q) |
+| V_rms | 0.5 V_m | 0.7071 V_m | 0.7071 V_m | 1.6554 V_m | |
+| eta | 40.5 % | 81.06 % | 81.06 % | 99.8 % | q=3: 96.8 % |
+| FF | 1.571 | 1.1107 | 1.1107 | 1.0009 | q=3: 1.0166 |
+| RF | 121 % | 48.34 % (Rashid 48.2) | 48.34 % | 4.2 % | q=3: 18.3 % |
+| TUF | 0.2866 | 0.5732 | 0.8106 | 0.954 | q=3: 0.664 |
+| PIV | V_m | 2 V_m | V_m | sqrt(3) V_m | q=3: sqrt(3) V_m, even q: 2V_m |
+| ripple freq | f | 2f | 2f | 6f | qf |
+| input PF (R) | 0.707 | 1 | 1 (CF sqrt(2)) | ~0.956 | |
+
+- Bridge R: D1D2 conduct 0..pi, D3D4 pi..2pi; v_o = |v_s|; each diode half-sine, I_D,avg = I_dc/2, I_D,rms = I_m/2; i_s sinusoidal in phase.
+- 3-ph bridge: top diode on the most positive phase, bottom on the most negative; v_o = largest line voltage, between 1.5 V_m and sqrt(3) V_m; each diode 120 deg; pairs D1D2, D3D2, D3D4, D5D4, D5D6, D1D6 (60 deg each). I_m = sqrt(3) V_m/R; I_D,avg = I_dc/3, I_D,rms = 0.5518 I_m, line rms I_s = 0.7804 I_m. V_dc = 1.35 V_LL(rms). Fourier term 0.9549 V_m uses LINE peak. Highly inductive: line current 120 deg blocks, I_s = sqrt(2/3) I_a, I_s1 = (sqrt(6)/pi) I_a, PF = 3/pi = 0.955.
+- Bridge R-L-E (V_s rms, Z = sqrt(R^2 + (wL)^2), theta = atan(wL/R)):
+  I_0 = (sqrt(2)V_s/Z) * (1 + e^(-(R/L)(pi/w)))/(1 - e^(-(R/L)(pi/w))) * sin(theta) - E/R  (current at wt = 0 and pi; continuous if >= 0)
+  i_o = (sqrt(2)V_s/Z) sin(wt - theta) + (I_0 + E/R + (sqrt(2)V_s/Z) sin theta) e^(-(R/(wL)) wt) - E/R.
+  I_dc = (2V_m/pi - E)/R (continuous). Boundary: x = E/V_m < ((1 + e^(-pi/tan theta))/(1 - e^(-pi/tan theta))) sin(theta) cos(theta). Diodes conduct from alpha = asin(E/V_m) when discontinuous. Pure R with any E > 0: discontinuous.
+- Highly inductive (I_a constant): v_o = |v_s| still, V_dc = 2V_m/pi; i_s = square wave +-I_a; I_s = I_a, I_s1 = 4I_a/(pi sqrt(2)) = 0.9003 I_a; HF = 48.34 %, DF = 1, PF = 0.9003 (distortion only).
+- C filter: V_r(pp) = V_m/(2fRC), V_dc = V_m - V_m/(4fRC), RF = 1/(sqrt(2)(4fRC - 1)) -> C = (1 + 1/(sqrt(2) RF))/(4fR). f = SUPPLY frequency. Diodes conduct in short tall pulses near the peak (high CF, poor PF).
+- LC filter: RF = (sqrt(2)/3)/|(2w)^2 L_e C_e - 1|; choose X_Ce = |Z(2w)|/10. Critical L (slide): 0.1765 pi R/(2w); rule of thumb R/(3w).
+- Source inductance L_c: overlap mu (v_o = 0 in 1-ph bridge). V_x = 4 f L_c I_dc (1-ph bridge), 6 f L_c I_dc (3-ph bridge). cos(mu) = 1 - 2 w L_c I_dc/V_m (1-ph); 3-ph: divide by sqrt(3) V_m.
+- Effects: load L smooths i_o (continuous), i_s -> square wave; E lowers I_dc, can make it discontinuous; source L -> overlap.
+
+## 4. Power transistors, snubbers
+
+- BJT: current driven, I_B = ODF I_CS/beta_min, R_B = (V_B - V_BE(sat))/I_B, storage time. MOSFET: voltage driven, fast, R_DS(on) rises with T, body diode. IGBT: MOS gate + bipolar conduction, V_CE(sat) 1.5-3 V, tail current.
+- Transistor snubber: L_s = V_s t_r/I_L (di/dt), C_s = I_L t_f/V_s (dv/dt), R_s = 2 sqrt(L_s/C_s) (critical damping) or R_s = 1/(3 f_s C_s) (discharge within one period), snubber loss P_s = 0.5 C_s V_s^2 f_s. A snubber moves loss into its resistor; it does not remove it.
+
+## 5. DC-DC converters
+
+- Principle: switch connects V_s for kT, off (1-k)T, freewheel diode carries L current; V_a = k V_s; PWM (fixed f, vary k) or frequency modulation.
+- Step-down, R load: V_a = k V_s, V_o(rms) = sqrt(k) V_s, R_i = R/k, RF = sqrt(1/k - 1), V_1(rms) = (sqrt(2) V_s/pi) sin(pi k).
+- Step-down R-L-E (exact), T = 1/f, z = TR/L:
+  I_1 = (V_s/R)(e^(kz) - 1)/(e^z - 1) - E/R  (valley, at turn-on)
+  I_2 = (V_s/R)(e^(-kz) - 1)/(e^(-z) - 1) - E/R  (peak, at turn-off)
+  dI = I_2 - I_1; max over k at k = 0.5: dI_max = (V_s/R) tanh(R/(4fL)) ~ V_s/(4fL).
+  I_a = (k V_s - E)/R; I_o(rms) ~ sqrt(I_1^2 + I_1 dI + dI^2/3) ~ I_a when ripple small. I_s(source avg) ~ k I_a; R_i = V_s/I_s (slide's V_s/I_a = R/k is R-load only: give both).
+  Continuous iff E/V_s <= (e^(kz) - 1)/(e^z - 1). With E = 0: continuous for every L > 0 (no finite critical L; linear approx L_c = (1-k)R/(2f)).
+  DCM: I_1 = 0, I_2 = ((V_s - E)/R)(1 - e^(-kz)), diode conducts t_2 = (L/R) ln(1 + R I_2/E).
+- Step-up chopper: V_o = V_s/(1-k), dI = V_s k T/L = V_s k/(fL). Into a battery E: controllable power transfer needs 0 < V_s < E (regenerative braking).
+
+Regulators (lossless, CCM, linear ripple; dI, dV_c peak-to-peak; R load; I_a average load current):
+
+| | Buck | Boost | Buck-boost | Cuk (Rashid 5.9, not on slides) |
+|---|---|---|---|---|
+| V_a/V_s | k | 1/(1-k) | -k/(1-k) (inverted) | -k/(1-k) (inverted) |
+| I_s (input avg) | k I_a | I_a/(1-k) | k I_a/(1-k) | k I_a/(1-k) |
+| I_L (avg) | I_a | I_a/(1-k) = I_s | I_a/(1-k) | L1: I_s, L2: I_a |
+| dI_L | V_s k(1-k)/(fL) | V_s k/(fL) | V_s k/(fL) | L1: V_s k/(f L1); L2: V_s k/(f L2) |
+| dV_c | dI/(8fC) = V_s k(1-k)/(8 L C f^2) | I_a k/(fC) | I_a k/(fC) | C1: I_s(1-k)/(f C1); C2: dI_L2/(8 f C2) |
+| critical L_c (dI = 2 I_L) | (1-k)R/(2f) | k(1-k)^2 R/(2f) | (1-k)^2 R/(2f) | |
+| critical C_c | (1-k)/(16 L f^2) | k/(2fR) | k/(2fR) | |
+| currents | continuous output | continuous input, pulsed output | both pulsed | both continuous (energy via C1) |
+
+- Gains from volt-second balance on L.
+- Peak inductor / switch current = I_L + dI/2; valley = I_L - dI/2. Switch and diode must block V_s (buck), V_a (boost), V_s + |V_a| (buck-boost).
+- DCM (L < L_c), K = 2Lf/R: buck DCM if K < 1-k, M = 2/(1 + sqrt(1 + 4K/k^2)); boost DCM if K < k(1-k)^2, M = (1 + sqrt(1 + 4k^2/K))/2; buck-boost DCM if K < (1-k)^2, |M| = k/sqrt(K). DCM gain > CCM gain at the same k.
+- Slide errors: boost/buck-boost L_c printed one (1-k) short (k(1-k)R/2f and (1-k)R/2f); step-up ripple printed (V_s/R)kT (wrong units).
+- Quadrants (v_L, i_L): I (+,+) forward motoring, II (+,-) forward regenerative braking (energy back to V_s), III (-,-) reverse motoring, IV (-,+) reverse braking. Power p = v_L i_L: Q1/Q3 motoring, Q2/Q4 braking. H-bridge = four quadrants. Never turn on both switches of a leg.
+
+## 6. Inverters
+
+- Square wave, height V_sq (half bridge V_s/2, full bridge V_s): v_o = sum_{n odd} (4 V_sq/(n pi)) sin(n w t). V_o(rms) = V_sq. V_n(rms) = 4 V_sq/(n pi sqrt(2)) = 0.9003 V_sq/n; V_o1 = 0.9003 V_sq. THD = 48.34 %, DF = 3.80 %, LOH = 3rd (HF_3 = 33.3 %). Switch blocks V_s (both bridges).
+- Load current: Z_n = sqrt(R^2 + (n w L - 1/(n w C))^2), theta_n = atan((n w L - 1/(n w C))/R), I_n(peak) = 4 V_sq/(n pi Z_n). I_o = sqrt(sum I_n^2/2), P_o = I_o^2 R, I_s = P_o/V_s, each switch of a full bridge conducts half the time: I_Q,rms = I_o/sqrt(2); R load: I_Q,avg = I_p/2 (full bridge, I_p = V_sq/R), I_Q,peak = I_p.
+- Current shape: R -> square in phase; RL -> exponential rise/fall, lags, diodes conduct right after each voltage reversal (energy back to the dc link) until the current crosses zero; highly inductive -> triangle, peak V_s/(4fL) (full), V_s/(8fL) (half); RLC near resonance -> almost sine.
+- 3-ph 180 deg (three switches on, six 60-deg modes): V_L(rms) = sqrt(2/3) V_s = 0.8165 V_s, V_L1 = 0.7797 V_s, V_p = V_L/sqrt(3) = 0.4714 V_s. v_ab harmonics (4V_s/(n pi)) sin(n pi/3) -> no triplens, LOH = 5th, THD(line) = 31.08 %. V_Ln(rms) = 4 V_s cos(n pi/6)/(sqrt(2) n pi) for n = 1,5,7... Phase voltage six-step +-V_s/3, +-2V_s/3. Y load: line current = phase current.
+- 3-ph 120 deg (two switches on): V_p = V_s/sqrt(6) = 0.408 V_s, V_L = V_s/sqrt(2) = 0.7071 V_s, V_L1 = 0.675 V_s. Less output, no shoot-through risk.
+- Single-pulse (width delta): V_o = V_s sqrt(delta/pi), V_n,peak = (4V_s/(n pi)) sin(n delta/2); delta = 120 deg kills 3rd.
+- Multiple-pulse: p = f_c/(2 f_o) = m_f/2 pulses per half cycle, M = A_r/A_c, delta = M pi/p, V_o = V_s sqrt(p delta/pi).
+- SPWM: M = A_r/A_c, m_f = f_c/f_o. Linear 0 <= M <= 1: peak fundamental M V_s (1-ph full bridge) -> V_o1 = M V_s/sqrt(2); per leg / half bridge M V_s/2; 3-ph line V_L1 = 0.612 M V_s. Harmonics near m_f, 2m_f. M > 1: overmodulation, low harmonics return. Modified SPWM: carrier only in first and last 60 deg. 3rd-harmonic injection / SVPWM: +15.5 % (2/sqrt(3)).
+- Harmonic elimination: two notches per quarter wave at 23.62 and 33.30 deg remove 3rd and 5th. Also: multilevel, output LC filter.
+- SVPWM: 8 states, 60-deg sectors, M = sqrt(3) V_R/V_s, T_1 = M T_s sin(60 - theta), T_2 = M T_s sin(theta), T_0 = T_s - T_1 - T_2.
+- Multilevel (m levels, V_dc link): m-1 capacitors each E_m = V_dc/(m-1); 2(m-1) switches per leg; diode-clamped (m-1)(m-2) clamping diodes; flying capacitor (m-1)(m-2)/2 clamping caps; line voltage 2m-1 levels. Cascaded H-bridge: s bridges with SEPARATE dc sources -> m = 2s + 1 (5-level = 2, 7-level = 3 bridges); each bridge +E, 0, -E; staircase B_n = (4E/(n pi)) sum_k cos(n alpha_k).
+
+## 7. Thyristors and controlled rectifiers
+
+- SCR: p-n-p-n, J1 J2 J3, A K G. Forward blocking (J2 reverse) until gated; latches when I_A > I_L (latching), turns off when I_A < I_H (holding, I_L > I_H) for t_q. Gate cannot turn it off (GTO can, negative pulse).
+- vs diode: diode conducts as soon as forward biased; SCR also needs a gate pulse -> firing angle alpha controls output. Both turned off by the circuit.
+- Turn-on: gate current (normal), V_AK > V_BO, dv/dt (i = C_J dv/dt), temperature, light (LASCR).
+- Family: SCR (one way), TRIAC (two antiparallel SCRs, one gate, +-pulse, ac control), DIAC (no gate, breaks over both ways, triggers TRIACs), GTO (gate on and off).
+- di/dt protection: series L_s >= V_s/(di/dt)_max. dv/dt: RC snubber, tau = 0.632 V_s/(dv/dt)_max, R_s = V_s/I_TD, C_s = tau/R_s, loss 0.5 C_s V_s^2 f_s. Freewheeling diode D_m carries load current at turn-off.
+
+| 1-ph full converter (V_m = sqrt(2) V_s) | R load (L = 0) | continuous / ripple-free I_a |
+|---|---|---|
+| V_dc | (V_m/pi)(1 + cos a) | (2V_m/pi) cos a |
+| V_rms | (V_m/sqrt(2)) sqrt((pi - a + sin(2a)/2)/pi) | V_s (for every a) |
+| HF / DF / PF | | 48.34 % / cos a / 0.9003 cos a (lagging) |
+
+- Waveform R load: zero from 0 to a, jumps to V_m sin a, follows the sine to 0 at pi, repeats each half cycle. Continuous: v_o follows v_s from a to pi + a (negative after pi).
+- a > 90 deg with continuous current: V_dc < 0, inversion (needs active E). Two-quadrant converter.
+- R-L-E continuous: I_Lo = (sqrt(2)V_s/Z) * (-sin(a - theta))(1 + e^(-(R/L)(pi/w)))/(1 - e^(-(R/L)(pi/w))) - E/R; I_dc = (2V_m cos a/pi - E)/R; critical a_c where I_Lo = 0.
+- Semiconverter: V_dc = (V_m/pi)(1 + cos a), DF = cos(a/2), PF = sqrt(2)(1 + cos a)/sqrt(pi(pi - a)); one quadrant.
+- 3-ph full converter: V_dc = (3 sqrt(3) V_m/pi) cos a = 1.35 V_LL cos a; PF = (3/pi) cos a; I_s = sqrt(2/3) I_a; HF 31.08 %; ripple 6f; thyristors fired every 60 deg, conduct 120 deg.
+- 3-ph half-wave (star, q = 3) controlled, continuous: V_dc = (3 sqrt(3) V_m/(2 pi)) cos a = 0.827 V_m cos a.
+- Overlap (continuous I_a): 1-ph cos(a + mu) = cos a - 2 w L_c I_a/V_m, V_dc = (2V_m/pi) cos a - 4 f L_c I_a. 3-ph: cos(a + mu) = cos a - 2 w L_c I_a/(sqrt(3) V_m), drop 6 f L_c I_a.
+
+## 8. AC voltage controllers
+
+- Antiparallel T1/T2 or TRIAC, same frequency out. On-off (integral cycle): k = n/(n+m), V_o = V_s sqrt(k), PF = sqrt(k).
+- 1-ph phase control, R load: V_o = V_s sqrt((pi - a + sin(2a)/2)/pi), I_o = V_o/R, PF = V_o/V_s, per thyristor I_A = sqrt(2) V_s (1 + cos a)/(2 pi R), I_R = I_o/sqrt(2).
+- RL load: control range theta <= a <= pi (theta = atan(wL/R)); below theta full sine. Extinction beta from sin(beta - theta) = sin(a - theta) e^((R/(wL))(a - beta)). V_o = V_s sqrt((beta - a + sin(2a)/2 - sin(2beta)/2)/pi).
+- 3-ph star (no neutral), V_o/V_s at a = 0/60/90/120/150: 1, 0.841, 0.542, 0.208, 0.
+
+## 9. Problem types in the sample exams -> formulas
+
+| Problem type | Use |
+|---|---|
+| Ideal vs practical switch; protection I/V/T; Si vs SiC | sec 1 (words) |
+| avg/rms of a pulse current | pulse table; figure vs text: one pulse per T or back to back |
+| Diode I-V table -> V_on, R_on; recovery with SF -> I_RR, Q_RR | sec 2 |
+| 1-ph bridge R: eta, FF, RF, TUF, PIV, CF, PF; C filter; 3-ph bridge | sec 3 |
+| Bridge R-L-E: I_0, PIV; highly inductive HF/PF; effect of L, E, L_c | sec 3 |
+| Chopper R-L-E: I_1, I_2, dI, max dI, I_a, R_i, continuity; quadrants | sec 5 |
+| Square-wave bridge: current shape; R load V_o1, P_o, I_Q, V_BR, I_s, THD, DF, LOH; RLC Fourier | sec 6 |
+| Modulation techniques; cascaded 5/7-level; diode-clamped gating | sec 6 |
+| Thyristor vs diode, turn-on, family, L_s + RC + D_m circuit | sec 7 |
+| Full converter at a: R load V_dc, V_rms; continuous + transformer V_dc, HF, DF, PF | sec 7 |
+
+## 10. Traps (classic wrong options)
+
+- Using 230 V rms as V_m (sqrt(2) too small) or multiplying a given peak by sqrt(2) again.
+- R-load thyristor formula (1 + cos a)/pi vs continuous 2 cos a/pi mixed up. Continuous: V_rms = V_s, not reduced.
+- PF of a bridge with highly inductive load = 0.9003, DF = 1 (not PF = 1).
+- RF = sqrt(FF^2 - 1), not FF - 1. FF = rms/avg, not avg/rms.
+- Square wave: V_o1 = 0.9 V_sq, peak fundamental 4V_sq/pi = 1.273 V_sq. Half bridge uses V_s/2.
+- Full-bridge transistor average current = I_p/2 (conducts half the time), not I_p.
+- Boost gain 1/(1-k), not 1/k or k/(1-k). Buck-boost is negative (magnitude k/(1-k)).
+- Buck ripple V_s k(1-k)/(fL) has the (1-k); boost/buck-boost ripple V_s k/(fL) has not.
+- Buck capacitor ripple divides by 8fC; boost uses I_a k/(fC).
+- C filter ripple: V_m/(2fRC) for full wave (f supply), V_m/(fRC) for half wave.
+- Overlap drop 4 f L_c I (1-ph) vs 6 f L_c I (3-ph); don't use w.
+- 3-ph bridge V_dc = 1.654 V_m(phase peak) = 1.35 V_LL(rms) = 2.34 V_ph(rms).
+- SPWM V_o1 = M V_s/sqrt(2) full bridge (rms); not M V_s.

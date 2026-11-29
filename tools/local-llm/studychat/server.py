@@ -734,7 +734,14 @@ def answer_in_note(path, block_text, flags, explicit, question):
         if hits:
             foot += " · " + " · ".join(("card: " + h["title"].split(" › ")[-1][:48]) if h.get("kind") == "card"
                                        else wikilink(h["title"]) for h in hits[:5])
-        body = answer.split("\n") + ["", foot]
+        body = answer.split("\n") + [""]
+        if log:                                      # the calculator steps, folded, so the numbers can be checked
+            body += [f"> [!calc]- Calculator ({len(log)} step{'s' if len(log) > 1 else ''})"]
+            for x in log:
+                body += ["> ```", *[f"> {l}" for l in (">> " + x["expr"]).split("\n")],
+                         *[f"> {l}" for l in x["result"].split("\n")], "> ```"]
+            body += [""]
+        body += [foot]
     except Exception as e:
         body = [f"*Study Chat could not answer: {e}*"]
     final = "\n".join([f"> [!question]+ {head}"] + [f"> {l}" for l in q_rest] + [">"] + [f"> {l}" if l else ">" for l in body])

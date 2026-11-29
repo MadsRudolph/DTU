@@ -1,0 +1,242 @@
+[
+ {
+  "id": "EA-1",
+  "set": "madeup",
+  "q": "A mass M = 20 g hangs on a spring of stiffness k = 5000 N/m. What is its undamped resonance frequency?\nA) 159 Hz\nB) 500 Hz\nC) 2.52 Hz\nD) 79.6 Hz",
+  "ans": "D"
+ },
+ {
+  "id": "EA-2",
+  "set": "madeup",
+  "q": "The mass-spring system M = 20 g, k = 5000 N/m has a damper R_M = 2 N·s/m. What is the −3 dB bandwidth of its mechanical impedance resonance?\nA) 100 Hz\nB) 398 Hz\nC) 31.8 Hz\nD) 15.9 Hz",
+  "ans": "D"
+ },
+ {
+  "id": "EA-3",
+  "set": "madeup",
+  "q": "In the mobility analogy (velocity ↔ voltage, force ↔ current), how is a rigid mass drawn?\nA) As a capacitor with one terminal on ground (its velocity is referred to the inertial frame)\nB) As an inductor in series with the other elements\nC) As a capacitor in series between two floating nodes\nD) As a resistor of value 1/M",
+  "ans": "A"
+ },
+ {
+  "id": "EA-4",
+  "set": "madeup",
+  "q": "A force-driven series mass-spring-damper is at its resonance frequency. What does its mechanical impedance Z_M = f/u look like there?\nA) Maximum magnitude, phase passing through 0°\nB) Infinite magnitude, so the velocity is zero\nC) Magnitude equal to R_M with phase +90°\nD) Minimum magnitude equal to R_M, phase passing through 0°",
+  "ans": "D"
+ },
+ {
+  "id": "EA-5",
+  "set": "madeup",
+  "q": "In the impedance analogy, how are a short tube open at both ends and a small closed cavity (both much smaller than λ) represented?\nA) Tube = acoustic mass ρl/S (inductor) in the signal path; cavity = acoustic compliance V/(ρc²) (capacitor) with one end on ground\nB) Tube = acoustic compliance to ground; cavity = acoustic mass in series\nC) Both are acoustic masses; the cavity mass is ρV/S²\nD) Tube = acoustic resistance ρc/S; cavity = capacitor in series between two nodes",
+  "ans": "A"
+ },
+ {
+  "id": "EA-6",
+  "set": "madeup",
+  "q": "A Helmholtz resonator has a neck of radius 1 cm and length 4 cm, total end correction 1.46a, and a cavity of 1 L (c = 343 m/s). What is its resonance frequency?\nA) 153 Hz\nB) 823 Hz\nC) 233 Hz\nD) 131 Hz",
+  "ans": "D"
+ },
+ {
+  "id": "EA-7",
+  "set": "madeup",
+  "q": "What is the low-frequency acoustic radiation mass (one face) of a piston of radius 5 cm in an infinite baffle (ρ = 1.2 kg/m³)?\nA) 13.0 kg/m⁴\nB) 4.69 kg/m⁴\nC) 6.48 kg/m⁴\nD) 20.4 kg/m⁴",
+  "ans": "C"
+ },
+ {
+  "id": "EA-8",
+  "set": "madeup",
+  "q": "For ka ≪ 1, how does the real part (radiation resistance) of a baffled piston's radiation impedance depend on frequency?\nA) It is constant and equal to ρc/S\nB) It grows proportionally to f\nC) It grows as (ka)², i.e. proportional to f²\nD) It falls as 1/f",
+  "ans": "C"
+ },
+ {
+  "id": "EA-9",
+  "set": "madeup",
+  "q": "A cone of area S_D = 0.02 m² closes a 20 L box (ρ = 1.2 kg/m³, c = 343 m/s). What mechanical stiffness does the box air add to the cone?\nA) 2.82·10³ N/m\nB) 1.41·10⁵ N/m\nC) 8.23 N/m\nD) 2.82 N/m",
+  "ans": "A"
+ },
+ {
+  "id": "EA-10",
+  "set": "madeup",
+  "q": "In the impedance analogy, what kind of two-port is the moving-coil coupling f = Bl·i, e = Bl·u, and what does it do to the mechanical impedance seen electrically?\nA) A transformer: Z_E,mot = (Bl)²·Z_M, shape kept\nB) A transformer with ratio S_D: Z_E,mot = S_D²·Z_M\nC) A gyrator: Z_E,mot = (Bl)²/Z_M, so the mechanical impedance is inverted\nD) A gyrator: Z_E,mot = Z_M/(Bl)², shape kept",
+  "ans": "C"
+ },
+ {
+  "id": "EA-11",
+  "set": "madeup",
+  "q": "A driver has R_E = 6 Ω, Bl = 7 T·m and R_MS = 1.5 N·s/m. What is the peak of its electrical impedance at resonance (ignore L_E)?\nA) 32.7 Ω\nB) 38.7 Ω\nC) 10.7 Ω\nD) 79.5 Ω",
+  "ans": "B"
+ },
+ {
+  "id": "EA-12",
+  "set": "madeup",
+  "q": "A loudspeaker is driven from an ideal voltage source (zero output impedance). What does the amplifier add to the mechanical side of the circuit?\nA) A mechanical mass (Bl)²/R_E\nB) A mechanical compliance R_E/(Bl)²\nC) A mechanical resistance (Bl)²/R_E (electrical damping)\nD) Nothing, because no current flows in the source",
+  "ans": "C"
+ },
+ {
+  "id": "EA-13",
+  "set": "madeup",
+  "q": "A figure-8 (pure gradient) microphone is 30 cm from a small point source. How much bass boost does the proximity effect give at 100 Hz relative to the far field (c = 343 m/s)?\nA) 5.2 dB\nB) 3.2 dB\nC) 12.7 dB\nD) 6.3 dB",
+  "ans": "D"
+ },
+ {
+  "id": "EA-14",
+  "set": "madeup",
+  "q": "A dynamic microphone has Bl = 2 T·m, S_D = 3·10⁻⁴ m² and total mechanical resistance R_MT = 0.3 N·s/m. What is its mid-band sensitivity level?\nA) −27.0 dB re 1 V/Pa\nB) −54.0 dB re 1 V/Pa\nC) −64.4 dB re 1 V/Pa\nD) −74.9 dB re 1 V/Pa",
+  "ans": "B"
+ },
+ {
+  "id": "EA-15",
+  "set": "madeup",
+  "q": "Why must a moving-coil (dynamic) microphone be resistance (damping) controlled to have a flat response?\nA) Its output follows the displacement, which is proportional to p below resonance (stiffness control)\nB) Its output e = Bl·u follows the diaphragm velocity, and u = S_D·p/Z_MT is proportional to p only where Z_MT ≈ R_MT\nC) Its output follows the acceleration, which is constant above resonance (mass control)\nD) Bl is constant, so the response is flat at all frequencies regardless of damping",
+  "ans": "B"
+ },
+ {
+  "id": "EA-16",
+  "set": "madeup",
+  "q": "More felt damping is added behind the diaphragm of a dynamic microphone (R_MT increases). What happens?\nA) Higher sensitivity and a wider bandwidth\nB) The resonance frequency f0 moves down by a factor √2\nC) Lower sensitivity at f0 and a wider bandwidth; sensitivity × bandwidth stays about the same\nD) Narrower bandwidth and higher sensitivity at f0",
+  "ans": "C"
+ },
+ {
+  "id": "EA-17",
+  "set": "madeup",
+  "q": "A condenser microphone has E = 200 V, diaphragm radius 6 mm, total compliance C_MT = 4·10⁻⁶ m/N and gap x0 = 20 µm. What is its sensitivity below resonance?\nA) 18.1 mV/Pa\nB) 4.5 mV/Pa\nC) 1.4 mV/Pa\nD) 45 mV/Pa",
+  "ans": "B"
+ },
+ {
+  "id": "EA-18",
+  "set": "madeup",
+  "q": "A condenser capsule with C_E0 = 20 pF feeds a preamplifier with 100 MΩ input resistance. Where is the low-frequency −3 dB corner?\nA) 500 Hz\nB) 7.96 Hz\nC) 796 Hz\nD) 79.6 Hz",
+  "ans": "D"
+ },
+ {
+  "id": "EA-19",
+  "set": "madeup",
+  "q": "For which first-order directional pattern R(θ) = (1 + B cos θ)/(1 + B) is the null exactly at 180° (directly behind)?\nA) Figure-8 (B → ∞)\nB) Hypercardioid (B = 3)\nC) Supercardioid (B = √3)\nD) Cardioid (B = 1)",
+  "ans": "D"
+ },
+ {
+  "id": "EA-20",
+  "set": "madeup",
+  "q": "What distinguishes a free-field measurement microphone from a pressure microphone?\nA) The free-field mic uses a dynamic capsule, the pressure mic a condenser capsule\nB) The free-field mic's response is tuned (over-damped) so that it compensates the pressure build-up caused by its own body at 0° incidence\nC) The pressure mic has a vented back and responds to the pressure gradient\nD) The free-field mic has a higher bias voltage so that its sensitivity is higher",
+  "ans": "B"
+ },
+ {
+  "id": "EA-21",
+  "set": "madeup",
+  "q": "A sensitivity M = e/p is measured with u(e)/e = 0.5 % and a calibrator specified as ±0.3 dB (rectangular distribution). What is the expanded relative uncertainty of M with k = 2?\nA) 7.1 %\nB) 5.1 %\nC) 4.2 %\nD) 2.1 %",
+  "ans": "C"
+ },
+ {
+  "id": "EA-22",
+  "set": "madeup",
+  "q": "In a reciprocity calibration the pairwise products are M1·M2 = 2.0·10⁻⁴, M1·M3 = 3.0·10⁻⁴ and M2·M3 = 2.4·10⁻⁴ (V/Pa)². What is M1?\nA) 12.6 mV/Pa\nB) 15.8 mV/Pa\nC) 19.0 mV/Pa\nD) 14.1 mV/Pa",
+  "ans": "B"
+ },
+ {
+  "id": "EA-23",
+  "set": "madeup",
+  "q": "What is the role of a sound calibrator compared with a pistonphone?\nA) The calibrator is the primary (absolute) standard, the pistonphone a field check\nB) Both give the full frequency response of the microphone\nC) The calibrator (1 kHz, 94 dB) is a field verification device; the pistonphone (250 Hz, 124 dB, barometer-corrected) is the lower-uncertainty laboratory reference\nD) The pistonphone needs no static-pressure correction because its pistons fix the volume",
+  "ans": "C"
+ },
+ {
+  "id": "EA-24",
+  "set": "madeup",
+  "q": "Two different microphones measured with three different calibrators all read 0.35 dB low at 250 Hz. How is this best described?\nA) Random repeatability scatter that more averaging will reduce\nB) A type A uncertainty estimated as s/√n\nC) A reproducibility effect caused by changing the operator\nD) A systematic error, to be found and corrected; averaging more readings will not remove it",
+  "ans": "D"
+ },
+ {
+  "id": "EA-25",
+  "set": "madeup",
+  "q": "A driver has M_MS = 25 g, C_MS = 1.0 mm/N, Bl = 7 T·m and R_E = 6 Ω. What is its electrical Q, Q_ES?\nA) 0.61\nB) 1.63\nC) 0.097\nD) 4.29",
+  "ans": "A"
+ },
+ {
+  "id": "EA-26",
+  "set": "madeup",
+  "q": "A driver's impedance curve gives R_E = 6 Ω, Z_max = 60 Ω at f_S = 40 Hz, and |Z| = √(R_E·Z_max) at f1 = 32 Hz and f2 = 50 Hz. What is Q_ES?\nA) 0.70\nB) 7.0\nC) 0.78\nD) 2.2",
+  "ans": "C"
+ },
+ {
+  "id": "EA-27",
+  "set": "madeup",
+  "q": "A driver has f_S = 30 Hz in free air; mounted in an unfilled 40 L closed box its resonance is 50 Hz. What is V_AS?\nA) 71 L\nB) 27 L\nC) 22.5 L\nD) 111 L",
+  "ans": "A"
+ },
+ {
+  "id": "EA-28",
+  "set": "madeup",
+  "q": "Why is the on-axis SPL of a baffled moving-coil driver flat above f_S (ka < 1, L_E neglected)?\nA) The cone is mass-controlled so its velocity falls as 1/ω, while the far-field pressure is proportional to ω times the velocity (the acceleration)\nB) The cone is damping-controlled above f_S, so its velocity is constant\nC) The radiation resistance becomes constant (ρc/S) above f_S\nD) The voice-coil inductance cancels the mass reactance above f_S",
+  "ans": "A"
+ },
+ {
+  "id": "EA-29",
+  "set": "madeup",
+  "q": "A driver with f_S = 28 Hz, Q_TS = 0.40 and V_AS = 60 L is mounted in a 40 L closed box. What is the system resonance f_C?\nA) 70.0 Hz\nB) 44.3 Hz\nC) 36.1 Hz\nD) 17.7 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "EA-30",
+  "set": "madeup",
+  "q": "A driver has f_S = 25 Hz, Q_TS = 0.35 and V_AS = 100 L. What closed-box volume gives Q_TC = 0.707 (lowest f_3)?\nA) 308 L\nB) 98 L\nC) 32.4 L\nD) 24.5 L",
+  "ans": "C"
+ },
+ {
+  "id": "EA-31",
+  "set": "madeup",
+  "q": "A 50 L vented box is to be tuned to f_B = 30 Hz with a round vent of radius 3.5 cm (ρ = 1.2, c = 343, end correction 1.46a). What vent length is needed?\nA) 25.5 cm\nB) 22.5 cm\nC) 20.4 cm\nD) 91.7 cm",
+  "ans": "C"
+ },
+ {
+  "id": "EA-32",
+  "set": "madeup",
+  "q": "What happens at the tuning frequency f_B of a vented box?\nA) The cone excursion is at its maximum and the impedance has its single peak\nB) Cone and vent radiate in antiphase and cancel, giving a notch in the response\nC) The box behaves like a closed box with α = 1\nD) The cone excursion is at its minimum, the vent radiates most of the sound, and the electrical impedance shows a dip between two peaks",
+  "ans": "D"
+ },
+ {
+  "id": "EA-33",
+  "set": "madeup",
+  "q": "A second-order Butterworth low-pass for a 2 kHz crossover feeds a resistive 8 Ω load. What is the series inductance?\nA) 0.90 mH\nB) 1.27 mH\nC) 0.64 mH\nD) 5.66 mH",
+  "ans": "A"
+ },
+ {
+  "id": "EA-34",
+  "set": "madeup",
+  "q": "An L-pad must attenuate an 8 Ω tweeter by 6 dB while the filter still sees 8 Ω. What are the series and parallel resistors?\nA) R_series = 6.0 Ω, R_parallel = 2.7 Ω\nB) R_series = 4.0 Ω, R_parallel = 8.0 Ω\nC) R_series = 8.0 Ω, R_parallel = 4.0 Ω\nD) R_series = 4.0 Ω, R_parallel = 4.0 Ω",
+  "ans": "B"
+ },
+ {
+  "id": "EA-35",
+  "set": "madeup",
+  "q": "Ideal second-order Butterworth low-pass and high-pass sections share f_c. The tweeter (high-pass) is connected with inverted polarity. What is the summed response at f_c?\nA) 0 dB (flat)\nB) A deep null\nC) −3 dB\nD) +3 dB",
+  "ans": "D"
+ },
+ {
+  "id": "EA-36",
+  "set": "madeup",
+  "q": "Which statement about an ideal fourth-order Linkwitz-Riley (LR4) crossover is correct?\nA) With both drivers in the same polarity the sum is an all-pass: flat magnitude, phase turning 0° to −360°\nB) Each half is −3 dB at f_c and the halves add in power\nC) One driver must be inverted, otherwise there is a null at f_c\nD) It is the same as a fourth-order Butterworth (Q = 0.541 and 1.307 sections)",
+  "ans": "A"
+ },
+ {
+  "id": "EA-37",
+  "set": "madeup",
+  "q": "A piston of radius 5 cm in an infinite baffle radiates at 6 kHz (c = 343 m/s). At what half-angle off axis is it 6 dB down?\nA) 23.8°\nB) 44.2°\nC) 17.1°\nD) 11.6°",
+  "ans": "A"
+ },
+ {
+  "id": "EA-38",
+  "set": "madeup",
+  "q": "What is the baffle step of a loudspeaker box with front width W?\nA) Above c/(πW) the response rises 6 dB/oct because the cone beams\nB) Below roughly c/(πW) the radiation changes from 2π to 4π space and the on-axis response drops by about 6 dB\nC) A 3 dB dip at exactly c/W caused by a cabinet resonance\nD) A 12 dB/oct roll-off below c/(2πW) caused by the box air spring",
+  "ans": "B"
+ },
+ {
+  "id": "EA-39",
+  "set": "madeup",
+  "q": "A driver sits at the centre of a circular baffle of radius 0.2 m; the microphone is on axis at 2 m (c = 343 m/s). At what frequency is the first diffraction dip?\nA) 817 Hz\nB) 1634 Hz\nC) 1715 Hz\nD) 3268 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "EA-40",
+  "set": "madeup",
+  "q": "A small source (ka < 1) with fixed volume velocity is moved from free space to directly against a large rigid wall. What happens?\nA) SPL in front rises 6 dB and radiated power rises 3 dB\nB) SPL and power both rise 3 dB\nC) SPL and power both rise 6 dB\nD) SPL rises 3 dB, power is unchanged",
+  "ans": "A"
+ }
+]

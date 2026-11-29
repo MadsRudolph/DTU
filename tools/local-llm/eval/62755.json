@@ -1,0 +1,242 @@
+[
+ {
+  "id": "PE-1",
+  "set": "madeup",
+  "q": "A thyristor carries half-sine current pulses i = Ip sin(pi t/T0) for 0 <= t <= T0, zero for the rest of the period. Ip = 80 A, T0 = 6 ms, period T = 20 ms (one pulse per period). What is the average current?\nA) 24.00 A\nB) 15.28 A\nC) 50.93 A\nD) 7.64 A",
+  "ans": "B"
+ },
+ {
+  "id": "PE-2",
+  "set": "madeup",
+  "q": "A device carries one half-sine current pulse per period: peak Ip = 80 A, pulse width T0 = 6 ms, period T = 20 ms. What is the rms current?\nA) 56.57 A\nB) 43.82 A\nC) 25.30 A\nD) 30.98 A",
+  "ans": "D"
+ },
+ {
+  "id": "PE-3",
+  "set": "madeup",
+  "q": "A power diode has reverse recovery time t_rr = 4.5 us and softness factor SF = t_b/t_a = 0.5. The current falls at di/dt = 50 A/us. Assuming a triangular reverse-current pulse, what is the stored charge Q_RR?\nA) 506.2 uC\nB) 675.0 uC\nC) 337.5 uC\nD) 225.0 uC",
+  "ans": "C"
+ },
+ {
+  "id": "PE-4",
+  "set": "madeup",
+  "q": "A single-phase diode bridge rectifier is fed from a 120 V (rms), 50 Hz supply and drives a pure resistive load R = 15 ohm. What is the average load current I_dc?\nA) 8.00 A\nB) 3.60 A\nC) 5.09 A\nD) 7.20 A",
+  "ans": "D"
+ },
+ {
+  "id": "PE-5",
+  "set": "madeup",
+  "q": "A single-phase diode bridge feeds a highly inductive load that draws a ripple-free current I_a = 20 A. What is the rms value of the fundamental component of the supply current, I_s1?\nA) 14.14 A\nB) 20.00 A\nC) 18.01 A\nD) 25.46 A",
+  "ans": "C"
+ },
+ {
+  "id": "PE-6",
+  "set": "madeup",
+  "q": "A single-phase diode bridge is supplied with 120 V (rms), 50 Hz and feeds an R-L-E load: R = 4 ohm, L = 10 mH, battery E = 20 V. What is the steady-state load current I_0 at wt = 0 (assume continuous conduction)?\nA) 16.38 A\nB) 21.38 A\nC) 10.12 A\nD) 22.01 A",
+  "ans": "A"
+ },
+ {
+  "id": "PE-7",
+  "set": "madeup",
+  "q": "A three-phase diode bridge rectifier is connected to a 400 V (rms line-to-line), 50 Hz supply and feeds R = 20 ohm. What is the average output current?\nA) 19.10 A\nB) 18.01 A\nC) 27.01 A\nD) 46.78 A",
+  "ans": "C"
+ },
+ {
+  "id": "PE-8",
+  "set": "madeup",
+  "q": "A single-phase full-wave diode bridge from 230 V (rms), 50 Hz feeds R = 200 ohm with a smoothing capacitor C = 1000 uF across the load. Using the usual approximation, what is the peak-to-peak output ripple voltage?\nA) 32.53 V\nB) 11.50 V\nC) 16.26 V\nD) 8.13 V",
+  "ans": "C"
+ },
+ {
+  "id": "PE-9",
+  "set": "madeup",
+  "q": "A three-phase diode bridge delivers I_dc = 40 A. The supply has a commutating inductance L_c = 0.5 mH per phase at 50 Hz. By how much does the average output voltage drop because of commutation overlap?\nA) 6.00 V\nB) 37.70 V\nC) 4.00 V\nD) 3.00 V",
+  "ans": "A"
+ },
+ {
+  "id": "PE-10",
+  "set": "madeup",
+  "q": "A step-down chopper with an ideal switch connects a 200 V dc source to a resistive load with duty cycle k = 0.4. What is the rms output voltage?\nA) 154.92 V\nB) 126.49 V\nC) 56.57 V\nD) 80.00 V",
+  "ans": "B"
+ },
+ {
+  "id": "PE-11",
+  "set": "madeup",
+  "q": "A step-down chopper (freewheeling diode, continuous current) feeds an R-L-E load from Vs = 150 V: R = 5 ohm, L = 4 mH, E = 15 V, switching frequency 2 kHz, duty cycle k = 0.6. What is the minimum (valley) load current I_1?\nA) 12.72 A\nB) 17.19 A\nC) 15.00 A\nD) 15.72 A",
+  "ans": "A"
+ },
+ {
+  "id": "PE-12",
+  "set": "madeup",
+  "q": "A step-down chopper with a large series inductance (ripple-free current) feeds R = 4 ohm and back-emf E = 30 V from Vs = 220 V at k = 0.5. What is the effective input resistance R_i = Vs/I_s seen by the source (I_s = average source current)?\nA) 8.0 ohm\nB) 22.0 ohm\nC) 11.0 ohm\nD) 5.5 ohm",
+  "ans": "B"
+ },
+ {
+  "id": "PE-13",
+  "set": "madeup",
+  "q": "A buck regulator operates in continuous conduction: Vs = 48 V, duty cycle k = 0.25, f = 50 kHz, L = 100 uH. What is the peak-to-peak inductor current ripple?\nA) 7.20 A\nB) 1.80 A\nC) 0.90 A\nD) 2.40 A",
+  "ans": "B"
+ },
+ {
+  "id": "PE-14",
+  "set": "madeup",
+  "q": "A buck regulator runs at k = 0.4, f = 25 kHz into R = 10 ohm. What is the critical inductance at the CCM/DCM boundary?\nA) 240 uH\nB) 120 uH\nC) 72 uH\nD) 80 uH",
+  "ans": "B"
+ },
+ {
+  "id": "PE-15",
+  "set": "madeup",
+  "q": "A boost regulator runs at k = 0.5, f = 20 kHz into R = 50 ohm. Using the correct (corrected-slide) expression, what is the critical inductance for continuous inductor current?\nA) 625.0 uH\nB) 78.1 uH\nC) 312.5 uH\nD) 156.2 uH",
+  "ans": "D"
+ },
+ {
+  "id": "PE-16",
+  "set": "madeup",
+  "q": "An ideal buck-boost regulator in CCM has Vs = 24 V and duty cycle k = 0.7. What is the average output voltage?\nA) -56.00 V\nB) -16.80 V\nC) 80.00 V\nD) -10.29 V",
+  "ans": "A"
+ },
+ {
+  "id": "PE-17",
+  "set": "madeup",
+  "q": "An ideal Cuk converter in CCM has Vs = 36 V and duty cycle k = 0.25. What is the average output voltage?\nA) -12.00 V\nB) 9.00 V\nC) -48.00 V\nD) -27.00 V",
+  "ans": "A"
+ },
+ {
+  "id": "PE-18",
+  "set": "madeup",
+  "q": "A buck converter: Vs = 50 V, k = 0.4, L = 20 uH, f = 100 kHz, R = 10 ohm. Using K = 2Lf/R, decide the conduction mode and find the average output voltage.\nA) 30.00 V\nB) 23.17 V\nC) 31.62 V\nD) 20.00 V",
+  "ans": "B"
+ },
+ {
+  "id": "PE-19",
+  "set": "madeup",
+  "q": "A single-phase full-bridge inverter with square-wave (180 deg) switching is fed from Vs = 100 V dc. What is the rms value of the fundamental output voltage?\nA) 45.02 V\nB) 70.71 V\nC) 127.32 V\nD) 90.03 V",
+  "ans": "D"
+ },
+ {
+  "id": "PE-20",
+  "set": "madeup",
+  "q": "A single-phase half-bridge inverter (two capacitors split the 60 V dc link) produces a square wave into R = 6 ohm. What is the output power (all harmonics included)?\nA) 150.0 W\nB) 600.0 W\nC) 300.0 W\nD) 121.6 W",
+  "ans": "A"
+ },
+ {
+  "id": "PE-21",
+  "set": "madeup",
+  "q": "A single-phase full-bridge square-wave inverter, Vs = 200 V dc, 50 Hz, feeds a series RL load R = 8 ohm, L = 20 mH. What is the rms fundamental load current I_o1?\nA) 8.85 A\nB) 17.70 A\nC) 25.03 A\nD) 22.51 A",
+  "ans": "B"
+ },
+ {
+  "id": "PE-22",
+  "set": "madeup",
+  "q": "A three-phase voltage-source inverter with 180 deg conduction is fed from Vs = 600 V dc. What is the rms line-to-line output voltage (all harmonics)?\nA) 424.3 V\nB) 467.8 V\nC) 282.8 V\nD) 489.9 V",
+  "ans": "D"
+ },
+ {
+  "id": "PE-23",
+  "set": "madeup",
+  "q": "A single-phase full-bridge inverter uses sinusoidal PWM with modulation index M = 0.7 (linear range) and Vs = 400 V dc. What is the rms fundamental output voltage?\nA) 280.0 V\nB) 99.0 V\nC) 198.0 V\nD) 252.1 V",
+  "ans": "C"
+ },
+ {
+  "id": "PE-24",
+  "set": "madeup",
+  "q": "A single-phase thyristor full converter is fed from 230 V (rms), 50 Hz and supplies a purely resistive load (L = 0). The firing angle is 60 deg. What is the average output voltage?\nA) 103.5 V\nB) 155.3 V\nC) 109.8 V\nD) 77.7 V",
+  "ans": "B"
+ },
+ {
+  "id": "PE-25",
+  "set": "madeup",
+  "q": "A single-phase thyristor full converter is supplied from 230 V (rms) through a 2:1 step-down transformer (Np:Ns). The load current is continuous and ripple-free, firing angle 45 deg. What is the average output voltage?\nA) 51.8 V\nB) 88.4 V\nC) 73.2 V\nD) 146.4 V",
+  "ans": "C"
+ },
+ {
+  "id": "PE-26",
+  "set": "madeup",
+  "q": "A three-phase thyristor full converter on a 400 V (rms line-to-line), 50 Hz supply has continuous, ripple-free load current and firing angle 60 deg. What is the average output voltage?\nA) 191.0 V\nB) 270.1 V\nC) 180.1 V\nD) 540.2 V",
+  "ans": "B"
+ },
+ {
+  "id": "PE-27",
+  "set": "madeup",
+  "q": "A single-phase full-wave AC voltage controller (two antiparallel thyristors) is fed from 230 V (rms), 50 Hz and drives R = 20 ohm. Firing angle 90 deg. What is the rms output voltage?\nA) 115.0 V\nB) 103.5 V\nC) 230.0 V\nD) 162.6 V",
+  "ans": "D"
+ },
+ {
+  "id": "PE-28",
+  "set": "madeup",
+  "q": "An IGBT in a converter with an inductive (clamped) load switches V = 400 V and I = 15 A at fs = 40 kHz, with t_r = 50 ns and t_f = 150 ns. Assuming linear transitions, what is the switching loss?\nA) 24.0 W\nB) 8.0 W\nC) 18.0 W\nD) 48.0 W",
+  "ans": "A"
+ },
+ {
+  "id": "PE-29",
+  "set": "madeup",
+  "q": "Which of these devices can be turned off by a negative gate current pulse?\nA) DIAC\nB) SCR\nC) TRIAC\nD) GTO",
+  "ans": "D"
+ },
+ {
+  "id": "PE-30",
+  "set": "madeup",
+  "q": "A thyristor has been fired by a gate pulse. What must the anode current exceed so that the thyristor stays on after the gate pulse is removed?\nA) The latching current I_L\nB) The holding current I_H\nC) The gate trigger current I_GT\nD) The reverse recovery current I_RR",
+  "ans": "A"
+ },
+ {
+  "id": "PE-31",
+  "set": "madeup",
+  "q": "A single-phase diode bridge feeds a highly inductive load (ripple-free current). Why is the input power factor below 1?\nA) The load inductance makes the displacement factor cos(theta) < 1\nB) The fundamental input current lags the voltage by 90 deg\nC) The diodes absorb reactive power\nD) The input current is a square wave: harmonic distortion lowers the PF while the displacement factor is 1",
+  "ans": "D"
+ },
+ {
+  "id": "PE-32",
+  "set": "madeup",
+  "q": "In the line-to-line output voltage of a three-phase 180-degree-conduction inverter, which is the lowest-order harmonic present?\nA) The 2nd\nB) The 3rd\nC) The 5th\nD) The 7th",
+  "ans": "C"
+ },
+ {
+  "id": "PE-33",
+  "set": "madeup",
+  "q": "A single-phase full converter with continuous current is operated at a firing angle alpha = 120 deg with an active dc source (e.g. a dc machine acting as a generator) in the load. What happens?\nA) The thyristors cannot be fired beyond 90 deg, so the output is zero\nB) The current reverses direction through the thyristors\nC) The average output voltage is negative and power flows from the dc side back to the ac supply (inversion)\nD) The average output voltage is positive but smaller than at 60 deg",
+  "ans": "C"
+ },
+ {
+  "id": "PE-34",
+  "set": "madeup",
+  "q": "For a dc machine fed by a four-quadrant converter, operation with positive load voltage and negative load current is:\nA) Reverse braking (quadrant IV)\nB) Reverse motoring (quadrant III)\nC) Forward motoring (quadrant I)\nD) Forward regenerative braking (quadrant II): energy is returned to the source",
+  "ans": "D"
+ },
+ {
+  "id": "PE-35",
+  "set": "madeup",
+  "q": "What is the main effect of supply (commutating) inductance on a diode rectifier with a large dc current?\nA) Commutation overlap: the current transfers gradually between diodes and the average output voltage drops in proportion to the load current\nB) The ripple frequency doubles\nC) The diodes conduct for less than 180 deg, raising the average output voltage\nD) The peak inverse voltage on the diodes is halved",
+  "ans": "A"
+ },
+ {
+  "id": "PE-36",
+  "set": "madeup",
+  "q": "A single-phase square-wave full-bridge inverter supplies an RL load. Just after the output voltage reverses polarity, which devices carry the load current?\nA) No device: the current is zero at the instant of reversal\nB) The antiparallel (feedback) diodes, returning energy to the dc source until the current crosses zero\nC) The transistors that have just been turned off, through their tail current\nD) The transistors that have just been turned on",
+  "ans": "B"
+ },
+ {
+  "id": "PE-37",
+  "set": "madeup",
+  "q": "Which statement about silicon carbide (SiC) power devices compared with silicon (Si) is correct?\nA) SiC has lower thermal conductivity, so it needs a larger heat sink\nB) SiC devices are limited to lower junction temperatures than Si\nC) SiC has about 10 times higher critical electric field, so high-voltage devices have much lower on-resistance and almost no reverse recovery\nD) SiC has a smaller band gap than Si, so it switches faster",
+  "ans": "C"
+ },
+ {
+  "id": "PE-38",
+  "set": "madeup",
+  "q": "A MOSFET converter's switching frequency is doubled, with everything else unchanged. What happens to the losses (linear transition model)?\nA) Conduction loss doubles; switching loss is unchanged\nB) Both switching and conduction loss double\nC) Switching loss doubles; conduction loss is unchanged\nD) Switching loss quadruples; conduction loss halves",
+  "ans": "C"
+ },
+ {
+  "id": "PE-39",
+  "set": "madeup",
+  "q": "In sinusoidal PWM, what happens when the modulation index M is raised above 1?\nA) The fundamental grows faster than linearly and harmonics vanish\nB) The output becomes a pure sine wave\nC) The switching frequency doubles\nD) Overmodulation: the fundamental no longer rises linearly with M and low-order harmonics reappear",
+  "ans": "D"
+ },
+ {
+  "id": "PE-40",
+  "set": "madeup",
+  "q": "How many H-bridge cells with separate dc sources are needed per phase for a 7-level cascaded multilevel inverter?\nA) 3\nB) 6\nC) 7\nD) 2",
+  "ans": "A"
+ }
+]
