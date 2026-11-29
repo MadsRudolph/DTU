@@ -1,0 +1,15 @@
+F01: soft-link anti-resonance 1288 Hz, |Z_M| 334 N s/m (fine grid in the runthrough: 51.2 Hz, 1.29 kHz, 1.79 kHz)
+F03: lumped network vs exact |Z_AR|: max 1.13 dB over ka 0.01-20
+F03: System D woofer a = 0.1055 m: M_A1 = 3.07 kg/m^4, air mass per face = 3.8 g (rho 1.2)
+F04: peak predicted by R_E + (Bl)^2/R_MS = 118.5 ohm vs measured 116.7 ohm (R_MS here includes the air load's resistance through the fit, so it is approximate)
+F05: f_S 22.72 Hz, Z_max 116.8 ohm, f1 17.95, f2 28.28, r0 20.48, Q_MS 9.95, Q_ES 0.511, Q_TS 0.486 (study plan: 22.7 Hz, 9.9 / 0.51 / 0.49)
+F05: V_AS = 88 L [(42.0/22.72)^2 - 1] = 213 L
+F06: M_MS 44.20 g, flat level 89.8 dB SPL @ 2.83 V/1 m, eta = 0.42 %, static excursion at 2.83 V 4.83 mm
+F07: proximity: r = 5 cm, 100 Hz boost 20.8 dB; corner c/2pi r = 1092 Hz
+F08: 0 deg peak 8.64 dB at 1155 Hz; kR there = 2.64
+F09: 4134 f_s 20221 Hz Q 0.835; 4133 f_s 22930 Hz Q 0.340; least squares 4134 20775 Hz/0.813, 4133 21080 Hz/0.388
+F11: vent L160 dip at 23.38 Hz, |Z| 6.59 ohm
+F13: BW2 same polarity at fc: |sum| = 0.0e+00; inverted 3.01 dB
+F14: design spread on axis 3.90 dB, 30 deg 6.30 dB; crossovers 324 / 3762 Hz
+F15: ka=1 for a=0.1055 at 517 Hz; Q(ka=1)=2.36; Q(ka=4) = 17.0
+F17: piston a 3 cm at 60 deg: -3 dB at 3378 Hz, null at 8051 Hz

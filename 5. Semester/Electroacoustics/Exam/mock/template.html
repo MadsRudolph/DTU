@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>34870 Oral Mock</title>
+<style>
+:root {
+  --bg: #f6f5f1; --card: #ffffff; --ink: #1d232b; --muted: #5d6673; --line: #dcd8cf;
+  --accent: #1f4e9c; --accent-ink: #ffffff; --good: #1e8449; --mid: #b9770e; --bad: #b03a2e;
+  --soft: #eef2f9; --warn: #fdf3e1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171c; --card: #1d2229; --ink: #e8eaed; --muted: #9aa3ae; --line: #303740;
+    --accent: #7fa7e8; --accent-ink: #0e1420; --good: #58c47f; --mid: #e0a83c; --bad: #e57368;
+    --soft: #222a36; --warn: #2d2718;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171c; --card: #1d2229; --ink: #e8eaed; --muted: #9aa3ae; --line: #303740;
+  --accent: #7fa7e8; --accent-ink: #0e1420; --good: #58c47f; --mid: #e0a83c; --bad: #e57368;
+  --soft: #222a36; --warn: #2d2718;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+header h1 { font-size: 20px; margin: 0; letter-spacing: .01em; }
+header .sub { color: var(--muted); font-size: 14px; }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); padding: 9px 16px; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.big { font-size: 20px; padding: 14px 28px; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.muted { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+.tbtn { text-align: left; padding: 12px; min-height: 86px; display: flex; flex-direction: column; gap: 4px; }
+.tbtn .n { font-weight: 700; color: var(--accent); }
+.tbtn .t { font-size: 14px; }
+.tbtn .s { font-size: 12px; color: var(--muted); }
+label { font-size: 15px; }
+input[type=number] { width: 64px; font: inherit; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); }
+.topicno { font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.topictitle { font-size: 30px; font-weight: 700; line-height: 1.2; margin: 4px 0 10px; }
+.timer { font-variant-numeric: tabular-nums; font-size: 84px; font-weight: 700; text-align: center; line-height: 1; margin: 10px 0; }
+.timer.low { color: var(--mid); } .timer.over { color: var(--bad); }
+.bar { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; margin: 8px 0 14px; }
+.bar > div { height: 100%; background: var(--accent); width: 0; transition: width .5s linear; }
+details { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+ol, ul { padding-left: 22px; margin: 8px 0; }
+li { margin: 4px 0; }
+.q { font-size: 22px; font-weight: 600; line-height: 1.35; margin: 8px 0 12px; }
+.tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--soft); color: var(--muted); margin-right: 6px; }
+.answer { background: var(--soft); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+.rate button { min-width: 120px; }
+.rate .g { border-color: var(--good); color: var(--good); }
+.rate .p { border-color: var(--mid); color: var(--mid); }
+.rate .b { border-color: var(--bad); color: var(--bad); }
+.hint { background: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.m { font-family: "Cambria Math", "STIX Two Math", "Noto Serif", serif; white-space: nowrap; }
+code { font-size: 90%; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.g { background: var(--good); } .dot.p { background: var(--mid); } .dot.b { background: var(--bad); } .dot.n { background: var(--line); }
+.hidden { display: none !important; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; font-size: 13px; }
+@media (max-width: 560px) { .timer { font-size: 60px; } .topictitle { font-size: 24px; } .q { font-size: 19px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>34870 oral mock exam</h1><div class="sub">Draw a topic, present it, then answer the follow-ups out loud. Offline, nothing is sent anywhere.</div></div>
+    <button id="theme" title="Toggle light/dark">◐</button>
+  </header>
+
+  <!-- start -->
+  <section id="s-start">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <button class="primary big" id="draw">Draw a random topic</button>
+        <div class="row">
+          <label>Presentation <input type="number" id="mins" min="1" max="15" value="5"> min</label>
+          <label>Follow-ups <input type="number" id="nq" min="2" max="15" value="7"></label>
+        </div>
+      </div>
+      <p class="muted" style="margin:12px 0 0">The real exam: about 25 min per student incl. marking, one topic at random, develop it at the board, then questions that start from the topic and can go anywhere. Printed/handwritten aids only. Rehearse out loud, with a sketch.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Or pick a topic</b><span class="muted" style="font-size:14px">dots = your last ratings</span></div>
+      <div class="grid" id="topics"></div>
+    </div>
+    <div class="card">
+      <details><summary>History</summary><div id="history" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:10px"><button id="clear">Clear history</button></div></details>
+    </div>
+    <p class="muted" style="font-size:14px">Keys: <kbd>Space</kbd> reveal / next · <kbd>1</kbd> nailed it · <kbd>2</kbd> partly · <kbd>3</kbd> missed · <kbd>P</kbd> pause timer.</p>
+  </section>
+
+  <!-- topic drawn + presentation -->
+  <section id="s-present" class="hidden">
+    <div class="card">
+      <div class="topicno" id="p-no"></div>
+      <div class="topictitle" id="p-title"></div>
+      <div class="timer" id="p-timer">5:00</div>
+      <div class="bar"><div id="p-bar"></div></div>
+      <div class="row" style="justify-content:center">
+        <button class="primary big" id="p-go">Start presenting</button>
+        <button id="p-pause" class="hidden">Pause</button>
+        <button id="p-done" class="hidden">Done, to the questions</button>
+      </div>
+      <p class="muted" style="text-align:center;margin:10px 0 0;font-size:15px" id="p-help">Take a breath, sketch the system on paper, then start. The timer beeps at 1 min left and at the end.</p>
+      <details id="p-plan"><summary>Peek at the plan (try without first)</summary>
+        <div class="hint" style="margin-top:10px" id="p-opener"></div>
+        <p><b>Story arc</b></p><ol id="p-arc"></ol>
+        <p><b>Board figure:</b> <span id="p-draw"></span></p>
+        <p><b>Traps</b></p><ul id="p-traps"></ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- questions -->
+  <section id="s-q" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <span class="muted" id="q-count"></span>
+        <span class="muted" id="q-clock" style="font-variant-numeric:tabular-nums"></span>
+      </div>
+      <div style="margin-top:8px" id="q-tags"></div>
+      <div class="q" id="q-text"></div>
+      <div class="row" id="q-revealrow"><button class="primary" id="q-reveal">Reveal model answer</button><button id="q-skip">Skip</button></div>
+      <div id="q-ans" class="hidden">
+        <div class="answer" id="q-answer"></div>
+        <p class="muted" style="font-size:14px;margin:10px 0 6px">How did your spoken answer compare?</p>
+        <div class="row rate">
+          <button class="g" data-r="g">1 · Nailed it</button>
+          <button class="p" data-r="p">2 · Partly</button>
+          <button class="b" data-r="b">3 · Missed</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- summary -->
+  <section id="s-sum" class="hidden">
+    <div class="card">
+      <div class="topicno">Mock finished</div>
+      <div class="topictitle" id="sum-title"></div>
+      <p id="sum-line"></p>
+      <table id="sum-table"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="again">Draw another topic</button>
+        <button id="home">Back to start</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+const RKEY = "oral34870.ratings", HKEY = "oral34870.history";
+let ratings = store.get(RKEY, {});      // question id -> "g"|"p"|"b"
+let history = store.get(HKEY, []);
+const topicNos = Object.keys(DATA.topics).map(Number).sort((a, b) => a - b);
+const strip = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+
+// ---------- theme
+(function () {
+  const t = store.get("oral34870.theme", null);
+  if (t) document.documentElement.dataset.theme = t;
+  $("theme").onclick = () => {
+    const cur = document.documentElement.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next; store.set("oral34870.theme", next);
+  };
+})();
+
+// ---------- beeps (WebAudio, offline)
+let actx = null;
+function beep(n = 1, f = 880) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    for (let i = 0; i < n; i++) {
+      const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28;
+      o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22);
+    }
+  } catch (e) {}
+}
+
+function show(id) {
+  for (const s of ["s-start", "s-present", "s-q", "s-sum"]) $(s).classList.toggle("hidden", s !== id);
+  window.scrollTo(0, 0);
+}
+
+// ---------- start screen
+function renderStart() {
+  const g = $("topics"); g.innerHTML = "";
+  for (const n of topicNos) {
+    const t = DATA.topics[n];
+    const dots = t.qs.map((q) => `<span class="dot ${ratings[q.id] || "n"}"></span>`).join("");
+    const b = document.createElement("button");
+    b.className = "tbtn";
+    b.innerHTML = `<span class="n">Topic ${n}</span><span class="t">${t.title}</span><span class="s">${dots}</span>`;
+    b.onclick = () => startTopic(n);
+    g.appendChild(b);
+  }
+  const h = $("history");
+  h.innerHTML = history.length ? "<table>" + history.slice().reverse().slice(0, 30).map((r) =>
+    `<tr><td>${r.date}</td><td>Topic ${r.topic}</td><td>${r.score}</td><td>${r.talk}</td></tr>`).join("") + "</table>"
+    : '<span class="muted">No mocks yet.</span>';
+}
+$("clear").onclick = () => { history = []; ratings = {}; store.set(HKEY, history); store.set(RKEY, ratings); renderStart(); };
+
+// ---------- presentation
+let cur = null, timer = null;
+function drawTopic() {
+  // weight towards topics practised least
+  const count = {}; topicNos.forEach((n) => (count[n] = 0));
+  history.forEach((r) => (count[r.topic] = (count[r.topic] || 0) + 1));
+  const w = topicNos.map((n) => 1 / (1 + count[n]));
+  let x = Math.random() * w.reduce((a, b) => a + b), i = 0;
+  while ((x -= w[i]) > 0) i++;
+  startTopic(topicNos[Math.min(i, topicNos.length - 1)]);
+}
+$("draw").onclick = drawTopic;
+
+function startTopic(n) {
+  const t = DATA.topics[n];
+  const secs = Math.max(1, +$("mins").value || 5) * 60;
+  cur = { n, t, secs, left: secs, running: false, started: null, talked: 0, peeked: false, qs: [], i: 0, log: [] };
+  $("p-no").textContent = `Topic ${n} of 10`;
+  $("p-title").innerHTML = t.title;
+  $("p-opener").innerHTML = "<b>Opening line:</b> " + t.opener;
+  $("p-arc").innerHTML = t.arc.map((a) => `<li>${a}</li>`).join("");
+  $("p-draw").innerHTML = t.draw;
+  $("p-traps").innerHTML = t.traps.map((a) => `<li>${a}</li>`).join("");
+  $("p-plan").open = false;
+  $("p-go").classList.remove("hidden"); $("p-pause").classList.add("hidden"); $("p-done").classList.add("hidden");
+  $("p-help").classList.remove("hidden");
+  paintTimer();
+  show("s-present");
+}
+$("p-plan").addEventListener("toggle", () => { if (cur && $("p-plan").open) cur.peeked = true; });
+
+function paintTimer() {
+  const l = cur.left, a = Math.abs(l);
+  $("p-timer").textContent = (l < 0 ? "+" : "") + Math.floor(a / 60) + ":" + String(Math.floor(a % 60)).padStart(2, "0");
+  $("p-timer").className = "timer" + (l < 0 ? " over" : l <= 60 ? " low" : "");
+  $("p-bar").style.width = Math.min(100, 100 * (cur.secs - l) / cur.secs) + "%";
+}
+function tick() {
+  const before = cur.left;
+  cur.left -= 1; cur.talked += 1;
+  if (before > 60 && cur.left <= 60) beep(1, 660);
+  if (before > 0 && cur.left <= 0) beep(3, 880);
+  paintTimer();
+}
+function run(on) {
+  cur.running = on;
+  clearInterval(timer);
+  if (on) timer = setInterval(tick, 1000);
+  $("p-pause").textContent = on ? "Pause" : "Resume";
+}
+$("p-go").onclick = () => {
+  beep(1, 520);
+  $("p-go").classList.add("hidden"); $("p-pause").classList.remove("hidden"); $("p-done").classList.remove("hidden");
+  $("p-help").classList.add("hidden");
+  run(true);
+};
+$("p-pause").onclick = () => run(!cur.running);
+$("p-done").onclick = () => { run(false); buildQuestions(); nextQ(); };
+
+// ---------- follow-up questions
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const NEIGH = { 1: [2, 3], 2: [1, 3, 10], 3: [1, 4, 7], 4: [3, 5, 7], 5: [4, 6, 10], 6: [5, 3], 7: [3, 8, 4], 8: [7, 9, 2], 9: [7, 8, 10], 10: [5, 9, 2] };
+function buildQuestions() {
+  const n = cur.n, total = Math.max(2, +$("nq").value || 7);
+  const own = DATA.topics[n].qs;
+  // weak ones first among each kind, then random
+  const pri = (q) => ({ b: 0, p: 1, undefined: 2, g: 3 })[ratings[q.id]] + Math.random();
+  const E = own.filter((q) => q.kind === "E").sort((a, b) => pri(a) - pri(b));
+  const F = own.filter((q) => q.kind === "F").sort((a, b) => pri(a) - pri(b));
+  const nOwn = Math.max(2, Math.round(total * 0.6));
+  const picked = [];
+  while (picked.length < nOwn && (E.length || F.length)) {
+    const src = (picked.length % 2 === 0 && E.length) || !F.length ? E : F;
+    picked.push({ ...src.shift(), from: n });
+  }
+  // the examiners wander: neighbouring topics first, then anywhere, then one connection question
+  const away = [];
+  for (const m of shuffle([...(NEIGH[n] || [])])) away.push(...DATA.topics[m].qs.map((q) => ({ ...q, from: m })));
+  const rest = shuffle(topicNos.filter((m) => m !== n && !(NEIGH[n] || []).includes(m)));
+  for (const m of rest) away.push(...shuffle(DATA.topics[m].qs.map((q) => ({ ...q, from: m }))));
+  const near = away.slice(0, (NEIGH[n] || []).length * 3);
+  shuffle(near);
+  const pool = [...near, ...away.slice(near.length)];
+  const wantAway = total - picked.length - 1;
+  for (let i = 0; i < pool.length && picked.length < nOwn + wantAway; i++) {
+    if (!picked.some((p) => p.id === pool[i].id)) picked.push(pool[i]);
+  }
+  const x = DATA.cross[Math.floor(Math.random() * DATA.cross.length)];
+  picked.push({ ...x, id: "X" + DATA.cross.indexOf(x), from: 0 });
+  cur.qs = picked.slice(0, total); cur.i = -1; cur.log = [];
+  show("s-q");
+}
+let qclock = null, qstart = 0;
+function nextQ() {
+  cur.i += 1;
+  if (cur.i >= cur.qs.length) return finish();
+  const q = cur.qs[cur.i];
+  $("q-count").textContent = `Question ${cur.i + 1} of ${cur.qs.length}`;
+  const kind = q.kind === "E" ? "examiners' example" : q.kind === "F" ? "follow-up" : "connection";
+  const where = q.from === 0 ? "across topics" : q.from === cur.n ? `topic ${q.from}` : `topic ${q.from}: ${strip(DATA.topics[q.from].title)}`;
+  $("q-tags").innerHTML = `<span class="tag">${kind}</span><span class="tag">${where}</span>` + (q.tag ? `<span class="tag">${strip(q.tag)}</span>` : "");
+  $("q-text").innerHTML = q.q;
+  $("q-answer").innerHTML = q.a;
+  $("q-ans").classList.add("hidden"); $("q-revealrow").classList.remove("hidden");
+  qstart = Date.now(); clearInterval(qclock);
+  qclock = setInterval(() => { const s = Math.round((Date.now() - qstart) / 1000); $("q-clock").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} on this one`; }, 500);
+}
+function reveal() { $("q-ans").classList.remove("hidden"); $("q-revealrow").classList.add("hidden"); }
+$("q-reveal").onclick = reveal;
+$("q-skip").onclick = () => rate("n");
+function rate(r) {
+  const q = cur.qs[cur.i];
+  if (r !== "n" && q.from !== 0) { ratings[q.id] = r; store.set(RKEY, ratings); }
+  cur.log.push({ q, r, s: Math.round((Date.now() - qstart) / 1000) });
+  nextQ();
+}
+document.querySelectorAll(".rate button").forEach((b) => (b.onclick = () => rate(b.dataset.r)));
+
+function finish() {
+  clearInterval(qclock);
+  const pts = { g: 2, p: 1, b: 0 };
+  const rated = cur.log.filter((l) => l.r !== "n");
+  const score = rated.length ? Math.round(100 * rated.reduce((a, l) => a + pts[l.r], 0) / (2 * rated.length)) : 0;
+  const talk = `${Math.floor(cur.talked / 60)}:${String(cur.talked % 60).padStart(2, "0")}`;
+  $("sum-title").innerHTML = `Topic ${cur.n}: ${cur.t.title}`;
+  $("sum-line").innerHTML = `Presented for <b>${talk}</b> (target ${cur.secs / 60}:00)${cur.peeked ? ", peeked at the plan" : ""}. Follow-ups: <b>${score} %</b> of the points on ${rated.length} rated questions.` +
+    (cur.talked < cur.secs * 0.6 ? " <br>The presentation was short: next time add the figure and one derivation." : "");
+  $("sum-table").innerHTML = "<tr><th></th><th>Question</th><th>Time</th></tr>" + cur.log.map((l) =>
+    `<tr><td><span class="dot ${l.r}"></span></td><td>${l.q.q}<details><summary class="muted" style="font-weight:400;font-size:14px">model answer</summary><div class="answer">${l.q.a}</div></details></td><td>${l.s} s</td></tr>`).join("");
+  const d = new Date();
+  history.push({ date: d.toISOString().slice(0, 16).replace("T", " "), topic: cur.n, score: score + " %", talk });
+  store.set(HKEY, history);
+  show("s-sum");
+}
+$("again").onclick = drawTopic;
+$("home").onclick = () => { renderStart(); show("s-start"); };
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  const on = (id) => !$(id).classList.contains("hidden");
+  if (on("s-q")) {
+    if (e.key === " ") { e.preventDefault(); if ($("q-ans").classList.contains("hidden")) reveal(); }
+    else if (!$("q-ans").classList.contains("hidden") && ["1", "2", "3"].includes(e.key)) rate({ 1: "g", 2: "p", 3: "b" }[e.key]);
+  } else if (on("s-present")) {
+    if (e.key === " ") { e.preventDefault(); if (!$("p-go").classList.contains("hidden")) $("p-go").click(); else $("p-done").click(); }
+    else if (e.key.toLowerCase() === "p" && $("p-go").classList.contains("hidden")) run(!cur.running);
+  } else if (on("s-start") && e.key === " ") { e.preventDefault(); drawTopic(); }
+});
+
+renderStart();
+
+// self-test: open index.html#selftest (build_mock.py --test runs it in headless Chromium)
+if (location.hash === "#selftest") {
+  const errs = [];
+  window.onerror = (m) => errs.push(String(m));
+  try {
+    history = []; ratings = {};
+    for (const n of topicNos) {
+      startTopic(n);
+      if ($("p-title").innerHTML !== DATA.topics[n].title) errs.push("title " + n);
+      $("p-go").click(); tick(); tick(); $("p-done").click();
+      if ($("s-q").classList.contains("hidden")) errs.push("no questions " + n);
+      let guard = 0;
+      while (!$("s-q").classList.contains("hidden") && guard++ < 50) {
+        if (!$("q-text").innerHTML) errs.push("empty question " + n);
+        reveal(); if (!$("q-answer").innerHTML) errs.push("empty answer " + n);
+        rate(["g", "p", "b"][guard % 3]);
+      }
+      if ($("s-sum").classList.contains("hidden")) errs.push("no summary " + n);
+      if (cur.log.length !== Math.max(2, +$("nq").value || 7)) errs.push(`topic ${n}: ${cur.log.length} questions`);
+      if (cur.log.filter((l) => l.q.from === n).length < 2) errs.push("too few own questions " + n);
+    }
+    if (history.length !== topicNos.length) errs.push("history " + history.length);
+    clearInterval(timer); clearInterval(qclock);
+  } catch (e) { errs.push(String(e)); }
+  document.body.dataset.selftest = errs.length ? "FAIL " + errs.join("; ") : "PASS " + topicNos.length + " mocks";
+  try { localStorage.removeItem(RKEY); localStorage.removeItem(HKEY); } catch (e) {}
+}
+</script>
+</body>
+</html>

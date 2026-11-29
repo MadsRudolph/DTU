@@ -45,10 +45,10 @@ Every element $\ll\lambda$ (rule: $l<\lambda/10$, $kl\lesssim0.3$); linear (smal
 \item End correction $l'=l+\Delta l$: flanged $0.85a=8a/3\pi$, unflanged $0.6133a$; a vent has both: $1.46a$.
 \item Helmholtz: $f_0=\frac{c}{2\pi}\sqrt{S/(Vl')}$. Mechanical: spring $C_M=1/k$, mass, dashpot.
 \item \textbf{Radiation impedance}, piston in a baffle: $Z_{AR}=\frac{\rho c}{\pi a^2}\big[1-\frac{J_1(2ka)}{ka}+j\frac{H_1(2ka)}{ka}\big]$. Low $ka$: mass $M_{A1}=\frac{8\rho}{3\pi^2a}$ + $R\approx\rho ck^2/2\pi$; high $ka$: $\rho c/S$.
-\item Lumped network: $M_{A1}\parallel[R_{A2}+(R_{A1}\parallel C_{A1})]$, $R_{A1}=0.441\frac{\rho c}{\pi a^2}$, $R_{A2}=\frac{\rho c}{\pi a^2}$, $C_{A1}=\frac{5.94a^3}{\rho c^2}$ (within 0.4 dB, Problems 11.2).
+\item Lumped network: $M_{A1}\parallel[R_{A2}+(R_{A1}\parallel C_{A1})]$, $R_{A1}=0.441\frac{\rho c}{\pi a^2}$, $R_{A2}=\frac{\rho c}{\pi a^2}$, $C_{A1}=\frac{5.94a^3}{\rho c^2}$ (within $\sim$1 dB of the exact $|Z_{AR}|$ for every $ka$; Problems 11.2).
 \item \textbf{Why end correction = radiation impedance}: the low-$ka$ imaginary part $j\omega M_{A1}$ is an extra plug of air, $\Delta l=M_{A1}S/\rho=8a/3\pi$.
 \end{itemize}
-Own example: System D woofer $a=10.55$ cm: $M_{A1}=3.08$ kg/m$^4$ = 3.8 g of air per face.
+Own example: System D woofer $a=10.55$ cm: $M_{A1}=3.1$ kg/m$^4$ = 3.8 g of air per face.
 
 \section{3 · Coupling electrical–mechanical–acoustic}
 \begin{itemize}
@@ -92,7 +92,7 @@ $M_{MT}=M_{MD}+S_D^2M_{A1}$, $R_{MT}=R_{MS}+S_D^2R_{AF}+(Bl)^2/(R_E+R_L)$, $C_{M
 \item \textbf{GUM}: $u_c^2(y)=\sum c_i^2u^2(x_i)$ (+ covariances), $c_i=\partial f/\partial x_i$; expanded $U=k\,u_c$, $k=2\approx95$\,\%. Type A = statistics, type B = other knowledge.
 \item \textbf{Traceability}: an unbroken chain of calibrations to the SI, each with a stated uncertainty. Primary $\to$ secondary $\to$ working $\to$ instrument.
 \item \textbf{Repeatability}: same conditions, short time. \textbf{Reproducibility}: changed conditions (operator, lab, setup).
-\item \textbf{Primary standard}: reciprocity calibration (three microphones in pairs, coupler or free field; DFM in the cellar of b.352). SI since 2019 = 7 defining constants.
+\item \textbf{Primary standard}: reciprocity calibration (three microphones in pairs, coupler or free field; DFM in the cellar of b.352). Pair: $e_2/i_1=M_1M_2Z_{a,12}$ $\Rightarrow$ $M_1=\sqrt{(M_1M_2)(M_1M_3)/(M_2M_3)}$. SI since 2019 = 7 defining constants.
 \item \textbf{Actuator}: electrostatic grid in front of the diaphragm drives it directly: gives the \emph{shape} (no scattering), not the absolute level. Level: calibrator 94 dB @ 1 kHz (field) or pistonphone 124 dB @ 250 Hz (lab).
 \item $f_s$, $Q$ from a measured response: $f_s$ where the phase has dropped 90°; $Q=|H(f_s)|/|H_{\text{low}}|$ (linear). Our least-squares fit of $G/(1-x^2+jx/Q)$ is exact; the slide recipe lands $\sim$2 \% high when the phase is referenced near 1 kHz.
 \end{itemize}
@@ -104,25 +104,26 @@ $M_{MT}=M_{MD}+S_D^2M_{A1}$, $R_{MT}=R_{MS}+S_D^2R_{AF}+(Bl)^2/(R_E+R_L)$, $C_{M
 \item $M_{MS}=M_{MD}+2S_D^2M_{A1}$ (baffle), $R_{MT}=R_{MS}+(Bl)^2/R_E$ (electrical damping dominates).
 \item \textbf{T-S}: $f_S=\frac1{2\pi\sqrt{M_{MS}C_{MS}}}$, $Q_{MS}=\frac{\omega_SM_{MS}}{R_{MS}}$, $Q_{ES}=\frac{R_E\omega_SM_{MS}}{(Bl)^2}$, $\frac1{Q_{TS}}=\frac1{Q_{MS}}+\frac1{Q_{ES}}$, $V_{AS}=\rho c^2S_D^2C_{MS}$.
 \item \textbf{Measure}: $R_E$ (multimeter), $|Z_E|$ sweep: peak $Z_{max}=R_E+(Bl)^2/R_{MS}$ at $f_S$; $r_0=Z_{max}/R_E$; $f_1,f_2$ at $\sqrt{R_EZ_{max}}$: $Q_{MS}=\frac{f_S\sqrt{r_0}}{f_2-f_1}$, $Q_{ES}=\frac{Q_{MS}}{r_0-1}$. Masses: added mass or \textbf{added box} (Lab D): $V_{AS}=V_B[(f_C/f_S)^2-1]$.
-\item $\eta=\frac{\rho}{2\pi cR_E}\big(\frac{BlS_D}{M_{MS}}\big)^2\approx1$\,\%. Excursion: low-pass, static $BlC_{MS}e_g/R_E$; bass = excursion.
+\item $\eta=\frac{\rho}{2\pi cR_E}\big(\frac{BlS_D}{M_{MS}}\big)^2$, ours 0.42\,\% ($M_{MS}$ 44.2 g). Excursion: low-pass, static $BlC_{MS}e_g/R_E$; bass = excursion.
 \item \textbf{Nonlinear}: $Bl(x)$ (coil leaves the gap; LF), $C_{MS}(x)$ (suspension hardens; below $f_S$), $L_E(x)$, $L_E(i)$ (iron; HF modulated by LF), $R_E(T)$ (+0.39 \%/K $\Rightarrow$ power compression), Doppler. Symmetric $\Rightarrow$ odd harmonics; asymmetric $\Rightarrow$ even + DC offset; two tones $\Rightarrow$ IMD. Overhung coil: $X_{max}=(h_{coil}-h_{gap})/2$. 34871 in January.
 \item Lossy $L_E$: eddy currents, $Z=L_E'(j\omega)^n$, $n<1$.
 \end{itemize}
-\textbf{Ours} (Scan-Speak 26W/8534G00, Lab D fit): $Bl$ 8.28 T·m, $M_{MD}$ 36.7 g, $C_{MS}$ 1.174 mm/N, $R_E$ 5.7 $\Omega$, $L_E$ 1.50 mH, $f_S$ 22.7 Hz, $X_{max}$ 6 mm (18 mm coil in 6 mm gap), $V_{AS}$ 204 L (data sheet 165). Free-air peak 117 $\Omega$.
+\textbf{Ours} (Scan-Speak 26W/8534G00, Lab D): $f_1/f_S/f_2$ = 18.0/22.7/28.3 Hz, $r_0$ 20.5, $Q_{MS}/Q_{ES}/Q_{TS}$ = 9.9/0.51/0.49; fit $Bl$ 8.28 T·m, $M_{MD}$ 36.7 g, $C_{MS}$ 1.174 mm/N, $R_E$ 5.7 $\Omega$, $L_E$ 1.50 mH, $f_S$ 22.7 Hz, $X_{max}$ 6 mm (18 mm coil in 6 mm gap), $V_{AS}$ 204 L (data sheet 165). Free-air peak 117 $\Omega$.
 
 \section{8 · Enclosures: closed and vented}
 \textbf{Closed box} = baffle + extra spring $C_{AB}=V_{AB}/\rho c^2$ (filling: +10–20\,\%, isothermal).
 $\alpha=V_{AS}/V_{AB}$, $f_C=f_S\sqrt{1+\alpha}$, $Q_{TC}=Q_{TS}\sqrt{1+\alpha}$ (ratio $Q/f$ fixed by the driver). Lowest $f_3$ at $Q_{TC}=0.707$. 12 dB/oct.
 \textbf{Vented box}: Helmholtz resonator $M_{AP}=\frac{\rho}{S_P}(L_P+1.46a_P)$ with $C_{AB}$, tuned at $f_B$. At $f_B$ the cone barely moves (the vent radiates); \textbf{4th-order high-pass}, 24 dB/oct, cone and vent in antiphase below $f_B$. Alignments QB3 / B4 / C4 by $Q_{TS}$. Impedance: \textbf{two peaks, $f_B$ at the dip} ($|Z|\to R_E$). Losses $Q_L$ (leaks, port, filling).
 \textbf{Measured vs.\ model}: the pressure-response functions are ideal (infinite baffle, half space, no losses); real curves add the baffle step, diffraction, room, port losses and leaks.
-\textbf{Near field $\to$ far field} (Keele): $p_{near}\propto U/a$, so $p_{far}\propto a_D\,p_{cone}+a_P\,p_{vent}$ (\emph{complex}, phase-coherent, vent opposite sign); valid for $ka<1$; no anechoic room needed.
+\textbf{Near field $\to$ far field} (Keele): $p_N\approx j\omega\rho a u$, $p_F=j\omega\rho a^2u/2r$ $\Rightarrow$ $p_F=\frac{a}{2r}p_N$, so $p_{far}\propto a_D\,p_{cone}+a_P\,p_{vent}$ (\emph{complex}, phase-coherent, vent opposite sign); valid for $ka<1$; no anechoic room needed.
 \textbf{Ours}: 88 L box, closed $f_C$ 42.0 Hz; vent Ø6.5 cm: $f_B$ 23.4 / 22.8 / 21.5 Hz for 160 / 200 / 240 mm (moves half as much as the tube formula says: fitted $M_{AP}$). Design: 160 mm, $f_B$ 24.6, $f_3$ 33 Hz.
 \trap{Free air and closed box were measured \emph{without} filling; vented runs \emph{with}. Separate runs are not phase-coherent.}
 
 \section{9 · Systems and crossover networks}
 \begin{itemize}
 \item \textbf{Why}: no driver covers 20 Hz–20 kHz. Woofer beams above $ka\approx1$ (517 Hz for ours) and breaks up; tweeter can't move the air volume for bass (excursion, $f_s$ $\sim$1 kHz); IMD from big excursions.
-\item \textbf{Sums}: BW1 flat (90° apart); BW2 at $f_c$: 180° apart $\Rightarrow$ notch unless one is inverted, then +3 dB; LR2 inverted flat; \textbf{LR4 in phase sums flat} (allpass). Course \texttt{DigitalCrossover.m} makes Butterworth biquads.
+\item \textbf{Sums}: BW1 flat (90° apart); BW2 at $f_c$: 180° apart $\Rightarrow$ notch unless one is inverted, then +3 dB; LR2 inverted flat; \textbf{LR4 in phase sums flat}: $1+s^4=(s^2+\sqrt2s+1)(s^2-\sqrt2s+1)$ $\Rightarrow$ all-pass. Course \texttt{DigitalCrossover.m} makes Butterworth biquads.
+\item \textbf{L-pad} for attenuation $A$ at constant load $R$: $R_s=R(1-A)$, $R_p=AR/(1-A)$. Ours 4.7/3.3\,$\Omega$ on 6\,$\Omega$: $-10.1$ dB; $R_p\to8.2$: $-7.4$ dB.
 \item \textbf{Passive}: one amplifier; filter sees the driver's real (rising, peaky) impedance $\Rightarrow$ Zobel, L-pad ($R_s$ series, $R_p$ parallel) for level, notch for $f_s$; component losses. \textbf{Active/DSP}: amp per driver, exact slopes, delay, EQ, level, no impedance interaction.
 \item \textbf{Challenges}: sensitivity mismatch, acoustic centre offsets, driver phase/order, directivity match at crossover, baffle step, diffraction.
 \item \textbf{Phase}: measured phase contains the flight time $e^{-jkr}$; unwrap, then remove a common distance (ours $d=-1.15$ m) so all units share one reference $\Rightarrow$ only then can complex sums predict the system. Relative phase decides the polarity/order.
@@ -138,7 +139,7 @@ $\alpha=V_{AS}/V_{AB}$, $f_C=f_S\sqrt{1+\alpha}$, $Q_{TC}=Q_{TS}\sqrt{1+\alpha}$
 \item \textbf{Box diffraction}: each edge re-radiates an inverted, delayed copy; path difference $\lambda/2$ $\Rightarrow$ peak, $\lambda$ $\Rightarrow$ dip; below $c/\pi W$ the box vanishes: 6 dB \textbf{baffle step}. Fix: offset driver, rounded edges, baffle-step EQ. Terai model = \texttt{diffrac.m} (thin baffle).
 \item \textbf{Reciprocity}: mic free-field correction (topic 5, Lab B) and box diffraction are the same physics.
 \end{itemize}
-\textbf{Ours (Lab E)}: circle a = 0.30 m dips 1059/2115 Hz (formula 1078/2156, $\Delta$ = 0.318 m), circle$-$IEC vs \texttt{diffrac} 1.4 dB RMS; ripple box/circle/IEC 6/17/10 dB; box 5.7 dB under the screens at 250–600 Hz (baffle step, $c/\pi W$ = 243 Hz); woofer $-15.6$ dB at 30° above 3 kHz (piston $-11.7$); 3 cm piston: $-3$ dB at 3.45 kHz, null 7.96 kHz at 60°.
+\textbf{Ours (Lab E)}: circle a = 0.30 m dips 1059/2115 Hz (formula 1078/2156, $\Delta$ = 0.318 m), circle$-$IEC vs \texttt{diffrac} 1.4 dB RMS; ripple box/circle/IEC 6/17/10 dB; box 5.7 dB under the screens at 250–600 Hz (baffle step, $c/\pi W$ = 243 Hz); woofer $-15.6$ dB at 30° above 3 kHz (piston $-11.7$); 60° on the IEC screen: measured $-3$ dB 3.45 kHz, null 7.96 kHz ($-38$ dB) vs 3 cm piston 3.4 / 8.1 kHz.
 
 \section{Connections to say out loud}
 \begin{itemize}

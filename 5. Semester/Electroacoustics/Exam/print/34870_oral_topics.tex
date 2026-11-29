@@ -1,0 +1,479 @@
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,margin=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\usepackage{amsmath,amssymb,graphicx,xcolor,multicol,enumitem}
+\definecolor{acc}{HTML}{1F4E9C}\definecolor{soft}{HTML}{EEF2F9}\definecolor{grey}{HTML}{555555}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\columnsep}{6mm}
+\setlist{nosep,leftmargin=13pt,itemsep=1.5pt}
+\pagestyle{plain}
+\newcommand{\topictitle}[1]{{\Large\bfseries\color{acc}#1\par}\smallskip}
+\newcommand{\osec}[1]{\par\medskip{\large\bfseries\color{acc}#1\par}\smallskip}
+\newcommand{\osubsec}[1]{\par\smallskip{\bfseries\color{acc}#1\par}}
+\newcommand{\osubsubsec}[1]{\par{\bfseries #1\par}}
+\newcommand{\callout}[1]{\par\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
+\begin{document}
+\topictitle{Topic 1: Analogies, impedance and mobility}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "Mechanical and acoustic systems obey the same kind of equations as electrical circuits, so I can draw them as circuits. There are two ways to map the variables, the impedance and the mobility analogy, and they are duals of each other."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:30) Network variables.} Every domain has an across variable and a through variable whose product is power: $v,i$; $f,u$; $p,U$. Power $\tfrac12\mathrm{Re}\{f u^*\}$, impedance = across/through in the impedance analogy.
+\item \textbf{(1:00) Elements from physics.} Mass $f = j\omega M_M u$ (Newton), spring $f = u/(j\omega C_M)$ (Hooke, $C_M = 1/k$), damper $f = R_M u$. Acoustic: $M_A = \rho l/S$, $C_A = V/(\rho c^2)$, $R_A$.
+\item \textbf{(1:00) The two analogies.} Impedance analogy (IA): $f \leftrightarrow v$, $u \leftrightarrow i$, mass $\to L$, compliance $\to C$, things with the \emph{same velocity} in series. Mobility analogy (MA): $u \leftrightarrow v$, $f \leftrightarrow i$, mass $\to C$ \textbf{to ground}, compliance $\to L$; the circuit looks like the sketch. Acoustics always uses IA ($p \leftrightarrow v$); volume compliances go to ground.
+\item \textbf{(1:30) Draw the 1-DOF resonator} both ways and the curve: $|Z_M|$ minimum at $\omega_0 = 1/\sqrt{MC}$, phase $-90^\circ \to 0 \to +90^\circ$: stiffness-, damping- and mass-controlled regions. $Q = \omega_0 M/R$.
+\item \textbf{(0:30) Resonance vs anti-resonance} with the Lab A dual diaphragm, then \textbf{(0:30) limits}: lumped only while every part is $\ll \lambda$ ($l < \lambda/10$), linear, losses lumped.
+\end{enumerate}
+
+\osec{Draw this at the board}
+The mass-spring-damper sketch, its IA circuit (series L-R-C driven by a voltage source $f$) and MA circuit (parallel, mass to ground), then the $|Z|$/phase curve with the three regions.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F02_resonator_Q.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item $Z_M$ of the 1-DOF system from Newton: $f = M\dot u + R u + \frac1{C}\int u\,dt \Rightarrow Z_M = j\omega M + R + \frac1{j\omega C}$.
+\item $\omega_0$, $Q$ and the $-3$ dB bandwidth $f_0/Q$ (Board Derivations D1--D2).
+\item Duality: swap across/through, series/parallel, L/C, R and 1/R.
+\end{enumerate}
+
+\osec{Our own result}
+\begin{itemize}
+\item \textbf{Lab A part 1} (figure F01): soft link gives resonance 51.2 Hz, \textbf{anti-resonance 1.29 kHz} ($|Z_M| = 334$ N$\cdot$s/m, the coil is blocked while the outer cone swings in anti-phase), resonance 1.79 kHz. Stiff link: one resonance only.
+\end{itemize}
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F01_labA_ZM_resonance.png}\par\smallskip
+
+\osec{Traps}
+\begin{itemize}
+\item Resonance is a property of the \textbf{impedance} (minimum), not "a peak in a velocity plot". Read the phase zero crossing or a Nyquist plot. (Lab A Q3, Q6, Q25 lost points.)
+\item Always magnitude \textbf{and} phase. Units with powers of ten, never LTspice prefixes; no electrical units (H, F) on mechanical elements.
+\item In MA the mass has one end on ground: the inertial frame is the reference.
+\end{itemize}
+
+\osec{Bridges}
+Topic 2 (where the element values come from), topic 3 (the transducer joins two domains), topic 7 (the loudspeaker impedance curve is a resonance seen through a gyrator).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 2: Acoustic and mechanical elements and systems}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "A real object becomes a lumped element when it is small compared with the wavelength. Then a short open tube is a mass, a closed volume is a spring, and the air outside a radiating surface is the radiation impedance."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:45) Mechanical elements from real objects.} Rigid body $M_M = \rho V$; elastic rod $C_M = L/(ES)$; viscous gap $R_M = \mu A/g$.
+\item \textbf{(1:15) Acoustic mass} (Newton on the air slug in a tube): $M_A = \rho l/S$. \textbf{Acoustic compliance} (adiabatic compression of a cavity): $C_A = V/(\rho c^2)$. Both are the low-$kl$ limits of the plane-wave tube.
+\item \textbf{(0:45) Losses}: viscous and thermal boundary layers, screens, felt: $R_A$.
+\item \textbf{(0:45) Helmholtz resonator}: neck mass on cavity spring, $f_0 = \frac{c}{2\pi}\sqrt{S/(V l')}$.
+\item \textbf{(1:30) Radiation impedance} of a baffled piston: low $ka$ it is an air mass plus a small resistance $\propto (ka)^2$; high $ka$ it tends to $\rho c/S$. The mass part \emph{is} the end correction: $\Delta l = 8a/(3\pi) \approx 0.85a$ flanged, $0.61a$ unflanged.
+\end{enumerate}
+
+\osec{Draw this at the board}
+A tube on a cavity (Helmholtz), its circuit $p \to M_A$ series, $C_A$ to ground, then the radiation-impedance curve $R$ and $X$ vs $ka$ with the lumped network $M_{A1} \parallel [R_{A2} + (R_{A1} \parallel C_{A1})]$.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F03_radiation_impedance.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item $M_A = \rho l/S$ from $pS = \rho S l\, j\omega u$ and $U = S u$ (D3).
+\item $C_A = V/(\rho c^2)$ from $dp = -\rho c^2\, dV/V$ (D4).
+\item Helmholtz $f_0$ (D5).
+\item End correction from the low-$ka$ radiation mass: $M_{A1} = 8\rho/(3\pi^2 a) = \rho \Delta l/S \Rightarrow \Delta l = 8a/3\pi$ (D6).
+\end{enumerate}
+
+\osec{Our own result}
+\begin{itemize}
+\item \textbf{Lab A part 2} (silencer): chambers $C_A = 1.125, 7.200, 3.037\cdot10^{-10}$ m$^5$/N, tubes $M_A = 2.348 \ldots 9.390\cdot10^{3}$ kg/m$^4$; peaks +38.6/+40.9/+41.1 dB at 47/176/191 Hz. The effective length of the last pipe already includes the end correction, so its mass is reduced by the radiation mass.
+\item \textbf{System D woofer}, $a = 10.55$ cm: $M_{A1} = 3.1$ kg/m$^4$, i.e. \textbf{3.8 g of air per face} added to the cone.
+\item The lumped radiation network follows the exact curve within about 1 dB for all $ka$.
+\end{itemize}
+
+\osec{Traps}
+\begin{itemize}
+\item An open tube is a \textbf{mass}, a closed one a \textbf{compliance}. Which one depends on the boundary, not the shape.
+\item Volume compliances go to \textbf{ground} (one side is the ambient pressure).
+\item Write $1.125\cdot10^{-10}$ m$^5$/N, never "112.5 p m$^5$/N" (Lab A Q10).
+\item Lumped valid only for $kl \lesssim 0.3$; above that a transmission line (L3) or FEM/BEM (L10).
+\end{itemize}
+
+\osec{Bridges}
+The radiation mass returns as part of $M_{MS}$ (topic 7), as the vent's end correction (topic 8), in the power response and beaming (topic 10), and as $T(s)$ for the microphone body (topic 5).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 3: Coupling between electrical, mechanical and acoustic systems}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "A transducer is a two-port: two controlled sources tied by one physical constant. Area $S$ couples mechanics to acoustics like a transformer, $Bl$ couples electrics to mechanics like a gyrator. Once drawn, I can move every element into one domain and read the totals."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:30) Transduction}: energy changes domain, a reversible two-port. Four source types: E (across$\to$across), F (through$\to$through), G (across$\to$through), H (through$\to$across).
+\item \textbf{(1:00) Mechanical--acoustic}: $f = S p$, $U = S u$: a \textbf{transformer}, $Z_M = S^2 Z_A$. A diaphragm has two faces, so front and back acoustic loads appear in series in the mechanical loop.
+\item \textbf{(1:30) Electrodynamic}: Lorentz $f = Bl\,i$, Faraday $e = Bl\,u$. In IA a current makes a force: a \textbf{gyrator}, so $Z_E = (Bl)^2/Z_M$: an \textbf{inversion}. Mechanical series resonance (Z\_M min) becomes an electrical \textbf{peak}.
+\item \textbf{(1:00) Electrostatic}: $e = \frac{i}{j\omega C_{E0}} + \frac{E}{j\omega x_0} u$, $f = -\frac{E}{j\omega x_0} i - \frac{u}{j\omega C_M}$, linearised around the bias $E$; plus a negative electrostatic spring.
+\item \textbf{(1:00) Simplify}: reflect everything into one domain, e.g. $M_{MT} = M_{MD} + S_D^2 M_{A1}$, $R_{MT} = R_{MS} + (Bl)^2/R_E$. The source impedance damps through the gyrator.
+\end{enumerate}
+
+\osec{Draw this at the board}
+The loudspeaker/dynamic-mic chain: $e_g$, $R_E$, $L_E$ $\to$ gyrator $Bl$ $\to$ $M_{MD}$, $C_{MS}$, $R_{MS}$ $\to$ transformer $1:S_D$ $\to$ radiation loads. Then our measured $Z_E$ with the blocked and motional parts.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F04_labD_gyrator_inversion.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item $Z_M = S^2 Z_A$ from $f = Sp$, $U = Su$ (D7).
+\item $Z_E = R_E + j\omega L_E + (Bl)^2/Z_M$: put $u = Bl\,i/Z_M$ into $e = (R_E + j\omega L_E) i + Bl\,u$ (D8).
+\item Electrical damping: a voltage source (zero impedance) adds $R = (Bl)^2/R_E$ to the mechanics (D8).
+\end{enumerate}
+
+\osec{Our own result}
+\begin{itemize}
+\item \textbf{Lab A part 4}: resonances at 4.90 Hz and 733 Hz appear as $Z_E$ \textbf{peaks} (22.6 $\Omega$ at 4.9 Hz); the mechanical anti-resonance at 158.5 Hz \textbf{vanishes} from $Z_E$ because $(Bl)^2/Z_M = 0.3$ m$\Omega$ is hidden under $R_c$.
+\item \textbf{Our woofer} (Lab D, F04): measured $|Z_E|$ peak 117 $\Omega$ at 22.7 Hz on $R_E = 5.7$ $\Omega$, model with fitted $Bl = 8.28$ T$\cdot$m lies on top.
+\end{itemize}
+
+\osec{Traps}
+\begin{itemize}
+\item Controlled-source names depend on the analogy: $f = Bl\,i$ is a CCVS in IA but a CCCS in MA (Lab A Q16).
+\item Front and back radiation loads combined in series hide the separate front pressure (Lab A Q18).
+\item The reaction source always \textbf{opposes} the motion (sign!).
+\end{itemize}
+
+\osec{Bridges}
+Topic 4 and 7 are this chain run in the two directions; topic 5 is the electrostatic version; reciprocity (topic 6) needs a reversible transducer.
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 4: Dynamic microphones}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "A dynamic microphone is a small loudspeaker run backwards: the pressure pushes a diaphragm, the coil moves in the field and $e = Bl\,u$. Because the voltage follows the \textbf{velocity}, it has to be resistance-controlled to be flat, and that is the whole design story."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:45) Construction}: diaphragm, coil in a magnet gap, back cavity, felt/screen damping, often a vent or tube.
+\item \textbf{(1:00) Circuit}: $p_i$ $\to$ front air mass $M_{A1}$ $\to$ transformer $S_D$ $\to$ $M_{MD}$, $C_{MS}$, $R_{MS}$ $\to$ gyrator $Bl$ $\to$ $R_E$, load $R_L$. Back cavity adds stiffness $C_{AB}$, felt adds $R_{AF}$.
+\item \textbf{(1:00) Transfer function}: $\dfrac{e}{p} = \dfrac{-Bl\,S_D}{j\omega M_{MT} + R_{MT} + 1/(j\omega C_{MT})}$: a 2nd-order \textbf{band-pass}, flat only where $R_{MT}$ dominates, level $Bl S_D/R_{MT}$.
+\item \textbf{(1:00) Sensitivity $\times$ bandwidth}: more damping lowers $Q = \omega_0 M_{MT}/R_{MT}$, widens the band $f_0/Q$ and lowers the level. Extend the band with an extra resonance: a split back cavity (HF, with the diaphragm mass) and a vent/tube on the big cavity (Helmholtz, LF).
+\item \textbf{(1:15) Directional mics and the proximity effect}: a gradient mic responds to $\partial p/\partial x$. Near a point source the gradient has an extra $1/(jkr)$ term, so the bass rises 6 dB/oct below $c/(2\pi r)$; strongest for a pure gradient (figure 8, ribbon), about half for a cardioid, and stronger the closer you get.
+\end{enumerate}
+
+\osec{Draw this at the board}
+The cross-section, then the band-pass curve for low/medium/high damping. Second sketch: the proximity bass boost for a few distances.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F07_dynamic_mic.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item $e/p$ from the mechanical loop: $S_D p = Z_{MT} u$ and $e = Bl\,u$ (D9).
+\item Why $Q$ trades against sensitivity: at $f_0$, $|e/p| = Bl S_D/R_{MT}$, band $f_0/Q = R_{MT}/(2\pi M_{MT})$, so level $\times$ bandwidth $= Bl S_D/(2\pi M_{MT})$ is fixed by the mass.
+\item Proximity effect: $p = A e^{-jkr}/r \Rightarrow \partial p/\partial r = -jk\,p\,(1 + 1/(jkr))$ (D10).
+\end{enumerate}
+
+\osec{Our own result}
+No lab on this topic. Numbers ready: a figure-8 mic at 5 cm gets \textbf{+20.8 dB at 100 Hz} against the far field, corner $c/(2\pi r) = 1.09$ kHz. Electrical damping $(Bl)^2/(R_E + R_L)$ is part of $R_{MT}$, so the preamp load changes the response.
+
+\osec{Traps}
+\begin{itemize}
+\item Dynamic mic = band-pass, \textbf{damping}-controlled. Condenser = low-pass, stiffness-controlled. Loudspeaker = high-pass, mass-controlled. Don't mix them up.
+\item The proximity effect is a near-field property of the source, not a resonance.
+\item Cardioid = pressure + gradient in equal parts: $R(\theta) = (1 + B\cos\theta)/(1+B)$, $B = 1$.
+\end{itemize}
+
+\osec{Bridges}
+Topic 3 (same chain), topic 7 (the loudspeaker is the reverse; reciprocity), topic 5 (why condenser mics are used for measurement instead).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 5: Condenser microphones}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "A condenser microphone is a capacitor whose one plate is the diaphragm. With a bias voltage the charge stays fixed, so the voltage follows the \textbf{displacement}. A stiff diaphragm makes displacement follow pressure, so it is flat below its resonance: a stiffness-controlled low-pass. That, plus stability, is why it is the measurement microphone."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:45) Wants}: measurement mic: flat, stable, known sensitivity, small (does not disturb the field), high $f_0$, low noise. Audio mic: high sensitivity, low self-noise, a chosen directivity, robust.
+\item \textbf{(1:00) Transduction}: $Q + q = C_E(t)(E + e)$, $C_E = \varepsilon_0 S/(x_0 + x)$. Linearise around $E$: $e = q/C_{E0} + E x/x_0$. The \textbf{bias} makes the output linear in $x$ and sets its size $E/x_0$; without it the force $\propto (E+e)^2$ gives output at $2f$ and tiny. Electret = built-in charge.
+\item \textbf{(1:00) Circuit}: three domains: $C_{E0}$ with source $E u/(j\omega x_0)$; diaphragm $M_{MD}$, $C_{MD}$, $R_{MD}$; air gap $C_{AB1}$, backplate holes $R_{AS}$, $M_{AS}$, back volume $C_{AB2}$; front $M_{A1}$ and $T(s)p_i$.
+\item \textbf{(1:00) Response}: $e_{OC} = -\dfrac{E S_D C_{MT}}{x_0}\,\dfrac{T p_i}{1 - (\omega/\omega_0)^2 + j\omega/(\omega_0 Q)}$: sensitivity $E S_D C_{MT}/x_0$ below $f_0$. The air film (mostly the front gap, not the holes) sets $Q$.
+\item \textbf{(1:15) The body}: once $kR \gtrsim 0.3$ the microphone scatters. Plane-reflection model $T = 1 + Z_{AR}/(\rho c/S) \to 2$ (+6 dB); with rim diffraction up to +10 dB at $kR \approx 3$. \textbf{Free-field} mics are over-damped so that capsule $\times$ body is flat; \textbf{pressure} mics are flat in pressure (couplers, walls, diffuse field).
+\end{enumerate}
+
+\osec{Draw this at the board}
+Capsule cross-section (diaphragm, gap, backplate with holes, back volume), the low-pass curve for two $Q$s, and the body boost $T$.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F10_condenser_lowpass_T.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item Linearisation of $Q + q = C_E(E + e)$ $\to$ $e = q/C_{E0} + E x/x_0$ (D11).
+\item Sensitivity $M = E S_D C_{MT}/x_0$ from $x = S_D p\,C_{MT}$ below resonance (D11).
+\item $T(s) = 1 + Z_{AR}/(\rho c/S)$ for a rigid diaphragm (D12).
+\end{enumerate}
+
+\osec{Our own result}
+\begin{itemize}
+\item \textbf{Lab C}: Mic 1 = \textbf{4134 pressure}, $f_s$ 20.2 kHz, $Q$ 0.84; Mic 2 = \textbf{4133 free field}, $f_s$ 22.9 kHz, $Q$ 0.34 (heavily damped, $-$8.6 dB at 20 kHz). Sensitivities 10.98 and 13.03 mV/Pa; model 11.14 mV/Pa.
+\item \textbf{Lab B} (F08): 0.25 m mock-up, \textbf{+8.6 dB at 1155 Hz} on axis ($kR = 2.6$), 90$^\circ$ within +2 dB, invisible below 200 Hz.
+\end{itemize}
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F08_labB_scattering.png}\par\smallskip
+
+\osec{Traps}
+\begin{itemize}
+\item Low-pass, not band-pass: no gyrator, the output follows displacement.
+\item Don't say "the bias makes it louder" only: it \textbf{linearises}.
+\item Free-field vs pressure mic is about \textbf{compensation of the body}, not about the capsule type.
+\item Preamp input impedance: too low $R_L$ and the output droops at low frequency ($C_{E0}$ is tens of pF).
+\end{itemize}
+
+\osec{Bridges}
+Topic 6 (calibrating it), topic 10 (scattering by the body = box diffraction by reciprocity), topic 2 (radiation impedance inside $T$).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 6: Metrology, uncertainty, acoustic calibration}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "A measurement is only worth something if it says how uncertain it is and how it connects back to the SI. In acoustics that chain starts with reciprocity calibration of laboratory microphones and ends with the calibrator I put on my sound level meter."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(1:00) Vocabulary}: measurand, error vs uncertainty, \textbf{repeatability} (same conditions, short time) vs \textbf{reproducibility} (changed operator/lab/setup), \textbf{traceability} (unbroken documented chain of calibrations to the SI, each step with its uncertainty).
+\item \textbf{(1:00) GUM}: model $y = f(x_1, \ldots, x_N)$, $u_c^2 = \sum c_i^2 u^2(x_i)$ (+ covariances), $c_i = \partial f/\partial x_i$; type A = statistics ($s/\sqrt n$), type B = everything else (data sheet, rectangular $a/\sqrt3$); expanded $U = k u_c$, $k = 2$ for about 95 \%.
+\item \textbf{(1:15) Primary standard: reciprocity.} Three reciprocal microphones in pairs (one sends, one receives) in a coupler or free field. Each pair gives the product of two sensitivities; three pairs give all three. Absolute, no reference mic needed. DFM does this in the cellar of b.352.
+\item \textbf{(1:00) Level devices}: pistonphone (250 Hz, 124 dB, lab, $p = \gamma p_s \Delta V/V$, barometer correction) and sound calibrator (1 kHz, 94 dB, field check, feedback mic).
+\item \textbf{(0:45) Frequency response with an actuator}: an electrostatic grid drives the diaphragm directly, gives the \textbf{shape} without scattering; the level comes from the calibrator/pistonphone. Read $f_s$ where the phase has fallen 90$^\circ$ and $Q = |H(f_s)|/|H(f \ll f_s)|$, linear.
+\end{enumerate}
+
+\osec{Draw this at the board}
+The calibration hierarchy (national standard $\to$ secondary $\to$ working $\to$ instrument, uncertainty growing down the chain), then the measured actuator response with the $f_s$ and $Q$ read-off.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F09_labC_fs_Q.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item GUM propagation for a product, e.g. a sensitivity $M = e/p$: relative uncertainties add in quadrature (D13).
+\item Pistonphone pressure $p = \gamma p_s\,\Delta V/V$ from adiabatic compression (D14).
+\item Why the phase is $-90^\circ$ and $|H| = GQ$ at $f_s$ for $H = G/(1 - x^2 + jx/Q)$ (D15).
+\item Reciprocity: three pair measurements $\to$ three sensitivities (D16, outline only).
+\end{enumerate}
+
+\osec{Our own result}
+\begin{itemize}
+\item \textbf{Lab C}: 4134 $f_s$ 20.2 kHz, $Q$ 0.84; 4133 $f_s$ 22.9 kHz, $Q$ 0.34. A least-squares fit of the whole curve gives 20.8/0.81 and 21.1/0.39: for the 4133 the read-off and the fit differ by 9 \%, because its air-film damping is not one lumped resistance.
+\item Sensitivities at 1 kHz: 10.98 and 13.03 mV/Pa, spread about 0.2 \% over three calibrators; at 250 Hz both read \textbf{0.35 dB low}, the same for every mic and calibrator: a systematic error, not noise.
+\item Repeatability check: Nav 4 $\to$ 64 lowered the noise by 11.6 dB (expected $10\log 16 = 12$ dB).
+\end{itemize}
+
+\osec{Traps}
+\begin{itemize}
+\item \textbf{Calibrator = field verification, pistonphone = lab reference} (Lab C feedback, verbatim from the teachers).
+\item Don't tune a model onto data so hard that its bias disappears: the 4133 sits 1.4 dB above the one-data-set model, and that \textbf{is} the result (Lab C Q10).
+\item $Q < 1$ gives a \textbf{drop} at $f_s$ ($20\log Q < 0$).
+\item The Lecture 6 open questions (type A/B for Lab C) were never answered in the recordings: if asked, reason it out (repeated readings = A, calibrator certificate = B).
+\end{itemize}
+
+\osec{Bridges}
+Topic 5 (what is calibrated), topic 3 (reciprocity needs a reversible transducer), topic 10 (scattering explains why the actuator response is not the free-field response).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 7: The electrodynamic loudspeaker}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "The far-field pressure of a small source follows the cone's \textbf{acceleration}. Above its resonance the cone is mass-controlled, so a constant force gives constant acceleration, and the response is flat. Everything else, the T-S parameters, the impedance curve and the nonlinearities, follows from that one circuit."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:45) Sketch and parts}: cone + dust cap, surround and spider (compliance, centring), voice coil in the magnet gap (Bl), basket, vent in the pole piece.
+\item \textbf{(1:00) Circuit}: $e_g$, $R_E$, $L_E$ $\to$ $Bl$ $\to$ $M_{MD}$, $C_{MS}$, $R_{MS}$ $\to$ $S_D$ $\to$ front and back radiation loads. Reflected: $M_{MS} = M_{MD} + 2 S_D^2 M_{A1}$, $R_{MT} = R_{MS} + (Bl)^2/R_E$ (electrical damping dominates).
+\item \textbf{(1:00) Pressure response}: $p = \frac{\rho}{2\pi r} j\omega S_D u$. Above $f_S$: $u \approx Bl\,e_g/(R_E\, j\omega M_{MS})$, so $p = \frac{\rho}{2\pi r}\frac{Bl S_D}{R_E M_{MS}} e_g$: \textbf{flat}. Below: 2nd-order high-pass. Top end: $L_E$ and beaming. Efficiency $\eta = \frac{\rho}{2\pi c R_E}(Bl S_D/M_{MS})^2$, about 0.4 \% for ours.
+\item \textbf{(1:00) Impedance and T-S}: $Z_E = R_E + j\omega L_E + (Bl)^2/Z_M$, peak $R_E + (Bl)^2/R_{MS}$ at $f_S$. From one curve: $r_0 = Z_{max}/R_E$, $f_1, f_2$ at $\sqrt{R_E Z_{max}}$, $Q_{MS} = f_S\sqrt{r_0}/(f_2 - f_1)$, $Q_{ES} = Q_{MS}/(r_0 - 1)$. Masses/$V_{AS}$ need a second measurement: added mass or \textbf{added box} (Lab D).
+\item \textbf{(1:15) Nonlinearities}: $Bl(x)$ (coil leaves the gap, LF), $C_{MS}(x)$ (suspension hardens, below $f_S$), $L_E(x)$ and $L_E(i)$ (iron; HF modulated by LF), $R_E(T)$ (power compression), Doppler. Symmetric $\to$ odd harmonics; asymmetric $\to$ even + DC offset; two tones $\to$ IMD. Overhung coil: $X_{max} = (h_{coil} - h_{gap})/2$.
+\end{enumerate}
+
+\osec{Draw this at the board}
+The cross-section, the circuit, then our impedance curve with the T-S read-off.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F05_labD_TS_from_impedance.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item Flat level in the mass-controlled region (D17).
+\item $Z_{max} = R_E + (Bl)^2/R_{MS}$ and the Q's from the curve (D18).
+\item $V_{AS}$ from the added box: $V_{AS} = V_B[(f_C/f_S)^2 - 1]$ (D19).
+\item Efficiency from $P_{ac} = R_{AR}|U|^2$ with $R_{AR} = \rho\omega^2/(2\pi c)$ (D17).
+\end{enumerate}
+
+\osec{Our own result}
+Scan-Speak 26W/8534G00 (System D woofer), Lab D: \textbf{$f_S$ 22.7 Hz, $Z_{max}$ 117 $\Omega$, $R_E$ 5.7 $\Omega$, $Q_{MS}$ 9.9, $Q_{ES}$ 0.51, $Q_{TS}$ 0.49}; closed 88 L box $f_C$ 42.0 Hz $\to$ $V_{AS} \approx 213$ L (fit 204 L, data sheet 165 L). Fitted $Bl$ 8.28 T$\cdot$m, $M_{MD}$ 36.7 g, $C_{MS}$ 1.17 mm/N, $L_E$ 1.50 mH; $X_{max}$ 6 mm.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F06_loudspeaker_mass_control.png}\par\smallskip
+
+\osec{Traps}
+\begin{itemize}
+\item Explain peak heights with $R_E + (Bl)^2/R_{MS}$: woofer 117 $\Omega$, mid 19 $\Omega$, tweeter 6.7 $\Omega$ (Lab D feedback, lost points).
+\item "Mass-controlled" refers to the \textbf{cone velocity} falling as $1/\omega$; the pressure is flat because $p \propto \omega u$.
+\item $Q_{ES} \ll Q_{MS}$: the amplifier's low output impedance does the damping.
+\item Data-sheet $M_{MS}$ includes the air load; the circuit's $M_{MD}$ does not.
+\end{itemize}
+
+\osec{Bridges}
+Topic 3 (gyrator), topic 8 (box adds stiffness / a Helmholtz resonator), topic 10 (beaming once $ka > 1$, 517 Hz for our woofer), topic 4 (same chain backwards).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 8: Loudspeaker enclosures, closed and vented}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "A bare driver short-circuits itself at low frequency: front and back cancel. The box stops that. A closed box does it at the price of an extra air spring; a vented box turns that spring into a Helmholtz resonator that radiates the bass the cone cannot."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:30) Why a box}: the back wave is in antiphase; an infinite baffle is impractical; the box seals the back.
+\item \textbf{(1:15) Closed box}: adds $C_{AB} = V_{AB}/(\rho c^2)$ (plus a small air mass and losses; filling makes it isothermal, +10--20 \% volume). $\alpha = V_{AS}/V_{AB}$: $f_C = f_S\sqrt{1+\alpha}$, $Q_{TC} = Q_{TS}\sqrt{1+\alpha}$. 2nd-order high-pass, 12 dB/oct; lowest $f_3$ at $Q_{TC} \approx 0.707$.
+\item \textbf{(1:30) Vented box}: vent mass $M_{AP} = \frac{\rho}{S_P}(L_P + 1.46 a_P)$ resonates with $C_{AB}$ at $f_B$. Near $f_B$ the box/vent branch has a very high impedance: \textbf{the cone hardly moves, the vent radiates}. 4th-order high-pass, 24 dB/oct, cone and vent in antiphase below $f_B$. Alignments (QB3, B4, C4) set by $Q_{TS}$; losses $Q_L$ from leaks, port and filling.
+\item \textbf{(1:00) Impedance tells you the tuning}: closed: one peak, moved up to $f_C$; vented: \textbf{two peaks with $f_B$ at the dip} between them.
+\item \textbf{(0:45) Near field $\to$ far field} (Keele): with the mic close to cone and vent, $p_{near} \propto U/a$, so $p_{far} \propto a_D p_{cone} + a_P p_{vent}$, a \textbf{complex} sum, valid for $ka < 1$; no anechoic room needed.
+\end{enumerate}
+
+\osec{Draw this at the board}
+Closed and vented circuits (acoustic side: $C_{AB}$ alone vs $C_{AB} \parallel M_{AP}$), then the three measured impedance curves.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F11_labD_box_impedance.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item $f_C = f_S\sqrt{1+\alpha}$ from $1/C_{MT} = 1/C_{MS} + S_D^2/C_{AB}$ (D20).
+\item $V_{AS}$ from the added-box measurement (D19).
+\item Why the cone stops at $f_B$: parallel $C_{AB} \parallel M_{AP}$ is infinite at $f_B$ (D21).
+\item Near-field to far-field factor $p_{far}/p_{near} = a/(2r)$ (D22).
+\end{enumerate}
+
+\osec{Our own result}
+\begin{itemize}
+\item \textbf{Lab D}, 88 L box, vent Ø 6.5 cm: closed $f_C$ \textbf{42.0 Hz}; vented dips $f_B$ \textbf{23.4 / 22.8 / 21.5 Hz} for L = 160 / 200 / 240 mm. $f_B$ moves only about half as much with $L$ as the tube formula says: the vent mass had to be fitted.
+\item \textbf{Project Task 1} design: one vent, L = 160 mm, $f_B$ 24.6 Hz, $f_3$ 33 Hz. Losses appear only with the vent open (port losses).
+\end{itemize}
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F12_labD_nearfield.png}\par\smallskip
+
+\osec{Traps}
+\begin{itemize}
+\item The textbook response functions assume an infinite baffle, no losses, half space. A measured curve also has the baffle step, diffraction, room, port losses and leaks.
+\item \textbf{Our cone and vent near-field curves came from separate runs}: not phase-coherent, so a complex sum of them is not valid (Lab D feedback). Only a simultaneous two-channel measurement or a magnitude argument holds.
+\item Free air and closed box were measured \textbf{without} filling; the vented runs \textbf{with} filling.
+\end{itemize}
+
+\osec{Bridges}
+Topic 2 (Helmholtz resonator, end correction 1.46 $a$), topic 7 (T-S parameters decide the alignment), topic 10 (the box is also a diffracting baffle).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 9: Loudspeaker systems, crossover networks}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "No single driver covers 20 Hz to 20 kHz: a woofer big enough for the bass beams and breaks up in the treble, a tweeter small enough for the treble cannot move the air for bass. So we split the band, and the crossover's job is that the acoustic outputs, \textbf{with their phase}, add up to a flat response."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(0:45) Why}: excursion (volume velocity $\propto$ 1/f$^2$ for constant SPL), beaming once $ka > 1$, break-up, IMD from big excursions, power handling.
+\item \textbf{(1:15) Ideal sums}: BW1 flat but 90$^\circ$ apart; BW2 180$^\circ$ apart $\to$ \textbf{null} at $f_c$ unless one driver is inverted (then +3 dB); LR2 inverted is flat; \textbf{LR4 in phase is an all-pass}: flat magnitude.
+\item \textbf{(1:00) Passive vs active}: passive = one amplifier, LC filters that see the driver's real impedance (rising with $L_E$, peaking at $f_s$) $\to$ Zobel, L-pad, notch, component losses. Active/DSP = one amplifier per driver, exact slopes, delays, EQ and levels, no impedance interaction.
+\item \textbf{(1:00) Real drivers}: different sensitivities (L-pad), acoustic centres at different depths (delay), the drivers' own phase (choose order/polarity), directivity match at the crossover, the tweeter's resonance (cross well above it), baffle step.
+\item \textbf{(1:00) Phase correction}: a measured phase contains the flight time $e^{-jkr}$; unwrap and remove one \textbf{common} distance so all units share one reference. Only then do complex sums predict the system. Then check by flipping polarity: a deep notch means the units were in phase.
+\end{enumerate}
+
+\osec{Draw this at the board}
+LP/HP sum curves for BW2 and LR4, then our System D design.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F13_crossover_sums.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item BW2 sum: $(1+s^2)/(s^2 + \sqrt2 s + 1)$ = 0 at $s = j$ (D23).
+\item LR4 sum is an all-pass: $1 + s^4 = (s^2 + \sqrt2 s + 1)(s^2 - \sqrt2 s + 1)$ (D23).
+\item L-pad: $R_s$, $R_p$ for a given attenuation and constant load (D24).
+\item Distance compensation: multiply by $e^{+jk d}$ (D25).
+\end{enumerate}
+
+\osec{Our own result}
+\textbf{System D} (woofer Scan-Speak 26W in 88 L vented; mid + tweeter of a DALI Spektor 2):
+\begin{itemize}
+\item woofer: LR4 at 325 Hz in the MiniDSP, gain $-$4.5 dB in the design ($-$5.8 dB set on the lab day);
+\item mid: passive LP2 0.82 mH / 6.8 $\mu$F; tweeter: HP2 5.6 $\mu$F / 0.22 mH + L-pad 4.7/3.3 $\Omega$; all polarities +;
+\item model on axis: 3.9 dB spread 150 Hz--15 kHz (about $\pm$2 dB), acoustic crossovers 324 Hz and 3.8 kHz;
+\item phase reference $d = -1.15$ m (Lab E);
+\item lab day 10-Nov: flip notches \textbf{315 Hz $-$32 dB and 4161 Hz $-$28.6 dB} (well in phase); tweeter about 2.7 dB low $\to$ proposed $R_p$ 3.3 $\to$ 8.2 $\Omega$.
+\end{itemize}
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F14_systemD_design.png}\par\smallskip
+
+\osec{Traps}
+\begin{itemize}
+\item The tweeter crosses the mid near 950 Hz acoustically, but its resonance is at 1.45 kHz: cross at 2.5--3 kHz (DALI's own: 2.6 kHz).
+\item The course \texttt{DigitalCrossover.m} makes \textbf{Butterworth} biquads; LR4 = two identical BW2 sections.
+\item Separate measurement runs are not phase-coherent; Lab E measured all three units in one run so their relative phase is real.
+\item Zobel networks: on the slide "DO NOT USE IN THE PROJECT".
+\end{itemize}
+
+\osec{Bridges}
+Topic 7 (driver impedance loads the passive filter), topic 8 (the woofer's vented response is part of the sum), topic 10 (directivity mismatch at the crossover, power response).
+
+\end{multicols}
+\clearpage
+\topictitle{Topic 10: Loudspeakers: directivity, box diffraction, room interaction}
+\begin{multicols}{2}
+
+\callout{\textbf{Opening line}\ "Once the source is comparable to the wavelength, sound from different parts of it arrives with different delays in different directions. That gives directivity. The same thing happens at the edges of the box, which gives diffraction, and in a room the radiated \textbf{power} and the directivity decide what we hear."}
+
+\osec{5-minute story arc}
+\begin{enumerate}
+\item \textbf{(1:15) Piston in a baffle}: summing the point sources over the face gives $D(\theta) = 2J_1(ka\sin\theta)/(ka\sin\theta)$: omni for $ka < 1$, $-$6 dB at $ka\sin\theta = 2.215$, first null at 3.832.
+\item \textbf{(1:00) Directivity factor and coverage}: $Q = 4\pi/\oint D^2\, d\Omega$, DI = $10\log Q$; piston $Q = (ka)^2/(1 - J_1(2ka)/ka)$: 2 at LF (half space), $\approx (ka)^2$ at HF. Coverage = the angle where $D > -6$ dB. Narrow coverage $\leftrightarrow$ high Q $\leftrightarrow$ more direct sound and longer reach $r_c = \sqrt{QA/(16\pi)}$.
+\item \textbf{(1:00) Power response}: if on-axis is flat but the source beams, the radiated power falls. The reverberant field is fed by power: "the power response is as important as on-axis".
+\item \textbf{(1:15) Box diffraction}: each edge re-radiates an \textbf{inverted, delayed} copy of the direct wave: path difference $\lambda$/2 $\to$ peak, $\lambda$ $\to$ dip. Below $c/(\pi W)$ the box is too small to matter and the response drops 6 dB from $2\pi$ to $4\pi$ space: the \textbf{baffle step}. Fixes: offset driver, rounded edges, baffle-step EQ. Terai's model = \texttt{diffrac.m}.
+\item \textbf{(0:30) Room}: LF modes $f = \frac c2\sqrt{\sum (n_i/l_i)^2}$; a nearby wall gives +6 dB per halving of the solid angle (image source doubles $\mathrm{Re}\,Z_{rad}$). \textbf{Reciprocity}: the box diffraction and the microphone's free-field correction are the same physics.
+\end{enumerate}
+
+\osec{Draw this at the board}
+The polar plot for a few $ka$ and the DI curve; then the box with two edge paths and the measured baffle curves.
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F15_piston_directivity.png}\par\smallskip
+
+\osec{Derive these}
+\begin{enumerate}
+\item Far field of the baffled piston (Rayleigh integral $\to$ $2J_1(v)/v$), D26.
+\item $Q$ from the radiation resistance: $Q = (ka)^2/\mathrm{Re}\{Z_{AR}/(\rho c/S)\}$, D27.
+\item Edge path difference and the dip frequencies $f_n = n c/\Delta$, D28.
+\item Critical distance $r_c$, D29.
+\end{enumerate}
+
+\osec{Our own result}
+\begin{itemize}
+\item \textbf{Lab E} (F16): circular screen $a = 0.30$ m, centred driver, dips \textbf{1059 / 2115 Hz} (formula 1078 / 2156 Hz with $\Delta = 0.318$ m); ripple box / circle / IEC = 6 / 17 / 10 dB; box 5.7 dB below the screens at 250--600 Hz (baffle step, $c/\pi W = 243$ Hz). Circle $-$ IEC matches \texttt{diffrac.m} to 1.4 dB RMS.
+\item \textbf{IEC screen directivity} (F17): at 60$^\circ$ measured $-$3 dB 3.45 kHz and null 7.96 kHz against the 3 cm piston's 3.4 / 8.1 kHz. The System D woofer is $-$15.6 dB at 30$^\circ$ above 3 kHz.
+\item Our woofer: $ka = 1$ at 517 Hz.
+\end{itemize}
+
+\par\smallskip\noindent\includegraphics[width=\linewidth]{/home/mads/DTU/Obsidian/Courses/34870 Electroacoustics/Images/Oral/F16_labE_baffles.png}\par\smallskip
+
+\osec{Traps}
+\begin{itemize}
+\item A centred driver on a round baffle is the \textbf{worst} case: all edges are equally far, so one coherent edge wave.
+\item $Q$ is one number per frequency; $D(\theta)$ is a shape. Don't mix them.
+\item "Beaming" does not lower on-axis level; it lowers the \textbf{power}.
+\end{itemize}
+
+\osec{Bridges}
+Topic 5 (scattering on the mic body, Lab B, by reciprocity), topic 2 (radiation impedance gives the power), topic 9 (directivity match at the crossover), topic 8 (vent and cone both radiate; near field works because $ka < 1$).
+
+\end{multicols}
+\clearpage
+\end{document}

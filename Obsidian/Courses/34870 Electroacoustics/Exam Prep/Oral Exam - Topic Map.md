@@ -21,6 +21,13 @@ tags: [Electroacoustics, exam, oral, topic-map]
 > - **See the connections between topics.** Examples: the scattering of a microphone body (L6) and the diffraction of a loudspeaker box (L11) are the same physics by reciprocity. The radiation mass (L3) appears again in the loudspeaker (L7), the vent (L8) and the micro-speaker (L11).
 > - **Rehearse out loud**, with a colleague or with someone who doesn't know the course.
 
+> [!success] Exam kit (built 29-Nov-2026), print all of it
+> - **One page per topic:** `Oral Topics/01 … 10` (story arc, board figure, derivations, own result, traps) → printable [[34870_oral_topics.pdf]] (10 pages).
+> - **Figure pack:** [[34870_oral_figure_pack.pdf]], 17 figures from our own Lab A–E and System D data (PNGs in `Images/Oral/`).
+> - **[[Oral Question Bank]]** (75 questions with spoken model answers + 5 connection questions) → [[34870_question_bank.pdf]].
+> - **[[Board Derivations]]** (D1–D29, numbered board steps) → [[34870_board_derivations.pdf]].
+> - **Mock exam:** open `5. Semester/Electroacoustics/Exam/mock/index.html` in a browser (offline): draw a topic, 5-min timer, then follow-ups. How to rebuild everything: `5. Semester/Electroacoustics/Exam/README.md`.
+
 **Everyday drill:** [[Quiz Feedback - Labs A-E#5. Oral exam drill: questions the feedback tells us to expect|Quiz feedback §5]] (questions the lab feedback predicts) and the *Exam angle* section at the end of each lecture note.
 
 ```mermaid
