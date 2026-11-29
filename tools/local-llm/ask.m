@@ -7,6 +7,7 @@ function reply = ask(varargin)
 %   ask think on|off        step-by-step thinking (off default: ~1 min; on: several minutes)
 %   ask notes on|off        use the course notes (on default)
 %   ask sources             show the note sections the last answer used
+%   ask calc                show the calculator steps behind the last answer's numbers
 %   ask find mass law       search the notes only: instant, no model
 %   ask reset               forget the conversation
 %   r = ask("...");         the answer as a string too
@@ -17,7 +18,7 @@ function reply = ask(varargin)
 
 persistent S
 if isempty(S)
-    S = struct('course', "34840", 'think', false, 'notes', true, 'history', {{}}, 'last', [], 'answer', "");
+    S = struct('course', "34840", 'think', false, 'notes', true, 'history', {{}}, 'last', [], 'answer', "", 'calc', []);
 end
 if nargin == 0
     fprintf('Study Chat (%s). Empty line or "exit" to stop; reset, sources, find ..., course ..., think on|off work here too.\n', tag(S));
@@ -46,6 +47,9 @@ switch lower(w(1))
     case "think", S.think = on; fprintf('(%s)\n', tag(S));
     case "notes", S.notes = on; fprintf('(%s)\n', tag(S));
     case "sources", showSources(S.last);
+    case "calc"
+        if isempty(S.calc), fprintf('(no calculator steps)\n'); end
+        for k = 1:numel(S.calc), fprintf('>> %s\n%s\n\n', S.calc(k).expr, S.calc(k).result); end
     case "find"
         r = call("GET", "/api/find?course=" + S.course + "&k=6&q=" + urlencode(char(strjoin(w(2:end), " "))), []);
         if ~isempty(r), showSources(r.hits); end
@@ -65,7 +69,9 @@ fprintf('\n%s\n\n', r.answer);
 src = "";
 if ~isempty(r.sources), src = "; notes: " + strjoin(compose("[%d] %s", [r.sources.n]', string({r.sources.title})'), "  "); end
 warn = ""; if isfield(r, 'finish_reason') && isequal(r.finish_reason, 'length'), warn = "  RAN OUT OF ROOM: try ask think off"; end
-fprintf('(%g s, %d tokens%s)%s\n', r.seconds, r.completion_tokens, src, warn);
+S.calc = []; if isfield(r, 'calc') && ~isempty(r.calc), S.calc = r.calc; end
+nc = ""; if ~isempty(S.calc), nc = sprintf(", %d calculator steps: ask calc", numel(S.calc)); end
+fprintf('(%g s, %d tokens%s%s)%s\n', r.seconds, r.completion_tokens, nc, src, warn);
 S.last = r.sources; S.answer = string(r.answer);
 S.history = [msgs, {struct('role', 'assistant', 'content', char(r.answer))}];
 if numel(S.history) > 8, S.history = S.history(end-7:end); end

@@ -182,7 +182,7 @@
  {
   "id": "PE-31",
   "set": "madeup",
-  "q": "A single-phase diode bridge feeds a highly inductive load (ripple-free current). Why is the input power factor below 1?\nA) The load inductance makes the displacement factor cos(theta) < 1\nB) The fundamental input current lags the voltage by 90 deg\nC) The diodes absorb reactive power\nD) The input current is a square wave: harmonic distortion lowers the PF while the displacement factor is 1",
+  "q": "A single-phase diode bridge feeds a highly inductive load (ripple-free current). Why is the input power factor below 1?\nA) The load inductance shifts the fundamental current, so the displacement factor is below 1\nB) The fundamental input current lags the supply voltage by roughly 90 degrees\nC) The diodes draw reactive power from the supply during their commutation\nD) The square-wave input current has harmonics; the displacement factor is still 1",
   "ans": "D"
  },
  {
@@ -194,31 +194,31 @@
  {
   "id": "PE-33",
   "set": "madeup",
-  "q": "A single-phase full converter with continuous current is operated at a firing angle alpha = 120 deg with an active dc source (e.g. a dc machine acting as a generator) in the load. What happens?\nA) The thyristors cannot be fired beyond 90 deg, so the output is zero\nB) The current reverses direction through the thyristors\nC) The average output voltage is negative and power flows from the dc side back to the ac supply (inversion)\nD) The average output voltage is positive but smaller than at 60 deg",
+  "q": "A single-phase full converter with continuous current is operated at a firing angle alpha = 120 deg with an active dc source (e.g. a dc machine acting as a generator) in the load. What happens?\nA) The thyristors cannot be fired beyond 90 deg, so the average output stays at zero\nB) The load current reverses its direction and flows backwards through the thyristors\nC) V_dc becomes negative and power flows from the dc side back to the ac supply\nD) The average output voltage stays positive but is smaller than at alpha = 60 deg",
   "ans": "C"
  },
  {
   "id": "PE-34",
   "set": "madeup",
-  "q": "For a dc machine fed by a four-quadrant converter, operation with positive load voltage and negative load current is:\nA) Reverse braking (quadrant IV)\nB) Reverse motoring (quadrant III)\nC) Forward motoring (quadrant I)\nD) Forward regenerative braking (quadrant II): energy is returned to the source",
+  "q": "For a dc machine fed by a four-quadrant converter, operation with positive load voltage and negative load current is:\nA) Reverse braking (quadrant IV): energy is returned to the source\nB) Reverse motoring (quadrant III): the source drives the machine backwards\nC) Forward motoring (quadrant I): the source drives the machine forwards\nD) Forward regenerative braking (quadrant II): energy goes back to the source",
   "ans": "D"
  },
  {
   "id": "PE-35",
   "set": "madeup",
-  "q": "What is the main effect of supply (commutating) inductance on a diode rectifier with a large dc current?\nA) Commutation overlap: the current transfers gradually between diodes and the average output voltage drops in proportion to the load current\nB) The ripple frequency doubles\nC) The diodes conduct for less than 180 deg, raising the average output voltage\nD) The peak inverse voltage on the diodes is halved",
+  "q": "What is the main effect of supply (commutating) inductance on a diode rectifier with a large dc current?\nA) Commutation overlap: the average output voltage drops in proportion to the load current\nB) The output ripple frequency doubles because more diodes conduct at the same time\nC) Each diode then conducts for less than 180 deg, which raises the average output voltage\nD) The peak inverse voltage across each blocking diode is halved by the inductance",
   "ans": "A"
  },
  {
   "id": "PE-36",
   "set": "madeup",
-  "q": "A single-phase square-wave full-bridge inverter supplies an RL load. Just after the output voltage reverses polarity, which devices carry the load current?\nA) No device: the current is zero at the instant of reversal\nB) The antiparallel (feedback) diodes, returning energy to the dc source until the current crosses zero\nC) The transistors that have just been turned off, through their tail current\nD) The transistors that have just been turned on",
+  "q": "A single-phase square-wave full-bridge inverter supplies an RL load. Just after the output voltage reverses polarity, which devices carry the load current?\nA) No device conducts: the load current is exactly zero at the instant of reversal\nB) The antiparallel (feedback) diodes, until the load current crosses zero\nC) The transistors that have just turned off, carrying the load current as tail current\nD) The transistors that have just been turned on, because they are the only path left",
   "ans": "B"
  },
  {
   "id": "PE-37",
   "set": "madeup",
-  "q": "Which statement about silicon carbide (SiC) power devices compared with silicon (Si) is correct?\nA) SiC has lower thermal conductivity, so it needs a larger heat sink\nB) SiC devices are limited to lower junction temperatures than Si\nC) SiC has about 10 times higher critical electric field, so high-voltage devices have much lower on-resistance and almost no reverse recovery\nD) SiC has a smaller band gap than Si, so it switches faster",
+  "q": "Which statement about silicon carbide (SiC) power devices compared with silicon (Si) is correct?\nA) SiC has lower thermal conductivity than Si, so it needs a larger heat sink\nB) SiC devices are limited to lower junction temperatures than comparable Si devices\nC) SiC has a ~10x higher critical field: lower R_on at high voltage, almost no recovery\nD) SiC has a smaller band gap than Si, which is the reason why SiC devices can switch faster",
   "ans": "C"
  },
  {
@@ -230,7 +230,7 @@
  {
   "id": "PE-39",
   "set": "madeup",
-  "q": "In sinusoidal PWM, what happens when the modulation index M is raised above 1?\nA) The fundamental grows faster than linearly and harmonics vanish\nB) The output becomes a pure sine wave\nC) The switching frequency doubles\nD) Overmodulation: the fundamental no longer rises linearly with M and low-order harmonics reappear",
+  "q": "In sinusoidal PWM, what happens when the modulation index M is raised above 1?\nA) The fundamental grows faster than linearly with M and all the harmonics vanish\nB) The output voltage becomes a pure sine wave with no switching harmonics at all\nC) The effective switching frequency doubles and the harmonics move up to 2 m_f\nD) Overmodulation: the fundamental stops rising linearly and low harmonics reappear",
   "ans": "D"
  },
  {
