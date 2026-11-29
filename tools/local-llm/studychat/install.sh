@@ -44,7 +44,7 @@ if [ ! -f "$CFG" ]; then
   "model": "qwen-local",
   "model_key": "qwen/qwen3.5-9b",
   "gpu": "0.6",
-  "context": 8192,
+  "context": 16384,
   "parallel": 1
 }
 EOF

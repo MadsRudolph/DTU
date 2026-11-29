@@ -48,7 +48,7 @@ DEFAULTS = {
     "model": "qwen-local",                 # identifier used in requests
     "model_key": "qwen/qwen3.5-9b",        # what `lms load` loads
     "gpu": "0.6",                          # GPU offload ratio for `lms load` ("max", "off" or 0..1)
-    "context": 8192,
+    "context": 16384,                     # >= ~14k so the course sheet fits (else it is left out)
     "parallel": 1,
     "extra_load_args": [],
     "temperature": 0.2,
