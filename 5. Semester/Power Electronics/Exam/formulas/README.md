@@ -11,14 +11,15 @@ results chain. Fields take arithmetic (`220*sqrt(2)`, `80e6`, `2.2k`, `15e-3`).
 - **MATLAB:** every formula shows its MATLAB line (element-wise, so vectors work; `sind/cosd/atand` for angles); click it to copy.
   The line is always solved for the unknown: when the page works something out from a row, the line switches
   to that variable, and "MATLAB for" lets you pick any variable by hand.
-  The rearranged forms come from MATLAB's symbolic solve (785 closed forms, 20 via `fzero`).
+  The rearranged forms come from MATLAB's symbolic solve (830 closed forms, 28 via `fzero`; the piecewise 3φ AC-controller formula is skipped by the symbolic step).
   **Copy as MATLAB** (top of each page) copies the constants, your given values and every formula used, in order,
   ready to paste into a live script.
 - **Copy working:** copies the given values and each worked step as plain text.
-- **Topics (17 pages, 245 formulas):** waveforms/losses/heat sink, power diodes and diode circuits, single-phase
+- **Topics (18 pages, 263 formulas):** waveforms/losses/heat sink, power diodes and diode circuits, single-phase
   rectifier (R), single-phase bridge RL+E, rectifier filters, three-phase and q-phase rectifiers, DC chopper,
   buck, boost, buck-boost (CCM, DCM, critical L/C), single-phase square-wave inverter, three-phase inverter,
-  PWM/SVPWM/notches, multilevel inverters, thyristor device and protection, single- and three-phase controlled rectifiers.
+  PWM/SVPWM/notches, multilevel inverters, thyristor device and protection, single- and three-phase controlled rectifiers,
+  AC voltage controller (on-off, R load, RL extinction angle, 3φ star and delta).
 - **Tables (widgets):** the inverter pages sum the load current over all harmonics (I_o1, I_o, THD, DF, P_o, P_01,
   I_s, transistor rms and peak, both the true time-domain peak and Rashid's sum of harmonic peaks).
   The multilevel page gives the staircase spectrum for any switching angles, and solves the angles that set the
@@ -35,11 +36,11 @@ Edit the formulas in `src/formulas.js` (residual form, one line each), then:
     node gen_inverses.js > gen_inverses_run.m && matlab -batch gen_inverses_run   # writes src/inverses.json (~5 min)
     node gen_post.js                                                              # writes src/inverses.js
     node build.js
-    node matlab_check.js > check_matlab_lines.m && matlab -batch check_matlab_lines   # all 805 lines = the page
+    node matlab_check.js > check_matlab_lines.m && matlab -batch check_matlab_lines   # all 858 lines = the page
 
 `sample.js` picks one consistent sample point per formula (seeded), shared by the test, the symbolic solve and the
 MATLAB check. `src/calc.js` holds the harmonic sums behind the tables (also tested by `test.js`).
 
-Last checked 29-Nov-2026: `node test.js` 2396 passed / 0 failed; `check_matlab_lines` 805 of 805 match (R2026a);
+Last checked 29-Nov-2026: `node test.js` 2559 passed / 0 failed; `check_matlab_lines` 858 of 858 match (R2026a);
 page smoke-tested in headless Chromium (no console errors, 2023 Q4c values reproduced in the table).
 Engine and UI are the 34840 formula sheets' (`5. Semester/Acoustics and Noise Control/Exam/formulas/`), adapted.

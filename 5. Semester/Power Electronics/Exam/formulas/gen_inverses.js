@@ -29,7 +29,13 @@ for j = 1:numel(jobs)
       otherwise, assume(S(q), 'positive');
     end
   end
-  eqn = str2sym(J.eq);
+  try
+    eqn = str2sym(J.eq);
+  catch
+    res.(strrep(J.id, '/', '_')) = struct();   % piecewise (logical masks): no symbolic form, fzero on the page
+    fprintf('%s skipped (not symbolic)\\n', J.id);
+    continue
+  end
   entry = struct();
   for v = J.vars
     name = v{1};

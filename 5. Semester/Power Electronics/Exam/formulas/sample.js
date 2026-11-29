@@ -30,6 +30,9 @@ const FIX = {
   'pwm/T0': v => { v.Ts = v.T1 + v.T2 + 1; },
   'multi/VDk': v => { v.m = v.kd + 2.5; },
   'thyr/IA': v => { v.al1 = 0.2; v.al2 = 0.3; },
+  'acctrl/delta': v => { v.th = 15 + 0.6 * v.th; v.alpha = v.th + 10 + 0.5 * (170 - v.th - 10) * (v.alpha / 180); },
+  'acctrl/Vo3': v => { v.alpha = v.alpha * 145 / 180; },
+  'acctrl/VoL': v => { v.beta = v.alpha + 30; },
 };
 
 function samplePoint(T, F, i) {

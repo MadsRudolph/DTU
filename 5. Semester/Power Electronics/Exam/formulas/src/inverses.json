@@ -1273,5 +1273,84 @@
     "f": "Vx_v/(6*Ia_v*Lc_v)",
     "Lc": "Vx_v/(6*Ia_v*f_v)",
     "Ia": "Vx_v/(6*Lc_v*f_v)"
+  },
+  "acctrl_0": {
+    "kon": "non_v/(moff_v + non_v)",
+    "non": "-(kon_v*moff_v)/(kon_v - 1)",
+    "moff": "-(non_v*(kon_v - 1))/kon_v"
+  },
+  "acctrl_1": {
+    "VoOn": "Vs_v*kon_v^(1/2)",
+    "Vs": "VoOn_v/kon_v^(1/2)",
+    "kon": "VoOn_v^2/Vs_v^2"
+  },
+  "acctrl_2": {
+    "PFon": "kon_v^(1/2)",
+    "kon": "PFon_v^2"
+  },
+  "acctrl_3": {
+    "Vo": "(Vs_v*(pi + sin((alpha_v*pi)/90)/2 - (alpha_v*pi)/180)^(1/2))/pi^(1/2)",
+    "Vs": "(Vo_v*pi^(1/2))/(pi + sin((alpha_v*pi)/90)/2 - (alpha_v*pi)/180)^(1/2)"
+  },
+  "acctrl_4": {
+    "Io": "Vo_v/R_v",
+    "Vo": "Io_v*R_v",
+    "R": "Vo_v/Io_v"
+  },
+  "acctrl_5": {
+    "PF": "Vo_v/Vs_v",
+    "Vo": "PF_v*Vs_v",
+    "Vs": "Vo_v/PF_v"
+  },
+  "acctrl_6": {
+    "Po": "Io_v^2*R_v",
+    "Io": "Po_v^(1/2)/R_v^(1/2)",
+    "R": "Po_v/Io_v^2"
+  },
+  "acctrl_7": {
+    "IA": "(2^(1/2)*Vs_v*(cos((alpha_v*pi)/180) + 1))/(2*R_v*pi)",
+    "Vs": "(2^(1/2)*IA_v*R_v*pi)/(cos((alpha_v*pi)/180) + 1)",
+    "R": "(2^(1/2)*Vs_v*(cos((alpha_v*pi)/180) + 1))/(2*IA_v*pi)",
+    "alpha": "(180*acos((2^(1/2)*IA_v*R_v*pi)/Vs_v - 1))/pi"
+  },
+  "acctrl_8": {
+    "IR": "(2^(1/2)*Io_v)/2",
+    "Io": "2^(1/2)*IR_v"
+  },
+  "acctrl_9": {
+    "w": "2*f_v*pi",
+    "f": "w_v/(2*pi)"
+  },
+  "acctrl_10": {
+    "th": "(180*atan((L_v*w_v)/R_v))/pi",
+    "w": "(R_v*tan((th_v*pi)/180))/L_v",
+    "L": "(R_v*tan((th_v*pi)/180))/w_v",
+    "R": "(L_v*w_v)/tan((th_v*pi)/180)"
+  },
+  "acctrl_11": {
+    "alpha": "(360*atan((exp(-(delta_v*pi*cos((th_v*pi)/180))/(180*sin((th_v*pi)/180)))*((exp((delta_v*pi*cos((th_v*pi)/180))/(90*sin((th_v*pi)/180))) - 2*exp((delta_v*pi*cos((th_v*pi)/180))/(180*sin((th_v*pi)/180)))*cos((delta_v*pi)/180) + 1)^(1/2) + exp((delta_v*pi*cos((th_v*pi)/180))/(180*sin((th_v*pi)/180)))*cos((delta_v*pi)/180) - 1))/sin((delta_v*pi)/180)) + th_v*pi)/pi"
+  },
+  "acctrl_12": {
+    "beta": "alpha_v + delta_v",
+    "alpha": "beta_v - delta_v",
+    "delta": "beta_v - alpha_v"
+  },
+  "acctrl_13": {
+    "VoL": "(Vs_v*(sin((alpha_v*pi)/90)/2 - sin((beta_v*pi)/90)/2 - (pi*(alpha_v - beta_v))/180)^(1/2))/pi^(1/2)",
+    "Vs": "(VoL_v*pi^(1/2))/(sin((alpha_v*pi)/90)/2 - sin((beta_v*pi)/90)/2 - (pi*(alpha_v - beta_v))/180)^(1/2)"
+  },
+  "acctrl_14": {},
+  "acctrl_15": {
+    "VoD": "(VLL_v*(pi + sin((alpha_v*pi)/90)/2 - (alpha_v*pi)/180)^(1/2))/pi^(1/2)",
+    "VLL": "(VoD_v*pi^(1/2))/(pi + sin((alpha_v*pi)/90)/2 - (alpha_v*pi)/180)^(1/2)"
+  },
+  "acctrl_16": {
+    "Iab": "VoD_v/R_v",
+    "VoD": "Iab_v*R_v",
+    "R": "VoD_v/Iab_v"
+  },
+  "acctrl_17": {
+    "IaMax": "3^(1/2)*Iab_v",
+    "Iab": "(3^(1/2)*IaMax_v)/3"
   }
 }

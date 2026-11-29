@@ -1294,6 +1294,95 @@
   "f": "f = Vx./(6*Ia.*Lc)",
   "Lc": "Lc = Vx./(6*Ia.*f)",
   "Ia": "Ia = Vx./(6*Lc.*f)"
+ },
+ "acctrl_0": {
+  "kon": "kon = non./(non + moff)",
+  "non": "non = -kon.*moff./(kon - 1)",
+  "moff": "moff = -non.*(kon - 1)./kon"
+ },
+ "acctrl_1": {
+  "VoOn": "VoOn = Vs.*sqrt(kon)",
+  "Vs": "Vs = VoOn./sqrt(kon)",
+  "kon": "kon = VoOn.^2./Vs.^2"
+ },
+ "acctrl_2": {
+  "PFon": "PFon = sqrt(kon)",
+  "kon": "kon = PFon.^2"
+ },
+ "acctrl_3": {
+  "Vo": "Vo = Vs.*sqrt((pi - alpha*pi/180 + sind(2*alpha)/2)/pi)",
+  "Vs": "Vs = Vo.*sqrt(pi)./sqrt(pi + sin(alpha*pi/90)/2 - alpha*pi/180)",
+  "alpha": "alpha = fzero(@(alpha) Vs.*sqrt((pi - alpha*pi/180 + sind(2*alpha)/2)/pi) - (Vo), GUESS)"
+ },
+ "acctrl_4": {
+  "Io": "Io = Vo./R",
+  "Vo": "Vo = Io.*R",
+  "R": "R = Vo./Io"
+ },
+ "acctrl_5": {
+  "PF": "PF = Vo./Vs",
+  "Vo": "Vo = PF.*Vs",
+  "Vs": "Vs = Vo./PF"
+ },
+ "acctrl_6": {
+  "Po": "Po = Io.^2.*R",
+  "Io": "Io = sqrt(Po)./sqrt(R)",
+  "R": "R = Po./Io.^2"
+ },
+ "acctrl_7": {
+  "IA": "IA = sqrt(2)*Vs./(2*pi*R).*(1 + cosd(alpha))",
+  "Vs": "Vs = sqrt(2)*IA.*R*pi./(cosd(alpha) + 1)",
+  "R": "R = sqrt(2)*Vs.*(cosd(alpha) + 1)./(2*IA*pi)",
+  "alpha": "alpha = acosd(sqrt(2)*IA.*R*pi./Vs - 1)"
+ },
+ "acctrl_8": {
+  "IR": "IR = Io./sqrt(2)",
+  "Io": "Io = sqrt(2)*IR"
+ },
+ "acctrl_9": {
+  "w": "w = 2*pi*f",
+  "f": "f = w/(2*pi)"
+ },
+ "acctrl_10": {
+  "th": "th = atand(w.*L./R)",
+  "w": "w = R.*tand(th)./L",
+  "L": "L = R.*tand(th)./w",
+  "R": "R = L.*w./tand(th)"
+ },
+ "acctrl_11": {
+  "delta": "delta = fzero(@(delta) sin((alpha - th)*pi/180)*exp(-delta*pi/180/tan(th*pi/180)) - (sin((alpha + delta - th)*pi/180)), GUESS)",
+  "alpha": "alpha = (360*atan(exp(-delta*pi*cosd(th)./(180*sind(th))).*(sqrt(exp(delta*pi*cosd(th)./(90*sind(th))) - 2*exp(delta*pi*cosd(th)./(180*sind(th))).*cosd(delta) + 1) + exp(delta*pi*cosd(th)./(180*sind(th))).*cosd(delta) - 1)./sind(delta)) + th*pi)/pi",
+  "th": "th = fzero(@(th) sin((alpha - th)*pi/180)*exp(-delta*pi/180/tan(th*pi/180)) - (sin((alpha + delta - th)*pi/180)), GUESS)"
+ },
+ "acctrl_12": {
+  "beta": "beta = alpha + delta",
+  "alpha": "alpha = beta - delta",
+  "delta": "delta = beta - alpha"
+ },
+ "acctrl_13": {
+  "VoL": "VoL = Vs.*sqrt(((beta - alpha)*pi/180 + sind(2*alpha)/2 - sind(2*beta)/2)/pi)",
+  "Vs": "Vs = VoL.*sqrt(pi)./sqrt(sin(alpha*pi/90)/2 - sin(beta*pi/90)/2 - pi*(alpha - beta)/180)",
+  "alpha": "alpha = fzero(@(alpha) Vs.*sqrt(((beta - alpha)*pi/180 + sind(2*alpha)/2 - sind(2*beta)/2)/pi) - (VoL), GUESS)",
+  "beta": "beta = fzero(@(beta) Vs.*sqrt(((beta - alpha)*pi/180 + sind(2*alpha)/2 - sind(2*beta)/2)/pi) - (VoL), GUESS)"
+ },
+ "acctrl_14": {
+  "Vo3": "Vo3 = sqrt(6)*Vs.*sqrt(((alpha < 60).*(pi/6 - alpha*pi/720 + sind(2*alpha)/8) + (alpha >= 60 & alpha < 90).*(pi/12 + 3*sind(2*alpha)/16 + sqrt(3)*cosd(2*alpha)/16) + (alpha >= 90).*(5*pi/24 - alpha*pi/720 + sind(2*alpha)/16 + sqrt(3)*cosd(2*alpha)/16))/pi)",
+  "Vs": "Vs = fzero(@(Vs) sqrt(6)*Vs.*sqrt(((alpha < 60).*(pi/6 - alpha*pi/720 + sind(2*alpha)/8) + (alpha >= 60 & alpha < 90).*(pi/12 + 3*sind(2*alpha)/16 + sqrt(3)*cosd(2*alpha)/16) + (alpha >= 90).*(5*pi/24 - alpha*pi/720 + sind(2*alpha)/16 + sqrt(3)*cosd(2*alpha)/16))/pi) - (Vo3), GUESS)",
+  "alpha": "alpha = fzero(@(alpha) sqrt(6)*Vs.*sqrt(((alpha < 60).*(pi/6 - alpha*pi/720 + sind(2*alpha)/8) + (alpha >= 60 & alpha < 90).*(pi/12 + 3*sind(2*alpha)/16 + sqrt(3)*cosd(2*alpha)/16) + (alpha >= 90).*(5*pi/24 - alpha*pi/720 + sind(2*alpha)/16 + sqrt(3)*cosd(2*alpha)/16))/pi) - (Vo3), GUESS)"
+ },
+ "acctrl_15": {
+  "VoD": "VoD = VLL.*sqrt((pi - alpha*pi/180 + sind(2*alpha)/2)/pi)",
+  "VLL": "VLL = VoD.*sqrt(pi)./sqrt(pi + sin(alpha*pi/90)/2 - alpha*pi/180)",
+  "alpha": "alpha = fzero(@(alpha) VLL.*sqrt((pi - alpha*pi/180 + sind(2*alpha)/2)/pi) - (VoD), GUESS)"
+ },
+ "acctrl_16": {
+  "Iab": "Iab = VoD./R",
+  "VoD": "VoD = Iab.*R",
+  "R": "R = VoD./Iab"
+ },
+ "acctrl_17": {
+  "IaMax": "IaMax = sqrt(3).*Iab",
+  "Iab": "Iab = sqrt(3)*IaMax/3"
  }
 };
 if (typeof module === 'object' && module.exports) module.exports = INVERSES; else root.INVERSES = INVERSES; })(typeof self !== 'undefined' ? self : this);

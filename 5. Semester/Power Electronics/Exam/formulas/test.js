@@ -89,6 +89,11 @@ v = run('ctrl1', { Vp: 120, ntr: 1, f: 60, R: 0.5, L: 6.5e-3, E: 10, ILo: 0 }); 
 v = run('ctrl1', { Vp: 120, ntr: 1, f: 50, R: 0.5, L: 6.5e-3, E: 10, ILo: 0 }); close(v.alpha, 71.03, 1e-3, 'A7.2 critical α at 50 Hz');
 v = run('ctrl3', { Vm: 1, alpha: 0, Ia: 1 }); close(v.Vdc, 1.654, 1e-3, '3ph Vdc α=0'); close(v.PF, 0.9549, 1e-3, '3ph PF'); close(v.HF, 0.3108, 1e-3, '3ph HF');
 v = run('thyr', { Vs: 220, didt: 100e6 }); close(v.Ls, 2.2e-6, 1e-9, 'di/dt inductor');
+v = run('acctrl', { Vs: 120, R: 10, alpha: 90 }); close(v.Vo, 84.85, 1e-4, 'A7.9 Vo'); close(v.PF, 0.7071, 1e-4, 'A7.9 PF'); close(v.IA, 2.70, 1e-3, 'A7.9 IA'); close(v.IR, 6.00, 1e-4, 'A7.9 IR');
+v = run('acctrl', { Vs: 230, f: 50, R: 10, L: 30e-3, alpha: 60 }); close(v.th, 43.30, 1e-4, 'AC RL theta'); close(v.beta, 222.49, 1e-4, 'AC RL beta'); close(v.VoL, 216.01, 1e-4, 'AC RL Vo');
+v = run('acctrl', { Vs: 1, alpha: 60 }); close(v.Vo3, 0.84068, 1e-4, '3φ star 60°');
+v = run('acctrl', { Vs: 1, alpha: 90 }); close(v.Vo3, 0.54153, 1e-4, '3φ star 90°');
+v = run('acctrl', { Vs: 230, non: 25, moff: 75 }); close(v.VoOn, 115, 1e-9, 'on-off Vo'); close(v.PFon, 0.5, 1e-9, 'on-off PF');
 
 // 3. harmonic tables
 let r = C.invload({ Vs: 230, nb: 2, R: 10, L: 0.05, C: 200e-6, f: 50, nmax: 1999 });
