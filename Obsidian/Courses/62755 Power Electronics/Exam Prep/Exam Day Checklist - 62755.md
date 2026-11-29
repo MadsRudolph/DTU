@@ -15,13 +15,19 @@ tags: [PowerElectronics, exam-prep, checklist]
 > [!danger] MATLAB uses online licensing: it does not start offline
 > MATLAB R2026a on the Desktop PC is activated with **online licensing** (`licmode = onlinelicensing` in `/usr/local/MATLAB/R2026a/licenses/license_info.xml`), which checks the licence over the internet every time MATLAB starts.
 > **Tested 29-Nov-2026** by starting MATLAB in a network namespace with no internet (`unshare -rn matlab -batch ...`, see the box below): **MATLAB did not start.** `matlab -batch "disp(version)"` hung for 4 minutes without printing anything and was killed by the timeout (exit 124). Online licensing = **no MATLAB in the exam** unless you change the licence first. The HTML formula sheet worked offline in the same kind of test.
-> Simulink/Simscape use the same licence, so they fail the same way.
+> **Update from the exam laptop (29-Nov):** plain MATLAB **does** start offline there, but **Simulink/Simscape do not load offline**.
 >
 > What to do **this week**, while you are online:
 > 1. Re-activate MATLAB on the exam laptop with an **offline licence file** instead of online licensing: run `/usr/local/MATLAB/R2026a/bin/activate_matlab.sh` (or *Help → Licensing → Activate Software*), sign in with the DTU MathWorks account, and choose the activation that gives a licence file for **this computer** (host ID + your Linux user name). The DTU campus licence allows it.
-> 2. Then repeat the offline test below. It must print the toolkit's pass line (173 of 173).
+> 2. Then repeat the offline test below. It must print the toolkit's pass line (185 of 185).
 > 3. Plan B if activation fails: install GNU Octave now (`sudo pacman -S octave`). The toolkit templates use base MATLAB (`integral`, `fzero`, vectors); they should mostly run in Octave, but this has **not** been tested.
 > 4. Plan C: the HTML formula sheet needs no MATLAB at all (it solves every formula for any unknown, sums inverter harmonics and finds multilevel angles), and the cheat sheet has every formula. Bring a calculator too.
+
+> [!warning] No Simulink in the exam: draw every waveform with plain MATLAB
+> Simulink and Simscape do **not** load offline on the exam laptop (online licensing), so do not open a `.slx` in the exam and do not plan an answer around a simulation. The sample exams never ask for one: only *explain*, *calculate* and *plot/sketch the waveforms*.
+> - Waveforms: `T13_waveform_plots` in the toolkit draws every waveform type from the mocks with `plot` (bridge R and R-L-E, C filter, chopper, square-wave inverter, SPWM, multilevel staircase, full converter at α, reverse recovery) and saves PNGs to `toolkit/plots/`. Edit the GIVEN line of one block, run that block (Ctrl+Enter), insert the PNG.
+> - The whole toolkit and the worked-exam scripts need **only base MATLAB** (checked with `matlab.codetools.requiredFilesAndProducts`).
+> - The Simscape check models in `Exam/simulink/` were for checking the hand calculations before the exam; they are not exam tools.
 
 > [!example] The offline test, without turning Wi-Fi off
 > ```bash
@@ -37,8 +43,8 @@ tags: [PowerElectronics, exam-prep, checklist]
 ## 1. Before the exam (this week)
 
 - [ ] **Licence**: offline licence file activated (box above), offline test passes: `run_all_checks` prints all checks passed.
-- [ ] **Toolkit** offline: `run_all_checks` prints **173 of 173 checks passed**. (The Optimization Toolbox is *not* installed — `fsolve` fails — so the harmonic-elimination templates use `fminsearch`; nothing to do.)
-- [ ] **Simscape check models** (optional): with the offline licence, `cd "5. Semester/Power Electronics/Exam/simulink"; matlab -batch check_all` runs offline too.
+- [ ] **Toolkit** offline: `run_all_checks` prints **185 of 185 checks passed**. (The Optimization Toolbox is *not* installed — `fsolve` fails — so the harmonic-elimination templates use `fminsearch`; nothing to do.)
+- [ ] **Waveform plots** offline: run `T13_waveform_plots` with Wi-Fi off; nine PNGs appear in `toolkit/plots/`. (No Simulink: it does not load offline.)
 - [ ] **Formula sheet** opens offline: double-click `power-formulas.html` with Wi-Fi off; type `Vm = 230`, `R = 10` on *Single-phase rectifier, R load* and check V_dc = 146.4 V appears.
 - [ ] **Files are on the laptop**: `git pull` in `~/DTU`, and Syncthing has delivered the PDFs: `_Learn/Revision/Part 1–6.pdf`, `_Learn/Exam samples/*.pdf`, the lecture decks under `_Learn/Lecture */`, `Exercises/Assignment 1–4.pdf`. Open two of them with Wi-Fi off.
 - [ ] **Answer document** that works offline. Easiest: Obsidian note → *Export to PDF*, or LibreOffice Writer → PDF. For hand-drawn waveforms: paper, then photograph/scan (check the DTU rules for which camera device is allowed; a phone normally is not) or draw on the laptop. Test the whole route once: drawing → image → one PDF.

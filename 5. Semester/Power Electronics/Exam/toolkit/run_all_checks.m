@@ -185,6 +185,18 @@ checks = {
  'T12_losses_heatsink',      'Cs',            1, 1.364e-6,  0.001e-6,'own: snubber Cs [F]'
  'T12_losses_heatsink',      'Rs_damp',       1, 2.54,      0.01,    'own: snubber Rs damping [Ohm]'
  'T12_losses_heatsink',      'Ps',            1, 330,       0.5,     'own: snubber loss [W]'
+ 'T13_waveform_plots',       'Vdc_A_plot',    1, 146.42,    0.01,    'plot: 2023 Q2 bridge Vdc [V]'
+ 'T13_waveform_plots',       'Idc_B_plot',    1, 78.83,     0.01,    'plot: 2022 Q2 RLE Idc = T03 [A]'
+ 'T13_waveform_plots',       'Ia_D_plot',     1, 15.60,     0.01,    'plot: 2023 Q3b chopper Ia [A]'
+ 'T13_waveform_plots',       'Is_D_plot',     1, 12.48,     0.01,    'plot: 2023 Q3b chopper Is = T06 [A]'
+ 'T13_waveform_plots',       'Io_E_plot',     1, 20.78,     0.01,    'plot: 2023 Q4c inverter Io [A]'
+ 'T13_waveform_plots',       'Io1_E_plot',    1, 20.70,     0.01,    'plot: 2023 Q4c inverter Io1 [A]'
+ 'T13_waveform_plots',       'V1_F_plot',     1, 80.0,      0.2,     'plot: SPWM fundamental = ma*Vs [V]'
+ 'T13_waveform_plots',       'V1_G_plot',     1, 306.19,    0.05,    'plot: staircase V1 = T10 [V]'
+ 'T13_waveform_plots',       'VdcR_H_plot',   1, 169.06,    0.02,    'plot: 2023 Q3d Vdc (45 deg) [V]'
+ 'T13_waveform_plots',       'VrmsR_H_plot',  1, 209.77,    0.02,    'plot: 2023 Q3d Vrms [V]'
+ 'T13_waveform_plots',       'VdcL_H_plot',   1, 140.06,    0.02,    'plot: full converter, Ia const [V]'
+ 'T13_waveform_plots',       'QRR_I_plot',    1, 960e-6,    1e-9,    'plot: 2023 Q1d QRR [C]'
 };
 
 scripts = unique(checks(:,1), 'stable');
