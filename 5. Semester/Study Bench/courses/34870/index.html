@@ -40,7 +40,7 @@
     <li><a href="#labD" data-quiz="D"><span class="n">Lab D</span><span>Loudspeaker impedance &amp; near field<span class="sub">6 Oct · T-S, V_AS, f_B</span></span></a></li>
     <li><a href="#labE" data-quiz="E"><span class="n">Lab E</span><span>Loudspeaker in free field<span class="sub">20 Oct · baffles, directivity, phase</span></span></a></li>
     <li><a href="#feedback" data-quiz="FB"><span class="n">FB</span><span>Quiz feedback → oral drill<span class="sub">A 89 % · B/C 98 % · D/E 98 %</span></span></a></li>
-    <li><a href="#oral"><span class="n">Oral</span><span>The ten exam topics<span class="sub">9–10 Dec · book by 4 Dec</span></span></a></li>
+    <li><a href="#oral"><span class="n">Oral</span><span>The ten exam topics<span class="sub">mock drawer · 10 stories · book by 4 Dec</span></span></a></li>
     <li><a href="#cheat"><span class="n">∑</span><span>One-page summary<span class="sub">what to remember</span></span></a></li>
   </ul>
   <div class="rail-foot">
@@ -672,6 +672,8 @@
 
   <div id="bench-xodrivers"></div>
 
+  <div id="bench-lpad"></div>
+
   <div class="callout trap"><span class="eyebrow">The trap</span><p>"Butterworth is maximally flat" is true for <b>each half</b>, not for the sum: two BW2 halves null at f<sub>c</sub> with the same polarity and give +3 dB inverted, because −3 dB halves add in power but loudspeakers add in pressure. And the course's <span class="mono">DigitalCrossover.m</span> makes <b>Butterworth</b> biquads (Q = 0.707, or 0.541 + 1.307 for n = 4), not Linkwitz-Riley: an LR4 would be the n = 2 biquad applied twice.</p></div>
 
   <div class="callout real"><span class="eyebrow">From the slides and the project files, not the books</span><ul>
@@ -879,6 +881,8 @@
   </div>
 
   <div id="bench-piston"></div>
+
+  <div id="bench-dirfactor"></div>
 
   <div class="callout real"><span class="eyebrow">Why a mass-controlled driver is flat, and when it stops</span><p>Below ka ≈ 1 the radiation resistance grows as ω² while the cone velocity of a mass-controlled driver falls as 1/ω: the power |U|²R<sub>A</sub> is flat. Above ka ≈ 1 R<sub>A</sub> stops growing and the <b>power falls</b>; the on-axis pressure holds up for a while only because the sound is squeezed forward. That is the reason for the crossover: System D crosses woofer → mid at 325 Hz (ka = 0.63), well before the woofer beams. Lab E measured −15.6 dB at 30° above 3 kHz against the formula's −11.7 dB (a real cone is not a rigid flat piston).</p></div>
 
@@ -1340,6 +1344,8 @@
 
   <div class="callout trap"><span class="eyebrow">The trap</span><p><b>f₁ and f₂ are not the −3 dB points.</b> They sit at <span class="m">\sqrt{R_E Z_{MAX}}</span>; only there does <span class="m">f_2 - f_1</span> come out as <span class="m">f_S\sqrt{r_c}/Q_{MS}</span>. And the Q recipe needs <b>one</b> peak: on the vented curve it gives nonsense. The vent's tuning comes from the dip between the two peaks instead, and the phase zero-crossing there is closer to f<sub>B</sub> than the |Z| minimum (33.5 against 34.4 Hz in the bench, formula 33.7 Hz).</p></div>
 
+  <div id="bench-tsread"></div>
+
   <div id="bench-labDnear"></div>
 
   <div class="callout real"><span class="eyebrow">In the lab</span><p><b>Never touch the tweeter dome</b>, and keep the mid/tweeter box's vent closed. Take the filling <b>out</b> for free air and closed box, so V<sub>AB</sub> = V<sub>B</sub>, and put it <b>back</b> before you leave, because Group 4 uses the same system. For Part 3 the microphone goes into the Nexus <b>before</b> it is switched on (it reads the sensitivity), output 1 V/Pa, and the 33 Ω is replaced by a short. Raise the amplifier from very low until the time signals approach ±1 V, never over; the vent can clip at f<sub>B</sub>. Write down every length, the room size and the temperature: Lab B lost its mock-up dimensions that way.</p></div>
@@ -1493,6 +1499,27 @@
     </table></div>
   </div>
 
+  <div class="block">
+    <h3><span class="eyebrow">Practise</span>A mock oral: draw, talk five minutes, answer seven follow-ups</h3>
+    <p>About 60 % of the follow-ups come from the drawn topic (the examiners' own example questions alternating with likely follow-ups), the rest from neighbouring topics, and the last one asks for a connection across topics. Say your answer <b>out loud</b> before you reveal the model answer, then rate yourself. The same tool works offline as <span class="mono">Exam/mock/index.html</span>; the printed set is <span class="mono">Exam/print/34870_oral_topics.pdf</span> (one page per topic) plus the question bank, the board derivations D1–D29 and the 17-page figure pack.</p>
+  </div>
+  <div id="oral-mock"></div>
+
+  <div class="block">
+    <h3><span class="eyebrow">The ten stories</span>An opening line, a five-minute arc, one figure for the board, the traps</h3>
+    <div id="oral-arcs"></div>
+  </div>
+
+  <div class="block">
+    <h3><span class="eyebrow">Your own numbers</span>Benches that put our labs and project on the board</h3>
+    <ul>
+      <li>Topic 7: <a href="#bench-tsread">T-S read-off on our measured woofer</a>: f<sub>S</sub> 22.72 Hz, Q<sub>TS</sub> 0.486, V<sub>AS</sub> 213 L.</li>
+      <li>Topic 8: <a href="#bench-labD">one woofer, three backs</a> and <a href="#bench-labDnear">near field at cone and vent</a>.</li>
+      <li>Topic 9: <a href="#bench-xover">crossover sums with a polarity switch</a> (LR2 inverted / LR4 same = all-pass) and the <a href="#bench-lpad">L-pad calculator</a> (4.7/3.3 Ω = −10.1 dB; R<sub>p</sub> 8.2 Ω gives +2.7 dB).</li>
+      <li>Topic 10: <a href="#bench-dirfactor">directivity factor and coverage vs ka</a> next to the <a href="#bench-piston">piston bench</a>.</li>
+    </ul>
+  </div>
+
   <div class="callout real"><span class="eyebrow">How they examine (rules, p. 2)</span><ul>
     <li>Concepts, not slides: the notes are allowed, so they ask <i>why</i>.</li>
     <li>Class problems, labs and the project are the practical side; use them as your examples.</li>
@@ -1567,6 +1594,8 @@
 <script src="benches.js"></script>
 <script src="l10.js"></script>
 <script src="l11.js"></script>
+<script src="oral_data.js"></script>
+<script src="oral.js"></script>
 <script src="labB_data.js"></script>
 <script src="labB_measured.js"></script>
 <script src="labC_measured.js"></script>

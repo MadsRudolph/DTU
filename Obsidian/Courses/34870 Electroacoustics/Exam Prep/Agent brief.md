@@ -21,11 +21,12 @@
 
 ## Bench TODO
 (List here what the 34870 Analogy Bench should get, e.g. the `#oral` section; the coordinator does it.)
-- `#oral`: a **topic drawer + timer** (same logic as `Exam/mock/index.html`; the question data can be lifted from the `DATA` object there, or rebuilt with `build_mock.py`). Keep the self-rating in localStorage.
-- `#oral`: the ten **5-minute story arcs** (one collapsible card per topic, from `Exam Prep/Oral Topics/*.md`), each linking to the existing lecture section and bench.
-- New small benches the figure pack showed are missing on the site: (a) **T-S read-off on our measured woofer impedance** (drag the √(R_E·Z_max) line, read f₁/f₂, get Q_MS/Q_ES; data `Labs/Lab D/data/labD_woofer_free.mat`), (b) **crossover sums** BW1/BW2±/LR2/LR4 with a polarity switch (closed form, D23), (c) **L-pad calculator** R_s = R(1−A), R_p = AR/(1−A) with our 4.7/3.3 → 8.2 Ω case.
-- `#l11`: the **directivity factor vs ka** plot with Q = (ka)²/(1 − J₁(2ka)/ka) and the coverage angle (−6 dB) readout, next to the existing piston bench.
-- Fix on the site if it repeats the old cheat-sheet wording: "3 cm piston: −3 dB 3.45 kHz, null 7.96 kHz at 60°" are the **measured** values; the piston gives 3.4 / 8.1 kHz.
+**DONE 29-Nov (coordinator), deployed to study.madsrudolph.dev:** all five items below. New `courses/34870/oral.js` + `oral_data.js` (from `tools/export_oral.py`: mock DATA + Lab D free-air curve; rerun after `build_mock.py`). Crossover sums already existed as `#bench-xover` (L9), so it is linked, not duplicated. The site's 60° wording (`labs.js`, Lab E) already said measured 3.45/7.96 vs piston 3.40/8.06: no fix needed.
+- [x] `#oral`: a **topic drawer + timer** (same logic as `Exam/mock/index.html`; the question data can be lifted from the `DATA` object there, or rebuilt with `build_mock.py`). Keep the self-rating in localStorage.
+- [x] `#oral`: the ten **5-minute story arcs** (one collapsible card per topic, from `Exam Prep/Oral Topics/*.md`), each linking to the existing lecture section and bench.
+- [x] New small benches the figure pack showed are missing on the site: (a) **T-S read-off on our measured woofer impedance** (drag the √(R_E·Z_max) line, read f₁/f₂, get Q_MS/Q_ES; data `Labs/Lab D/data/labD_woofer_free.mat`), (b) **crossover sums** BW1/BW2±/LR2/LR4 with a polarity switch (closed form, D23), (c) **L-pad calculator** R_s = R(1−A), R_p = AR/(1−A) with our 4.7/3.3 → 8.2 Ω case.
+- [x] `#l11`: the **directivity factor vs ka** plot with Q = (ka)²/(1 − J₁(2ka)/ka) and the coverage angle (−6 dB) readout, next to the existing piston bench.
+- [x] Fix on the site if it repeats the old cheat-sheet wording: "3 cm piston: −3 dB 3.45 kHz, null 7.96 kHz at 60°" are the **measured** values; the piston gives 3.4 / 8.1 kHz.
 
 ## Log
 - 29-Nov (oral agent, phase 1): **1** topic pages `Exam Prep/Oral Topics/01…10 - *.md` written (arc, board figure, derivations, own result, traps, bridges); printable `34870_oral_topics.pdf` = 10 pages, one per topic, built by `Exam/print/build_print.py` (also question bank 5 p. and derivations 3 p. as PDF, copied into `Exam Prep/`).
@@ -34,6 +35,7 @@
 - 29-Nov: **4** `Board Derivations.md`: D1–D29. Closed-form numbers checked by `Exam/checks/check_numbers.py` (27/27 PASS). Correction found: an L-pad R_p 3.3 → 8.2 Ω gives +2.7 dB (not 2.6).
 - 29-Nov: **5** mock tool `Exam/mock/index.html` (offline, built from the notes by `build_mock.py`; `--test` = parse checks + a full 10-topic run in headless Chromium: PASS). Rebuild after editing the question bank or topic pages.
 - 29-Nov: **6** cheat sheet updated, still 2 pages: lumped radiation network "within ~1 dB" (was 0.4 dB, which the exact curve does not support over all ka), the 60° IEC numbers are the *measured* ones (piston 3.4/8.1 kHz), our efficiency 0.42 % (was "≈1 %"), T-S read-off numbers, Keele factor a/2r, LR4 all-pass factorisation, L-pad formulas, reciprocity pair equation. Vault copy refreshed.
+- 29-Nov (coordinator): **Bench TODO** done: `#oral` mock drawer + timer + ten story arcs; benches `#bench-tsread` (Lab D, reproduces f_S 22.72 Hz, Q 9.95/0.511/0.486, V_AS 213 L), `#bench-lpad` (in L9; 4.7/3.3 = −10.1 dB, R_p 8.2 → +2.7 dB), `#bench-dirfactor` (in L11; woofer 325 Hz Q 2.14, 3 kHz DI 15.1 dB / 45°). Node unit check + headless render with no JS errors; deployed.
 - Open: nothing blocking. Not done in phase 1 (by the brief): tutoring. Possible later: a Lab A part 4 Z_E figure (needs ngspice; the topic 3 page uses the Lab D woofer instead), and checking the Lecture 6 open questions with Vicente.
 
 ## House rules (all four exam-prep agents run at the same time)
