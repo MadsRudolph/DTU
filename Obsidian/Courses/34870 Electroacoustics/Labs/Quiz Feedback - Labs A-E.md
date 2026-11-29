@@ -115,6 +115,16 @@ No overall comment. All multiple-choice questions got full marks (answers in [[L
 
 Multiple-choice facts worth having ready: f_b is the **minimum between the two impedance peaks**. V_AS comes from **baffle + closed-box impedances** (or a known added mass). In the near field the **cone has a minimum and the vent a maximum at f_b**. The near-field method is used because the chamber fails at low frequency and near-field pressure converts to far field with a factor. Baffle: off-centre driver and rounded edges are good. Lab B ↔ E: a body alters the field once its size is comparable to λ, and source and receiver are reciprocal. Directivity grows with frequency. Fix the mic position because of directivity and of relative phase near the crossover.
 
+## 4b. Project quiz part 1: woofer box and crossover (87.5 %)
+
+Read 29-Nov-2026. Our answers: [[Project Quiz 1 - Submitted answers]]. Q1–4, 6, 7, 9 full marks.
+
+| Q | Score | Feedback (verbatim) | Lesson |
+|---|---|---|---|
+| 5: woofer box circuit + response | **10/15** | "**You have forgotten including Mab, the acoustic mass load of the box.** Remember that the woofer parameters most probably will not coincide with the datasheet, as it gives general model values. You need to use the T-S measured parameters from Lab D, and the NF measurements for validation. **All measurements in Lab D must be done without filling, because this way the Cab is less uncertain (effective volume equal to physical volume). Once you have a validated circuit, you can add the filling to it and also in the physical woofer.**" | The circuit (`Woofer_Vented_L160.asc`, `box_model.py`) had M_A1 on the front of the cone but no **M_AB**: the air mass on the back of the cone inside the box, in series before C_AB. Draw every air load, even if the fit would absorb it. Order of work: measure without filling → validate the circuit → then add the filling. Don't present "fitted with filling" as the method. |
+| 8: what passive filters in LTspice can test | **1.25/2.5** | (no text) | We ticked smooth transition, digital–passive interaction and tolerances. The score fits one wrong tick, most likely the **digital–passive interaction**: the amplifier sits between the MiniDSP and the passive board. Inferred: the page does not show the right answers. |
+| 10: crossover circuit + response | 15/15 | "Good you plotted the phase. Correct analysis." | Magnitude **and** phase again pays off. |
+
 ---
 
 ## 5. Oral exam drill: questions the feedback tells us to expect
@@ -131,4 +141,5 @@ Answer each out loud, in 30–60 s, *with a sketch and the phase*:
 8. Free-field vs pressure microphone: how does Lab B's scattering decide which one is "right"? Why does the diaphragm average the pressure?
 9. Why does the LTspice condenser model fit one microphone worse than the other? (one diaphragm data set, one lumped backplate element)
 10. Baffle diffraction: why does a centred circular baffle give the worst ripple, and what is the baffle step?
-11. Units drill: write 15.71 cm³ as an acoustic compliance in m⁵/N, and a 25 mm tube of radius *a* as an acoustic mass in kg/m⁴, with powers of ten and no prefixes.
+11. The vented box circuit: name every element, including **M_AB** (box air load on the rear of the cone) and M_A1 (front). Why measure without filling?
+12. Units drill: write 15.71 cm³ as an acoustic compliance in m⁵/N, and a 25 mm tube of radius *a* as an acoustic mass in kg/m⁴, with powers of ten and no prefixes.
