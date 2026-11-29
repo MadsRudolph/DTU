@@ -121,7 +121,7 @@ function userBubble(text) {
 }
 function botBubble() {
   const d = document.createElement('div'); d.className = 'msg bot';
-  d.innerHTML = `<div class="bubble"><div class="sources"></div><div class="srcbox"></div><details class="think" hidden><summary>thinking…</summary><pre></pre></details><div class="answer cursor"></div></div><div class="meta"></div>`;
+  d.innerHTML = `<div class="bubble"><div class="sources"></div><div class="srcbox"></div><details class="think" hidden><summary>thinking…</summary><pre></pre></details><details class="think calc" hidden><summary>calculator</summary><pre></pre></details><div class="answer cursor"></div></div><div class="meta"></div>`;
   $('msgs').appendChild(d); return d;
 }
 function showSources(el, sources) {
@@ -141,6 +141,7 @@ function finishBubble(el, m) {
   const a = el.querySelector('.answer'); a.classList.remove('cursor');
   a.innerHTML = render(m.content || ''); addCopyButtons(a);
   if (m.sources) showSources(el, m.sources);
+  if (m.calcs && m.calcs.length) showCalcs(el, m.calcs);
   if (m.thinking) { const t = el.querySelector('.think'); t.hidden = false; t.querySelector('pre').textContent = m.thinking;
     t.querySelector('summary').textContent = `thinking (${m.reasoning_tokens ?? '?'} tokens)`; }
   const meta = [];
@@ -152,6 +153,11 @@ function finishBubble(el, m) {
   if (m.stopped) warn = ' · <span class="warn">stopped</span>';
   if (m.error) warn = ` · <span class="warn">${esc(m.error)}</span>`;
   el.querySelector('.meta').innerHTML = meta.join(' · ') + warn;
+}
+function showCalcs(el, calcs) {
+  const c = el.querySelector('.calc'); c.hidden = false;
+  c.querySelector('summary').textContent = `calculator (${calcs.length} step${calcs.length > 1 ? 's' : ''})`;
+  c.querySelector('pre').textContent = calcs.map(x => `>> ${x.expr}\n${x.result}`).join('\n\n');
 }
 function redraw() {
   $('msgs').innerHTML = '';
@@ -192,6 +198,7 @@ async function ask() {
         if (ev.type === 'sources') { m.sources = ev.sources; showSources(el, ev.sources); }
         else if (ev.type === 'think') { m.thinking += ev.t; th.hidden = false; th.querySelector('pre').textContent = m.thinking;
           th.querySelector('summary').textContent = `thinking… (${m.thinking.length} characters)`; }
+        else if (ev.type === 'tool') { (m.calcs = m.calcs || []).push({ expr: ev.expr, result: ev.result }); showCalcs(el, m.calcs); }
         else if (ev.type === 'text') { m.content += ev.t; const now = performance.now();
           if (now - lastDraw > 250) { ans.innerHTML = render(m.content); lastDraw = now; } }
         else if (ev.type === 'done') Object.assign(m, { seconds: ev.seconds, completion_tokens: ev.completion_tokens, reasoning_tokens: ev.reasoning_tokens, finish_reason: ev.finish_reason });

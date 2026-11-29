@@ -1,0 +1,620 @@
+[
+ {
+  "id": "2022 Q1",
+  "set": "official",
+  "q": "Underwater construction work for offshore wind turbines makes a lot of noise. A plane wave travels in water towards an area where a large number of air bubbles are constantly emitted from the sea floor. What is the effect of the air bubbles on the plane wave?\n\n- A) The plane wave is amplified\n- B) The air bubbles create a reflection in phase (R > 0)\n- C) The air bubbles create a reflection in antiphase (R < 0)\n- D) The air bubbles have no observable effect on the plane wave",
+  "ans": "C"
+ },
+ {
+  "id": "2022 Q2",
+  "set": "official",
+  "q": "Two tuning forks, each played alone and measured over 10 s, give stable pressure amplitudes of 0.18 Pa and 0.14 Pa. Their frequencies are 440.00 Hz and 440.10 Hz. Find the rms pressure over a 10 s measurement when they are played together.\n\n- A) 0.141 Pa\n- B) 0.161 Pa\n- C) 0.181 Pa\n- D) 0.228 Pa",
+  "ans": "B"
+ },
+ {
+  "id": "2022 Q3",
+  "set": "official",
+  "q": "A factory machine gives an rms pressure of 0.1 Pa when running. In an 8 h working day it runs 50 % of the time, and it is off for the remaining 16 h of the day. What is the equivalent level over 24 h?\n\n- A) 58.4 dB re 20 µPa\n- B) 66.2 dB re 20 µPa\n- C) 71.0 dB re 20 µPa\n- D) 74.0 dB re 20 µPa",
+  "ans": "B"
+ },
+ {
+  "id": "2022 Q4",
+  "set": "official",
+  "q": "A room has natural frequencies f_{0,1,0}=10 Hz and f_{0,2,1}=45 Hz (index order n_x,n_y,n_z). What is its height (z-dimension)?\n\n- A) 3 m\n- B) 4 m\n- C) 5 m\n- D) 6 m",
+  "ans": "B"
+ },
+ {
+  "id": "2022 Q5",
+  "set": "official",
+  "q": "Room l_x=10 m, l_y=13 m, l_z=8 m. All absorption is on the ceiling, \\alpha=0.8; all other surfaces have \\alpha=0. What is the reverberation time?\n\n- A) 0.5\n- B) 1.0\n- C) 1.6\n- D) 2.2",
+  "ans": "C"
+ },
+ {
+  "id": "2022 Q6",
+  "set": "official",
+  "q": "Which surface impedance gives the smallest absorption coefficient at normal incidence?\n\n- A) Z = 1 N·s/m³\n- B) Z = 100 N·s/m³\n- C) Z = 1000 N·s/m³\n- D) Z = 10000 N·s/m³",
+  "ans": "A"
+ },
+ {
+  "id": "2022 Q7",
+  "set": "official",
+  "q": "Reverberation chamber, V=150 m³. T_{20} empty = 5 s, T_{20} with a 9 m² specimen = 2 s. The absorber is 1 cm thick. The absorption of the floor under the specimen can be neglected. What is the measured absorption coefficient of the specimen?\n\n- A) 0.5\n- B) 0.6\n- C) 0.7\n- D) 0.8",
+  "ans": "D"
+ },
+ {
+  "id": "2022 Q8",
+  "set": "official",
+  "q": "A wall of 25 m² (total) must have R=50 dB in one third-octave band. The wall construction alone has 55 dB. A 2 m² window goes in. What is the minimum R needed for the window?\n\n- A) 30.5 dB\n- B) 50.0 dB\n- C) 45.5 dB\n- D) 40.5 dB",
+  "ans": "D"
+ },
+ {
+  "id": "2022 Q9",
+  "set": "official",
+  "q": "A thin plate has f_c=3000 Hz. Two such plates are stacked on top of each other (loose). The new critical frequency is:\n\n- A) 2200 Hz\n- B) 1500 Hz\n- C) 3000 Hz\n- D) 800 Hz",
+  "ans": "C"
+ },
+ {
+  "id": "2022 Q10",
+  "set": "official",
+  "q": "For frequencies below its resonance, a simple mechanical oscillator is said to be:\n\n- A) Mass controlled\n- B) Stiffness controlled\n- C) Damping controlled\n- D) Vibration controlled",
+  "ans": "B"
+ },
+ {
+  "id": "2022 Q11",
+  "set": "official",
+  "q": "A 50 kg machine stands on a 50 kg concrete slab. The whole thing is put on four springs and sinks 1 cm (static deflection). Undamped. What is the vibration isolation in dB (20\\log T=-10\\log E_{iso}) at 7 Hz?\n\n- A) 0 dB\n- B) 10 dB\n- C) 6 dB\n- D) 3 dB",
+  "ans": "A"
+ },
+ {
+  "id": "2022 Q12",
+  "set": "official",
+  "q": "How are acoustic signals mapped in the cochlea?\n\n- A) The high frequencies are mapped to locations at the base of the cochlea.\n- B) The low frequencies are mapped to locations at the base of the cochlea.\n- C) The envelope of an acoustic signal is mapped by the broad auditory filters towards the base of the cochlea.\n- D) The fine structure of an acoustic signal is detected by the narrow auditory filters towards the base of the cochlea.",
+  "ans": "A"
+ },
+ {
+  "id": "2022 Q13",
+  "set": "official",
+  "q": "What mechanism causes the broader frequency selectivity in people with a sensorineural hearing loss?\n\n- A) The auditory filters towards the base are damaged, so people rely on the filters towards the apex, which have a broader response.\n- B) In a healthy cochlea the stiffness of the basilar membrane falls gradually towards the apex. With a sensorineural loss this gradient is lacking and the stiffness is reduced everywhere, so the filters are broader.\n- C) Sensorineural hearing loss is characterised by damage to the outer hair cells, which provide frequency-specific amplification and compression. When they are damaged, they lose their frequency selectivity and no longer provide frequency-specific amplification.\n- D) The auditory nerve fibres are damaged, so the system relies on nerve fibres across a larger area of the basilar membrane, which corresponds to broader selectivity.",
+  "ans": "C"
+ },
+ {
+  "id": "2022 Q14",
+  "set": "official",
+  "q": "Two pure tones, 900 Hz and 850 Hz, each at 50 dB SPL, are presented together to a normal-hearing listener. Which statement is true (rectangular auditory filters)?\n\n- A) The two tones fall within a single auditory filter and are perceived as a single tone that fluctuates at a rate of 50 Hz.\n- B) The two tones fall within separate auditory filters and are perceived as two separate tones.\n- C) The non-linearities of the middle ear produce non-linear distortions.\n- D) A combination tone of 950 Hz is produced with an approximate level of 25 dB.",
+  "ans": "A"
+ },
+ {
+  "id": "2022 Q15",
+  "set": "official",
+  "q": "Spectral masking experiments are used to measure auditory filter shapes. Which statement is true?\n\n- A) With low-pass noise as masker, the measured filter shape does not depend on the masker level.\n- B) The estimated filter bandwidth does not depend on the target tone's frequency.\n- C) The masking curves directly give the filter shape, no transformation needed.\n- D) Notched noise is often preferred as masker, to avoid the target being detected through a neighbouring auditory filter where the SNR is higher.",
+  "ans": "D"
+ },
+ {
+  "id": "2023 Q1",
+  "set": "official",
+  "q": "Two uncorrelated noise sources each give 10 dB SPL when driven alone. What happens when both run at once?\n\n- A) The squared rms pressures are added, total SPL is 13 dB\n- B) As the sources are uncorrelated, the sound pressure stays the same, total SPL is 10 dB\n- C) The rms pressures are added, total SPL is 16 dB\n- D) For uncorrelated sources the SPL values are added, total SPL is 20 dB",
+  "ans": "A"
+ },
+ {
+  "id": "2023 Q2",
+  "set": "official",
+  "q": "What is the correct description of the sound field very close to a monopole?\n\n- A) The sound field is similar to a plane wave\n- B) The sound pressure is attenuated with distance as 1/r, but the particle velocity decays slower\n- C) The pressure and particle velocity are in antiphase (180 degrees)\n- D) The sound pressure is attenuated with distance as 1/r, but the particle velocity decays faster",
+  "ans": "D"
+ },
+ {
+  "id": "2023 Q3",
+  "set": "official",
+  "q": "Room 7.2 m (x) × 5.4 m (y) × 3.0 m (z). Source in one corner, microphone in the opposite corner. The 50 Hz third-octave band is 5 dB above its neighbours. Which mode (n_x,n_y,n_z) is responsible?\n\n- A) (1,0,0)\n- B) (0,1,0)\n- C) (1,1,0)\n- D) (2,0,0)",
+  "ans": "D"
+ },
+ {
+  "id": "2023 Q4",
+  "set": "official",
+  "q": "- A) The dipole is a very effective source as it has two internal sources that increase the radiation efficiency.\n- B) A dipole is a mathematical model for directive sources, but has limited use in practice.\n- C) A dipole is a very inefficient source as it has two internal sources that cancel out, especially at the higher frequencies.\n- D) A dipole is a very inefficient source as it has two internal sources that cancel out, especially at the lower frequencies.",
+  "ans": "D"
+ },
+ {
+  "id": "2023 Q5",
+  "set": "official",
+  "q": "Rectangular room 6\\times7\\times3 m (length × width × height). Ceiling \\alpha=0.8 at 4 kHz. Walls and floor have the same, unknown material. Measured T=0.44 s at 4 kHz. What is α of the floor and walls?\n\n- A) 0.1\n- B) 0.3\n- C) 0.5\n- D) 0.7",
+  "ans": "A"
+ },
+ {
+  "id": "2023 Q6",
+  "set": "official",
+  "q": "A membrane absorber has a membrane of 2.1 kg/m² and a cavity depth of 0.1 m. At what frequency does it resonate?\n\n- A) 100 Hz\n- B) 110 Hz\n- C) 120 Hz\n- D) 130 Hz",
+  "ans": "D"
+ },
+ {
+  "id": "2023 Q7",
+  "set": "official",
+  "q": "Room volume 200 m³. A source with L_W=75 dB is at (1, 1, 1.7) m; the receiver at (3, 8, 1.2) m, where T=1 s. Q=1. What is the SPL at the receiver?\n\n- A) 56 dB SPL\n- B) 66 dB SPL\n- C) 76 dB SPL\n- D) 86 dB SPL",
+  "ans": "B"
+ },
+ {
+  "id": "2023 Q8",
+  "set": "official",
+  "q": "A source room has 80 dB in the 1 kHz third octave. The partition wall is 4 m × 3 m with R=40 dB. The receiving room has T=0.5 s and V=60 m³. What is the SPL in the receiving room?\n\n- A) 20.4 dB SPL\n- B) 32.7 dB SPL\n- C) 45.8 dB SPL\n- D) 37.9 dB SPL",
+  "ans": "D"
+ },
+ {
+  "id": "2023 Q9",
+  "set": "official",
+  "q": "A machine on four springs; machine + structure = 80 kg. Static deflection on the springs: 1.5 cm. What is the resonance frequency?\n\n- A) 4.1 Hz\n- B) 5.7 Hz\n- C) 2.3 Hz\n- D) 10.2 Hz",
+  "ans": "A"
+ },
+ {
+  "id": "2023 Q10",
+  "set": "official",
+  "q": "Which statement about the sound transmission loss of a finite wall is correct? In a diffuse sound field the transmission loss is approximately:\n\n- A) equal to that of normal incidence\n- B) 5 dB higher than that of normal incidence\n- C) 5 dB lower than that of normal incidence\n- D) 15 dB lower than that of normal incidence",
+  "ans": "C"
+ },
+ {
+  "id": "2023 Q11",
+  "set": "official",
+  "q": "A vibration source has free velocity 0.01 m/s (amplitude) and mass 0.1 kg. Its source mobility is that of its mass. What is the complex force at 500 Hz if it is connected to a rigid surface?\n\n- A) F = −i N\n- B) F = i 3.14 N\n- C) F = i 6.28 N\n- D) F = 4.34 N",
+  "ans": "B"
+ },
+ {
+  "id": "2023 Q12",
+  "set": "official",
+  "q": "How can the basilar membrane be characterised?\n\n- A) Its role is to segregate frequencies and it can be thought of as a Fourier transformation.\n- B) It can be modelled as a series of cascading low-pass filters, with the lowest cutoff frequency at the apex and the highest at the base.\n- C) Its motion can be described by the wave equation with a constant impedance along the membrane.\n- D) It is a level-dependent system where soft sounds resonate near the apex and loud sounds by the base.",
+  "ans": "B"
+ },
+ {
+  "id": "2023 Q13",
+  "set": "official",
+  "q": "Which statement about a sensorineural hearing impairment is correct?\n\n- A) It is caused by a blockage of the ear canal and reduces sensitivity to all sounds.\n- B) It selectively decreases the sensitivity to high-frequency sounds.\n- C) It leads to a decrease in sensitivity and reduces the amount of amplitude compression in the cochlea.\n- D) It leads to sharper frequency sensitivity.",
+  "ans": "C"
+ },
+ {
+  "id": "2023 Q14",
+  "set": "official",
+  "q": "Two pure tones, 400 Hz and 600 Hz, both 50 dB SPL, presented together. Which statement is correct (rectangular filters)?\n\n- A) The two tones fall within a single auditory filter and are perceived as a single tone that fluctuates at 200 Hz.\n- B) The two tones fall within separate auditory filters and are perceived as two separate tones.\n- C) A combination tone of 800 Hz is produced with an approximate SPL of 25 dB.\n- D) The upward spread of masking caused by the 400 Hz tone makes the 600 Hz tone almost inaudible.",
+  "ans": "B"
+ },
+ {
+  "id": "2023 Q15",
+  "set": "official",
+  "q": "Which statement about the hair cells in the cochlea is correct?\n\n- A) The outer hair cells provide level-dependent amplification and are more sensitive to soft sound levels relative to loud sound levels.\n- B) The outer hair cells provide frequency-dependent amplification and are more sensitive to low frequencies relative to high frequencies.\n- C) The outer hair cells are positioned outside the cochlea and provide compression to attenuate loud sounds before they reach the inner ear.\n- D) The density of the outer hair cells varies across the basilar membrane, making the filters sharper at low frequencies and broader at high frequencies.",
+  "ans": "A"
+ },
+ {
+  "id": "2024 Q1",
+  "set": "official",
+  "q": "A monopole is driven at f=189 Hz. What is the absolute phase difference between pressure and particle velocity at 50 cm?\n\n- A) 0 degrees\n- B) 30 degrees\n- C) 60 degrees\n- D) 90 degrees",
+  "ans": "B"
+ },
+ {
+  "id": "2024 Q2",
+  "set": "official",
+  "q": "A machine runs 15 minutes every hour during the working day and gives 0.05 Pa rms while running. What is L_{eq} over an 8 h work period?\n\n- A) 56 dB re 20 µPa\n- B) 62 dB re 20 µPa\n- C) 65 dB re 20 µPa\n- D) 68 dB re 20 µPa",
+  "ans": "B"
+ },
+ {
+  "id": "2024 Q3",
+  "set": "official",
+  "q": "On Venus: static pressure 9 000 000 Pa, temperature 700 K, density 0.1 g/cm³, speed of sound 500 m/s. What specific impedance (pressure/velocity) should an ideal absorber have at normal incidence?\n\n- A) 70 kg/(s·m²)\n- B) 35000 kg/(s·m²)\n- C) 50000 kg/(s·m²)\n- D) 9000000 kg/(s·m²)",
+  "ans": "C"
+ },
+ {
+  "id": "2024 Q4",
+  "set": "official",
+  "q": "Studio 5 m × 8 m × 3 m (height 3 m). Walls and ceiling get absorbers; the floor stays untreated (\\alpha=0.1). Target T=0.4 s at 500 Hz. What α is needed for the walls and ceiling?\n\n- A) 0.2\n- B) 0.4\n- C) 0.6\n- D) 0.8",
+  "ans": "B"
+ },
+ {
+  "id": "2024 Q5",
+  "set": "official",
+  "q": "Office 6 m (x) × 9 m (y) × 3 m (z) with a strong mode at 57 Hz. Which mode is most likely responsible? (c=343 m/s)\n\n- A) (1,0,0)\n- B) (0,1,0)\n- C) (1,1,0)\n- D) (2,0,0)",
+  "ans": "D"
+ },
+ {
+  "id": "2024 Q6",
+  "set": "official",
+  "q": "A Helmholtz resonator should absorb at 140 Hz. Neck diameter 5 cm, neck length 2 cm. Neglect the end correction. Required cavity volume?\n\n- A) 0.001 m³\n- B) 0.005 m³\n- C) 0.01 m³\n- D) 0.015 m³",
+  "ans": "D"
+ },
+ {
+  "id": "2024 Q7",
+  "set": "official",
+  "q": "A membrane absorber should resonate at 350 Hz with a membrane of 0.2 kg/m². Required cavity depth?\n\n- A) 2.5 cm\n- B) 5 cm\n- C) 10 cm\n- D) 15 cm",
+  "ans": "D"
+ },
+ {
+  "id": "2024 Q8",
+  "set": "official",
+  "q": "A concrete wall goes from 10 cm to 15 cm. How much does f_c change? E=2.6\\cdot10^{10} N/m², density 2.3\\cdot10^3 kg/m³, Poisson's ratio 0.2, loss factor 0.02.\n\n- A) 0 Hz\n- B) +51 Hz\n- C) −63 Hz\n- D) −25 Hz",
+  "ans": "C"
+ },
+ {
+  "id": "2024 Q9",
+  "set": "official",
+  "q": "Fill in the blank: a piezoelectric accelerometer gives a … signal proportional to the vibration acceleration.\n\n- A) voltage\n- B) charge\n- C) impedance\n- D) current",
+  "ans": "B"
+ },
+ {
+  "id": "2024 Q10",
+  "set": "official",
+  "q": "A machine (with added mass) of 100 kg is mounted on isolators that deflect 1 cm under its static weight. What is the lowest frequency from which there is vibration isolation?\n\n- A) 10.1 Hz\n- B) 4.2 Hz\n- C) 7.0 Hz\n- D) 15.4 Hz",
+  "ans": "C"
+ },
+ {
+  "id": "2024 Q11",
+  "set": "official",
+  "q": "Two gypsum boards, 13 mm thick, density 1.2\\cdot10^3 kg/m³. Assume the field mass law for each board and that we are above f_d=c/(2\\pi d) when they are 10 cm apart. At 600 Hz, how much better is the insulation with 10 cm separation than with the boards mounted together?\n\n- A) 5 dB\n- B) 21.1 dB\n- C) 32.1 dB\n- D) 38.1 dB",
+  "ans": "C"
+ },
+ {
+  "id": "2024 Q12",
+  "set": "official",
+  "q": "Which statement about the masking effect of a pure tone is true?\n\n- A) The tone will mask higher frequencies more than lower frequencies\n- B) The tone will mask lower frequencies more than higher frequencies\n- C) The tone will mask lower and higher frequencies equally\n- D) The masking of higher frequencies provided by the tone is independent of the tone's level",
+  "ans": "A"
+ },
+ {
+  "id": "2024 Q13",
+  "set": "official",
+  "q": "Sensorineural hearing impairment results in loudness recruitment. Which statement is true?\n\n- A) Recruitment is a rate of growth of loudness (vs level) smaller than normal\n- B) Recruitment is a rate of growth of loudness (vs level) greater than normal\n- C) Recruitment is primarily caused by a loss of inner hair cells\n- D) Recruitment can only be seen at high stimulus levels",
+  "ans": "B"
+ },
+ {
+  "id": "2024 Q14",
+  "set": "official",
+  "q": "Which statement about the change in frequency selectivity with increasing sound level is correct?\n\n- A) Selectivity improves: the filters are more sharply tuned at higher levels.\n- B) A change in level does not affect frequency selectivity, as tuning is a fixed property of the basilar membrane.\n- C) Selectivity decreases: the basilar membrane's tuning becomes broader at higher levels.\n- D) Selectivity improves at higher frequencies but remains constant towards lower frequencies as level increases.",
+  "ans": "C"
+ },
+ {
+  "id": "2024 Q15",
+  "set": "official",
+  "q": "Which statement best describes the primary function of inner (IHC) and outer (OHC) hair cells?\n\n- A) IHCs amplify the basilar membrane vibrations, while OHCs mainly convert the vibrations to electrical signals sent to the auditory nerve.\n- B) IHCs and OHCs both transmit signals to the auditory nerve; IHCs are mainly sensitive to low frequencies and OHCs to high frequencies.\n- C) IHCs primarily transmit sound to the auditory nerve, while OHCs are responsible for tuning the basilar membrane and level-dependent amplification.\n- D) IHCs primarily amplify low-intensity sounds, while OHCs provide basilar membrane tuning.",
+  "ans": "C"
+ },
+ {
+  "id": "L1-1",
+  "set": "madeup",
+  "q": "What is the wavelength of a 1 kHz tone in air at 20 °C?\n\n- A) 2.92 m\n- B) 0.055 m\n- C) 0.343 m\n- D) 343 m",
+  "ans": "C"
+ },
+ {
+  "id": "L1-2",
+  "set": "madeup",
+  "q": "A plane wave in air has a pressure amplitude of 1 Pa. What is the particle velocity amplitude?\n\n- A) 1.72 mm/s\n- B) 2.43 mm/s\n- C) 4.86 mm/s\n- D) 2.92 mm/s",
+  "ans": "B"
+ },
+ {
+  "id": "L1-3",
+  "set": "madeup",
+  "q": "At 20 °C, c=343 m/s. What is c at 0 °C?\n\n- A) 355 m/s\n- B) 343 m/s\n- C) 320 m/s\n- D) 331 m/s",
+  "ans": "D"
+ },
+ {
+  "id": "L1-4",
+  "set": "madeup",
+  "q": "In a single plane wave travelling in the +x direction, the sound pressure and the particle velocity are:\n\n- A) 90° apart, pressure leading\n- B) in phase\n- C) in antiphase\n- D) in phase only at high frequencies",
+  "ans": "B"
+ },
+ {
+  "id": "L2-1",
+  "set": "madeup",
+  "q": "A 343 Hz plane wave hits a rigid wall at normal incidence. How far from the wall is the first pressure minimum?\n\n- A) 0 m\n- B) 0.25 m\n- C) 0.5 m\n- D) 1.0 m",
+  "ans": "B"
+ },
+ {
+  "id": "L2-2",
+  "set": "madeup",
+  "q": "A 0.5 m tube is closed at one end and open at the other. What is its lowest resonance?\n\n- A) 343 Hz\n- B) 171.5 Hz\n- C) 514.5 Hz\n- D) 686 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L2-3",
+  "set": "madeup",
+  "q": "A plane wave in air hits a calm water surface at normal incidence (\\rho c_{water}=1.48\\cdot10^6 Pa·s/m). By how much is the *intensity* reduced in the transmitted wave relative to the incident one?\n\n- A) +6.0 dB (the pressure doubles)\n- B) −59.1 dB\n- C) −29.5 dB\n- D) 0 dB",
+  "ans": "C"
+ },
+ {
+  "id": "L2-4",
+  "set": "madeup",
+  "q": "Very close to a monopole (kr\\ll1) you halve the distance. How much does the particle velocity amplitude rise?\n\n- A) +6 dB\n- B) +12 dB\n- C) +3 dB\n- D) 0 dB",
+  "ans": "B"
+ },
+ {
+  "id": "L3-1",
+  "set": "madeup",
+  "q": "A pure tone has a pressure amplitude of 2 Pa. What is its SPL?\n\n- A) 100.0 dB\n- B) 94.0 dB\n- C) 97.0 dB\n- D) 103.0 dB",
+  "ans": "C"
+ },
+ {
+  "id": "L3-2",
+  "set": "madeup",
+  "q": "With a machine running you measure 68 dB. With it off, the background is 64 dB. What is the machine's own level?\n\n- A) 4.0 dB\n- B) 68.0 dB\n- C) 65.8 dB\n- D) 65.0 dB",
+  "ans": "C"
+ },
+ {
+  "id": "L3-3",
+  "set": "madeup",
+  "q": "What are the edges of the 500 Hz octave band?\n\n- A) 250–750 Hz\n- B) 445–561 Hz\n- C) 354–707 Hz\n- D) 450–550 Hz",
+  "ans": "C"
+ },
+ {
+  "id": "L3-4",
+  "set": "madeup",
+  "q": "Two loudspeakers play the same 500 Hz tone, each giving 70 dB at a point, with a 90° phase difference there. Total level?\n\n- A) 76.0 dB\n- B) 73.0 dB\n- C) 70.0 dB\n- D) 140 dB",
+  "ans": "B"
+ },
+ {
+  "id": "L4-1",
+  "set": "madeup",
+  "q": "You double the cavity volume of a Helmholtz resonator, keeping the neck. What happens to f_0?\n\n- A) It doubles\n- B) It rises by \\sqrt2\n- C) It halves\n- D) It falls by \\sqrt2",
+  "ans": "D"
+ },
+ {
+  "id": "L4-2",
+  "set": "madeup",
+  "q": "In a standing-wave tube the maximum and minimum SPL differ by 6 dB. What is the normal-incidence absorption coefficient?\n\n- A) 0.89\n- B) 0.64\n- C) 0.49\n- D) 0.67",
+  "ans": "A"
+ },
+ {
+  "id": "L4-3",
+  "set": "madeup",
+  "q": "A plane wave has an SPL of 94 dB (1 Pa rms). What is its intensity?\n\n- A) 1.21 mW/m²\n- B) 0.83 W/m²\n- C) 2.43 mW/m²\n- D) 4.86 mW/m²",
+  "ans": "C"
+ },
+ {
+  "id": "L4-4",
+  "set": "madeup",
+  "q": "A loud standing wave sits in a tube closed rigidly at both ends (no losses). The net (active) intensity in the tube is:\n\n- A) equal to the incident wave's intensity everywhere\n- B) zero everywhere\n- C) largest at the pressure antinodes\n- D) p_{rms}^2/\\rho c at the pressure antinodes",
+  "ans": "B"
+ },
+ {
+  "id": "L5-1",
+  "set": "madeup",
+  "q": "A small monopole is driven with a constant volume-velocity amplitude |Q|. The frequency is doubled. The radiated power changes by:\n\n- A) +3 dB\n- B) +12 dB\n- C) +6 dB\n- D) 0 dB",
+  "ans": "C"
+ },
+ {
+  "id": "L5-2",
+  "set": "madeup",
+  "q": "A small monopole with fixed Q is moved from free space to a point very close to a large rigid wall (kh\\ll1). How much does the radiated *power* change?\n\n- A) +6 dB\n- B) +3 dB\n- C) 0 dB\n- D) −3 dB",
+  "ans": "B"
+ },
+ {
+  "id": "L5-3",
+  "set": "madeup",
+  "q": "A monopole radiates at 100 Hz. At what distance is the phase between pressure and particle velocity 45°?\n\n- A) 3.43 m\n- B) 0.858 m\n- C) 1.72 m\n- D) 0.546 m",
+  "ans": "D"
+ },
+ {
+  "id": "L5-4",
+  "set": "madeup",
+  "q": "A baffled piston has radius 10 cm. At what frequency does its first directivity null reach 90° (the baffle plane)?\n\n- A) 884 Hz\n- B) 2.09 kHz\n- C) 1.05 kHz\n- D) 13.1 kHz",
+  "ans": "B"
+ },
+ {
+  "id": "L6-1",
+  "set": "madeup",
+  "q": "What is the lowest axial mode along the 8 m length of a room?\n\n- A) 42.9 Hz\n- B) 21.4 Hz\n- C) 10.7 Hz\n- D) 64.3 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L6-2",
+  "set": "madeup",
+  "q": "Room 5 × 4 × 3 m. You stand exactly in the centre. Which of these modes has a pressure *maximum* there?\n\n- A) (1,0,0)\n- B) (1,1,0)\n- C) (1,1,1)\n- D) (2,0,0)",
+  "ans": "D"
+ },
+ {
+  "id": "L6-3",
+  "set": "madeup",
+  "q": "A room has A=50 m² and an omnidirectional source (Q=1). What is the reverberation distance?\n\n- A) 2.0 m\n- B) 1.0 m\n- C) 4.0 m\n- D) 7.0 m",
+  "ans": "B"
+ },
+ {
+  "id": "L6-4",
+  "set": "madeup",
+  "q": "You remove half of the absorption area of a room (source power unchanged). What happens?\n\n- A) Reverberant level +6 dB, T doubles\n- B) Reverberant level +3 dB, T doubles\n- C) Reverberant level +3 dB, T unchanged\n- D) Reverberant level unchanged, T doubles",
+  "ans": "B"
+ },
+ {
+  "id": "L6-5",
+  "set": "madeup",
+  "q": "A room has V=100 m³, S=130 m² and a mean absorption coefficient \\bar\\alpha=0.5. What does Eyring's formula give? (Use 0.16.)\n\n- A) 0.25 s\n- B) 0.18 s\n- C) 0.12 s\n- D) 0.35 s",
+  "ans": "B"
+ },
+ {
+  "id": "L6-6",
+  "set": "madeup",
+  "q": "On a measured decay the level falls from −5 dB to −25 dB in 0.30 s. What is the reported reverberation time T_{20}?\n\n- A) 0.30 s\n- B) 0.60 s\n- C) 0.90 s\n- D) 1.80 s",
+  "ans": "C"
+ },
+ {
+  "id": "L7-1",
+  "set": "madeup",
+  "q": "A membrane absorber resonates at 100 Hz. You double the cavity depth, same membrane. New resonance?\n\n- A) 50 Hz\n- B) 70.7 Hz\n- C) 141 Hz\n- D) 200 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L7-2",
+  "set": "madeup",
+  "q": "A thin porous curtain hangs 20 cm in front of a hard wall. At what frequency does it absorb best first (normal incidence)?\n\n- A) 857.5 Hz\n- B) 428.8 Hz\n- C) 214.4 Hz\n- D) 1715 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L7-3",
+  "set": "madeup",
+  "q": "A surface has a real impedance Z=823.2 Pa·s/m. What is its normal-incidence absorption coefficient?\n\n- A) 0.0048\n- B) 0.67\n- C) 0.89\n- D) 0.50",
+  "ans": "C"
+ },
+ {
+  "id": "L7-4",
+  "set": "madeup",
+  "q": "A perforated panel is 6 mm thick, holes 8 mm in diameter, open area 5 %, mounted 50 mm from the wall. Use the end correction \\delta=0.8d. Resonance?\n\n- A) 705 Hz\n- B) 490 Hz\n- C) 4.9 kHz\n- D) 664 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L7-5",
+  "set": "madeup",
+  "q": "An ISO 354 reverberation-room measurement of a 10 m² porous sample gives \\alpha_s=1.08 at 1 kHz. What is the most likely explanation?\n\n- A) A measurement error; α can never exceed 1, so the result must be rejected\n- B) Edge diffraction: the finite sample absorbs energy from a larger area than its own\n- C) Sabine's formula overestimates absorption in an empty room\n- D) The sample adds sound energy at its resonance",
+  "ans": "B"
+ },
+ {
+  "id": "L8-1",
+  "set": "madeup",
+  "q": "Well above its resonance, a baffled loudspeaker cone is mass controlled. How does its on-axis far-field SPL change with frequency (before beaming and break-up)?\n\n- A) +6 dB/octave\n- B) flat\n- C) −6 dB/octave\n- D) −12 dB/octave",
+  "ans": "B"
+ },
+ {
+  "id": "L8-2",
+  "set": "madeup",
+  "q": "Below the tuning frequency f_B, the response of a vented box falls at:\n\n- A) 12 dB/octave\n- B) 6 dB/octave\n- C) 24 dB/octave\n- D) 18 dB/octave",
+  "ans": "C"
+ },
+ {
+  "id": "L8-3",
+  "set": "madeup",
+  "q": "In the mass-controlled range, a driver gives the same SPL at 30 Hz and at 300 Hz. How much larger is the cone excursion at 30 Hz?\n\n- A) ×10\n- B) ×1\n- C) ×1000\n- D) ×100",
+  "ans": "D"
+ },
+ {
+  "id": "L8-4",
+  "set": "madeup",
+  "q": "The same small source with the same volume velocity Q radiates first from a small box in free space, then mounted in an infinite baffle. Change in far-field SPL?\n\n- A) 0 dB\n- B) +3 dB\n- C) +12 dB\n- D) +6 dB",
+  "ans": "D"
+ },
+ {
+  "id": "L9-1",
+  "set": "madeup",
+  "q": "What is the equivalent rectangular bandwidth of the auditory filter at 2 kHz?\n\n- A) 463 Hz\n- B) 132.6 Hz\n- C) 240.6 Hz\n- D) 215 900 Hz",
+  "ans": "C"
+ },
+ {
+  "id": "L9-2",
+  "set": "madeup",
+  "q": "A 1 kHz tone is presented in white noise with a spectrum level of 30 dB/Hz. Assume a rectangular filter one ERB wide (132.6 Hz) and a detection SNR k=0.3. What is the masked threshold of the tone?\n\n- A) 46.0 dB\n- B) 30.0 dB\n- C) 51.2 dB\n- D) 24.8 dB",
+  "ans": "A"
+ },
+ {
+  "id": "L9-3",
+  "set": "madeup",
+  "q": "Two primaries at f_1=1000 Hz and f_2=1200 Hz. Where is the strongest combination tone heard?\n\n- A) 200 Hz\n- B) 800 Hz\n- C) 1400 Hz\n- D) 2200 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L9-4",
+  "set": "madeup",
+  "q": "Two noise bands centred at 1 kHz have the same total power. One is 50 Hz wide, the other 300 Hz wide. Which sounds louder?\n\n- A) The 50 Hz band, because its power is concentrated\n- B) They are equally loud, because the power is the same\n- C) The 300 Hz band, because it spreads over more than one auditory filter\n- D) It cannot be predicted from bandwidth",
+  "ans": "C"
+ },
+ {
+  "id": "L9-5",
+  "set": "madeup",
+  "q": "As the level goes up, how do the auditory filters and the masking pattern change?\n\n- A) The filters broaden on their high-frequency side, so masking spreads downwards\n- B) The filters broaden on their low-frequency side, so the excitation (masking) pattern spreads upwards\n- C) The filters get sharper, so masking becomes more local\n- D) The filters broaden symmetrically, so masking spreads equally both ways",
+  "ans": "B"
+ },
+ {
+  "id": "L9-6",
+  "set": "madeup",
+  "q": "A sound has a loudness level of 60 phon. How loud is it in sone?\n\n- A) 1.5 sone\n- B) 4 sone\n- C) 16 sone\n- D) 100 sone",
+  "ans": "B"
+ },
+ {
+  "id": "L10-1",
+  "set": "madeup",
+  "q": "Using F=20682\\cdot10^{-61.765x}-140.6 Hz with x in metres from the base, what is the characteristic frequency 10 mm from the base?\n\n- A) 541 Hz\n- B) 20.5 kHz\n- C) 4.85 kHz\n- D) 1.0 kHz",
+  "ans": "C"
+ },
+ {
+  "id": "L10-2",
+  "set": "madeup",
+  "q": "One ABR sweep has an SNR of −20 dB. How many sweeps must be averaged to reach +10 dB?\n\n- A) 32\n- B) 1000\n- C) 100\n- D) 1 000 000",
+  "ans": "B"
+ },
+ {
+  "id": "L10-3",
+  "set": "madeup",
+  "q": "A newborn passes the otoacoustic-emission screening but shows no ABR. Where is the problem most likely?\n\n- A) A blocked ear canal (conductive loss)\n- B) Damaged outer hair cells\n- C) The inner hair cells, the synapse or the auditory nerve\n- D) A stiff middle ear",
+  "ans": "C"
+ },
+ {
+  "id": "L10-4",
+  "set": "madeup",
+  "q": "The eardrum is about 14 times the area of the stapes footplate, and the ossicles give a lever ratio of about 1.3. Roughly what pressure gain does the middle ear give?\n\n- A) 12.6 dB\n- B) 25.2 dB\n- C) 29.5 dB\n- D) 22.9 dB",
+  "ans": "B"
+ },
+ {
+  "id": "L10-5",
+  "set": "madeup",
+  "q": "The ear canal is about 2.5 cm long, closed at the eardrum and open at the outside. Where is its first resonance?\n\n- A) 6.86 kHz\n- B) 13.7 kHz\n- C) 3.43 kHz\n- D) 1.72 kHz",
+  "ans": "C"
+ },
+ {
+  "id": "L11-1",
+  "set": "madeup",
+  "q": "A machine sinks 4 mm into its rubber-free steel springs. What is the natural frequency?\n\n- A) 0.25 Hz\n- B) 7.9 Hz\n- C) 11.2 Hz\n- D) 125 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L11-2",
+  "set": "madeup",
+  "q": "An undamped isolator runs at three times its natural frequency. How much isolation does it give?\n\n- A) 9.0 dB\n- B) 19.1 dB\n- C) 0 dB\n- D) 18.1 dB",
+  "ans": "D"
+ },
+ {
+  "id": "L11-3",
+  "set": "madeup",
+  "q": "An isolator works at \\Omega=f/f_0=10. You add damping (\\zeta from 0 to 0.1). What happens to the isolation?\n\n- A) It improves\n- B) No effect\n- C) It gets worse\n- D) Damping only matters below f_0",
+  "ans": "C"
+ },
+ {
+  "id": "L11-4",
+  "set": "madeup",
+  "q": "A 100 kg machine stands on four springs, each s=25 kN/m, all carrying the load side by side. Natural frequency?\n\n- A) 2.52 Hz\n- B) 5.03 Hz\n- C) 1.26 Hz\n- D) 31.6 Hz",
+  "ans": "B"
+ },
+ {
+  "id": "L11-5",
+  "set": "madeup",
+  "q": "A machine stands on a light, flexible floor. For an isolator to work, its mobility Y_I must be:\n\n- A) much larger than the source mobility plus the receiver (floor) mobility\n- B) much smaller than the floor mobility\n- C) equal to the floor mobility (matched)\n- D) independent of the floor, as long as f>\\sqrt2f_0",
+  "ans": "A"
+ },
+ {
+  "id": "L11-6",
+  "set": "madeup",
+  "q": "An isolator with \\zeta=0.1 is driven exactly at its natural frequency. What is 20\\log T?\n\n- A) −14.1 dB\n- B) 0 dB\n- C) +14.1 dB\n- D) +20 dB",
+  "ans": "C"
+ },
+ {
+  "id": "L12-1",
+  "set": "madeup",
+  "q": "A single wall of 12 kg/m². What is its field-incidence transmission loss at 500 Hz in the mass-law range?\n\n- A) 33.2 dB\n- B) 28.2 dB\n- C) 16.6 dB\n- D) 38.2 dB",
+  "ans": "B"
+ },
+ {
+  "id": "L12-2",
+  "set": "madeup",
+  "q": "In the mass-controlled range, the mass per area of a wall is doubled. The transmission loss rises by:\n\n- A) 6 dB\n- B) 3 dB\n- C) 12 dB\n- D) 0 dB",
+  "ans": "A"
+ },
+ {
+  "id": "L12-3",
+  "set": "madeup",
+  "q": "Source room 85 dB, receiving room 45 dB in the same band. Partition 10 m². Receiving room V=50 m³, T=0.5 s. What is R? (Use 0.16.)\n\n- A) 40.0 dB\n- B) 42.0 dB\n- C) 38.0 dB\n- D) 35.0 dB",
+  "ans": "C"
+ },
+ {
+  "id": "L12-4",
+  "set": "madeup",
+  "q": "A 10 m² wall has R=50 dB. A gap of 0.01 m² (assume \\tau=1) opens along its edge. What is left of the insulation?\n\n- A) 49.9 dB\n- B) 40.0 dB\n- C) 50.0 dB\n- D) 30.0 dB",
+  "ans": "D"
+ },
+ {
+  "id": "L12-5",
+  "set": "madeup",
+  "q": "A plate has f_c=2000 Hz. At what frequency does coincidence happen for sound arriving at 30° from the normal?\n\n- A) 500 Hz\n- B) 2000 Hz\n- C) 4000 Hz\n- D) 8000 Hz",
+  "ans": "D"
+ },
+ {
+  "id": "L12-6",
+  "set": "madeup",
+  "q": "Two leaves of 10 kg/m² each, 10 cm apart. Mass–air–mass resonance?\n\n- A) 59.8 Hz\n- B) 84.6 Hz\n- C) 531 Hz\n- D) 8.5 Hz",
+  "ans": "B"
+ }
+]

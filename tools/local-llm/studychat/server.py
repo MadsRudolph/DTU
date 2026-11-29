@@ -57,6 +57,13 @@ DEFAULTS = {
     "top_k": 6,
     "budget_chars": 7000,
     "source": "both",                      # what the search uses: "kb" (cards), "notes" or "both"
+    # The course sheet (kb/<course>/SHEET.txt) goes into the system prompt, and the model gets a calculator tool.
+    # Measured on the laptop, 34840 made-up MC questions: plain 48/58, sheet + calculator 57/58.
+    "sheet": True,
+    "tools": True,
+    "max_tool_rounds": 8,
+    "top_k_with_sheet": 4,
+    "budget_chars_with_sheet": 4500,
     # Obsidian questions: folders under Obsidian/ that are watched for `??` lines, and the course used
     # when neither the line nor the note's folder names one
     "watch": ["Courses", "Ask"],
@@ -79,6 +86,17 @@ NOTES_PROMPT = (
     "examples with other numbers: never copy their numbers, use the values given in the question. "
     "If the notes do not cover the question, say so and answer from general knowledge."
 )
+
+SHEET_PROMPT = (
+    " The course reference sheet below holds the course's formulas, conventions and decision points: "
+    "use it first, and follow its conventions."
+)
+TOOLS_PROMPT = (
+    " You have a calculator tool `calc`. Use it for every numeric computation (do not do arithmetic in your head): "
+    "pass all steps in one call, with named intermediate values, then use the returned numbers."
+)
+TOOLS_SUFFIX = ("\n\nWork it out step by step: list the given values and the formula, then use the calc tool for every "
+                "numeric computation, check the result, then state it. For multiple choice end with \"Answer: X\".")
 
 COURSES = {
     "34840": {
@@ -265,6 +283,108 @@ def search(course, query, source, exclude_exam, k=None, budget=None):
     return INDEX[course].search(query, k, budget, exclude_exam)
 
 
+# ------------------------------------------------------------------ course sheet and calculator
+_sheets = {}
+
+
+def sheet(course):
+    """kb/<course>/SHEET.txt (not a card file: .txt is not indexed). Cached until the file changes."""
+    p = KB / course / "SHEET.txt"
+    try:
+        mt = p.stat().st_mtime
+    except FileNotFoundError:
+        return ""
+    if _sheets.get(course, (None,))[0] != mt:
+        _sheets[course] = (mt, p.read_text(encoding="utf-8", errors="replace").strip())
+    return _sheets[course][1]
+
+
+_M = math
+CALC_ENV = {k: getattr(_M, k) for k in ["sqrt", "exp", "log", "log10", "log2", "sin", "cos", "tan", "asin", "acos",
+                                         "atan", "atan2", "sinh", "cosh", "tanh", "pi", "floor", "ceil", "e", "inf"]}
+CALC_ENV.update(abs=abs, round=round, min=min, max=max, hypot=_M.hypot,
+                sind=lambda x: _M.sin(_M.radians(x)), cosd=lambda x: _M.cos(_M.radians(x)),
+                tand=lambda x: _M.tan(_M.radians(x)), asind=lambda x: _M.degrees(_M.asin(x)),
+                acosd=lambda x: _M.degrees(_M.acos(x)), atand=lambda x: _M.degrees(_M.atan(x)),
+                deg2rad=_M.radians, rad2deg=_M.degrees, db10=lambda x: 10 * _M.log10(x),
+                db20=lambda x: 20 * _M.log10(x), sum=lambda *a: sum(a), mean=lambda *a: sum(a) / len(a))
+CALC_TOOL = [{"type": "function", "function": {
+    "name": "calc",
+    "description": "Evaluate numeric MATLAB-style expressions (real scalars). Operators + - * / ^, functions sqrt exp "
+                   "log (natural) log10 log2 sin cos tan (radians) sind cosd tand (degrees) asin acos atan atan2 "
+                   "sinh cosh tanh abs hypot min max round floor ceil, constants pi e. Separate several steps with ';' "
+                   "and name intermediate values, e.g. 'w = 2*pi*500; A = 0.161*200/1.2; Lp = 75 + 10*log10(4/A)'. "
+                   "Returns every value.",
+    "parameters": {"type": "object", "properties": {"expr": {"type": "string"}}, "required": ["expr"]}}}]
+
+
+def calc(expr):
+    env, out = dict(CALC_ENV), []
+    for part in [x.strip() for x in str(expr).replace("\n", ";").split(";") if x.strip()]:
+        name = None
+        m = re.match(r"^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$", part)
+        if m:
+            name, part = m.group(1), m.group(2)
+        py = (part.replace(".^", "**").replace("^", "**").replace(".*", "*").replace("./", "/")
+              .replace("\u00d7", "*").replace("\u2212", "-"))
+        py = re.sub(r"(?<![\w.])((?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)(?=pi\b|sqrt|\()", r"\1*", py)  # 2pi -> 2*pi
+        names = set(re.findall(r"[A-Za-z_]\w*", re.sub(r"\d+(\.\d*)?[eE][-+]?\d+", "0", py)))
+        bad = names - set(env)
+        if bad or "__" in py or len(py) > 400:
+            out.append(f"{part}: error, unknown name(s) {sorted(bad)}" if bad else f"{part}: error, not allowed")
+            continue
+        try:
+            v = eval(py, {"__builtins__": {}}, env)   # names are checked against the whitelist above
+            if isinstance(v, complex):
+                raise ValueError("complex result")
+            if name:
+                env[name] = v
+            out.append(f"{name + ' = ' if name else ''}{v:.6g}")
+        except Exception as ex:
+            out.append(f"{part}: error {ex}")
+    return "\n".join(out) or "error: empty expression"
+
+
+def run_tool(call):
+    try:
+        args = json.loads(call["function"].get("arguments") or "{}")
+        expr = args.get("expr", "") if isinstance(args, dict) else str(args)
+    except Exception:
+        expr = call["function"].get("arguments", "")
+    return expr, calc(expr) if call["function"].get("name") == "calc" else "error: unknown tool"
+
+
+def complete(req):
+    """Non-streaming request with the calculator loop. Returns (text, usage totals, finish_reason, tool log)."""
+    req = json.loads(json.dumps(req))
+    toks, log, finish = 0, [], None
+    for _ in range(int(CFG["max_tool_rounds"]) + 1):
+        with urllib.request.urlopen(urllib.request.Request(
+                CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
+                {"Content-Type": "application/json"}), timeout=3600) as r:
+            out = json.load(r)
+        toks += (out.get("usage") or {}).get("completion_tokens") or 0
+        ch = out["choices"][0]
+        msg, finish = ch["message"], ch.get("finish_reason")
+        calls = msg.get("tool_calls") or []
+        if not calls:
+            return (msg.get("content") or "").strip(), toks, finish, log
+        req["messages"].append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
+        for c in calls:
+            expr, res = run_tool(c)
+            log.append({"expr": expr, "result": res})
+            req["messages"].append({"role": "tool", "tool_call_id": c.get("id", ""), "content": res})
+        if len(log) >= 3 * int(CFG["max_tool_rounds"]):
+            req.pop("tools", None)
+    req.pop("tools", None)                          # out of rounds: one last answer without the tool
+    with urllib.request.urlopen(urllib.request.Request(
+            CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
+            {"Content-Type": "application/json"}), timeout=3600) as r:
+        out = json.load(r)
+    toks += (out.get("usage") or {}).get("completion_tokens") or 0
+    return (out["choices"][0]["message"].get("content") or "").strip(), toks, "toolloop", log
+
+
 # ------------------------------------------------------------------ LM Studio
 def lms_bin():
     for p in (shutil.which("lms"), Path.home() / ".lmstudio" / "bin" / "lms"):
@@ -335,21 +455,35 @@ def build_messages(body):
     msgs = msgs[-9:]
     question = msgs[-1]["content"]
     use_notes = body.get("retrieval", True)
+    # the sheet is ~8k tokens: it needs a context of at least ~14k (config "context"), else it is left out
+    use_sheet = (bool(body.get("sheet", CFG["sheet"])) and bool(sheet(course))
+                 and int(CFG["context"]) >= 14000 + len(sheet(course)) // 3 - 6500)
+    use_tools = bool(body.get("tools", CFG["tools"]))
     hits = []
     system = BASE_PROMPT + " " + COURSES[course]["prompt"]
+    if use_tools:
+        system += TOOLS_PROMPT
     if use_notes:
         prev = next((m["content"] for m in reversed(msgs[:-1]) if m["role"] == "user"), "")
-        hits = search(course, question + " " + prev, body.get("source") or CFG["source"], bool(body.get("exclude_exam")))
+        k, budget = ((CFG["top_k_with_sheet"], CFG["budget_chars_with_sheet"]) if use_sheet else (None, None))
+        hits = search(course, question + " " + prev, body.get("source") or CFG["source"], bool(body.get("exclude_exam")),
+                      k, budget)
         system += NOTES_PROMPT
         if hits:
             notes = "\n\n".join(f"[{i + 1}] {h['title']}\n{h['text']}" for i, h in enumerate(hits))
             msgs = msgs[:-1] + [{"role": "user", "content": f"Course notes:\n\n{notes}\n\n---\nQuestion: {question}"}]
+    if use_tools:
+        msgs = msgs[:-1] + [dict(msgs[-1], content=msgs[-1]["content"] + TOOLS_SUFFIX)]
+    if use_sheet:
+        system += SHEET_PROMPT + "\n\nCourse reference sheet:\n\n" + sheet(course)
     think = bool(body.get("think", False))
     req = {"model": CFG["model"], "messages": [{"role": "system", "content": system}] + msgs,
            "temperature": float(body.get("temperature", CFG["temperature"])),
            "max_tokens": CFG["max_tokens_think"] if think else CFG["max_tokens_plain"]}
     if not think:
         req["reasoning_effort"] = "none"
+    if use_tools:
+        req["tools"] = CALC_TOOL
     return req, hits
 
 
@@ -434,16 +568,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def ask(self, req, hits):
         t0 = time.time()
         try:
-            with self.upstream(req) as r:
-                out = json.load(r)
+            text, toks, finish, log = complete(req)
         except urllib.error.HTTPError as e:
             return self.send_json({"error": f"LM Studio {e.code}: {e.read()[:300].decode(errors='replace')}"}, 502)
-        msg = out["choices"][0]["message"]
-        u = out.get("usage", {})
-        self.send_json({"answer": (msg.get("content") or "").strip(), "sources": public_hits(hits),
-                        "seconds": round(time.time() - t0, 1), "completion_tokens": u.get("completion_tokens"),
-                        "reasoning_tokens": (u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
-                        "finish_reason": out["choices"][0].get("finish_reason")})
+        self.send_json({"answer": text, "sources": public_hits(hits), "calc": log,
+                        "seconds": round(time.time() - t0, 1), "completion_tokens": toks, "finish_reason": finish})
 
     def stream(self, req, hits):
         req = dict(req, stream=True, stream_options={"include_usage": True})
@@ -458,27 +587,49 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(b"data: " + json.dumps(obj).encode() + b"\n\n")
             self.wfile.flush()
 
-        t0, usage, finish = time.time(), {}, None
+        t0, finish, toks, rtoks, ncalls = time.time(), None, 0, 0, 0
         try:
             emit({"type": "sources", "sources": public_hits(hits)})
-            with self.upstream(req) as r:
-                for raw in r:
-                    line = raw.decode("utf-8", errors="replace").strip()
-                    if not line.startswith("data:") or line == "data: [DONE]":
-                        continue
-                    ev = json.loads(line[5:])
-                    if ev.get("usage"):
-                        usage = ev["usage"]
-                    for ch in ev.get("choices", []):
-                        d = ch.get("delta", {})
-                        if d.get("reasoning_content"):
-                            emit({"type": "think", "t": d["reasoning_content"]})
-                        if d.get("content"):
-                            emit({"type": "text", "t": d["content"]})
-                        finish = ch.get("finish_reason") or finish
+            for rnd in range(int(CFG["max_tool_rounds"]) + 2):
+                if rnd > int(CFG["max_tool_rounds"]):
+                    req.pop("tools", None)
+                content, calls, usage = "", {}, {}
+                with self.upstream(req) as r:
+                    for raw in r:
+                        line = raw.decode("utf-8", errors="replace").strip()
+                        if not line.startswith("data:") or line == "data: [DONE]":
+                            continue
+                        ev = json.loads(line[5:])
+                        if ev.get("usage"):
+                            usage = ev["usage"]
+                        for ch in ev.get("choices", []):
+                            d = ch.get("delta", {})
+                            if d.get("reasoning_content"):
+                                emit({"type": "think", "t": d["reasoning_content"]})
+                            if d.get("content"):
+                                content += d["content"]
+                                emit({"type": "text", "t": d["content"]})
+                            for tc in d.get("tool_calls") or []:
+                                c = calls.setdefault(tc.get("index", 0), {"id": "", "type": "function",
+                                                                         "function": {"name": "", "arguments": ""}})
+                                c["id"] = tc.get("id") or c["id"]
+                                f = tc.get("function") or {}
+                                c["function"]["name"] += f.get("name") or ""
+                                c["function"]["arguments"] += f.get("arguments") or ""
+                            finish = ch.get("finish_reason") or finish
+                toks += usage.get("completion_tokens") or 0
+                rtoks += (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
+                if not calls:
+                    break
+                calls = [calls[i] for i in sorted(calls)]
+                req["messages"].append({"role": "assistant", "content": content, "tool_calls": calls})
+                for c in calls:
+                    expr, res = run_tool(c)
+                    ncalls += 1
+                    emit({"type": "tool", "expr": expr, "result": res})
+                    req["messages"].append({"role": "tool", "tool_call_id": c["id"], "content": res})
             emit({"type": "done", "seconds": round(time.time() - t0, 1), "finish_reason": finish,
-                  "completion_tokens": usage.get("completion_tokens"),
-                  "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")})
+                  "completion_tokens": toks, "reasoning_tokens": rtoks, "calc_calls": ncalls})
         except (BrokenPipeError, ConnectionResetError):
             pass  # the page pressed Stop; closing the upstream connection stops the generation
         except Exception as e:
@@ -574,14 +725,12 @@ def answer_in_note(path, block_text, flags, explicit, question):
             raise RuntimeError("model not loaded: " + st.get("note", ""))
         req, hits = build_messages({"course": course, "think": think, "retrieval": notes,
                                     "messages": [{"role": "user", "content": question}]})
-        with urllib.request.urlopen(urllib.request.Request(
-                CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
-                {"Content-Type": "application/json"}), timeout=3600) as r:
-            out = json.load(r)
-        answer = (out["choices"][0]["message"].get("content") or "").strip() or "*(no answer: try `??+` or ask again)*"
-        if out["choices"][0].get("finish_reason") == "length":
+        answer, _, finish, log = complete(req)
+        answer = answer or "*(no answer: try `??+` or ask again)*"
+        if finish == "length":
             answer += "\n\n*(ran out of room before finishing)*"
-        foot = f"*{course} · {time.time() - t0:.0f} s" + (" · thinking" if think else "") + "*"
+        foot = (f"*{course} · {time.time() - t0:.0f} s" + (" · thinking" if think else "")
+                + (f" · {len(log)} calc" if log else "") + "*")
         if hits:
             foot += " · " + " · ".join(("card: " + h["title"].split(" › ")[-1][:48]) if h.get("kind") == "card"
                                        else wikilink(h["title"]) for h in hits[:5])

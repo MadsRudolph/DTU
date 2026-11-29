@@ -1,88 +1,103 @@
 #!/usr/bin/env python3
-"""Score the local model on the official 34840 multiple-choice questions (MC Bank, Part A).
+"""Score the Study Chat server on multiple-choice questions, per course and per setup.
 
-    python3 eval.py                         every config in CONFIGS, all 45 questions
-    python3 eval.py --only notes --years 2024 --workers 2
+    python3 eval.py --course 34840 --set official            # the 45 official 34840 MC questions
+    python3 eval.py --course 62755 --configs plain full      # made-up questions (default set)
+    python3 eval.py --course all --set madeup --port 8792
 
-Talks to the running Study Chat server (/api/ask). For a fair test the note search hides the
-MC bank, the worked old exams and every section headed as an exam question (exclude_exam).
-Writes results to eval_results.json next to this file and prints a table.
+Questions: ../eval/<course>.json, a list of {"id", "set": "official"|"madeup", "q", "ans"}.
+Talks to the running server (/api/ask) exactly as MATLAB `ask` and the Obsidian `??` route do. The search hides
+the MC banks, the worked old exams and every section headed as an exam question (exclude_exam).
+Results: eval_results/<course>.json (resumable; delete a config's entry to rerun it). Prints a table.
 """
 import argparse
 import json
 import re
 import time
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MC = HERE.parents[2] / "Obsidian/Courses/34840 Fundamentals of Acoustics and Noise Control/Exam Prep/MC Bank - 34840.md"
+QDIR = HERE.parent / "eval"
+OUT = HERE / "eval_results"
 CONFIGS = {
-    "plain": {"retrieval": False, "think": False},
-    "notes": {"retrieval": True, "source": "notes", "think": False},
-    "kb": {"retrieval": True, "source": "kb", "think": False},
-    "both": {"retrieval": True, "source": "both", "think": False},
-    "both+think": {"retrieval": True, "source": "both", "think": True},
+    "plain": {"retrieval": False, "sheet": False, "tools": False},          # the model alone
+    "tools": {"retrieval": False, "sheet": False, "tools": True},           # + calculator
+    "kb": {"retrieval": True, "source": "kb", "sheet": False, "tools": False},
+    "sheet_tools": {"retrieval": False, "sheet": True, "tools": True},      # the laptop's best setup
+    "full": {"retrieval": True, "source": "both", "sheet": True, "tools": True},   # the server default
+    "kb_sheet_tools": {"retrieval": True, "source": "kb", "sheet": True, "tools": True},
 }
 
 
-def questions():
-    t = MC.read_text().split("## Part B")[0]
-    out = []
-    for qid, body, key in re.findall(r"#### (\d{4} Q\d+) — [^\n]*\n(.*?)\n> \[!success\]- Answer\n> \*\*([A-D])\.", t, re.S):
-        body = re.sub(r"\*\*([A-D])\)\*\*", r"\1)", body.strip())
-        out.append({"id": qid, "q": body, "key": key})
-    return out
+def letter(text):
+    m = re.findall(r"Answer\s*[:=]\s*\**\s*\(?([A-D])\b", text or "")
+    if m:
+        return m[-1]
+    m = re.findall(r"\b(?:option|answer is)\s*\**\(?([A-D])\)?\b", text or "", re.I)
+    return m[-1] if m else "?"
 
 
-def ask(port, q, cfg):
-    body = {"course": "34840", "exclude_exam": True, "messages": [{"role": "user", "content": q}], **cfg}
+def ask(port, course, q, cfg):
+    body = {"course": course, "exclude_exam": True, "think": False,
+            "messages": [{"role": "user", "content": q}], **cfg}
     t0 = time.time()
     with urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/api/ask", json.dumps(body).encode(),
                                                        {"Content-Type": "application/json"}), timeout=3600) as r:
         d = json.load(r)
-    m = re.findall(r"Answer:\s*\**\s*\(?([A-D])\b", d.get("answer", ""))
-    return {"got": m[-1] if m else "?", "seconds": round(time.time() - t0, 1), "tokens": d.get("completion_tokens"),
-            "finish": d.get("finish_reason"), "sources": [s["title"] for s in d.get("sources", [])],
-            "answer": d.get("answer", "")[-600:]}
+    if d.get("error"):
+        raise RuntimeError(d["error"])
+    return {"got": letter(d.get("answer")), "seconds": round(time.time() - t0, 1), "tokens": d.get("completion_tokens"),
+            "finish": d.get("finish_reason"), "calc": len(d.get("calc") or []),
+            "sources": [s["title"] for s in d.get("sources", [])], "answer": (d.get("answer") or "")[-700:]}
+
+
+def table(course, res, qs, configs):
+    print(f"\n{course}: {len(qs)} questions")
+    print("config            score    mean s  no answer")
+    for c in configs:
+        rs = [res.get(c, {}).get(q["id"]) for q in qs]
+        rs = [r for r in rs if r]
+        if not rs:
+            continue
+        ok = sum(r["got"] == r["key"] for r in rs)
+        secs = [r["seconds"] for r in rs if "seconds" in r]
+        print(f"{c:16s} {ok:3d}/{len(rs):<4d} {sum(secs) / max(1, len(secs)):7.0f}  {sum(r['got'] in '?!' for r in rs):5d}")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", nargs="*", default=list(CONFIGS))
-    ap.add_argument("--years", nargs="*", default=["2022", "2023", "2024"])
-    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--course", default="34840", help="34840, 62755, 34870 or all")
+    ap.add_argument("--set", default="madeup", help="official, madeup or all")
+    ap.add_argument("--configs", nargs="*", default=["plain", "full"])
     ap.add_argument("--port", type=int, default=8791)
-    ap.add_argument("--out", default=str(HERE / "eval_results.json"))
+    ap.add_argument("--only-table", action="store_true")
     a = ap.parse_args()
-    qs = [q for q in questions() if q["id"][:4] in a.years]
-    out = Path(a.out)
-    res = json.loads(out.read_text()) if out.exists() else {}
-    jobs = [(c, q) for c in a.only for q in qs if q["id"] not in res.get(c, {})]
-    print(f"{len(qs)} questions, configs {a.only}, {len(jobs)} runs to do", flush=True)
-
-    def run(job):
-        c, q = job
-        try:
-            r = ask(a.port, q["q"], CONFIGS[c])
-        except Exception as e:
-            r = {"got": "!", "error": str(e)}
-        r["key"] = q["key"]
-        res.setdefault(c, {})[q["id"]] = r
-        out.write_text(json.dumps(res, indent=1))
-        print(f"{c:12s} {q['id']}: {r['got']} (key {q['key']}) {'OK ' if r['got'] == q['key'] else 'BAD'} "
-              f"{r.get('seconds', '')} s {r.get('tokens', '')} tok", flush=True)
-
-    with ThreadPoolExecutor(a.workers) as ex:
-        list(ex.map(run, jobs))
-    print("\nconfig        score   mean s   no answer")
-    for c in a.only:
-        rs = [res.get(c, {}).get(q["id"]) for q in qs]
-        rs = [r for r in rs if r]
-        ok = sum(r["got"] == r["key"] for r in rs)
-        secs = [r["seconds"] for r in rs if "seconds" in r]
-        print(f"{c:12s} {ok:3d}/{len(rs):<3d} {sum(secs) / max(1, len(secs)):7.0f}   {sum(r['got'] in '?!' for r in rs)}")
+    OUT.mkdir(exist_ok=True)
+    courses = ["34840", "62755", "34870"] if a.course == "all" else [a.course]
+    for course in courses:
+        qf = QDIR / f"{course}.json"
+        if not qf.exists():
+            print(f"{course}: no question file {qf}")
+            continue
+        qs = [q for q in json.loads(qf.read_text()) if a.set == "all" or q["set"] == a.set]
+        out = OUT / f"{course}.json"
+        res = json.loads(out.read_text()) if out.exists() else {}
+        if not a.only_table:
+            jobs = [(c, q) for c in a.configs for q in qs if q["id"] not in res.get(c, {})]
+            print(f"{course}: {len(qs)} questions, configs {a.configs}, {len(jobs)} runs to do", flush=True)
+            for c, q in jobs:
+                try:
+                    r = ask(a.port, course, q["q"], CONFIGS[c])
+                except Exception as e:
+                    r = {"got": "!", "error": str(e)[:300]}
+                r["key"] = q["ans"]
+                res.setdefault(c, {})[q["id"]] = r
+                out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
+                print(f"{course} {c:15s} {q['id']:10s} {r['got']} (key {q['ans']}) {'OK ' if r['got'] == q['ans'] else 'BAD'} "
+                      f"{r.get('seconds', '')} s {r.get('tokens', '')} tok {r.get('calc', '')} calc {r.get('error', '')}",
+                      flush=True)
+        table(course, res, qs, a.configs)
 
 
 if __name__ == "__main__":
