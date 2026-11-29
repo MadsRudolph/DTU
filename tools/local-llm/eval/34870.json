@@ -14,19 +14,19 @@
  {
   "id": "EA-3",
   "set": "madeup",
-  "q": "In the mobility analogy (velocity ↔ voltage, force ↔ current), how is a rigid mass drawn?\nA) As a capacitor with one terminal on ground (its velocity is referred to the inertial frame)\nB) As an inductor in series with the other elements\nC) As a capacitor in series between two floating nodes\nD) As a resistor of value 1/M",
+  "q": "In the mobility analogy (velocity ↔ voltage, force ↔ current), how is a rigid mass drawn?\nA) As a capacitor from its node to ground\nB) As an inductor in series with the spring\nC) As a capacitor between two floating nodes\nD) As a resistor of value 1/M to ground",
   "ans": "A"
  },
  {
   "id": "EA-4",
   "set": "madeup",
-  "q": "A force-driven series mass-spring-damper is at its resonance frequency. What does its mechanical impedance Z_M = f/u look like there?\nA) Maximum magnitude, phase passing through 0°\nB) Infinite magnitude, so the velocity is zero\nC) Magnitude equal to R_M with phase +90°\nD) Minimum magnitude equal to R_M, phase passing through 0°",
+  "q": "A force-driven series mass-spring-damper is at its resonance frequency. What does its mechanical impedance Z_M = f/u look like there?\nA) Maximum magnitude, phase passing through 0°\nB) Infinite magnitude, so the velocity is zero\nC) Magnitude equal to R_M, phase near +90°\nD) Minimum magnitude, equal to R_M, phase 0°",
   "ans": "D"
  },
  {
   "id": "EA-5",
   "set": "madeup",
-  "q": "In the impedance analogy, how are a short tube open at both ends and a small closed cavity (both much smaller than λ) represented?\nA) Tube = acoustic mass ρl/S (inductor) in the signal path; cavity = acoustic compliance V/(ρc²) (capacitor) with one end on ground\nB) Tube = acoustic compliance to ground; cavity = acoustic mass in series\nC) Both are acoustic masses; the cavity mass is ρV/S²\nD) Tube = acoustic resistance ρc/S; cavity = capacitor in series between two nodes",
+  "q": "In the impedance analogy, how are a short tube open at both ends and a small closed cavity (both much smaller than λ) represented?\nA) Tube = series mass; cavity = compliance to ground\nB) Tube = compliance to ground; cavity = series acoustic mass\nC) Both are series acoustic masses, the cavity one ρV/S²\nD) Tube = series resistance ρc/S; cavity = series compliance",
   "ans": "A"
  },
  {
@@ -44,7 +44,7 @@
  {
   "id": "EA-8",
   "set": "madeup",
-  "q": "For ka ≪ 1, how does the real part (radiation resistance) of a baffled piston's radiation impedance depend on frequency?\nA) It is constant and equal to ρc/S\nB) It grows proportionally to f\nC) It grows as (ka)², i.e. proportional to f²\nD) It falls as 1/f",
+  "q": "For ka ≪ 1, how does the real part (radiation resistance) of a baffled piston's radiation impedance depend on frequency?\nA) It is constant, equal to ρc/S\nB) It grows in proportion to f\nC) It grows as (ka)², i.e. ∝ f²\nD) It falls in proportion to 1/f",
   "ans": "C"
  },
  {
@@ -56,7 +56,7 @@
  {
   "id": "EA-10",
   "set": "madeup",
-  "q": "In the impedance analogy, what kind of two-port is the moving-coil coupling f = Bl·i, e = Bl·u, and what does it do to the mechanical impedance seen electrically?\nA) A transformer: Z_E,mot = (Bl)²·Z_M, shape kept\nB) A transformer with ratio S_D: Z_E,mot = S_D²·Z_M\nC) A gyrator: Z_E,mot = (Bl)²/Z_M, so the mechanical impedance is inverted\nD) A gyrator: Z_E,mot = Z_M/(Bl)², shape kept",
+  "q": "In the impedance analogy, what kind of two-port is the moving-coil coupling f = Bl·i, e = Bl·u, and what does it do to the mechanical impedance seen electrically?\nA) A transformer: Z_E,mot = (Bl)²·Z_M\nB) A transformer: Z_E,mot = S_D²·Z_M\nC) A gyrator: Z_E,mot = (Bl)²/Z_M\nD) A gyrator: Z_E,mot = Z_M/(Bl)²",
   "ans": "C"
  },
  {
@@ -68,7 +68,7 @@
  {
   "id": "EA-12",
   "set": "madeup",
-  "q": "A loudspeaker is driven from an ideal voltage source (zero output impedance). What does the amplifier add to the mechanical side of the circuit?\nA) A mechanical mass (Bl)²/R_E\nB) A mechanical compliance R_E/(Bl)²\nC) A mechanical resistance (Bl)²/R_E (electrical damping)\nD) Nothing, because no current flows in the source",
+  "q": "A loudspeaker is driven from an ideal voltage source (zero output impedance). What does the amplifier add to the mechanical side of the circuit?\nA) A mechanical mass (Bl)²/R_E in series\nB) A mechanical compliance R_E/(Bl)²\nC) A mechanical resistance (Bl)²/R_E\nD) Nothing, the source has zero impedance",
   "ans": "C"
  },
  {
@@ -86,13 +86,13 @@
  {
   "id": "EA-15",
   "set": "madeup",
-  "q": "Why must a moving-coil (dynamic) microphone be resistance (damping) controlled to have a flat response?\nA) Its output follows the displacement, which is proportional to p below resonance (stiffness control)\nB) Its output e = Bl·u follows the diaphragm velocity, and u = S_D·p/Z_MT is proportional to p only where Z_MT ≈ R_MT\nC) Its output follows the acceleration, which is constant above resonance (mass control)\nD) Bl is constant, so the response is flat at all frequencies regardless of damping",
+  "q": "Why must a moving-coil (dynamic) microphone be resistance (damping) controlled to have a flat response?\nA) Its output follows displacement, which is ∝ p below resonance\nB) Its output follows velocity, and u ∝ p only where Z_MT ≈ R_MT\nC) Its output follows acceleration, constant above resonance\nD) Bl is constant, so damping does not affect the flatness",
   "ans": "B"
  },
  {
   "id": "EA-16",
   "set": "madeup",
-  "q": "More felt damping is added behind the diaphragm of a dynamic microphone (R_MT increases). What happens?\nA) Higher sensitivity and a wider bandwidth\nB) The resonance frequency f0 moves down by a factor √2\nC) Lower sensitivity at f0 and a wider bandwidth; sensitivity × bandwidth stays about the same\nD) Narrower bandwidth and higher sensitivity at f0",
+  "q": "More felt damping is added behind the diaphragm of a dynamic microphone (R_MT increases). What happens?\nA) Higher level at f0 and a wider band; product rises\nB) Same level at f0, but f0 moves down by a factor √2\nC) Lower level at f0, wider band; product fixed\nD) Higher level at f0, narrower band; product fixed",
   "ans": "C"
  },
  {
@@ -116,7 +116,7 @@
  {
   "id": "EA-20",
   "set": "madeup",
-  "q": "What distinguishes a free-field measurement microphone from a pressure microphone?\nA) The free-field mic uses a dynamic capsule, the pressure mic a condenser capsule\nB) The free-field mic's response is tuned (over-damped) so that it compensates the pressure build-up caused by its own body at 0° incidence\nC) The pressure mic has a vented back and responds to the pressure gradient\nD) The free-field mic has a higher bias voltage so that its sensitivity is higher",
+  "q": "What distinguishes a free-field measurement microphone from a pressure microphone?\nA) It uses a dynamic capsule, the pressure mic a condenser one\nB) Over-damped to cancel its own body boost at 0°\nC) It has a vented back and responds to the pressure gradient\nD) It runs a higher bias voltage to get a higher sensitivity",
   "ans": "B"
  },
  {
@@ -134,13 +134,13 @@
  {
   "id": "EA-23",
   "set": "madeup",
-  "q": "What is the role of a sound calibrator compared with a pistonphone?\nA) The calibrator is the primary (absolute) standard, the pistonphone a field check\nB) Both give the full frequency response of the microphone\nC) The calibrator (1 kHz, 94 dB) is a field verification device; the pistonphone (250 Hz, 124 dB, barometer-corrected) is the lower-uncertainty laboratory reference\nD) The pistonphone needs no static-pressure correction because its pistons fix the volume",
+  "q": "What is the role of a sound calibrator compared with a pistonphone?\nA) Calibrator = primary standard; pistonphone = field check\nB) Both give the full frequency response of the mic\nC) Calibrator: field check; pistonphone: lab reference\nD) Pistonphone = verification; calibrator = lab reference",
   "ans": "C"
  },
  {
   "id": "EA-24",
   "set": "madeup",
-  "q": "Two different microphones measured with three different calibrators all read 0.35 dB low at 250 Hz. How is this best described?\nA) Random repeatability scatter that more averaging will reduce\nB) A type A uncertainty estimated as s/√n\nC) A reproducibility effect caused by changing the operator\nD) A systematic error, to be found and corrected; averaging more readings will not remove it",
+  "q": "Two different microphones measured with three different calibrators all read 0.35 dB low at 250 Hz. How is this best described?\nA) Random repeatability scatter; averaging will reduce it\nB) A type A uncertainty, estimated as s/√n\nC) A reproducibility effect from changing operator\nD) A systematic error; more averaging will not remove it",
   "ans": "D"
  },
  {
@@ -164,7 +164,7 @@
  {
   "id": "EA-28",
   "set": "madeup",
-  "q": "Why is the on-axis SPL of a baffled moving-coil driver flat above f_S (ka < 1, L_E neglected)?\nA) The cone is mass-controlled so its velocity falls as 1/ω, while the far-field pressure is proportional to ω times the velocity (the acceleration)\nB) The cone is damping-controlled above f_S, so its velocity is constant\nC) The radiation resistance becomes constant (ρc/S) above f_S\nD) The voice-coil inductance cancels the mass reactance above f_S",
+  "q": "Why is the on-axis SPL of a baffled moving-coil driver flat above f_S (ka < 1, L_E neglected)?\nA) Cone velocity falls as 1/ω (mass control); p ∝ ω·velocity\nB) Cone velocity is constant (damping control) above f_S\nC) Radiation resistance becomes constant ρc/S above f_S\nD) The coil inductance cancels the mass reactance above f_S",
   "ans": "A"
  },
  {
@@ -188,7 +188,7 @@
  {
   "id": "EA-32",
   "set": "madeup",
-  "q": "What happens at the tuning frequency f_B of a vented box?\nA) The cone excursion is at its maximum and the impedance has its single peak\nB) Cone and vent radiate in antiphase and cancel, giving a notch in the response\nC) The box behaves like a closed box with α = 1\nD) The cone excursion is at its minimum, the vent radiates most of the sound, and the electrical impedance shows a dip between two peaks",
+  "q": "What happens at the tuning frequency f_B of a vented box?\nA) Cone excursion is maximal; the impedance has its one peak\nB) Cone and vent cancel in antiphase, giving a response notch\nC) The box acts as a closed box with α = 1, Q_TC = 0.707\nD) Cone excursion is minimal and the vent does the radiating",
   "ans": "D"
  },
  {
@@ -212,7 +212,7 @@
  {
   "id": "EA-36",
   "set": "madeup",
-  "q": "Which statement about an ideal fourth-order Linkwitz-Riley (LR4) crossover is correct?\nA) With both drivers in the same polarity the sum is an all-pass: flat magnitude, phase turning 0° to −360°\nB) Each half is −3 dB at f_c and the halves add in power\nC) One driver must be inverted, otherwise there is a null at f_c\nD) It is the same as a fourth-order Butterworth (Q = 0.541 and 1.307 sections)",
+  "q": "Which statement about an ideal fourth-order Linkwitz-Riley (LR4) crossover is correct?\nA) Same polarity sums to an all-pass: flat, phase 0° → −360°\nB) Each half is −3 dB at f_c, so the halves add in power\nC) One driver must be inverted, else a null appears at f_c\nD) It equals a 4th-order Butterworth (Q 0.541 and 1.307)",
   "ans": "A"
  },
  {
@@ -224,7 +224,7 @@
  {
   "id": "EA-38",
   "set": "madeup",
-  "q": "What is the baffle step of a loudspeaker box with front width W?\nA) Above c/(πW) the response rises 6 dB/oct because the cone beams\nB) Below roughly c/(πW) the radiation changes from 2π to 4π space and the on-axis response drops by about 6 dB\nC) A 3 dB dip at exactly c/W caused by a cabinet resonance\nD) A 12 dB/oct roll-off below c/(2πW) caused by the box air spring",
+  "q": "What is the baffle step of a loudspeaker box with front width W?\nA) A 6 dB/oct rise above c/(πW) because the cone starts to beam\nB) A ~6 dB drop below c/(πW) as radiation goes from 2π to 4π\nC) A 3 dB dip at exactly c/W caused by a cabinet panel mode\nD) A 12 dB/oct roll-off below c/(2πW) from the box air spring",
   "ans": "B"
  },
  {
@@ -236,7 +236,7 @@
  {
   "id": "EA-40",
   "set": "madeup",
-  "q": "A small source (ka < 1) with fixed volume velocity is moved from free space to directly against a large rigid wall. What happens?\nA) SPL in front rises 6 dB and radiated power rises 3 dB\nB) SPL and power both rise 3 dB\nC) SPL and power both rise 6 dB\nD) SPL rises 3 dB, power is unchanged",
+  "q": "A small source (ka < 1) with fixed volume velocity is moved from free space to directly against a large rigid wall. What happens?\nA) SPL +6 dB, radiated power +3 dB\nB) SPL +3 dB, radiated power +3 dB\nC) SPL +6 dB, radiated power +6 dB\nD) SPL +3 dB, radiated power unchanged",
   "ans": "A"
  }
 ]
