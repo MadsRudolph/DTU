@@ -72,10 +72,15 @@ x_amp_mm = abs(U)/w*1e3
 p_mass_ctrl = rho*S*Bl*e_hat/(Omega*r*Re*M)
 
 %% Step 8 - Electrical impedance
-% $$Z_e = R_e + \frac{(Bl)^2}{Z_M}\quad(\text{+ } j\omega L_e \text{ if given})$$
-Z_e = Re + Bl^2/Z_M
-Z_e_at_fs = Re + Bl^2/Rt                % peak at resonance
+% $$Z_e = R_e + \frac{(Bl)^2}{Z_{M,mech}},\quad Z_{M,mech} = R_m + j(\omega M - K/\omega),\quad R_m = R_t - \frac{(Bl)^2}{R_e}$$
+% The electrical side sees only the MECHANICAL damping R_m: (Bl)^2/Re is the electrical damping that the
+% voltage drive adds, so it must come out of Rt first (using Rt here gives a too-low peak).
+% If the sheet gives the mechanical resistance itself, set Rm to it directly.
 R_electrical = Bl^2/Re                  % part of Rt that is electrical damping
+Rm = Rt - R_electrical                  % mechanical damping only
+if Rm <= 0, warning('Rt - (Bl)^2/Re <= 0: is the given damping already the mechanical R_m?'); end
+Z_e = Re + Bl^2/(Rm + 1j*(w*M - K/w))   % (+ 1j*w*Le if a coil inductance is given)
+Z_e_at_fs = Re + Bl^2/Rm                % peak at resonance (5 + 4/1.7 = 7.35 ohm here)
 
 %% Step 9 - Piston directivity (baffled, far field)
 % $$D = \frac{2J_1(ka\sin\theta)}{ka\sin\theta}:\ -3\,\mathrm{dB}\ \text{at}\ 1.62,\ -6\,\mathrm{dB}\ \text{at}\ 2.22,\ \text{null at}\ 3.83$$

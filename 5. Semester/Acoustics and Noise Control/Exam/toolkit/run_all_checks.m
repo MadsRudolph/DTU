@@ -63,6 +63,7 @@ checks = {
  'T08_loudspeaker',               'Lp300_massctrl',   1, 81.65,     0.01,    'Week 8 P3.1 [dB]'
  'T08_loudspeaker',               'Lp30_full',        1, 67.49,     0.01,    'Week 8 P3.2 30 Hz [dB]'
  'T08_loudspeaker',               'Lp300_full',       1, 80.96,     0.01,    'Week 8 P3.2 300 Hz [dB]'
+ 'T08_loudspeaker',               'Z_e_at_fs',        1, 7.353,     0.001,   'Z_e peak Re + Bl^2/Rm, Rm = Rt - Bl^2/Re [ohm]'
  'T08_loudspeaker',               'Lp_free',          1, 8.55,      0.03,    'Week 8 P4 headphone off [dB]'
  'T09_room_modes',                'f_100',            1, 34.3,      0.05,    'Week 6 P1 (1,0,0) [Hz]'
  'T09_room_modes',                'n_modes_below',    1, 8,         0,       'Week 6 P1 modes below 80 Hz'
