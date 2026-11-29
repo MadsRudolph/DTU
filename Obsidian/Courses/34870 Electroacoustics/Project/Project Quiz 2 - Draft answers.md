@@ -59,6 +59,8 @@ Keep plotting magnitude **and** phase.
 
 ### Multiple choice (Q1–4, Q6–9)
 
+*Entered in DTU Learn exactly as below (Q1 break-up tick added by agreement, 29-Nov).*
+
 | Q | Tick | Leave | Why (source) | Sure? |
 |---|---|---|---|---|
 | 1 Choosing crossover frequencies | **avoid frequencies where Zi varies a lot (resonance, high coil impedance)** · **filter out break-up resonances** | any frequency in the overlap · wl and wh must always be identical | Lecture 9 impedance rule; report "Choosing the two crossover frequencies": tweeter resonance 1.45 kHz → cross at 3.8 kHz, woofer beams above ka = 1 (520 Hz) and breaks up above 1.5 kHz → 325 Hz. "Always identical" is false: our passive corners are not equal (LC corners differ, acoustic crossover 3.76 kHz). | high |
