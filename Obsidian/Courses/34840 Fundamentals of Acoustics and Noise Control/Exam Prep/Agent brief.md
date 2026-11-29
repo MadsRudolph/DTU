@@ -52,4 +52,4 @@
 - **Before quoting a number, check it.** Run every calculation in MATLAB headless (see memory `feedback-matlab-headless`) or Python, and compare it with the official solution wherever one exists.
 - **Keep this brief up to date.** When you finish a deliverable, tick it here and add a line under "Log", so a fresh session can pick up from this file.
 - **Exam constraints:** written exams allow all aids but **no internet**, so every tool must work fully offline. The oral exam allows only **printed or handwritten** aids.
-- 29-Nov: T08 fix: the electrical impedance used the total damping Rt; it must use the mechanical part Rm = Rt − (Bl)²/Re (peak 7.35 Ω, not 6.6 Ω in the template example). New check, run_all_checks 175/175. Found by the knowledge-card writer for Study Chat (tools/local-llm/kb/34840, 362 cards).
+- 29-Nov: T08 fix: the electrical impedance used the total damping Rt; it must use the mechanical part Rm = Rt − (Bl)²/Re (peak 7.35 Ω, not 6.6 Ω in the template example). New check, run_all_checks 175/175. Found by the knowledge-card writer for Study Chat (tools/local-llm/kb/34840, 262 cards).
