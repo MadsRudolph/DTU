@@ -156,3 +156,6 @@ Obsidian/Archive/4th Semester/34655 Integrated Analog Electronics 2/Report/
 5. Semester/Electroacoustics/Labs/Lab A/KiCad/*/*_ac.txt
 5. Semester/Electroacoustics/Labs/Lab A/sim/*.npz
 5. Semester/Electroacoustics/Labs/Lab A/results/*_log.txt
+
+# Study Chat: local question notes (answers written by tools/local-llm), per machine
+Obsidian/Ask/

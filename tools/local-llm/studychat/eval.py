@@ -20,8 +20,10 @@ HERE = Path(__file__).resolve().parent
 MC = HERE.parents[2] / "Obsidian/Courses/34840 Fundamentals of Acoustics and Noise Control/Exam Prep/MC Bank - 34840.md"
 CONFIGS = {
     "plain": {"retrieval": False, "think": False},
-    "notes": {"retrieval": True, "think": False},
-    "notes+think": {"retrieval": True, "think": True},
+    "notes": {"retrieval": True, "source": "notes", "think": False},
+    "kb": {"retrieval": True, "source": "kb", "think": False},
+    "both": {"retrieval": True, "source": "both", "think": False},
+    "both+think": {"retrieval": True, "source": "both", "think": True},
 }
 
 

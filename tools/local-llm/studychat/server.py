@@ -56,6 +56,11 @@ DEFAULTS = {
     "max_tokens_plain": 4000,
     "top_k": 6,
     "budget_chars": 7000,
+    "source": "both",                      # what the search uses: "kb" (cards), "notes" or "both"
+    # Obsidian questions: folders under Obsidian/ that are watched for `??` lines, and the course used
+    # when neither the line nor the note's folder names one
+    "watch": ["Courses", "Ask"],
+    "default_course": "34840",
 }
 
 BASE_PROMPT = (
@@ -68,7 +73,8 @@ BASE_PROMPT = (
     "Write maths in LaTeX between $...$ (inline) or $$...$$ (display)."
 )
 NOTES_PROMPT = (
-    " Each question comes with sections of the student's own course notes, numbered [1], [2], ...: "
+    " Each question comes with knowledge cards and sections of the student's course notes, numbered [1], [2], ...: "
+    "a 'recipe' card gives the steps for that type of problem: follow them. "
     "use their formulas and conventions where they fit, and cite the ones you used as [n]. The notes may contain worked "
     "examples with other numbers: never copy their numbers, use the values given in the question. "
     "If the notes do not cover the question, say so and answer from general knowledge."
@@ -162,12 +168,35 @@ def chunk_note(path):
     return [{"title": h, "text": t, "file": name} for h, t in chunks]
 
 
+KB = HERE.parent / "kb"
+
+
+def kb_files(course):
+    d = KB / course
+    return sorted(d.glob("*.md")) if d.is_dir() else []
+
+
+def chunk_cards(path):
+    """Knowledge cards (kb/FORMAT.md): every `## ` heading is one whole card; never split."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"^# (.+)$", text, re.M)
+    file_title = m.group(1).strip() if m else path.stem
+    cards = []
+    for part in re.split(r"(?m)^## ", text)[1:]:
+        head, _, body = part.partition("\n")
+        kw = re.search(r"(?m)^keywords:\s*(.+)$", body)
+        cards.append({"title": f"{file_title} › {head.strip()}", "text": body.strip()[:4000], "file": path.stem,
+                      "boost": (kw.group(1) + " ") * 2 if kw else "", "kind": "card"})
+    return cards
+
+
 class Index:
-    def __init__(self, course):
-        self.course, self.sig, self.lock = course, None, threading.Lock()
+    def __init__(self, course, kind="notes"):
+        self.course, self.kind, self.sig, self.lock = course, kind, None, threading.Lock()
 
     def signature(self):
-        return tuple((str(p), p.stat().st_mtime) for p in note_files(self.course))
+        files = kb_files(self.course) if self.kind == "kb" else note_files(self.course)
+        return tuple((str(p), p.stat().st_mtime) for p in files)
 
     def ensure(self):
         sig = self.signature()
@@ -176,9 +205,9 @@ class Index:
                 return
             docs = []
             for p, _ in sig:
-                docs += chunk_note(Path(p))
+                docs += chunk_cards(Path(p)) if self.kind == "kb" else chunk_note(Path(p))
             self.docs = docs
-            self.tf = [Counter(tokens(d["title"] + " " + d["title"] + " " + d["text"])) for d in docs]
+            self.tf = [Counter(tokens(d["title"] + " " + d["title"] + " " + d.get("boost", "") + d["text"])) for d in docs]
             self.len = [sum(c.values()) for c in self.tf]
             self.avg = sum(self.len) / max(1, len(self.len))
             df = Counter()
@@ -219,6 +248,21 @@ class Index:
 
 
 INDEX = {c: Index(c) for c in COURSES}
+KBINDEX = {c: Index(c, "kb") for c in COURSES}
+
+
+def search(course, query, source, exclude_exam, k=None, budget=None):
+    """source: 'kb' (cards), 'notes' (vault notes) or 'both' (cards first, then a little of the notes)."""
+    k, budget = k or CFG["top_k"], budget or CFG["budget_chars"]
+    has_kb = bool(kb_files(course))
+    if source == "kb" and has_kb:
+        return KBINDEX[course].search(query, k, budget)
+    if source == "both" and has_kb:
+        cards = KBINDEX[course].search(query, max(1, k - 2), int(budget * 0.7))
+        used = sum(len(h["text"]) for h in cards)
+        notes = INDEX[course].search(query, 2, max(1500, budget - used), exclude_exam)
+        return cards + notes
+    return INDEX[course].search(query, k, budget, exclude_exam)
 
 
 # ------------------------------------------------------------------ LM Studio
@@ -295,7 +339,7 @@ def build_messages(body):
     system = BASE_PROMPT + " " + COURSES[course]["prompt"]
     if use_notes:
         prev = next((m["content"] for m in reversed(msgs[:-1]) if m["role"] == "user"), "")
-        hits = INDEX[course].search(question + " " + prev, CFG["top_k"], CFG["budget_chars"], bool(body.get("exclude_exam")))
+        hits = search(course, question + " " + prev, body.get("source") or CFG["source"], bool(body.get("exclude_exam")))
         system += NOTES_PROMPT
         if hits:
             notes = "\n\n".join(f"[{i + 1}] {h['title']}\n{h['text']}" for i, h in enumerate(hits))
@@ -310,7 +354,8 @@ def build_messages(body):
 
 
 def public_hits(hits):
-    return [{"n": i + 1, "title": h["title"], "score": h["score"], "text": h["text"]} for i, h in enumerate(hits)]
+    return [{"n": i + 1, "title": h["title"], "score": h["score"], "text": h["text"], "kind": h.get("kind", "note")}
+            for i, h in enumerate(hits)]
 
 
 # ------------------------------------------------------------------ HTTP
@@ -346,7 +391,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             course = q.get("course", ["34840"])[0]
             if course not in COURSES:
                 return self.send_json({"error": "unknown course"}, 400)
-            hits = INDEX[course].search(q.get("q", [""])[0], int(q.get("k", [8])[0]), 20000)
+            hits = search(course, q.get("q", [""])[0], q.get("source", [CFG["source"]])[0], False, int(q.get("k", [8])[0]), 20000)
             return self.send_json({"hits": public_hits(hits)})
         self.send_error(404)
 
@@ -443,6 +488,143 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 pass
 
 
+# ------------------------------------------------------------------ questions written in Obsidian
+# Write `?? your question` in a note (more lines may follow, e.g. the options of a multiple-choice question),
+# then press Enter twice. The block is replaced by a callout and the answer is written into it.
+#   ??62755 ...   another course than the note's folder     ??+ ...  thinking on     ??- ...  without the notes
+OBSIDIAN = REPO / "Obsidian"
+Q_LINE = re.compile(r"^\?\?([+-]*)(\d{5})?[ \t]+(\S.*)$")
+_seen = {}
+_queue_lock = threading.Lock()
+
+
+def watched_notes():
+    for root in CFG["watch"]:
+        base = OBSIDIAN / root
+        if not base.exists():
+            continue
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
+            for f in filenames:
+                if f.endswith(".md"):
+                    yield Path(dirpath) / f
+
+
+def course_of(path, explicit):
+    if explicit in COURSES:
+        return explicit
+    rel = path.relative_to(OBSIDIAN).parts
+    for part in rel:
+        code = part[:5]
+        if code in COURSES:
+            return code
+    return CFG["default_course"]
+
+
+def find_questions(text):
+    """Complete `??` blocks: the ?? line plus following non-empty lines, followed by a blank line."""
+    lines = text.split("\n")
+    out, i = [], 0
+    while i < len(lines):
+        m = Q_LINE.match(lines[i])
+        if m:
+            j = i + 1
+            while j < len(lines) and lines[j].strip():
+                j += 1
+            if j < len(lines) - 1 or (j < len(lines) and text.endswith("\n\n")):   # a blank line follows: finished
+                out.append((i, j, m.group(1), m.group(2), "\n".join([m.group(3)] + lines[i + 1:j]).strip()))
+            i = j
+        i += 1
+    return out
+
+
+def wikilink(title):
+    note, _, head = title.partition(" › ")
+    head = re.sub(r"[\[\]|#^]", "", head).strip()
+    label = re.sub(r"[*$`]", "", head or note)
+    label = label if len(label) <= 48 else label[:46] + "…"
+    return f"[[{note}#{head}|{label}]]" if head else f"[[{note}]]"
+
+
+def write_note(path, old, new):
+    """Replace exactly one occurrence of `old`; skip if the note changed so that it is gone."""
+    text = path.read_text(encoding="utf-8")
+    if text.count(old) != 1:
+        return False
+    tmp = path.with_name("." + path.name + ".studychat")
+    tmp.write_text(text.replace(old, new), encoding="utf-8")
+    os.replace(tmp, path)
+    return True
+
+
+def answer_in_note(path, block_text, flags, explicit, question):
+    course = course_of(path, explicit)
+    think, notes = "+" in flags, "-" not in flags
+    tag = f"%%sc{int(time.time() * 1000) % 10**9}%%"
+    head = question.split("\n")[0]
+    head = head if len(head) <= 90 else head[:88] + "…"
+    q_rest = question.split("\n")[1:]
+    pending = "\n".join([f"> [!question]+ {head}"] + [f"> {l}" for l in q_rest] + [f"> *answering…* {tag}"])
+    if not write_note(path, block_text, pending):
+        return
+    t0 = time.time()
+    try:
+        st = ensure_lmstudio(load=True)
+        if not st["loaded"]:
+            raise RuntimeError("model not loaded: " + st.get("note", ""))
+        req, hits = build_messages({"course": course, "think": think, "retrieval": notes,
+                                    "messages": [{"role": "user", "content": question}]})
+        with urllib.request.urlopen(urllib.request.Request(
+                CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
+                {"Content-Type": "application/json"}), timeout=3600) as r:
+            out = json.load(r)
+        answer = (out["choices"][0]["message"].get("content") or "").strip() or "*(no answer: try `??+` or ask again)*"
+        if out["choices"][0].get("finish_reason") == "length":
+            answer += "\n\n*(ran out of room before finishing)*"
+        foot = f"*{course} · {time.time() - t0:.0f} s" + (" · thinking" if think else "") + "*"
+        if hits:
+            foot += " · " + " · ".join(("card: " + h["title"].split(" › ")[-1][:48]) if h.get("kind") == "card"
+                                       else wikilink(h["title"]) for h in hits[:5])
+        body = answer.split("\n") + ["", foot]
+    except Exception as e:
+        body = [f"*Study Chat could not answer: {e}*"]
+    final = "\n".join([f"> [!question]+ {head}"] + [f"> {l}" for l in q_rest] + [">"] + [f"> {l}" if l else ">" for l in body])
+    if not write_note(path, pending, final):
+        sys.stderr.write(f"note changed, answer not written: {path}\n")
+
+
+def watch_loop():
+    first = True
+    while True:
+        try:
+            now = time.time()
+            for p in watched_notes():
+                try:
+                    mt = p.stat().st_mtime
+                except FileNotFoundError:
+                    continue
+                if _seen.get(p) == mt:
+                    continue
+                if first:                       # existing ?? lines from before the start are left alone
+                    _seen[p] = mt; continue
+                if now - mt < 1.5:              # still being typed or saved
+                    continue
+                _seen[p] = mt
+                text = p.read_text(encoding="utf-8", errors="replace")
+                if "??" not in text:
+                    continue
+                lines = text.split("\n")
+                for i, j, flags, explicit, question in find_questions(text):
+                    block = "\n".join(lines[i:j])
+                    with _queue_lock:            # one question at a time
+                        answer_in_note(p, block, flags, explicit, question)
+                    _seen[p] = p.stat().st_mtime
+            first = False
+        except Exception as e:
+            sys.stderr.write(f"watch: {e}\n")
+        time.sleep(2)
+
+
 class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
     allow_reuse_address = True
@@ -454,10 +636,13 @@ def main():
         for c, ix in INDEX.items():
             t0 = time.time(); ix.ensure()
             print(f"{c}: {len(ix.docs)} sections from {ix.files} notes ({time.time() - t0:.2f} s)")
+            kb = KBINDEX[c]; kb.ensure()
+            print(f"{c}: {len(kb.docs)} knowledge cards from {kb.files} files")
         return
     for ix in INDEX.values():
         ix.ensure()
     threading.Thread(target=ensure_lmstudio, daemon=True).start()   # warm up: load the model in the background
+    threading.Thread(target=watch_loop, daemon=True).start()        # `??` questions written in Obsidian
     srv = Server(("127.0.0.1", int(CFG["port"])), Handler)
     print(f"Study Chat on http://127.0.0.1:{CFG['port']}  (model {CFG['model']}, config {CONFIG_FILE})", flush=True)
     srv.serve_forever()

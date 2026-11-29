@@ -39,6 +39,7 @@ details.think summary { cursor: pointer; color: var(--mut); }
 .sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .chip { background: var(--src); border: 1px solid var(--line); border-radius: 14px; padding: 2px 10px; font-size: 12.5px; cursor: pointer; }
 .chip.open { border-color: var(--acc); }
+.chip.card { background: var(--me); }
 .srctext { background: var(--src); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; margin: 0 0 8px; max-height: 340px; overflow: auto; }
 .answer p { margin: 6px 0; }
 .answer table { border-collapse: collapse; margin: 6px 0; }
@@ -127,7 +128,7 @@ function showSources(el, sources) {
   const box = el.querySelector('.sources'), tb = el.querySelector('.srcbox');
   box.innerHTML = ''; tb.innerHTML = '';
   for (const s of sources || []) {
-    const c = document.createElement('span'); c.className = 'chip'; c.textContent = `[${s.n}] ${s.title}`; c.title = 'show this note section';
+    const c = document.createElement('span'); c.className = 'chip' + (s.kind === 'card' ? ' card' : ''); c.textContent = `[${s.n}] ${s.kind === 'card' ? '🗂 ' : ''}${s.title}`; c.title = 'show this note section';
     c.onclick = () => {
       const open = c.classList.toggle('open');
       tb.innerHTML = open ? `<div class="srctext"><b>[${s.n}] ${esc(s.title)}</b>${render(clean(s.text))}</div>` : '';

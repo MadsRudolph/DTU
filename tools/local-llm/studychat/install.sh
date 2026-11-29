@@ -63,6 +63,14 @@ Icon=accessories-dictionary
 Categories=Education;
 EOF
 
+ASK="$(dirname "$(dirname "$(dirname "$HERE")")")/Obsidian/Ask"
+mkdir -p "$ASK"
+[ -f "$ASK/Ask.md" ] || cat > "$ASK/Ask.md" <<'EOF2'
+Write a question on a new line starting with `??`, then press Enter twice. The answer appears below it in about a minute.
+`??+` = with thinking (slow), `??-` = without the notes, `??62755` = another course. This folder stays on this machine (not in git).
+
+EOF2
+
 if [ -e "$HOME/Documents/MATLAB/ask.m" ] && [ ! -L "$HOME/Documents/MATLAB/ask.m" ]; then
   mv "$HOME/Documents/MATLAB/ask.m" "$HOME/Documents/MATLAB/ask_old_$(date +%Y%m%d%H%M).m.txt"
 fi
