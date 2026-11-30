@@ -28,7 +28,7 @@ After=network.target
 
 [Service]
 ExecStart=/usr/bin/python3 $HERE/server.py
-Environment=PATH=$HOME/.lmstudio/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin
+Environment=PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin
 Restart=on-failure
 RestartSec=5
 Nice=5
@@ -38,14 +38,22 @@ WantedBy=default.target
 EOF
 
 if [ ! -f "$CFG" ]; then
-  # Defaults; edit per machine (see README: the laptop uses its own quiet settings).
+  # llama.cpp (PrismML build) with Bonsai 2.5 27B; the README says where the binary and the model come from.
   cat > "$CFG" <<'EOF'
 {
-  "model": "qwen-local",
-  "model_key": "qwen/qwen3.5-9b",
-  "gpu": "0.6",
-  "context": 16384,
-  "parallel": 1
+  "backend": "llamacpp",
+  "lmstudio": "http://127.0.0.1:8080",
+  "llama_server": "~/llm-eval/bonsai/bin/llama-prism-b12232-f702476/llama-server",
+  "model_path": "~/llm-eval/bonsai/models/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+  "model": "bonsai",
+  "gpu_layers": 99,
+  "context": 32768,
+  "parallel": 1,
+  "llama_args": ["-fa", "on", "--min-p", "0", "--top-k", "20", "-ctk", "q4_0", "-ctv", "q4_0"],
+  "temperature": 0.7,
+  "reasoning_effort_think": "medium",
+  "extra_request": {"top_p": 0.8, "top_k": 20, "presence_penalty": 1.5},
+  "watch": ["Ask"]
 }
 EOF
   echo "Wrote default $CFG"

@@ -1,11 +1,11 @@
 # Local LLM for the courses (offline)
 
-A local model (LM Studio, Qwen 3.5 9B) that answers exam-style questions for 34840, 62755 and 34870. Each
+A local model (llama.cpp, Bonsai 2.5 27B, on the laptop) that answers exam-style questions for 34840, 62755 and 34870. Each
 question gets three helps:
 
 1. **The course sheet** (`kb/<course>/SHEET.txt`, ~19k characters, ~8k tokens) in the system prompt: every
    formula, convention and decision point of the course, written for the model. It is the same for every
-   question, so LM Studio keeps it cached and it costs almost nothing after the first question.
+   question, so llama.cpp keeps it cached and it costs almost nothing after the first question.
 2. **A calculator tool** (`calc`): the model writes MATLAB-style expressions and the server evaluates them
    (whitelisted maths functions only; complex numbers with `1j`, `abs`, `angle`; named values stay defined for
    the whole question). No more arithmetic slips; the steps are shown under every answer. Calculations end with
@@ -38,24 +38,47 @@ bash ~/DTU/tools/local-llm/studychat/install.sh
 
 This installs the systemd user service `studychat`, which starts at login. It writes
 `~/.config/studychat/config.json` if that file is missing, adds the launcher entry, and links
-`~/Documents/MATLAB/ask.m` to this folder. The server starts the LM Studio server and loads the model by
-itself, so no terminal is needed. The machine settings live in the config file:
+`~/Documents/MATLAB/ask.m` to this folder. The server starts llama.cpp's `llama-server` with the model by
+itself and stops it with the service, so no terminal is needed. Log: `~/.local/state/studychat/llama-server.log`.
 
-| Machine | model id | GPU | context | why |
-|---|---|---|---|---|
-| Desktop (RTX 3060 8 GB, voxtype + browser use ~3 GB VRAM) | `qwen-local` | `0.6` | 16384 | full offload does not fit next to voxtype; 16k is needed for the sheet (30-Nov); ~1–2 min per answer |
-| Laptop (RTX 4060 8 GB) | `qwen-laptop` | `max` | 16384 | measured 29-Nov: all on the GPU is the quietest (39 tok/s, GPU ≤ 64 °C, fan ≤ 2,800 rpm for under a minute); splitting it with the CPU was 3× slower and just as hot. The vision add-on (mmproj) was moved to `~/.lmstudio/disabled-mmproj/`, because it ran the GPU out of memory |
+The local model is used **on the laptop only** (RTX 4060 8 GB, 23 GB RAM), and only through llama.cpp. LM Studio
+was uninstalled there on 30-Nov-2026; the Desktop is not set up for it.
 
-## What was learnt (29-Nov-2026)
+### The model: Bonsai 2.5 27B on llama.cpp
+
+[Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) is Qwen3.8-27B with ternary
+weights (PrismML, Apache 2.0): 27B parameters in 5.99 GB, so it fits on the 8 GB GPU.
+
+- **Model file:** `~/llm-eval/bonsai/models/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`. This packing only loads in
+  PrismML's llama.cpp fork (stock llama.cpp and LM Studio reject it).
+- **llama.cpp:** `~/llm-eval/bonsai/bin/llama-prism-b12232-f702476/`, unpacked from the release archive
+  `llama-prism-b12232-f702476-bin-linux-cuda-13.3-x64.tar.gz` of
+  [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp/releases). It uses the system CUDA in `/opt/cuda`.
+- **Downloading:** the laptop gets 0.8 MB/s from Hugging Face on Wi-Fi. Download on the Desktop, copy with
+  `rsync --append-verify`, and compare `sha256sum` (one copy ended short without an error).
+
+`~/.config/studychat/config.json` on the laptop (also what `install.sh` writes when the file is missing):
+
+| key | value | why |
+|---|---|---|
+| `backend` | `llamacpp` | the server starts `llama_server` with `model_path` on the address in `lmstudio` (the key kept its old name) |
+| `gpu_layers` | 99 | everything on the GPU |
+| `context` | 32768 | the sheet, the cards and a long question came to 16.5k tokens, more than the old 16k |
+| `llama_args` | `-ctk q4_0 -ctv q4_0` (+ `-fa on --min-p 0 --top-k 20`) | 4-bit context memory: 32k of context takes 6.9 GB of VRAM, where 16k at full precision took 7.4 GB |
+| `temperature`, `extra_request` | 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 | the model card's settings with thinking off |
+| `reasoning_effort_think` | `medium` | used when thinking is switched on; the model's default (`xhigh`) thinks very long |
+
+Other values of `backend`: `openai` (a server that is already running) and `lmstudio` (the old route through `lms`).
+The Qwen 3.5 9B and Gemma 4 26B files are kept in `~/llm-eval/models/` on the laptop; either runs by pointing
+`model_path` at it.
+
+## What was learnt (29-Nov-2026, with Qwen 3.5 9B)
 
 - **Thinking off is the default.** With it off, answers take 15–60 s. With it on, they take 4–5 min, the fan
   runs flat out, and one question in five used up 12k tokens without answering. Switch it on only for a hard
   question.
 - **Ask for the working, not brevity.** With thinking off, the prompt makes the model work step by step in
   the visible answer. A "be brief" prompt got questions wrong.
-- **LM Studio silently uses another loaded model when the requested one is not loaded**, even one on another
-  machine over LM Link. The server only counts models loaded on this machine (`lms ps --json`, no
-  `deviceIdentifier`) and loads its own model if it is missing.
 - **Use the notes for formulas and conventions, not for answers.** The prompt tells the model never to copy
   numbers from worked examples in the notes. See `studychat/eval_results.json` and the score table below for
   whether the notes help.
@@ -80,7 +103,20 @@ Configs: `plain` (the model alone), `tools`, `kb`, `sheet_tools`, `full` (= serv
 calculator), `kb_sheet_tools`. `--rerun` forgets earlier results, `--ids` picks questions, `--rescore` re-scores
 stored answers. Results: `studychat/eval_results/` (gitignored).
 
-Laptop (RTX 4060, GPU capped at 1200 MHz), night of 29–30 Nov:
+**Bonsai 2.5 27B against Qwen 3.5 9B** (laptop, full setup, thinking off, 30-Nov-2026; results per model in
+`eval_results/<tag>/`, see `--tag`):
+
+| set | Qwen 3.5 9B | Bonsai 2.5 27B | s per question (Qwen / Bonsai) |
+|---|---|---|---|
+| 34840 official MC /45 | 44 | **45** | 28 / 28 |
+| 34840 written problems, values /44 | 33 (11/15 items) | **41** (13/15 items) | 76 / 64 |
+| 62755 written problems, values /56 | 52 (10/12 items) | 47 (11/12 items) → **55** with 32k context | 67 / 43 |
+
+The Bonsai run used 16k of context at full precision (7.4 GB VRAM, 31 tok/s). Its only 62755 miss was 2023 Q4c,
+whose request was 16,498 tokens and got no answer; with 32k of context it scores 8/9. Still wrong on 34840:
+2023 P3.2 and one value of 2024 P2.2, which Qwen also misses. RAM in use on the laptop during the run: 7–9 GB of 23.
+
+The Qwen runs below went through LM Studio. Laptop (RTX 4060, GPU capped at 1200 MHz), night of 29–30 Nov:
 
 | course | set | model alone | full setup | s per question (full) |
 |---|---|---|---|---|
@@ -102,7 +138,7 @@ Earlier laptop runs (29-Nov, direct to LM Studio, `~/llm-eval/`), 34840 official
 ## Files
 
 - `studychat/server.py`: server (standard library only): note search (BM25 over heading-sized sections),
-  prompt, LM Studio start/load, streaming. `python3 server.py --check` builds every index and prints the counts.
+  prompt, llama-server start/stop, streaming. `python3 server.py --check` builds every index and prints the counts.
 - `studychat/chat.html` + `studychat/vendor/`: the page (KaTeX and markdown-it vendored, works offline).
 - `studychat/install.sh`: service, config, launcher, MATLAB link. `--uninstall` removes them.
 - `studychat/eval.py` + `eval/<course>.json`: scoring on multiple-choice questions.

@@ -253,7 +253,7 @@ async function status() {
     }
     const ok = s.server && s.loaded;
     $('dot').style.background = ok ? '#2f9e44' : s.server ? '#e8a23a' : '#d9480f';
-    $('stxt').textContent = ok ? `${s.model} ready` : s.server ? `${s.model} loads on the first question` : (s.note || 'LM Studio not running');
+    $('stxt').textContent = ok ? `${s.model} ready` : s.server ? `${s.model} loads on the first question` : (s.note || 'model server not running');
   } catch (e) { $('dot').style.background = '#d9480f'; $('stxt').textContent = 'Study Chat server not reachable'; }
 }
 status(); setInterval(() => { if (!busy) status(); }, 15000);

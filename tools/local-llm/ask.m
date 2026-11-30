@@ -13,7 +13,7 @@ function reply = ask(varargin)
 %   r = ask("...");         the answer as a string too
 %
 % Talks to the Study Chat server (http://127.0.0.1:8791, a systemd user service; the same server
-% serves the chat page in the browser). The server does the note search and keeps LM Studio
+% serves the chat page in the browser). The server does the note search and keeps llama.cpp
 % running with the model loaded. Source: ~/DTU/tools/local-llm/.
 
 persistent S
