@@ -53,7 +53,7 @@ DEFAULTS = {
     "extra_load_args": [],
     "temperature": 0.2,
     "max_tokens_think": 9000,
-    "max_tokens_plain": 4000,
+    "max_tokens_plain": 6000,
     "top_k": 6,
     "budget_chars": 7000,
     "source": "both",                      # what the search uses: "kb" (cards), "notes" or "both"
