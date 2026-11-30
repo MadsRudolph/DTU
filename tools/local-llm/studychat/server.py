@@ -44,10 +44,16 @@ CONFIG_FILE = Path(os.environ.get("STUDYCHAT_CONFIG", Path.home() / ".config" / 
 DEFAULTS = {
     "port": 8791,
     "lmstudio": "http://127.0.0.1:1234",
+    # "llamacpp": llama.cpp's llama-server at the address above; this server starts it (llama_server, model_path)
+    #             when it is not running and stops it again on exit. No LM Studio involved.
     # "lmstudio": LM Studio at the address above, started and loaded with `lms`.
-    # "openai": any OpenAI-compatible server at that address that is already running with its model loaded
-    # (e.g. llama.cpp's llama-server); "model", "context" and "temperature" still apply, nothing is loaded here.
+    # "openai": any OpenAI-compatible server at that address that is already running with its model loaded;
+    #           "model", "context" and "temperature" still apply, nothing is started here.
     "backend": "lmstudio",
+    "llama_server": "",                    # llamacpp: path of the llama-server binary
+    "model_path": "",                      # llamacpp: path of the .gguf file
+    "gpu_layers": 99,                      # llamacpp: layers on the GPU (99 = all, 0 = CPU only)
+    "llama_args": ["-fa", "on", "--min-p", "0"],   # llamacpp: extra llama-server arguments
     "reasoning_effort_think": "",          # sent when thinking is on, e.g. "medium" (empty: the model's default)
     "extra_request": {},                   # extra fields for every request, e.g. {"top_p": 0.8}
     # what the server loads into LM Studio if the model is not loaded yet (per machine: config.json)
@@ -487,15 +493,59 @@ def loaded_models():
         return None
 
 
+_llama = {"proc": None}
+
+
+def start_llama_server():
+    """Start llama.cpp's llama-server with the configured model and wait until it answers. Returns "" or an error."""
+    exe, model = Path(CFG["llama_server"]).expanduser(), Path(CFG["model_path"]).expanduser()
+    if not exe.is_file() or not model.is_file():
+        return f"llama-server or model file missing: {exe}, {model} (config llama_server, model_path)"
+    if _llama["proc"] and _llama["proc"].poll() is None:
+        _llama["proc"].terminate()
+    u = urlparse(CFG["lmstudio"])
+    cmd = [str(exe), "-m", str(model), "--alias", CFG["model"], "-c", str(CFG["context"]),
+           "-np", str(CFG["parallel"]), "-ngl", str(CFG["gpu_layers"]), "--host", u.hostname or "127.0.0.1",
+           "--port", str(u.port or 8080)] + [str(a) for a in CFG["llama_args"]]
+    logf = Path.home() / ".local" / "state" / "studychat"
+    logf.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ)      # the release archives keep their libraries next to the binary
+    env["LD_LIBRARY_PATH"] = ":".join(x for x in (str(exe.parent), "/opt/cuda/lib64", env.get("LD_LIBRARY_PATH")) if x)
+    with open(logf / "llama-server.log", "w") as out:
+        _llama["proc"] = subprocess.Popen(cmd, cwd=exe.parent, env=env, stdout=out, stderr=subprocess.STDOUT)
+    for _ in range(300):
+        if _llama["proc"].poll() is not None:
+            tail = (logf / "llama-server.log").read_text(errors="replace")[-400:]
+            return f"llama-server stopped while loading: {tail}"
+        try:
+            lm_get("/health", timeout=2)
+            return ""
+        except Exception:
+            time.sleep(1)
+    return "llama-server did not answer within 5 min"
+
+
+def stop_llama_server():
+    if _llama["proc"] and _llama["proc"].poll() is None:
+        _llama["proc"].terminate()
+        try:
+            _llama["proc"].wait(15)
+        except subprocess.TimeoutExpired:
+            _llama["proc"].kill()
+
+
 def ensure_lmstudio(load=True):
     """Start the LM Studio server and load the configured model if needed. Returns a status dict."""
     with _ensure_lock:
         st = {"server": False, "model": CFG["model"], "loaded": False, "note": ""}
-        if CFG["backend"] == "openai":
+        if CFG["backend"] in ("openai", "llamacpp"):
             try:
                 lm_get("/v1/models"); st["server"] = st["loaded"] = True
             except Exception as e:
                 st["note"] = f"no model server at {CFG['lmstudio']}: {e}"
+                if CFG["backend"] == "llamacpp" and load:
+                    st["note"] = start_llama_server()
+                    st["server"] = st["loaded"] = not st["note"]
             return st
         lms = lms_bin()
         try:
@@ -886,7 +936,12 @@ def main():
     threading.Thread(target=watch_loop, daemon=True).start()        # `??` questions written in Obsidian
     srv = Server(("127.0.0.1", int(CFG["port"])), Handler)
     print(f"Study Chat on http://127.0.0.1:{CFG['port']}  (model {CFG['model']}, config {CONFIG_FILE})", flush=True)
-    srv.serve_forever()
+    import signal
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))     # so that llama-server is stopped with the service
+    try:
+        srv.serve_forever()
+    finally:
+        stop_llama_server()
 
 
 if __name__ == "__main__":
