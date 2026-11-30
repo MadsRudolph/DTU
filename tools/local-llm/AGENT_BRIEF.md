@@ -15,46 +15,38 @@ Exam preparation itself belongs to the course agents (see `CLAUDE.md` → "Exam-
 - `tools/local-llm/studychat/eval.py` and `tools/local-llm/eval/*.json`: the test sets.
 - `tools/local-llm/kb/<course>/SHEET.txt` and `kb/<course>/*.md`: the course sheets and knowledge cards.
 
-## Where it stands (30-Nov-2026, Qwen 3.5 9B, full setup)
+## Where it stands (30-Nov-2026 evening)
 
-| Test | Score |
-|---|---|
-| 34840 official MC | 44/45 |
-| 34840 made-up MC | 58/58 |
-| 34840 written problems | 33/44 values, 11/15 items fully right (the weak spot) |
-| 62755 made-up MC | 40/40 |
-| 62755 written problems | 52/56 values, 10/12 items |
-| 34870 made-up MC | 40/40 |
-| 34870 oral | read by hand: good, with small slips |
+**The setup is llama.cpp + Bonsai 2.5 27B on the laptop only.** Mads's decisions on 30-Nov: only llama.cpp, no LM Studio (uninstalled on the laptop); no local AI on the Desktop. The README has the setup, the config table and where the files are.
 
-Remaining failures on the 34840 written problems:
+| Test (full setup, thinking off) | Qwen 3.5 9B | Bonsai 2.5 27B |
+|---|---|---|
+| 34840 official MC /45 | 44 | 45 |
+| 34840 made-up MC /58 | 58 | not run |
+| 34840 written problems /44 values | 33, 11/15 items | 41, 13/15 items |
+| 62755 made-up MC /40 | 40 | not run |
+| 62755 written problems /56 values | 52, 10/12 items | 47, 11/12 items at 16k context; 2023 Q4c overflowed and gets 8/9 at 32k |
+| 34870 made-up MC /40 | 40 | not run |
+| 34870 oral | read by hand: good, small slips | not read yet |
 
-- 2023 P1.2: a level on a resonance.
-- 2023 P3.2: the key is exact and strict.
-- Near-field problems, e.g. 2024 P2.2, which gives a different answer each run.
+Remaining failures with Bonsai on the 34840 written problems: 2023 P3.2 (the key is exact and strict) and one value of 2024 P2.2 (near field).
 
-## Next task: try the new model
+## Open
 
-Mads has a new model he wants to try. Ask him which one, if it is not clear from the models below.
-
-Models in LM Studio (`lms ls`):
-
-- `gemma-4-26b-a4b-it-qat`: a 26B mixture-of-experts model with 4B active parameters, 14.4 GB, on the laptop (device `omarchy`). It was the best candidate and is still untested.
-- `google/gemma-4-e4b`: 6.3 GB, on the Desktop.
-
-How to test it:
-
-- Compare it with Qwen 3.5 9B on the same sets: `eval.py --set exam` for 34840 and 62755, and the official 34840 MC.
-- Look at speed, VRAM and RAM use, and the fan.
-- The laptop has 23 GB RAM. The 26B model needs ~15 GB of it, which conflicts with MATLAB, so report the RAM headroom.
-- Make the model id configurable through `~/.config/studychat/config.json`, not hard-coded.
+- Verification run of both written sets on the final setup (4-bit KV cache, 32k context): unit `bonsai-eval-kv4`, log `~/llm-eval/bonsai/eval_kv4.log`, results tag `bonsai25-kv4`. Started 18:34; put the numbers in the README table.
+- Not run with Bonsai: the made-up MC sets, 34870 (oral answers read by hand), thinking on (`medium`).
+- Fan was not measured (GPU 62–67 °C under load).
+- The `-mtp` model variant (draft head, PrismML says 1.5–1.8× faster) is on the Desktop in `~/llm-eval/bonsai/models/`, untested; it is 0.24 GB larger.
+- The laptop's old `~/llm-eval/evalrun*.sh` scripts call the LM Studio route and no longer work.
+- The Desktop still has LM Studio and a `studychat` service on Qwen; Mads has not asked for them to be removed.
 
 ## Machines and running
 
-- **Laptop (exam machine):** RTX 4060 8 GB, 23 GB RAM.
-  - Eval queue: `~/llm-eval/evalrun*.sh` via `systemd-run --user`, serialized with `flock ~/llm-eval/gpu.lock`, logging to `~/llm-eval/overnight.log`.
+- **Laptop (exam machine, the only one that runs the model):** RTX 4060 8 GB, 23 GB RAM. Reach it with `ssh mads@omarchy`.
+  - Service `studychat` (port 8791) starts llama-server (port 8080) itself.
+  - Evals: `systemd-run --user`, serialized with `flock ~/llm-eval/gpu.lock`; `eval.py --tag <model>` keeps each model's results apart.
   - It is only on when Mads has it on. He shuts it down for school.
-- **Desktop:** RTX 3060 8 GB, 15 GB RAM, nearly full. A background eval there was killed for low memory, so don't run heavy evals on the Desktop.
+- **Desktop:** where the code is committed. 15 GB RAM, nearly full: a background waiter was killed for low memory on 30-Nov, so no heavy work and no long background commands there.
 - **Getting code to the laptop:** the `dtu-mirror` unit pushes the Desktop's commits and fast-forwards the laptop every 10 min. Commit on the Desktop and wait for the mirror.
 
 ## House rules
@@ -71,4 +63,14 @@ How to test it:
   - Asked Mads which new model he means. He answered "another model", so it is neither Gemma. **Waiting for the name**; no evaluation started.
   - The model id was already configurable: `model` and `model_key` in `~/.config/studychat/config.json` (`load_config` in `server.py`). Nothing to change there.
   - `eval.py` got `--tag <name>`: results go to `eval_results/<name>/`, so a second model does not skip questions as "already done" or overwrite Qwen's results. Not committed yet.
-  - Plan once the name is known: download it on the laptop, set `model`/`model_key` in the laptop's config, restart `studychat`, then `--set exam --tag <name>` for 34840 and 62755 and the official 34840 MC through the `~/llm-eval` queue, with tok/s, VRAM, RAM headroom and fan noted.
+  - **The model is PrismML Bonsai 2.5 27B** (Mads linked Bonsai 2 27B, then chose its replacement 2.5). Qwen3.8-27B with ternary weights, 5.99 GB (`PTQ1_0`), Apache 2.0. It does not need Ollama: it is a GGUF, but `PTQ1_0`/`PQ2_0` only load in PrismML's llama.cpp fork (LM Studio's bundled llama.cpp cannot; the 7.67 GB `Q2_0` file runs on stock llama.cpp b11556+).
+  - Laptop layout: `~/llm-eval/bonsai/` = `bin/llama-prism-b12232-f702476/` (release `…-bin-linux-cuda-13.3-x64.tar.gz`, works with the system CUDA 13.4), `models/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`, `start.sh` (llama-server on 127.0.0.1:8080, `-ngl 99 -c 16384 -np 1 --min-p 0`, alias `bonsai`), `studychat-bonsai.json` (second Study Chat server on port 8792), `evalrun.sh` → `eval.log`. Units started with `systemd-run --user`: `bonsai-server`, `studychat-bonsai`, `bonsai-eval` (gone after a reboot).
+  - Server: new config keys `backend` (`"openai"` = any running OpenAI-compatible server at the `lmstudio` address, nothing loaded with `lms`), `reasoning_effort_think`, `extra_request`. Commit 189d787.
+  - Bonsai settings used (model card, non-thinking): temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5, `reasoning_effort: "none"`. Thinking would need `medium` and a large output limit, and 16k of context is then too little.
+  - Measured on the laptop: **7.3–7.4 GB of the 8.2 GB VRAM** at 16k context, **31 tok/s**, RAM 5 GB used (18 GB available), GPU 62 °C under load. The prompt reached 14.4k of the 16k context on one question, so the context is tight.
+  - The laptop downloads from Hugging Face at 0.8 MB/s on Wi-Fi; the Desktop does 85 MB/s. Download on the Desktop (`~/llm-eval/bonsai/models/`, also holds the `-mtp` variant, untested) and `rsync --append-verify` to the laptop, then compare `sha256sum` (one copy ended short without an error).
+  - For the test, `qwen-laptop` was unloaded and the laptop's `studychat` service stopped (no VRAM for both). **Restore after the test:** `systemctl --user stop bonsai-eval studychat-bonsai bonsai-server; systemctl --user start studychat`.
+  - Original plan: download it on the laptop, set `model`/`model_key` in the laptop's config, restart `studychat`, then `--set exam --tag <name>` for 34840 and 62755 and the official 34840 MC through the `~/llm-eval` queue, with tok/s, VRAM, RAM headroom and fan noted.
+  - 17:30–18:14: Bonsai 2.5 on all three sets (table above). 18:31: the laptop's `studychat` service switched to `backend: llamacpp` (commit dd825a3), 32k context with `-ctk q4_0 -ctv q4_0` = 6.9 GB VRAM, 28.6 tok/s; it started llama-server by itself. Old config kept as `~/.config/studychat/config.lmstudio-qwen.json.bak`.
+  - LM Studio uninstalled on the laptop at Mads's request (app, `~/.lmstudio`, configs, launcher, PATH line; `.bashrc` backup `~/.bashrc.bak-lmstudio`). The Qwen and Gemma 26B files and their mmproj files were moved to `~/llm-eval/models/` instead of deleted.
+  - README, installer, `ask.m` and the chat page updated for llama.cpp (commit 96ad019).
