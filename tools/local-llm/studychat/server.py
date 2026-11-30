@@ -373,7 +373,7 @@ def run_tool(call):
 def complete(req):
     """Non-streaming request with the calculator loop. Returns (text, usage totals, finish_reason, tool log)."""
     req = json.loads(json.dumps(req))
-    toks, log, finish = 0, [], None
+    toks, log, finish, said = 0, [], None, []     # said: text written before each calculator call
     for _ in range(int(CFG["max_tool_rounds"]) + 1):
         with urllib.request.urlopen(urllib.request.Request(
                 CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
@@ -384,7 +384,9 @@ def complete(req):
         msg, finish = ch["message"], ch.get("finish_reason")
         calls = msg.get("tool_calls") or []
         if not calls:
-            return (msg.get("content") or "").strip(), toks, finish, log
+            return join_said(said, msg.get("content")), toks, finish, log
+        if (msg.get("content") or "").strip():
+            said.append(TOOL_TEXT.sub("", msg["content"]).strip())
         req["messages"].append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
         for c in calls:
             expr, res = run_tool(c)
@@ -399,8 +401,12 @@ def complete(req):
             {"Content-Type": "application/json"}), timeout=3600) as r:
         out = json.load(r)
     toks += (out.get("usage") or {}).get("completion_tokens") or 0
-    text = TOOL_TEXT.sub("", out["choices"][0]["message"].get("content") or "").strip()
-    return text, toks, "toolloop", log
+    return join_said(said, TOOL_TEXT.sub("", out["choices"][0]["message"].get("content") or "")), toks, "toolloop", log
+
+
+def join_said(said, last):
+    """The whole answer: what came before the calculator calls, then the final message."""
+    return "\n\n".join(t for t in said + [(last or "").strip()] if t)
 
 
 # ------------------------------------------------------------------ LM Studio
