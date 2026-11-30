@@ -38,6 +38,33 @@ def letter(text):
     return m[-1] if m else "?"
 
 
+NUM = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*(?:[eE]|\\times\s*10\^|[x×·]\s*10\^)\s*\{?\s*([-+−]?\d+)\s*\}?)?")
+
+
+def numbers(text):
+    """Every number in an answer, with 1.2e-3, 1.2 \\times 10^{-3} and 1.2 × 10^-3 read as one value."""
+    out = []
+    for m in NUM.finditer((text or "").replace(",", "")):
+        mant = re.match(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)", m.group(0)).group(0)
+        try:
+            v = float(mant) * (10 ** int(m.group(1).replace("−", "-")) if m.group(1) else 1)
+        except (ValueError, OverflowError):
+            continue
+        out.append(v)
+    return out
+
+
+def num_score(answer, nums):
+    """How many key values appear in the answer (relative tol; a unit-prefix factor 1e±3/1e±6 is accepted)."""
+    vals = numbers(answer)
+    hit = 0
+    for k in nums:
+        ref, tol = float(k["value"]), float(k.get("tol", 0.02))
+        if any(abs(abs(v) * f - abs(ref)) <= tol * abs(ref) + 1e-12 for v in vals for f in (1, 1e3, 1e-3, 1e6, 1e-6)):
+            hit += 1
+    return hit
+
+
 def ask(port, course, q, cfg):
     body = {"course": course, "exclude_exam": True, "think": False,
             "messages": [{"role": "user", "content": q}], **cfg}
@@ -47,7 +74,7 @@ def ask(port, course, q, cfg):
         d = json.load(r)
     if d.get("error"):
         raise RuntimeError(d["error"])
-    return {"got": letter(d.get("answer")), "seconds": round(time.time() - t0, 1), "tokens": d.get("completion_tokens"),
+    return {"got": letter(d.get("answer")), "full_answer": d.get("answer") or "", "seconds": round(time.time() - t0, 1), "tokens": d.get("completion_tokens"),
             "finish": d.get("finish_reason"), "calc": len(d.get("calc") or []),
             "sources": [s["title"] for s in d.get("sources", [])], "answer": (d.get("answer") or "")[-700:]}
 
@@ -59,6 +86,12 @@ def table(course, res, qs, configs):
         rs = [res.get(c, {}).get(q["id"]) for q in qs]
         rs = [r for r in rs if r]
         if not rs:
+            continue
+        if "of" in rs[0]:        # numeric items: values found / values asked, and items fully right
+            found, asked = sum(r.get("found", 0) for r in rs), sum(r["of"] for r in rs)
+            secs = [r["seconds"] for r in rs if "seconds" in r]
+            print(f"{c:16s} {found:3d}/{asked:<4d} values, {sum(r.get('found', 0) == r['of'] for r in rs)}/{len(rs)} "
+                  f"items all right, {sum(secs) / max(1, len(secs)):.0f} s")
             continue
         ok = sum(r["got"] == r["key"] for r in rs)
         secs = [r["seconds"] for r in rs if "seconds" in r]
@@ -77,12 +110,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     courses = ["34840", "62755", "34870"] if a.course == "all" else [a.course]
     for course in courses:
-        qf = QDIR / f"{course}.json"
+        qf = QDIR / (f"{course}_exam.json" if a.set == "exam" else f"{course}.json")
         if not qf.exists():
             print(f"{course}: no question file {qf}")
             continue
-        qs = [q for q in json.loads(qf.read_text()) if a.set == "all" or q["set"] == a.set]
-        out = OUT / f"{course}.json"
+        qs = [q for q in json.loads(qf.read_text()) if a.set in ("all", "exam") or q["set"] == a.set]
+        out = OUT / (f"{course}_exam.json" if a.set == "exam" else f"{course}.json")
         res = json.loads(out.read_text()) if out.exists() else {}
         if a.rerun and not a.only_table:
             for c in a.configs:
@@ -96,10 +129,18 @@ def main():
                     r = ask(a.port, course, q["q"], CONFIGS[c])
                 except Exception as e:
                     r = {"got": "!", "error": str(e)[:300]}
-                r["key"] = q["ans"]
+                full = r.pop("full_answer", "")
+                if "nums" in q:
+                    r.update(found=num_score(full, q["nums"]) if r["got"] != "!" else 0, of=len(q["nums"]),
+                             key=[k["value"] for k in q["nums"]], answer=full[-1500:])
+                    r["got"] = f"{r['found']}/{r['of']}"
+                    ok = r["found"] == r["of"]
+                else:
+                    r["key"] = q["ans"]
+                    ok = r["got"] == q["ans"]
                 res.setdefault(c, {})[q["id"]] = r
                 out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
-                print(f"{course} {c:15s} {q['id']:10s} {r['got']} (key {q['ans']}) {'OK ' if r['got'] == q['ans'] else 'BAD'} "
+                print(f"{course} {c:15s} {q['id']:10s} {r['got']} (key {r['key']}) {'OK ' if ok else 'BAD'} "
                       f"{r.get('seconds', '')} s {r.get('tokens', '')} tok {r.get('calc', '')} calc {r.get('error', '')}",
                       flush=True)
         table(course, res, qs, a.configs)
