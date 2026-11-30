@@ -1,0 +1,366 @@
+[
+ {
+  "id": "2023 Q1c",
+  "set": "exam",
+  "q": "The current through a power device consists of half-sine pulses of peak Ip = 100 A. Each pulse is i = Ip sin(pi t/T0) for 0 <= t <= T0 with pulse width T0 = 10 ms, and the current is zero for the rest of the period T = 20 ms (one half-sine pulse per period). Calculate the rms current I_RMS and the average current I_AVG through the device. Give both in A.",
+  "nums": [
+   {
+    "label": "I_RMS",
+    "value": 50.0,
+    "tol": 0.02
+   },
+   {
+    "label": "I_AVG",
+    "value": 31.83,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2023 Q1d",
+  "set": "exam",
+  "q": "The reverse recovery time of a power diode is t_rr = 6 us, and the diode current falls at di/dt = 80 A/us. The softness factor is SF = 0.5. Assume SF = t_b/t_a with t_rr = t_a + t_b, and a triangular reverse-current pulse. Determine (i) the peak reverse current I_RR in A and (ii) the stored charge Q_RR in uC.",
+  "nums": [
+   {
+    "label": "I_RR",
+    "value": 320.0,
+    "tol": 0.02
+   },
+   {
+    "label": "Q_RR",
+    "value": 960.0,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2023 Q2a",
+  "set": "exam",
+  "q": "A single-phase full-bridge diode rectifier (four diodes D1-D4) is fed from a transformer secondary v_s = Vm sin(wt) with Vm = 230 V (peak) and supplies a purely resistive load R = 10 ohm. Assume ideal diodes. Determine (1) the rectification efficiency in percent, (2) the form factor FF, (3) the ripple factor RF in percent, (4) the transformer utilisation factor TUF, (5) the peak inverse voltage PIV of diode D1 in V, (6) the crest factor CF of the input (secondary) current, and (7) the input power factor PF.",
+  "nums": [
+   {
+    "label": "efficiency_pct",
+    "value": 81.06,
+    "tol": 0.02
+   },
+   {
+    "label": "FF",
+    "value": 1.1107,
+    "tol": 0.02
+   },
+   {
+    "label": "RF_pct",
+    "value": 48.34,
+    "tol": 0.02
+   },
+   {
+    "label": "TUF",
+    "value": 0.8106,
+    "tol": 0.02
+   },
+   {
+    "label": "PIV",
+    "value": 230.0,
+    "tol": 0.02
+   },
+   {
+    "label": "CF",
+    "value": 1.414,
+    "tol": 0.02
+   },
+   {
+    "label": "PF",
+    "value": 1.0,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2023 Q3b",
+  "set": "exam",
+  "q": "A step-down DC chopper (switch SW in series with the DC source, freewheeling diode Dm across the output) feeds a load of L, R and a back-emf battery E in series. Vs = 220 V, R = 10 ohm, L = 15 mH, switching frequency f = 50 kHz, duty cycle k = 0.8, E = 20 V. Assume ideal switch and diode. Calculate (i) the minimum instantaneous load current I1 in A, (ii) the peak instantaneous load current I2 in A, (iii) the peak-to-peak load ripple current in mA (assume this means I2 - I1 at the given duty cycle k = 0.8), (iv) the average load current Ia in A, (v) the rms load current Io in A, (vi) the effective input resistance Ri = Vs/Is seen by the source in ohm (assume Is is the average current drawn from the source, i.e. through the switch), and (vii) check the condition for continuous conduction: give x = E/Vs and the boundary value (e^(kz) - 1)/(e^z - 1) with z = TR/L, and state whether the current is continuous.",
+  "nums": [
+   {
+    "label": "I1",
+    "value": 15.577,
+    "tol": 0.02
+   },
+   {
+    "label": "I2",
+    "value": 15.623,
+    "tol": 0.02
+   },
+   {
+    "label": "ripple_pp_mA",
+    "value": 46.9,
+    "tol": 0.05
+   },
+   {
+    "label": "Ia",
+    "value": 15.6,
+    "tol": 0.02
+   },
+   {
+    "label": "Io",
+    "value": 15.6,
+    "tol": 0.02
+   },
+   {
+    "label": "Ri",
+    "value": 17.63,
+    "tol": 0.02
+   },
+   {
+    "label": "x",
+    "value": 0.0909,
+    "tol": 0.02
+   },
+   {
+    "label": "boundary",
+    "value": 0.799,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2023 Q4c",
+  "set": "exam",
+  "q": "A single-phase full-bridge (H-bridge) voltage-source inverter with four transistors Q1-Q4 and anti-parallel feedback diodes is fed from Vs = 230 V DC. Q1 and Q2 (diagonal pair) are on for the first half period and Q3 and Q4 for the second, with 50 % duty cycle at f0 = 50 Hz, so the load voltage is a square wave of +/-230 V. The load is a series RLC: R = 10 ohm, L = 50 mH, C = 200 uF. (i) Express the instantaneous load current as a Fourier series and give the peak amplitudes of the fundamental (I1,pk) and the 3rd harmonic (I3,pk) currents in A. Calculate (ii) the rms load current at the fundamental frequency Io1 in A, (iii) the THD of the load current in percent (include all odd harmonics until converged), (iv) the power absorbed by the load P0 and the fundamental power P01 in W, (v) the average DC supply current Is in A, and (vi) the rms current of each transistor in A and its peak current in A, assume the peak is estimated conservatively as the sum of the harmonic peak currents for n = 1, 3, 5, 7, 9.",
+  "nums": [
+   {
+    "label": "I1_pk",
+    "value": 29.28,
+    "tol": 0.02
+   },
+   {
+    "label": "I3_pk",
+    "value": 2.27,
+    "tol": 0.02
+   },
+   {
+    "label": "Io1",
+    "value": 20.7,
+    "tol": 0.02
+   },
+   {
+    "label": "THD_pct",
+    "value": 8.37,
+    "tol": 0.02
+   },
+   {
+    "label": "P0",
+    "value": 4316.0,
+    "tol": 0.02
+   },
+   {
+    "label": "P01",
+    "value": 4286.0,
+    "tol": 0.02
+   },
+   {
+    "label": "Is",
+    "value": 18.77,
+    "tol": 0.02
+   },
+   {
+    "label": "IQ_rms",
+    "value": 14.69,
+    "tol": 0.02
+   },
+   {
+    "label": "IQ_peak",
+    "value": 32.94,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 Q1d",
+  "set": "exam",
+  "q": "A diode follows ID = Is (exp(VD/(n VT)) - 1) with n = 1, Is = 1e-15 A and VT = 25 mV. Compute the diode current ID in A at VD = 0.6 V, 0.8 V and 1.0 V. Then linearise the characteristic as VD = Von + Ron ID; assume the straight line is the secant through the points at 0.8 V and 1.0 V. Give Von in V and Ron in milliohm.",
+  "nums": [
+   {
+    "label": "I_0.6V",
+    "value": 2.649e-05,
+    "tol": 0.02
+   },
+   {
+    "label": "I_0.8V",
+    "value": 0.079,
+    "tol": 0.02
+   },
+   {
+    "label": "I_1.0V",
+    "value": 235.4,
+    "tol": 0.02
+   },
+   {
+    "label": "Von",
+    "value": 0.8,
+    "tol": 0.02
+   },
+   {
+    "label": "Ron_mohm",
+    "value": 0.85,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 Q2c",
+  "set": "exam",
+  "q": "A single-phase full-bridge diode rectifier (D1-D4) is fed from vs with Vs = 230 V rms, 50 Hz. The load is R = 2.5 ohm, L = 6.5 mH and a battery Vx = E = 10 V in series (battery opposing the current). Assume ideal diodes and continuous load current. Determine the steady-state load current I0 at wt = 0 in A.",
+  "nums": [
+   {
+    "label": "I0",
+    "value": 62.53,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 Q2d",
+  "set": "exam",
+  "q": "A single-phase full-bridge diode rectifier (four diodes) is fed from a 230 V rms, 50 Hz supply. Assume ideal diodes. Determine the peak inverse voltage PIV of each diode in V.",
+  "nums": [
+   {
+    "label": "PIV",
+    "value": 325.3,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 Q3b-f",
+  "set": "exam",
+  "q": "A step-down DC chopper (switch SW in series with the DC source, freewheeling diode Dm across the output) feeds a load of L, R and a battery E in series. Vs = 230 V, R = 10 ohm, L = 10 mH, switching frequency f = 10 kHz, duty cycle k = 0.5, E = 0 V. Assume ideal switch and diode. Calculate (b) the minimum instantaneous load current I1 in A, (c) the peak instantaneous load current I2 in A, (d) the maximum peak-to-peak load ripple current in A, (e) the average load current Ia in A, and (f) the effective input resistance Ri = Vs/Is seen by the source in ohm (assume Is is the average current drawn from the source, i.e. through the switch).",
+  "nums": [
+   {
+    "label": "I1",
+    "value": 11.213,
+    "tol": 0.02
+   },
+   {
+    "label": "I2",
+    "value": 11.787,
+    "tol": 0.02
+   },
+   {
+    "label": "ripple_pp",
+    "value": 0.575,
+    "tol": 0.02
+   },
+   {
+    "label": "Ia",
+    "value": 11.5,
+    "tol": 0.02
+   },
+   {
+    "label": "Ri",
+    "value": 39.99,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 Q3g",
+  "set": "exam",
+  "q": "A step-down DC chopper with freewheeling diode feeds an R-L load (E = 0): Vs = 230 V, R = 10 ohm, f = 10 kHz, duty cycle k = 0.5. Assume the linear-ripple approximation, in which the load current just becomes discontinuous when the peak-to-peak ripple equals twice the average load current. Calculate the value of the load inductance in uH at which the current starts to be discontinuous.",
+  "nums": [
+   {
+    "label": "L_crit_uH",
+    "value": 250.0,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 Q4c",
+  "set": "exam",
+  "q": "A single-phase full-bridge (H-bridge) inverter with transistors Q1-Q4 and anti-parallel diodes is fed from Vs = 48 V DC. Q1&Q2 (diagonal pair) and Q3&Q4 get complementary gate signals at 50 Hz, 50 % duty cycle, so the output is a square wave of +/-48 V across a resistive load R = 5 ohm. Calculate (1) the rms output voltage at the fundamental frequency Vo1 in V, (2) the output power Po in W, (3) the average and the peak current of each transistor in A, (4) the peak reverse blocking voltage of each transistor in V, (5) the average supply current Is in A, (6) the THD of the output voltage in percent, (7) the distortion factor DF = sqrt(sum over n>=3 of (Vn/n^2)^2)/Vo1 in percent, and (8) the lowest-order harmonic LOH (its harmonic number) and its harmonic factor HF in percent.",
+  "nums": [
+   {
+    "label": "Vo1",
+    "value": 43.22,
+    "tol": 0.02
+   },
+   {
+    "label": "Po",
+    "value": 460.8,
+    "tol": 0.02
+   },
+   {
+    "label": "IQ_avg",
+    "value": 4.8,
+    "tol": 0.02
+   },
+   {
+    "label": "IQ_peak",
+    "value": 9.6,
+    "tol": 0.02
+   },
+   {
+    "label": "V_block",
+    "value": 48.0,
+    "tol": 0.02
+   },
+   {
+    "label": "Is",
+    "value": 9.6,
+    "tol": 0.02
+   },
+   {
+    "label": "THD_pct",
+    "value": 48.34,
+    "tol": 0.02
+   },
+   {
+    "label": "DF_pct",
+    "value": 3.8,
+    "tol": 0.02
+   },
+   {
+    "label": "LOH_order",
+    "value": 3,
+    "tol": 0.01
+   },
+   {
+    "label": "HF_LOH_pct",
+    "value": 33.33,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 Q6c",
+  "set": "exam",
+  "q": "A single-phase fully controlled thyristor bridge (T1-T4) is fed through a transformer from a 220 V rms, 50 Hz supply and drives an R-L-E load. The load current Ia is continuous with negligible ripple. Assume the transformer turns ratio 2:1 means primary:secondary, so the secondary voltage is 110 V rms. The delay angle is alpha = pi/4. Calculate (1) the average output voltage Vdc in V, (2) the rms output voltage Vrms in V, (3) the harmonic factor HF of the input current in percent, (4) the displacement factor DF, and (5) the input power factor PF.",
+  "nums": [
+   {
+    "label": "Vdc",
+    "value": 70.03,
+    "tol": 0.02
+   },
+   {
+    "label": "Vrms",
+    "value": 110.0,
+    "tol": 0.02
+   },
+   {
+    "label": "HF_pct",
+    "value": 48.34,
+    "tol": 0.02
+   },
+   {
+    "label": "DF",
+    "value": 0.7071,
+    "tol": 0.02
+   },
+   {
+    "label": "PF",
+    "value": 0.6366,
+    "tol": 0.02
+   }
+  ]
+ }
+]
