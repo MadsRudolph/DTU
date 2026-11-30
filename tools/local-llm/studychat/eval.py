@@ -72,6 +72,7 @@ def main():
     ap.add_argument("--configs", nargs="*", default=["plain", "full"])
     ap.add_argument("--port", type=int, default=8791)
     ap.add_argument("--only-table", action="store_true")
+    ap.add_argument("--rerun", action="store_true", help="forget earlier results of these configs on this set first")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     courses = ["34840", "62755", "34870"] if a.course == "all" else [a.course]
@@ -83,6 +84,10 @@ def main():
         qs = [q for q in json.loads(qf.read_text()) if a.set == "all" or q["set"] == a.set]
         out = OUT / f"{course}.json"
         res = json.loads(out.read_text()) if out.exists() else {}
+        if a.rerun and not a.only_table:
+            for c in a.configs:
+                for q in qs:
+                    res.get(c, {}).pop(q["id"], None)
         if not a.only_table:
             jobs = [(c, q) for c in a.configs for q in qs if q["id"] not in res.get(c, {})]
             print(f"{course}: {len(qs)} questions, configs {a.configs}, {len(jobs)} runs to do", flush=True)
