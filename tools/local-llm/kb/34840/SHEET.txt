@@ -28,7 +28,7 @@ Phasor convention: p(t) = Re{P e^{jωt}}, capital letters are peak amplitudes. p
 | Amplitude or rms? | "amplitude" = peak → divide by √2 before L_p. Voltages on sheets are rms unless "amplitude" |
 | 20 log or 10 log? | p, u, v, F, Q → 20 log. I, W, p², τ, E → 10 log |
 | Free field or baffle/wall? | free (small box in air): 4πr, power over 4πr². Infinite baffle / on a rigid plane: 2πr, 2πr² |
-| Wall at distance h | kh ≪ 1: pressure ×2 (+6 dB), power ×2 (+3 dB). kh > π/2: wall hardly matters |
+| Monopole at distance h from a rigid wall / plane (power) | ALWAYS W = (ρck²\|Q\|²/8π)(1 + sin 2kh/2kh) with the free-field ρck²\|Q\|²/8π. The "×2 (2π baffle)" is only its limit kh ≪ 1 (source ON the plane); kh > π/2: wall hardly matters. Pressure: kh ≪ 1 ×2 (+6 dB) |
 | Near field? | kr < 1: u has extra 1/(jkr) term, p leads u by atan(1/kr). kr ≪ 1: u ∝ 1/r² (halving r: u +12 dB) while p ∝ 1/r (+6 dB). Intensity still p²_rms/ρc for one monopole |
 | Sabine or Eyring? | ᾱ < 0.3 Sabine; ᾱ > 0.3 or "high absorption" Eyring. Eyring always shorter |
 | Below / above f_s (loudspeaker) | below: stiffness controlled, −12 dB/oct. above: mass controlled, flat |
@@ -38,6 +38,8 @@ Phasor convention: p(t) = Re{P e^{jωt}}, capital letters are peak amplitudes. p
 | Normal vs random incidence (absorber) | tube = α₀ (normal). Reverb room/Paris = α_r. They differ |
 | Double wall | f < f₀: one wall of m₁+m₂. f₀ < f < f_d: R₁+R₂+20 log(2kd), 18 dB/oct. f > f_d: R₁+R₂+6 |
 | L_eq: "runs x % of an N h shift", averaged over T (e.g. 24 h) | on-time = x·N (NOT x·T). d = x·N/T, L_eq = L_on + 10 log d. Example: 25 % of a 12 h shift over 24 h → 3 h/24 h → −9.0 dB |
+| Intensity at a point on the line BETWEEN two sources (or source→wall) | NOT p²/ρc: the particle velocities point opposite ways, u = u₁ − u₂. Far field, in phase: I = (\|P₁\|² − \|P₂\|²)/(2ρc) (amplitudes). Split the measured total P₁+P₂ by the strength ratio first |
+| Which octave band holds a tone? | octave f_c/√2 … f_c√2: 125: 88–177, 250: 177–354, 500: 354–707, 1k: 707–1414, 2k: 1414–2828, 4k: 2828–5657 Hz. Third octave f_c·2^{±1/6}. "Octave band" in the question → octave edges |
 | ERB vs critical band vs third octave | the question says ERB → 24.7(4.37F+1), F in kHz |
 | Absorber type | porous: mid–high f (λ/4). membrane: low f (<500 Hz). resonator: narrow band |
 | Thicker wall | f_c ∝ 1/h goes down. Stacked loose layers: f_c unchanged |

@@ -56,9 +56,13 @@ def numbers(text):
 
 def num_score(answer, nums):
     """How many key values appear in the answer (relative tol; a unit-prefix factor 1e±3/1e±6 is accepted)."""
-    tail = re.split(r"final answer", answer or "", flags=re.I)
-    # score what the answer concludes, not the working: the text after the last "Final answer" (else all of it)
-    answer = tail[-1] if len(tail) > 1 else (answer or "")
+    # score what the answer concludes, not the working: the text after the last "Final answer" that is followed
+    # by numbers (else all of it)
+    answer = answer or ""
+    for m in reversed(list(re.finditer(r"final answer", answer, flags=re.I))):
+        if numbers(answer[m.end():]):
+            answer = answer[m.end():]
+            break
     vals = numbers(answer)
     hit = 0
     for k in nums:
@@ -108,6 +112,7 @@ def main():
     ap.add_argument("--configs", nargs="*", default=["plain", "full"])
     ap.add_argument("--port", type=int, default=8791)
     ap.add_argument("--only-table", action="store_true")
+    ap.add_argument("--ids", nargs="*", help="only these question ids")
     ap.add_argument("--rescore", action="store_true", help="numeric sets: score the stored answers again")
     ap.add_argument("--rerun", action="store_true", help="forget earlier results of these configs on this set first")
     a = ap.parse_args()
@@ -119,6 +124,8 @@ def main():
             print(f"{course}: no question file {qf}")
             continue
         qs = [q for q in json.loads(qf.read_text()) if a.set in ("all", "exam") or q["set"] == a.set]
+        if a.ids:
+            qs = [q for q in qs if q["id"] in a.ids]
         out = OUT / (f"{course}_exam.json" if a.set == "exam" else f"{course}.json")
         res = json.loads(out.read_text()) if out.exists() else {}
         if a.rescore:
