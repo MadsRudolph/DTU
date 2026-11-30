@@ -102,7 +102,7 @@ Weight each tone (or band) first, then add mean squares: p_A = p_rms 10^{K/20}.
 - p ∝ 1/r, u decays faster near the source. I = |P|²/(2ρc) at any r.
 - W = ρck²|Q|²/(8π) (peak Q). Baffle / rigid plane: ρck²|Q|²/(4π). General W = ρck²|Q|²/(2Ω), Ω = 4π or 2π.
 - Pulsating sphere: Q = 4πa²U, Z_a,r = (ρc/4πa²)·jka/(1+jka). Small ka: R ∝ f², mass ρ/(4πa).
-- Two sources (any): sum complex P_i. On the line between them u_x = u₁ − u₂ (directions!). Cancellation needs equal |p| and 180°: path difference (2n+1)λ/2, so f_n = (2n+1)f₀. Equal |p| at x_c: Q₁/Q₂ = x_c/(D − x_c).
+- Two sources (any): sum complex P_i. On the line between them u_x = u₁ − u₂ (directions!). Cancellation needs equal |p| and 180°: path difference (2n+1)λ/2, so f_n = (2n+1)f₀. Equal |p| at x_c: Q₁/Q₂ = x_c/(D − x_c). The path difference between the sources is x_c − (D − x_c) = 2x_c − D (NOT x_c − D/2), so the first cancellation off the midpoint sits at x_c = D/2 + λ/4.
 - Rigid wall at h (image in phase): W = (ρck²|Q|²/8π)(1 + sin 2kh/2kh). On the line source→wall: I ≈ (|p₁|² − |p₂|²)/(2ρc), zero at the wall.
 - Dipole (2h apart, antiphase): W = (ρck²|Q|²/4π)(1 − sin 2kh/2kh) ≈ ρc h²k⁴|Q|²/(6π); far field ∝ cos θ, power ∝ f⁴, poor at low f.
 - Baffled piston: P = (jωρQ/2πr)·2J₁(ka sinθ)/(ka sinθ). −3 dB at ka sinθ = 1.62, −6 dB at 2.22, null at 3.83. Directivity factor → 2 at low f. Radiation mass 8ρa³/3 per side. Low-ka resistance ρck²/(2π).

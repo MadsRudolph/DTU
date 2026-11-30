@@ -96,7 +96,8 @@ TOOLS_PROMPT = (
     "pass all steps in one call, with named intermediate values, then use the returned numbers."
 )
 TOOLS_SUFFIX = ("\n\nWork it out step by step: list the given values and the formula, then use the calc tool for every "
-                "numeric computation, check the result, then state it. For multiple choice end with \"Answer: X\".")
+                "numeric computation, check the result, then state it. For multiple choice end with \"Answer: X\"; "
+                "for a calculation end with a line \"Final answer:\" listing each requested value with its unit.")
 EXPLAIN_SUFFIX = ("\n\nExplain it clearly, as at an oral exam: the key idea first, then the physics behind it and the formula "
                   "that shows it, then what it means in practice. Use the calc tool if you compute a number.")
 CONCEPT_MC_SUFFIX = ("\n\nMultiple choice: test each option against the notes and the physics, say in one line why it is "

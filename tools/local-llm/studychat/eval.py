@@ -56,6 +56,9 @@ def numbers(text):
 
 def num_score(answer, nums):
     """How many key values appear in the answer (relative tol; a unit-prefix factor 1e±3/1e±6 is accepted)."""
+    tail = re.split(r"final answer", answer or "", flags=re.I)
+    # score what the answer concludes, not the working: the text after the last "Final answer" (else all of it)
+    answer = tail[-1] if len(tail) > 1 else (answer or "")
     vals = numbers(answer)
     hit = 0
     for k in nums:
@@ -105,6 +108,7 @@ def main():
     ap.add_argument("--configs", nargs="*", default=["plain", "full"])
     ap.add_argument("--port", type=int, default=8791)
     ap.add_argument("--only-table", action="store_true")
+    ap.add_argument("--rescore", action="store_true", help="numeric sets: score the stored answers again")
     ap.add_argument("--rerun", action="store_true", help="forget earlier results of these configs on this set first")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
@@ -117,6 +121,14 @@ def main():
         qs = [q for q in json.loads(qf.read_text()) if a.set in ("all", "exam") or q["set"] == a.set]
         out = OUT / (f"{course}_exam.json" if a.set == "exam" else f"{course}.json")
         res = json.loads(out.read_text()) if out.exists() else {}
+        if a.rescore:
+            byid = {q["id"]: q for q in qs}
+            for c in a.configs:
+                for i, r in res.get(c, {}).items():
+                    if i in byid and "nums" in byid[i] and "answer" in r:
+                        r["found"] = num_score(r["answer"], byid[i]["nums"])
+                        r["got"] = f"{r['found']}/{r['of']}"
+            out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
         if a.rerun and not a.only_table:
             for c in a.configs:
                 for q in qs:
@@ -132,7 +144,7 @@ def main():
                 full = r.pop("full_answer", "")
                 if "nums" in q:
                     r.update(found=num_score(full, q["nums"]) if r["got"] != "!" else 0, of=len(q["nums"]),
-                             key=[k["value"] for k in q["nums"]], answer=full[-1500:])
+                             key=[k["value"] for k in q["nums"]], answer=full)
                     r["got"] = f"{r['found']}/{r['of']}"
                     ok = r["found"] == r["of"]
                 else:
