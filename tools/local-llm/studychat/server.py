@@ -99,7 +99,20 @@ TOOLS_SUFFIX = ("\n\nWork it out step by step: list the given values and the for
                 "numeric computation, check the result, then state it. For multiple choice end with \"Answer: X\".")
 EXPLAIN_SUFFIX = ("\n\nExplain it clearly, as at an oral exam: the key idea first, then the physics behind it and the formula "
                   "that shows it, then what it means in practice. Use the calc tool if you compute a number.")
-MC_OR_NUMBER = re.compile(r"\d|^\s*\(?[A-D][).:]", re.M)
+CONCEPT_MC_SUFFIX = ("\n\nMultiple choice: test each option against the notes and the physics, say in one line why it is "
+                     "right or wrong, then end with \"Answer: X\". Use the calc tool only if a number has to be computed.")
+FINAL_NUDGE = ("Stop using the calculator now. Using the results you already have, give the final answer "
+               "(for multiple choice end with \"Answer: X\").")
+MC_OPTIONS = re.compile(r"^\s*[-*]?\s*\(?[A-D][).:]", re.M)
+TOOL_TEXT = re.compile(r"<tool_call>.*?(</tool_call>|$)", re.S)
+
+
+def pick_suffix(question):
+    """Calculation -> step-by-step recipe; MC without numbers -> option check; anything else -> oral style."""
+    stem = MC_OPTIONS.split(question)[0]
+    if re.search(r"\d", stem):
+        return TOOLS_SUFFIX
+    return CONCEPT_MC_SUFFIX if MC_OPTIONS.search(question) else EXPLAIN_SUFFIX
 
 COURSES = {
     "34840": {
@@ -380,12 +393,14 @@ def complete(req):
         if len(log) >= 3 * int(CFG["max_tool_rounds"]):
             req.pop("tools", None)
     req.pop("tools", None)                          # out of rounds: one last answer without the tool
+    req["messages"].append({"role": "user", "content": FINAL_NUDGE})
     with urllib.request.urlopen(urllib.request.Request(
             CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
             {"Content-Type": "application/json"}), timeout=3600) as r:
         out = json.load(r)
     toks += (out.get("usage") or {}).get("completion_tokens") or 0
-    return (out["choices"][0]["message"].get("content") or "").strip(), toks, "toolloop", log
+    text = TOOL_TEXT.sub("", out["choices"][0]["message"].get("content") or "").strip()
+    return text, toks, "toolloop", log
 
 
 # ------------------------------------------------------------------ LM Studio
@@ -476,7 +491,7 @@ def build_messages(body):
             notes = "\n\n".join(f"[{i + 1}] {h['title']}\n{h['text']}" for i, h in enumerate(hits))
             msgs = msgs[:-1] + [{"role": "user", "content": f"Course notes:\n\n{notes}\n\n---\nQuestion: {question}"}]
     if use_tools:   # a calculation or multiple choice gets the step-by-step recipe, a "why" question the oral style
-        suffix = TOOLS_SUFFIX if MC_OR_NUMBER.search(question) else EXPLAIN_SUFFIX
+        suffix = pick_suffix(question)
         msgs = msgs[:-1] + [dict(msgs[-1], content=msgs[-1]["content"] + suffix)]
     if use_sheet:
         system += SHEET_PROMPT + "\n\nCourse reference sheet:\n\n" + sheet(course)
@@ -597,6 +612,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             for rnd in range(int(CFG["max_tool_rounds"]) + 2):
                 if rnd > int(CFG["max_tool_rounds"]):
                     req.pop("tools", None)
+                    req["messages"].append({"role": "user", "content": FINAL_NUDGE})
                 content, calls, usage = "", {}, {}
                 with self.upstream(req) as r:
                     for raw in r:

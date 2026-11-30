@@ -37,6 +37,7 @@ Phasor convention: p(t) = Re{P e^{jωt}}, capital letters are peak amplitudes. p
 | Normal vs field vs random incidence (wall) | R_field = R₀ − 5 dB (exam standard). R_random = R₀ − 10 log(0.23 R₀) |
 | Normal vs random incidence (absorber) | tube = α₀ (normal). Reverb room/Paris = α_r. They differ |
 | Double wall | f < f₀: one wall of m₁+m₂. f₀ < f < f_d: R₁+R₂+20 log(2kd), 18 dB/oct. f > f_d: R₁+R₂+6 |
+| L_eq: "runs x % of an N h shift", averaged over T (e.g. 24 h) | on-time = x·N (NOT x·T). d = x·N/T, L_eq = L_on + 10 log d. Example: 25 % of a 12 h shift over 24 h → 3 h/24 h → −9.0 dB |
 | ERB vs critical band vs third octave | the question says ERB → 24.7(4.37F+1), F in kHz |
 | Absorber type | porous: mid–high f (λ/4). membrane: low f (<500 Hz). resonator: narrow band |
 | Thicker wall | f_c ∝ 1/h goes down. Stacked loose layers: f_c unchanged |
@@ -64,7 +65,7 @@ Phasor convention: p(t) = Re{P e^{jωt}}, capital letters are peak amplitudes. p
 - Different frequencies: p²_rms = Σ|A_i|²/2. Same frequency: p_rms = |A₁ + A₂|/√2. Equal tones with phase φ: ΔL = 10 log(2 + 2cos φ): 0° +6, 90° +3, 120° 0, 180° −∞.
 - Uncorrelated sum L = 10 log Σ10^{L_i/10}. N equal: +10 log N. 6 dB apart: +1; 10 dB apart: +0.4.
 - Background: L_src = 10 log(10^{L_tot/10} − 10^{L_bg/10}); ΔL 3 → −3.0, 6 → −1.3, 10 → −0.5 dB.
-- L_eq,T = 10 log Σ (t_i/T) 10^{L_i/10}. On a fraction d of the time: L + 10 log d (¼ → −6.0, ⅓ → −4.8, ⅙ → −7.8).
+- L_eq,T = 10 log Σ (t_i/T) 10^{L_i/10}. On a fraction d of the time: L + 10 log d (¼ → −6.0, ⅓ → −4.8, ⅙ → −7.8). T is the WHOLE averaging period the question names (e.g. a 24 h L_eq): the off time counts, so d = on-time / T, not the duty cycle within the shift.
 - L_AE (one event, t₀ = 1 s): L_eq,T = L_AE + 10 log n − 10 log(T/1 s). Time constants F 125 ms, S 1 s (decay 34.7 / 4.3 dB/s).
 - Bands: f_c = f₀ 2^{i/n}, f_l = f_c 2^{−1/(2n)}, f_u = f_c 2^{1/(2n)}. Octave: f_c/√2 … f_c√2 (Δf = 0.707 f_c). Third octave: f_c/2^{1/6} … f_c 2^{1/6} (Δf = 0.232 f_c, 1000 → 891–1122).
 - Octave edges: 125: 88–177 · 250: 177–354 · 500: 354–707 · 1k: 707–1414 · 2k: 1414–2828 · 4k: 2828–5657.
