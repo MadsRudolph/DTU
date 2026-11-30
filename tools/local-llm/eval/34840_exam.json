@@ -1,0 +1,338 @@
+[
+ {
+  "id": "2022 P1.1",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. A loudspeaker has DC resistance Re = 5 ohm, magnetic flux density B = 1 T, voice-coil wire length l = 2 m, moving mass M = 10 g, suspension stiffness K = 1500 N/m, total damping coefficient Rt = 2.5 Ns/m (this already includes all damping; do not add electrical damping) and radius a = 6 cm. It is mounted in an infinite baffle and driven with an rms voltage of 4 V at 200 Hz. Find (a) the volume velocity amplitude of the loudspeaker in m^3/s, (b) the sound pressure amplitude at a distance of 5 m in Pa, and (c) the radiated sound power in mW.",
+  "nums": [
+   {
+    "label": "Q_amplitude_m3s",
+    "value": 0.002198,
+    "tol": 0.02
+   },
+   {
+    "label": "p_amplitude_5m_Pa",
+    "value": 0.1055,
+    "tol": 0.02
+   },
+   {
+    "label": "P_mW",
+    "value": 2.12,
+    "tol": 0.02
+   }
+  ],
+  "note": "Official 0.0022 m^3/s, 0.106 Pa, 2.1 mW. Baffled monopole (ka = 0.22): 2*pi*r and 2*pi*r^2."
+ },
+ {
+  "id": "2022 P2.1",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. Two acoustic sources have the following complex pressure amplitudes (amplitudes, not rms) at a measurement point. Source 1: 0.1 Pa at 400 Hz, 0.02 Pa at 800 Hz, 0.01 Pa at 1200 Hz. Source 2: j0.05 Pa at 600 Hz, j0.03 Pa at 900 Hz, j0.01 Pa at 1200 Hz, j0.006 Pa at 1500 Hz. Both sources are active. Calculate the sound pressure level in the 500 Hz, 1000 Hz and 2000 Hz octave bands, in dB re 20 uPa.",
+  "nums": [
+   {
+    "label": "SPL_500Hz_dB",
+    "value": 71.94,
+    "tol": 0.0042
+   },
+   {
+    "label": "SPL_1000Hz_dB",
+    "value": 62.73,
+    "tol": 0.0048
+   },
+   {
+    "label": "SPL_2000Hz_dB",
+    "value": 46.53,
+    "tol": 0.0064
+   }
+  ],
+  "note": "The 250 Hz band (empty, -inf dB) is left out. The two 1200 Hz components add as complex amplitudes."
+ },
+ {
+  "id": "2022 P3.2",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. Two monopoles in free space sit on the x-axis at x = 0 m and x = 4 m and are driven in phase at the same frequency. Their pressure spectra are flat (pressure does not depend on frequency). At a point x = xc between them (a little to the right of the midpoint x = 2 m) complete destructive interference (0 Pa) is observed at specific frequencies. The lowest such frequency is 500 Hz. Give the next three frequencies, in Hz, at which cancellation also happens at xc.",
+  "nums": [
+   {
+    "label": "f2_Hz",
+    "value": 1500,
+    "tol": 0.02
+   },
+   {
+    "label": "f3_Hz",
+    "value": 2500,
+    "tol": 0.02
+   },
+   {
+    "label": "f4_Hz",
+    "value": 3500,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2022 P3.3",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. Two monopoles in free space sit on the x-axis at x = 0 m (source 1) and x = 4 m (source 2) and are driven in phase at the same frequency, with flat pressure spectra. At a point x = xc between them, a little to the right of the midpoint x = 2 m, complete destructive interference (0 Pa) is observed, and the lowest frequency at which this happens is 500 Hz. Find (a) the position xc in m, (b) the ratio of the source strengths |Q1|/|Q2| (ratio of the pressures the two sources would give at equal distance), and (c) that level difference in dB.",
+  "nums": [
+   {
+    "label": "xc_m",
+    "value": 2.1715,
+    "tol": 0.02
+   },
+   {
+    "label": "Q1_over_Q2",
+    "value": 1.1876,
+    "tol": 0.02
+   },
+   {
+    "label": "level_diff_dB",
+    "value": 1.49,
+    "tol": 0.2013
+   }
+  ]
+ },
+ {
+  "id": "2022 P3.4",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. Two monopoles in free space sit on the x-axis at x = 0 m (source 1) and x = 4 m (source 2) and are driven in phase at the same frequency. Source 1 is 1.188 times stronger than source 2 (pressure ratio at equal distance). At the midpoint x = 2 m the measured sound pressure level is 80 dB re 20 uPa. Calculate the magnitude of the sound intensity at the midpoint, in uW/m^2 (micro-watt per square metre). Assume far-field conditions at the midpoint.",
+  "nums": [
+   {
+    "label": "I_uW_m2",
+    "value": 8.333,
+    "tol": 0.02
+   }
+  ],
+  "note": "Official 8.333 uW/m^2, directed towards source 2."
+ },
+ {
+  "id": "2023 P1.1",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. The end wall of a long tunnel vibrates uniformly at 240 Hz with a velocity amplitude of 1 mm/s. At the other end of the tunnel, 20 m away, there is a large porous absorber with absorption coefficient 1 at 240 Hz. Calculate the sound pressure level 8 m from the vibrating wall, in dB re 20 uPa.",
+  "nums": [
+   {
+    "label": "SPL_dB",
+    "value": 83.26,
+    "tol": 0.0036
+   }
+  ],
+  "note": "Official solution prints 83.1 dB (0.286 Pa rms): a slip, 411.6e-3/sqrt(2) = 0.291 Pa -> 83.3 dB."
+ },
+ {
+  "id": "2023 P1.2",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. The end wall of a long tunnel vibrates uniformly at 240 Hz with a velocity amplitude of 1 mm/s. At the other end of the tunnel, 20 m away, there is a porous absorber that is completely soaked with water and now has the acoustic properties of water (characteristic impedance 1.48e6 Pa*s/m). Assume plane waves and no losses. Calculate the sound pressure level 8 m from the vibrating wall, in dB re 20 uPa.",
+  "nums": [
+   {
+    "label": "SPL_dB",
+    "value": 110.0,
+    "tol": 0.0027
+   }
+  ],
+  "note": "Official 109.9 dB. Standing wave, R ~ +1. Close to a tunnel resonance: extremely sensitive to c (c = 344 gives 90.9 dB)."
+ },
+ {
+  "id": "2023 P2.1",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. Two cello strings radiate a fundamental and two harmonics each. Pressure amplitudes (complex, not rms) at the listening point: string 1: 334 Hz 0.1 Pa, 668 Hz j0.001 Pa, 1002 Hz 0.04 Pa; string 2: 501 Hz 0.2 Pa, 1002 Hz 0.05 Pa, 1503 Hz j0.02 Pa. Both strings play simultaneously. Calculate the rms sound pressure in Pa in the 250, 500, 1000 and 2000 Hz octave bands.",
+  "nums": [
+   {
+    "label": "p_rms_250Hz_Pa",
+    "value": 0.07071,
+    "tol": 0.02
+   },
+   {
+    "label": "p_rms_500Hz_Pa",
+    "value": 0.1414,
+    "tol": 0.02
+   },
+   {
+    "label": "p_rms_1000Hz_Pa",
+    "value": 0.06364,
+    "tol": 0.02
+   },
+   {
+    "label": "p_rms_2000Hz_Pa",
+    "value": 0.01414,
+    "tol": 0.02
+   }
+  ],
+  "note": "125 Hz band (empty, 0 Pa) left out. The two 1002 Hz components add as complex amplitudes. SPL 71.0/77.0/70.1/57.0 dB."
+ },
+ {
+  "id": "2023 P2.2",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. Two cello strings radiate a fundamental and two harmonics each. Pressure amplitudes (complex, not rms) at the listening point: string 1: 334 Hz 0.1 Pa, 668 Hz j0.001 Pa, 1002 Hz 0.04 Pa; string 2: 501 Hz 0.2 Pa, 1002 Hz 0.05 Pa, 1503 Hz j0.02 Pa. Now one of the strings goes slightly out of tune: its fundamental (and so its harmonics) drops by 1 %. Both strings play simultaneously. Calculate the SPL in the 250, 500, 1000 and 2000 Hz octave bands, in dB re 20 uPa.",
+  "nums": [
+   {
+    "label": "SPL_250Hz_dB",
+    "value": 70.97,
+    "tol": 0.0042
+   },
+   {
+    "label": "SPL_500Hz_dB",
+    "value": 76.99,
+    "tol": 0.0039
+   },
+   {
+    "label": "SPL_1000Hz_dB",
+    "value": 67.1,
+    "tol": 0.0045
+   },
+   {
+    "label": "SPL_2000Hz_dB",
+    "value": 56.99,
+    "tol": 0.0053
+   }
+  ],
+  "note": "Only the 1000 Hz band changes: the two components are no longer the same frequency, so they add as squares (-3 dB)."
+ },
+ {
+  "id": "2023 P3.1",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. A monopole is placed 2 m from a fully reflecting (rigid) infinite plane. Calculate the radiated sound power, in uW (micro-watt), at (a) 20 Hz with a volume velocity amplitude of 3e-3 m^3/s, (b) 200 Hz with 4e-4 m^3/s, and (c) 2 kHz with 5e-5 m^3/s.",
+  "nums": [
+   {
+    "label": "P_20Hz_uW",
+    "value": 33.21,
+    "tol": 0.02
+   },
+   {
+    "label": "P_200Hz_uW",
+    "value": 37.26,
+    "tol": 0.02
+   },
+   {
+    "label": "P_2kHz_uW",
+    "value": 55.29,
+    "tol": 0.02
+   }
+  ],
+  "note": "Official 32.7/36.6/54.4 uW: computed with rho = 1.18 instead of the 1.2 printed on the paper. P = rho c k^2 Q^2/(8 pi) * (1 + sin(2kh)/(2kh)), h = 2 m."
+ },
+ {
+  "id": "2023 P3.2",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. A monopole is placed 2 m from a fully reflecting (rigid) infinite plane and driven at 200 Hz with a volume velocity amplitude of 4e-4 m^3/s. Consider the line from the source perpendicular to the plane. Calculate the magnitude of the time-averaged sound intensity (component along that line) at the points on the line 0.5 m and 1 m from the plane, in uW/m^2 (micro-watt per square metre). Include the near-field terms (do not assume far field).",
+  "nums": [
+   {
+    "label": "I_0.5m_uW_m2",
+    "value": 0.688,
+    "tol": 0.02
+   },
+   {
+    "label": "I_1m_uW_m2",
+    "value": 2.781,
+    "tol": 0.02
+   }
+  ],
+  "note": "Exact 0.5*Re{p u*} with the image source. The official solution uses (|p1|^2-|p2|^2)/(2 rho c), dropping the near-field cross terms, and rho = 1.18: 0.78 / 2.45 (0.80 / 2.49 with rho = 1.2). The 0 m point (I = 0) is left out."
+ },
+ {
+  "id": "2024 P1.1",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. A source generates plane waves at normal incidence on a porous absorber. Two frequencies are presented one at a time: at 400 Hz the incident pressure amplitude is 0.9 Pa and the absorber's absorption coefficient is 0.9999; at 630 Hz the incident pressure amplitude is 0.4+j0.4 Pa and the absorption coefficient is 0.19. The reflection coefficient is always real and positive. Calculate the total sound pressure amplitude (incident + reflected) at 0.6 m in front of the absorber, in Pa, at each frequency.",
+  "nums": [
+   {
+    "label": "p_400Hz_Pa",
+    "value": 0.8928,
+    "tol": 0.02
+   },
+   {
+    "label": "p_630Hz_Pa",
+    "value": 0.862,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2024 P1.2",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. At a point 0.6 m in front of a porous absorber, two pure tones are present at the same time: 400 Hz with a total pressure amplitude of 0.893 Pa and 630 Hz with a total pressure amplitude of 0.862 Pa. The A-weighting is -4.8 dB at 400 Hz and -1.9 dB at 630 Hz. Calculate the A-weighted sound pressure level in the relevant octave band, in dB(A) re 20 uPa (weight each tone before adding).",
+  "nums": [
+   {
+    "label": "L_A_dB",
+    "value": 89.68,
+    "tol": 0.0033
+   }
+  ],
+  "note": "Both tones fall in the 500 Hz octave band."
+ },
+ {
+  "id": "2024 P2.1",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. A monopole in free space is driven with a volume velocity amplitude of 1e-5 m^3/s at 500 Hz. Calculate the sound pressure amplitude (in mPa) and the particle velocity amplitude (in um/s, micro-metre per second) at radii 0.1 m, 0.2 m and 0.3 m. Include the near field.",
+  "nums": [
+   {
+    "label": "p_0.1m_mPa",
+    "value": 30.0,
+    "tol": 0.02
+   },
+   {
+    "label": "p_0.2m_mPa",
+    "value": 15.0,
+    "tol": 0.02
+   },
+   {
+    "label": "p_0.3m_mPa",
+    "value": 10.0,
+    "tol": 0.02
+   },
+   {
+    "label": "u_0.1m_um_s",
+    "value": 107.9,
+    "tol": 0.02
+   },
+   {
+    "label": "u_0.2m_um_s",
+    "value": 41.52,
+    "tol": 0.02
+   },
+   {
+    "label": "u_0.3m_um_s",
+    "value": 25.85,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "2024 P2.2",
+  "set": "exam",
+  "q": "Use speed of sound c = 343 m/s and air density rho = 1.2 kg/m^3. Two monopoles in free space, 0.4 m apart, are both driven at 500 Hz with a volume velocity amplitude of 1e-5 m^3/s, but in anti-phase. On the line between them, at distances 0.1 m, 0.2 m and 0.3 m from the first monopole, calculate the total rms sound pressure (mPa), the total rms particle velocity (um/s, micro-metre per second) and the time-averaged intensity (nW/m^2, nano-watt per square metre; positive = directed from the first monopole towards the second). Include the near field. (The rms pressure at 0.2 m is zero and is not asked.)",
+  "nums": [
+   {
+    "label": "p_rms_0.1m_mPa",
+    "value": 24.03,
+    "tol": 0.02
+   },
+   {
+    "label": "p_rms_0.3m_mPa",
+    "value": 24.03,
+    "tol": 0.02
+   },
+   {
+    "label": "u_rms_0.1m_um_s",
+    "value": 82.24,
+    "tol": 0.02
+   },
+   {
+    "label": "u_rms_0.2m_um_s",
+    "value": 58.72,
+    "tol": 0.02
+   },
+   {
+    "label": "u_rms_0.3m_um_s",
+    "value": 82.24,
+    "tol": 0.02
+   },
+   {
+    "label": "I_0.1m_nW_m2",
+    "value": 459.3,
+    "tol": 0.02
+   },
+   {
+    "label": "I_0.3m_nW_m2",
+    "value": -459.3,
+    "tol": 0.02
+   }
+  ],
+  "note": "p_rms and I at 0.2 m are exactly 0 (left out of nums)."
+ }
+]
