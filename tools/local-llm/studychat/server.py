@@ -407,7 +407,9 @@ def complete(req):
 
 def join_said(said, last):
     """The whole answer: what came before the calculator calls, then the final message."""
-    return "\n\n".join(t for t in said + [(last or "").strip()] if t)
+    text = "\n\n".join(t for t in said + [(last or "").strip()] if t)
+    # an explanation sometimes ends in a filler line "Answer: The explanation above covers ..."; MC "Answer: C" stays
+    return re.sub(r"\n+[ \t]*\**Answer\**[ \t]*:[ \t*]*(?![ \t*]|\(?[A-D]\b)[^\n]*\s*$", "", text)
 
 
 # ------------------------------------------------------------------ LM Studio
