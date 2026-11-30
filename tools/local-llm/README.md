@@ -7,7 +7,9 @@ question gets three helps:
    formula, convention and decision point of the course, written for the model. It is the same for every
    question, so LM Studio keeps it cached and it costs almost nothing after the first question.
 2. **A calculator tool** (`calc`): the model writes MATLAB-style expressions and the server evaluates them
-   (whitelisted maths functions only). No more arithmetic slips; the steps are shown under every answer.
+   (whitelisted maths functions only; complex numbers with `1j`, `abs`, `angle`; named values stay defined for
+   the whole question). No more arithmetic slips; the steps are shown under every answer. Calculations end with
+   a `Final answer:` line, multiple choice with `Answer: X`.
 3. **Search** of the knowledge cards (`kb/<course>/*.md`, 620 cards) and a little of the vault notes: the
    matching cards are pasted in front of the question.
 
@@ -64,23 +66,38 @@ itself, so no terminal is needed. The machine settings live in the config file:
 
 ## Evaluation
 
-`python3 studychat/eval.py --course 34840 --set madeup --configs plain full` runs multiple-choice questions
-through the server (`/api/ask`, the same path as MATLAB and Obsidian) and prints a score table. Questions:
-`eval/<course>.json` — 34840: the 45 official 2022–24 questions + 58 made-up ones from the MC bank;
-62755 and 34870: 40 made-up questions each (written 30-Nov, every number checked in Python, option lengths
-balanced so the longest option is no hint). The search hides the MC banks, worked old exams and exam
-sections. Configs: `plain`, `tools`, `kb`, `sheet_tools`, `full` (= server default), `kb_sheet_tools`.
-Results go to `studychat/eval_results/<course>.json` (gitignored, resumable).
+`python3 studychat/eval.py --course 34840 --set madeup --configs plain full` sends questions through the server
+(`/api/ask`, the same path as MATLAB and Obsidian) and prints a score table. Question files in `eval/`:
 
-Laptop measurements of 29-Nov (direct to LM Studio, `~/llm-eval/` on the laptop), 34840:
+- `<course>.json`, multiple choice (`--set official|madeup|all`): 34840 = the 45 official 2022–24 questions + 58 made
+  up; 62755 and 34870 = 40 made up each (every number checked in Python, option lengths balanced).
+- `<course>_exam.json`, written problems (`--set exam`): 34840 = 15 part-1 items 2022–24 (44 values), 62755 = 12 items
+  from the 2022/2023 sample exams (56 values). Each item is self-contained (figures described in words, assumptions
+  stated); scoring counts the key values found after the answer's last "Final answer:" (2 % relative, ±0.3 dB).
 
-| setup | official /45 | made-up /58 |
-|---|---|---|
-| model alone, step-by-step prompt | 38 | 48 |
-| + calculator | 41 | – |
-| + sheet | 43 | – |
-| + sheet + calculator | 42 | **57** (and 3× faster than the sheet alone) |
-| thinking on | 38 (6 no answer) | – |
+The search hides the MC banks, the worked old exams and exam sections, so the official questions are not looked up.
+Configs: `plain` (the model alone), `tools`, `kb`, `sheet_tools`, `full` (= server default: search + sheet +
+calculator), `kb_sheet_tools`. `--rerun` forgets earlier results, `--ids` picks questions, `--rescore` re-scores
+stored answers. Results: `studychat/eval_results/` (gitignored).
+
+Laptop (RTX 4060, GPU capped at 1200 MHz), night of 29–30 Nov:
+
+| course | set | model alone | full setup | s per question (full) |
+|---|---|---|---|---|
+| 34840 | official MC /45 | 38 (29-Nov) | **44** | 28 |
+| 34840 | made-up MC /58 | 52 | **58** | 24 |
+| 34840 | written problems, values /44 | 15 | 32 (7/15 items) → **33 (11/15 items)** after the sheet fixes | 76 |
+| 62755 | made-up MC /40 | 34 | **40** | 27 |
+| 62755 | written problems, values /56 | 48 | **52** (10/12 items fully right) | 67 |
+| 34870 | made-up MC /40 | 28 | **40** | 31 |
+
+The made-up sets were written from the same notes as the sheets, so they are easier than the real exam. The
+written-problem sets are the honest test. 34870 is an oral exam: its answers were read by hand (end correction,
+polarisation voltage, near-field method, T-S parameters, phase correction): correct and in the course's terms,
+with an occasional slip (e.g. U = a²u instead of πa²u), about 2 min each on the Desktop.
+
+Earlier laptop runs (29-Nov, direct to LM Studio, `~/llm-eval/`), 34840 official: model alone 38, + calculator 41,
++ sheet 43, + sheet + calculator 42, thinking on 38 (6 with no answer).
 
 ## Files
 
