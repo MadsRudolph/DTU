@@ -93,7 +93,9 @@ SHEET_PROMPT = (
 )
 TOOLS_PROMPT = (
     " You have a calculator tool `calc`. Use it for every numeric computation (do not do arithmetic in your head): "
-    "pass all steps in one call, with named intermediate values, then use the returned numbers."
+    "pass all steps in one call, with named intermediate values, then use the returned numbers. Compute every "
+    "value from the numbers in THIS question (the examples in the notes use other numbers), and really call the tool: "
+    "writing an expression in the text does not run it."
 )
 TOOLS_SUFFIX = ("\n\nWork it out step by step: list the given values and the formula, then use the calc tool for every "
                 "numeric computation, check the result, then state it. For multiple choice end with \"Answer: X\"; "

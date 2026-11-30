@@ -195,7 +195,7 @@ source: Lecture 3 §6.1; toolkit T03 blocks F, G
 
 **Check:** L_eq ≤ the highest level; a period 10 dB below the loudest barely matters.
 
-**Example:** 0.2 Pa rms (80.0 dB) for 2 h of an 8 h day → 80.0 + 10 log10(2/8) = 74.0 dB. Day of 8 h with 78 dB for 3 h, 85 dB for 1 h, 60 dB for 4 h → 10 log10[(3·10^{7.8} + 10^{8.5} + 4·10^{6.0})/8] = 78.0 dB.
+**Example (its own numbers: recompute L_on from YOUR pressure):** 0.3 Pa rms → L_on = 20 log10(0.3/20e-6) = 83.5 dB, on 2 h of an 8 h day → 83.5 + 10 log10(2/8) = 77.5 dB. Day of 8 h with 78 dB for 3 h, 85 dB for 1 h, 60 dB for 4 h → 10 log10[(3·10^{7.8} + 10^{8.5} + 4·10^{6.0})/8] = 78.0 dB.
 
 ## Sound exposure level of single events (SEL, L_AE)
 type: formula
