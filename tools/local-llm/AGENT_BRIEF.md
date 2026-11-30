@@ -38,7 +38,7 @@ Remaining failures with Bonsai on the 34840 written problems: 2023 P3.2 (the key
 - Fan was not measured (GPU 62–67 °C under load).
 - The `-mtp` model variant (draft head, PrismML says 1.5–1.8× faster) is on the Desktop in `~/llm-eval/bonsai/models/`, untested; it is 0.24 GB larger.
 - The laptop's old `~/llm-eval/evalrun*.sh` scripts call the LM Studio route and no longer work.
-- The Desktop still has LM Studio and a `studychat` service on Qwen; Mads has not asked for them to be removed.
+- The Desktop still has LM Studio installed (its app window is open), but nothing is loaded: on 30-Nov Mads found the Desktop slow, so Qwen was unloaded (it held 4.9 GB VRAM and ~7 GB RAM), the LM Studio server stopped and the Desktop's `studychat` service stopped and disabled. Run nothing AI-related on the Desktop.
 
 ## Machines and running
 
