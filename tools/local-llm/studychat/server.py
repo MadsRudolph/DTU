@@ -372,13 +372,30 @@ CALC_TOOL = [{"type": "function", "function": {
     "parameters": {"type": "object", "properties": {"expr": {"type": "string"}}, "required": ["expr"]}}}]
 
 
+def matlab_lines(log):
+    """The calculator steps as MATLAB lines: one statement per line, comments kept, steps that failed left out."""
+    out = []
+    for x in log:
+        failed = {r.split(": error")[0].strip() for r in x["result"].split("\n") if ": error" in r}
+        for line in str(x["expr"]).split("\n"):
+            code, _, com = line.partition("%")
+            for st in [t.strip() for t in code.split(";") if t.strip()]:
+                rhs = re.sub(r"^[A-Za-z_]\w*\s*=(?!=)\s*", "", st)
+                if st not in failed and rhs not in failed and st not in out:
+                    out.append(st)
+            if com.strip() and not code.strip():
+                out.append("% " + com.strip())
+    return out
+
+
 def calc(expr, env=None):
     """Evaluate ';'-separated steps. Pass the same dict as env to keep named values between calls."""
     env = dict(CALC_ENV) if env is None else env
     if "pi" not in env:
         env.update(CALC_ENV)
     out = []
-    for part in [x.strip() for x in str(expr).replace("\n", ";").split(";") if x.strip()]:
+    expr = "\n".join(l.split("%")[0] for l in str(expr).split("\n"))     # MATLAB comments are not steps
+    for part in [x.strip() for x in expr.replace("\n", ";").split(";") if x.strip()]:
         name = None
         m = re.match(r"^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$", part)
         if m:
@@ -870,6 +887,8 @@ def answer_in_note(path, block_text, flags, explicit, question):
             foot += " · " + " · ".join(("card: " + h["title"].split(" › ")[-1][:48]) if h.get("kind") == "card"
                                        else wikilink(h["title"]) for h in hits[:5])
         body = answer.split("\n") + [""]
+        if log:                                      # the same steps as lines to paste into MATLAB
+            body += ["> [!example]+ MATLAB", "> ```matlab", *[f"> {l}" for l in matlab_lines(log)], "> ```", ""]
         if log:                                      # the calculator steps, folded, so the numbers can be checked
             body += [f"> [!calc]- Calculator ({len(log)} step{'s' if len(log) > 1 else ''})"]
             for x in log:
