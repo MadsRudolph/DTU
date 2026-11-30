@@ -23,17 +23,16 @@ Exam preparation itself belongs to the course agents (see `CLAUDE.md` → "Exam-
 |---|---|---|
 | 34840 official MC /45 | 44 | 45 |
 | 34840 made-up MC /58 | 58 | not run |
-| 34840 written problems /44 values | 33, 11/15 items | 41, 13/15 items |
+| 34840 written problems /44 values | 33, 11/15 items | 41, 13/15 items at 16k; **43, 14/15** on the final setup |
 | 62755 made-up MC /40 | 40 | not run |
-| 62755 written problems /56 values | 52, 10/12 items | 47, 11/12 items at 16k context; 2023 Q4c overflowed and gets 8/9 at 32k |
+| 62755 written problems /56 values | 52, 10/12 items | 47, 11/12 items at 16k (2023 Q4c overflowed); **55, 11/12** on the final setup |
 | 34870 made-up MC /40 | 40 | not run |
 | 34870 oral | read by hand: good, small slips | not read yet |
 
-Remaining failures with Bonsai on the 34840 written problems: 2023 P3.2 (the key is exact and strict) and one value of 2024 P2.2 (near field).
+Bonsai's misses on the 34840 written problems change between runs (temperature 0.7): 2023 P3.2 and one value of 2024 P2.2 in the first run, 2022 P3.4 in the second. On 62755 the one miss is a value of 2023 Q4c.
 
 ## Open
 
-- Verification run of both written sets on the final setup (4-bit KV cache, 32k context): unit `bonsai-eval-kv4`, log `~/llm-eval/bonsai/eval_kv4.log`, results tag `bonsai25-kv4`. Started 18:34; put the numbers in the README table.
 - Not run with Bonsai: the made-up MC sets, 34870 (oral answers read by hand), thinking on (`medium`).
 - Fan was not measured (GPU 62–67 °C under load).
 - The `-mtp` model variant (draft head, PrismML says 1.5–1.8× faster) is on the Desktop in `~/llm-eval/bonsai/models/`, untested; it is 0.24 GB larger.
@@ -74,3 +73,4 @@ Remaining failures with Bonsai on the 34840 written problems: 2023 P3.2 (the key
   - 17:30–18:14: Bonsai 2.5 on all three sets (table above). 18:31: the laptop's `studychat` service switched to `backend: llamacpp` (commit dd825a3), 32k context with `-ctk q4_0 -ctv q4_0` = 6.9 GB VRAM, 28.6 tok/s; it started llama-server by itself. Old config kept as `~/.config/studychat/config.lmstudio-qwen.json.bak`.
   - LM Studio uninstalled on the laptop at Mads's request (app, `~/.lmstudio`, configs, launcher, PATH line; `.bashrc` backup `~/.bashrc.bak-lmstudio`). The Qwen and Gemma 26B files and their mmproj files were moved to `~/llm-eval/models/` instead of deleted.
   - README, installer, `ask.m` and the chat page updated for llama.cpp (commit 96ad019).
+  - 18:34–19:00: both written sets rerun on the final setup (tag `bonsai25-kv4`, log `~/llm-eval/bonsai/eval_kv4.log`): 34840 43/44, 62755 55/56, no truncated prompts. README table updated.

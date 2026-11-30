@@ -106,15 +106,18 @@ stored answers. Results: `studychat/eval_results/` (gitignored).
 **Bonsai 2.5 27B against Qwen 3.5 9B** (laptop, full setup, thinking off, 30-Nov-2026; results per model in
 `eval_results/<tag>/`, see `--tag`):
 
-| set | Qwen 3.5 9B | Bonsai 2.5 27B | s per question (Qwen / Bonsai) |
+| set | Qwen 3.5 9B | Bonsai, 16k context | Bonsai, final setup (32k, 4-bit context memory) |
 |---|---|---|---|
-| 34840 official MC /45 | 44 | **45** | 28 / 28 |
-| 34840 written problems, values /44 | 33 (11/15 items) | **41** (13/15 items) | 76 / 64 |
-| 62755 written problems, values /56 | 52 (10/12 items) | 47 (11/12 items) → **55** with 32k context | 67 / 43 |
+| 34840 official MC /45 | 44, 28 s | **45**, 28 s | not rerun |
+| 34840 written problems, values /44 | 33 (11/15 items), 76 s | 41 (13/15 items), 64 s | **43** (14/15 items), 67 s |
+| 62755 written problems, values /56 | 52 (10/12 items), 67 s | 47 (11/12 items), 43 s | **55** (11/12 items), 59 s |
 
-The Bonsai run used 16k of context at full precision (7.4 GB VRAM, 31 tok/s). Its only 62755 miss was 2023 Q4c,
-whose request was 16,498 tokens and got no answer; with 32k of context it scores 8/9. Still wrong on 34840:
-2023 P3.2 and one value of 2024 P2.2, which Qwen also misses. RAM in use on the laptop during the run: 7–9 GB of 23.
+- The 16k run's only 62755 miss was 2023 Q4c: its request was 16,498 tokens and got no answer. With 32k it scores 8/9.
+- The 4-bit context memory did not cost accuracy: both written sets scored higher on the final setup.
+- The two Bonsai runs miss different 34840 items (first 2023 P3.2 and one value of 2024 P2.2, then 2022 P3.4), so
+  an answer can change from run to run at temperature 0.7. Check every number with the toolkit or the formula app.
+- Laptop during the runs: VRAM 7.4 GB at 16k, 7.0 GB on the final setup; RAM in use 7–11 GB of 23; GPU 66 °C;
+  31 and 28.6 tok/s.
 
 The Qwen runs below went through LM Studio. Laptop (RTX 4060, GPU capped at 1200 MHz), night of 29–30 Nov:
 
