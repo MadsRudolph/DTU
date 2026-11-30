@@ -350,7 +350,10 @@ def calc(expr):
         names = set(re.findall(r"[A-Za-z_]\w*", re.sub(r"\d+(\.\d*)?[eE][-+]?\d+", "0", py)))
         bad = names - set(env)
         if bad or "__" in py or len(py) > 400:
-            out.append(f"{part}: error, unknown name(s) {sorted(bad)}" if bad else f"{part}: error, not allowed")
+            out.append(f"{part}: error, unknown name(s) {sorted(bad)}" + ("; calc does numbers only: no text, "
+                       "string() or disp(); every value assigned is printed anyway" if
+                       ('"' in part or "'" in part or bad & {"string", "disp", "num2str", "fprintf", "sprintf"})
+                       else "") if bad else f"{part}: error, not allowed")
             continue
         try:
             v = eval(py, {"__builtins__": {}}, env)   # names are checked against the whitelist above
