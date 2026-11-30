@@ -327,9 +327,32 @@ CALC_ENV.update(abs=abs, round=round, min=min, max=max, hypot=_M.hypot,
                 acosd=lambda x: _M.degrees(_M.acos(x)), atand=lambda x: _M.degrees(_M.atan(x)),
                 deg2rad=_M.radians, rad2deg=_M.degrees, db10=lambda x: 10 * _M.log10(x),
                 db20=lambda x: 20 * _M.log10(x), sum=lambda *a: sum(a), mean=lambda *a: sum(a) / len(a))
+
+
+def _cx(name):
+    """math.<name> for real arguments in its domain, cmath.<name> otherwise (as MATLAB: sqrt(-4) = 2j)."""
+    import cmath
+    rf, cf = getattr(_M, name), getattr(cmath, name)
+
+    def f(x):
+        if isinstance(x, complex):
+            return cf(x)
+        try:
+            return rf(x)
+        except ValueError:
+            return cf(x)
+    return f
+
+
+CALC_ENV.update({k: _cx(k) for k in ["sqrt", "exp", "log", "log10", "sin", "cos", "tan", "sinh", "cosh", "tanh"]})
+CALC_ENV.update(j=1j, i=1j, real=lambda z: complex(z).real, imag=lambda z: complex(z).imag,
+                conj=lambda z: complex(z).conjugate(), angle=lambda z: _M.atan2(complex(z).imag, complex(z).real),
+                angled=lambda z: _M.degrees(_M.atan2(complex(z).imag, complex(z).real)))
 CALC_TOOL = [{"type": "function", "function": {
     "name": "calc",
-    "description": "Evaluate numeric MATLAB-style expressions (real scalars). Operators + - * / ^, functions sqrt exp "
+    "description": "Evaluate numeric MATLAB-style expressions (real or complex scalars: write 1j or 0.4+0.4j; "
+                   "real imag abs angle (rad) angled (deg) conj). Values you name stay defined for later calls on "
+                   "the same question. Operators + - * / ^, functions sqrt exp "
                    "log (natural) log10 log2 sin cos tan (radians) sind cosd tand (degrees) asin acos atan atan2 "
                    "sinh cosh tanh abs hypot min max round floor ceil, constants pi e. Separate several steps with ';' "
                    "and name intermediate values, e.g. 'w = 2*pi*500; A = 0.161*200/1.2; Lp = 75 + 10*log10(4/A)'. "
@@ -337,8 +360,12 @@ CALC_TOOL = [{"type": "function", "function": {
     "parameters": {"type": "object", "properties": {"expr": {"type": "string"}}, "required": ["expr"]}}}]
 
 
-def calc(expr):
-    env, out = dict(CALC_ENV), []
+def calc(expr, env=None):
+    """Evaluate ';'-separated steps. Pass the same dict as env to keep named values between calls."""
+    env = dict(CALC_ENV) if env is None else env
+    if "pi" not in env:
+        env.update(CALC_ENV)
+    out = []
     for part in [x.strip() for x in str(expr).replace("\n", ";").split(";") if x.strip()]:
         name = None
         m = re.match(r"^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$", part)
@@ -357,29 +384,37 @@ def calc(expr):
             continue
         try:
             v = eval(py, {"__builtins__": {}}, env)   # names are checked against the whitelist above
-            if isinstance(v, complex):
-                raise ValueError("complex result")
+            if isinstance(v, bool) or not isinstance(v, (int, float, complex)):
+                raise ValueError("not a number (no lists needed: every named value is already printed above)")
+            if isinstance(v, complex) and abs(v.imag) <= 1e-12 * max(1.0, abs(v.real)):
+                v = v.real
             if name:
                 env[name] = v
-            out.append(f"{name + ' = ' if name else ''}{v:.6g}")
+            if isinstance(v, complex):
+                txt = (f"{v.real:.6g} {'+' if v.imag >= 0 else '-'} {abs(v.imag):.6g}j  (abs {abs(v):.6g}, "
+                       f"angle {_M.degrees(_M.atan2(v.imag, v.real)):.4g} deg)")
+            else:
+                txt = f"{v:.6g}"
+            out.append(f"{name + ' = ' if name else ''}{txt}")
         except Exception as ex:
             out.append(f"{part}: error {ex}")
     return "\n".join(out) or "error: empty expression"
 
 
-def run_tool(call):
+def run_tool(call, env=None):
     try:
         args = json.loads(call["function"].get("arguments") or "{}")
         expr = args.get("expr", "") if isinstance(args, dict) else str(args)
     except Exception:
         expr = call["function"].get("arguments", "")
-    return expr, calc(expr) if call["function"].get("name") == "calc" else "error: unknown tool"
+    return expr, calc(expr, env) if call["function"].get("name") == "calc" else "error: unknown tool"
 
 
 def complete(req):
     """Non-streaming request with the calculator loop. Returns (text, usage totals, finish_reason, tool log)."""
     req = json.loads(json.dumps(req))
     toks, log, finish, said = 0, [], None, []     # said: text written before each calculator call
+    cenv = dict(CALC_ENV)                           # named calculator values live for the whole question
     for _ in range(int(CFG["max_tool_rounds"]) + 1):
         with urllib.request.urlopen(urllib.request.Request(
                 CFG["lmstudio"] + "/v1/chat/completions", json.dumps(req).encode("utf-8"),
@@ -395,7 +430,7 @@ def complete(req):
             said.append(TOOL_TEXT.sub("", msg["content"]).strip())
         req["messages"].append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
         for c in calls:
-            expr, res = run_tool(c)
+            expr, res = run_tool(c, cenv)
             log.append({"expr": expr, "result": res})
             req["messages"].append({"role": "tool", "tool_call_id": c.get("id", ""), "content": res})
         if len(log) >= 3 * int(CFG["max_tool_rounds"]):
@@ -621,6 +656,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.flush()
 
         t0, finish, toks, rtoks, ncalls = time.time(), None, 0, 0, 0
+        cenv = dict(CALC_ENV)
         try:
             emit({"type": "sources", "sources": public_hits(hits)})
             for rnd in range(int(CFG["max_tool_rounds"]) + 2):
@@ -658,7 +694,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 calls = [calls[i] for i in sorted(calls)]
                 req["messages"].append({"role": "assistant", "content": content, "tool_calls": calls})
                 for c in calls:
-                    expr, res = run_tool(c)
+                    expr, res = run_tool(c, cenv)
                     ncalls += 1
                     emit({"type": "tool", "expr": expr, "result": res})
                     req["messages"].append({"role": "tool", "tool_call_id": c["id"], "content": res})
