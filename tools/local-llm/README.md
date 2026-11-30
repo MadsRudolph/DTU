@@ -111,13 +111,28 @@ stored answers. Results: `studychat/eval_results/` (gitignored).
 | 34840 official MC /45 | 44, 28 s | **45**, 28 s | not rerun |
 | 34840 written problems, values /44 | 33 (11/15 items), 76 s | 41 (13/15 items), 64 s | **43** (14/15 items), 67 s |
 | 62755 written problems, values /56 | 52 (10/12 items), 67 s | 47 (11/12 items), 43 s | **55** (11/12 items), 59 s |
+| 34840 made-up MC /58 | 58, 24 s | not run | 58, 20 s |
+| 62755 made-up MC /40 | 40, 27 s | not run | 40, 21 s |
+| 34870 made-up MC /40 | 40, 31 s | not run | 40, 23 s |
 
 - The 16k run's only 62755 miss was 2023 Q4c: its request was 16,498 tokens and got no answer. With 32k it scores 8/9.
 - The 4-bit context memory did not cost accuracy: both written sets scored higher on the final setup.
 - The two Bonsai runs miss different 34840 items (first 2023 P3.2 and one value of 2024 P2.2, then 2022 P3.4), so
   an answer can change from run to run at temperature 0.7. Check every number with the toolkit or the formula app.
-- Laptop during the runs: VRAM 7.4 GB at 16k, 7.0 GB on the final setup; RAM in use 7–11 GB of 23; GPU 66 °C;
-  31 and 28.6 tok/s.
+- Laptop during the runs: VRAM 7.4 GB at 16k, 7.0 GB on the final setup; RAM in use 7–11 GB of 23; GPU 61–66 °C,
+  fan 2800 RPM, GPU power 54 W; 31 and 28.6 tok/s.
+- **34870 oral-style answers** (seven questions, read by hand, 31–66 s each; `~/llm-eval/bonsai/oral_answers.md`
+  on the laptop). The structure is good (key idea, physics, practice, summary to say aloud) and the main results
+  are right, but each long answer has one or two wrong details, so it is for rehearsing, not for learning from:
+  - Right: end correction (0.85a, 0.61a, 1.46a, no double counting with the radiation mass), polarisation voltage
+    (linearises, M ∝ E, +6 dB), mobility analogy and gyrator, T-S parameters from the impedance peak (reproduces
+    the Lab D numbers), phase compensation.
+  - Wrong: the near-field answer treats a as the microphone distance (it is the piston radius), invents a 1/r³
+    term and gives the frequency limit the wrong way round. The T-S answer says the coil draws extra current at
+    f_S (it draws less). The closed-box derivation leaves R_E out of the cone velocity and has R_MT where R_E
+    belongs in the prefactor.
+- **Thinking on (`medium`)** for two of the oral questions: 77 and 83 s against 66 and 31 s, no better, and one
+  new wrong statement (DC power in the polarisation resistor). Leave it off.
 
 The Qwen runs below went through LM Studio. Laptop (RTX 4060, GPU capped at 1200 MHz), night of 29–30 Nov:
 

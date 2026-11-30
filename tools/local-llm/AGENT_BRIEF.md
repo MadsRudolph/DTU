@@ -22,19 +22,19 @@ Exam preparation itself belongs to the course agents (see `CLAUDE.md` → "Exam-
 | Test (full setup, thinking off) | Qwen 3.5 9B | Bonsai 2.5 27B |
 |---|---|---|
 | 34840 official MC /45 | 44 | 45 |
-| 34840 made-up MC /58 | 58 | not run |
+| 34840 made-up MC /58 | 58 | 58 |
 | 34840 written problems /44 values | 33, 11/15 items | 41, 13/15 items at 16k; **43, 14/15** on the final setup |
-| 62755 made-up MC /40 | 40 | not run |
+| 62755 made-up MC /40 | 40 | 40 |
 | 62755 written problems /56 values | 52, 10/12 items | 47, 11/12 items at 16k (2023 Q4c overflowed); **55, 11/12** on the final setup |
-| 34870 made-up MC /40 | 40 | not run |
-| 34870 oral | read by hand: good, small slips | not read yet |
+| 34870 made-up MC /40 | 40 | 40 |
+| 34870 oral | read by hand: good, small slips | read by hand: main results right, one or two wrong details per long answer (near-field answer weakest) |
 
 Bonsai's misses on the 34840 written problems change between runs (temperature 0.7): 2023 P3.2 and one value of 2024 P2.2 in the first run, 2022 P3.4 in the second. On 62755 the one miss is a value of 2023 Q4c.
 
 ## Open
 
-- Not run with Bonsai: the made-up MC sets, 34870 (oral answers read by hand), thinking on (`medium`).
-- Fan was not measured (GPU 62–67 °C under load).
+- Thinking on (`medium`) was tried on two oral questions only: no gain. Not tried on the written problems.
+- The exam rules on an offline AI model are unchecked (Mads's to confirm for 7-Dec and 11-Dec).
 - The `-mtp` model variant (draft head, PrismML says 1.5–1.8× faster) is on the Desktop in `~/llm-eval/bonsai/models/`, untested; it is 0.24 GB larger.
 - The laptop's old `~/llm-eval/evalrun*.sh` scripts call the LM Studio route and no longer work.
 - The Desktop still has LM Studio installed (its app window is open), but nothing is loaded: on 30-Nov Mads found the Desktop slow, so Qwen was unloaded (it held 4.9 GB VRAM and ~7 GB RAM), the LM Studio server stopped and the Desktop's `studychat` service stopped and disabled. Run nothing AI-related on the Desktop.
@@ -74,3 +74,4 @@ Bonsai's misses on the 34840 written problems change between runs (temperature 0
   - LM Studio uninstalled on the laptop at Mads's request (app, `~/.lmstudio`, configs, launcher, PATH line; `.bashrc` backup `~/.bashrc.bak-lmstudio`). The Qwen and Gemma 26B files and their mmproj files were moved to `~/llm-eval/models/` instead of deleted.
   - README, installer, `ask.m` and the chat page updated for llama.cpp (commit 96ad019).
   - 18:34–19:00: both written sets rerun on the final setup (tag `bonsai25-kv4`, log `~/llm-eval/bonsai/eval_kv4.log`): 34840 43/44, 62755 55/56, no truncated prompts. README table updated.
+  - 22:07–23:05 (unit `bonsai-eval3`, log `~/llm-eval/bonsai/eval3.log`): made-up MC 40/40 (34870), 40/40 (62755), 58/58 (34840), 20–23 s per question. Fan 2800 RPM, GPU 61–66 °C, 54 W under load. Seven oral-style 34870 answers in `~/llm-eval/bonsai/oral_answers.md`, judged by hand (details in the README); thinking on for two of them (`oral_answers_think.md`): 77/83 s against 66/31 s, no better.
