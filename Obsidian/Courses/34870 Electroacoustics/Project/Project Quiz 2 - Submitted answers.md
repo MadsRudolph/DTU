@@ -1,9 +1,9 @@
 ---
 tags: [34870, quiz, project, loudspeaker]
 ---
-# Loudspeaker project quiz, part 2/2: draft answers
+# Loudspeaker project quiz, part 2/2: submitted answers
 
-Deadline **Mon 30-Nov-2026 23:59**. Individual: Mads enters and submits the answers himself.
+Deadline **Mon 30-Nov-2026 23:59**. **Submitted by Mads on 30-Nov-2026.** The final Q5 "Simulated vs measured" paragraph and the final Q10 text were edited in DTU Learn after the last versions recorded here; check the quiz feedback for the exact wording. Individual: Mads enters and submits the answers himself.
 Questions verbatim: [[Project Quiz 2 - Questions]]. Figures: `Project Quiz 2 - figures/` (made by
 `5. Semester/Electroacoustics/Labs/Project/Final design/quiz/part2/q5_figure.py`, `q10_figure.py`, `export_measured.m`; numbers in `q5_numbers.txt`, `q10_numbers.txt` there).
 

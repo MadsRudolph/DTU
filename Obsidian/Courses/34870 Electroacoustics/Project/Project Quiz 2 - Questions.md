@@ -4,7 +4,7 @@ tags: [34870, quiz, project, loudspeaker]
 # Loudspeaker project quiz, part 2/2: questions (verbatim)
 
 Copied from DTU Learn on 29-Nov-2026. **Due 30 November 2026 23:59** (available until 3-Dec).
-Time limit: unlimited. One attempt, currently in progress. Draft answers: [[Project Quiz 2 - Draft answers]].
+Time limit: unlimited. One attempt, currently in progress. Draft answers: [[Project Quiz 2 - Submitted answers]].
 
 > This quiz covers the loudspeaker project final results after all design iterations, practical implementation of crossover filters, and subjective test results (tasks 3 and 4 in the project guide).
 >
