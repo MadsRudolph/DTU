@@ -1,5 +1,23 @@
 # Announcements
 
+## 2026-11-30 — Last lecture tomorrow
+
+Dear all,
+Wow, it's dark outside already pretty early and the semester is approaching it's end. Time flies. So last lecture in this course is tomorrow.
+🧘‍♂️ We'll start with a meditation that invites you to reflect on your learning tomorrow. Around 15 minutes. If that's not your thing, please come later, wait outside and I'll invite you in, when we are done.
+👨‍🏫 Then we'll have a guest lecture on electronics under thermal influences from Rajan Ambat.
+🔬 And we finish off by some time with the temperature chamber to explore electric components behaviour under various temperature conditions.
+🔄 And as we are finishing off the semester, please share your learning reflections with me through the following forms:
+
+Passives,
+Electromagnetic Compatibility,
+Printed Circuit Boards, and
+Environment.
+
+Share at least 3 out of those 4 to pass the course. In case I'm missing your replies, I will reach out via student mail to anyone, how hasn't handed it 3 of those learning reflections during the upcoming weeks. I'll also send a reminder here, to check your email.
+I'm looking forward to seeing you tomorrow.
+All good
+
 ## 2026-11-23 — Module "electronics environment" starts tomorrow
 
 Hello everyone,

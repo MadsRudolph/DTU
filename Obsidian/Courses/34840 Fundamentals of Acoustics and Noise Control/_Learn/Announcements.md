@@ -1,5 +1,16 @@
 # Announcements
 
+## 2026-11-30 — Last lecture
+
+Dear all
+Tomorrow I will: 
+Give a summary of the course
+Discuss the evaluation
+Discuss the exam
+and answer any question you may have.
+
+Finn
+
 ## 2026-11-26 — The course evaluation
 
 Hi!
