@@ -50,8 +50,9 @@ Keep plotting magnitude **and** phase.
    if adding it moves f_B or f_3.
 2. Filling: measured without it, validated, then added. Say this plainly.
 3. Keep showing phase next to magnitude.
-4. The final on-axis spread of 5.5 dB is **computed** from S_3 with the doubled high-pass removed.
-   The fixed MiniDSP was never measured in the chamber, so flag it as computed.
+4. The final on-axis spread of 5.5 dB is **measured**: run S_7 on 12-Nov, taken after the MiniDSP
+   was fixed (found on the USB stick 30-Nov; it was never copied into the repo). The earlier
+   "S_3 with the doubled high-pass divided out" gave the same 5.5 dB.
 
 ---
 
@@ -94,15 +95,15 @@ Note on Q4 "vents": the vent changes only the bass (f_B 24.6 Hz), so the measure
 - Every number in the figure is from `q5_numbers.txt`. Measured − simulated per band:
   - without filters: 0.0 / +0.2 / −1.1 dB
   - 10-Nov (Rp 3.3): 0.0 / +1.4 / −2.7 dB
-  - 12-Nov (Rp 8.2): +0.1 / +0.9 / −3.2 dB
+  - 12-Nov S_7 (Rp 8.2, MiniDSP fixed): +0.2 / +1.1 / −3.0 dB
   
   The bands are 150–700 Hz, 0.7–3 kHz and 4–15 kHz.
-- Phase woofer − mid/tw, 250–420 Hz: simulated +12°, 10-Nov +4°, 12-Nov +9°.
+- Phase woofer − mid/tw, 250–420 Hz: simulated +12°, 10-Nov +4°, 12-Nov S_7 +10°.
 - 10-Nov numbers (balance −0.1 dB, flip notches, −2.7/+1.5 dB, Rp prediction): `lab-day/results_2026-11-10/LabDay_Results.pdf`. 12-Nov numbers (+2.9 dB, double high-pass, 5.5 dB): `lab-day/results_2026-11-12/RESULTS.md`.
-- Each measured curve is shifted by one constant in the figure (−2.4 / −3.1 / −2.9 dB), because the lab chain's gain is not Lab E's. The shapes are untouched, and the caption says so.
+- Each measured curve is shifted by one constant in the figure (−2.4 / −3.1 / −2.8 dB; S_7 was taken with the mic at 2.26 m), because the lab chain's gain is not Lab E's. The shapes are untouched, and the caption says so.
 
 **⚠ Flags for Mads**
-1. **The final curve is computed, not one clean measurement.** It is the 12-Nov S_3 run with the doubled Out 2 high-pass divided out. The fixed MiniDSP was never measured in the chamber again. The text says this. Keep it in.
+1. **Settled 30-Nov: the final curve is a real measurement.** Run S_7 (12-Nov 14:41, note: "we now resolved the minidsp filter stuff") was on the USB stick but not in the repo; it is now in `lab-day/data/2026-11-12/` with S_6, S_8, S4/S5, A, A_2. S_6 note: vent plugged, Rp 8.2. S_7 spread 5.5 dB, the same as the corrected S_3. The figure now uses S_7; the quiz text still describes the corrected S_3 and has to be updated, and the figure re-uploaded.
 2. Note that the simulated *final* curve (Rp 8.2) has a larger spread (6.8 dB) than the measurement (5.5). That is expected: Rp 8.2 corrects a shortfall that only the real board has. If asked, that is the point of the iteration: the second round was based on the measurement, not on the model.
 3. No measurement at 30° was ever saved, so the text says nothing about off-axis.
 
