@@ -9,6 +9,8 @@ Questions: ../eval/<course>.json, a list of {"id", "set": "official"|"madeup", "
 Talks to the running server (/api/ask) exactly as MATLAB `ask` and the Obsidian `??` route do. The search hides
 the MC banks, the worked old exams and every section headed as an exam question (exclude_exam).
 Results: eval_results/<course>.json (resumable; delete a config's entry to rerun it). Prints a table.
+Another model: put it in the server's config.json, restart the server and add --tag <name>; its results then go
+to eval_results/<name>/ and the first model's results stay as they are.
 """
 import argparse
 import json
@@ -115,8 +117,12 @@ def main():
     ap.add_argument("--ids", nargs="*", help="only these question ids")
     ap.add_argument("--rescore", action="store_true", help="numeric sets: score the stored answers again")
     ap.add_argument("--rerun", action="store_true", help="forget earlier results of these configs on this set first")
+    ap.add_argument("--tag", default="", help="keep the results in eval_results/<tag>/ (one tag per model)")
     a = ap.parse_args()
-    OUT.mkdir(exist_ok=True)
+    global OUT
+    if a.tag:
+        OUT = OUT / a.tag
+    OUT.mkdir(parents=True, exist_ok=True)
     courses = ["34840", "62755", "34870"] if a.course == "all" else [a.course]
     for course in courses:
         qf = QDIR / (f"{course}_exam.json" if a.set == "exam" else f"{course}.json")

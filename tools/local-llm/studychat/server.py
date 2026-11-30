@@ -44,6 +44,12 @@ CONFIG_FILE = Path(os.environ.get("STUDYCHAT_CONFIG", Path.home() / ".config" / 
 DEFAULTS = {
     "port": 8791,
     "lmstudio": "http://127.0.0.1:1234",
+    # "lmstudio": LM Studio at the address above, started and loaded with `lms`.
+    # "openai": any OpenAI-compatible server at that address that is already running with its model loaded
+    # (e.g. llama.cpp's llama-server); "model", "context" and "temperature" still apply, nothing is loaded here.
+    "backend": "lmstudio",
+    "reasoning_effort_think": "",          # sent when thinking is on, e.g. "medium" (empty: the model's default)
+    "extra_request": {},                   # extra fields for every request, e.g. {"top_p": 0.8}
     # what the server loads into LM Studio if the model is not loaded yet (per machine: config.json)
     "model": "qwen-local",                 # identifier used in requests
     "model_key": "qwen/qwen3.5-9b",        # what `lms load` loads
@@ -485,6 +491,12 @@ def ensure_lmstudio(load=True):
     """Start the LM Studio server and load the configured model if needed. Returns a status dict."""
     with _ensure_lock:
         st = {"server": False, "model": CFG["model"], "loaded": False, "note": ""}
+        if CFG["backend"] == "openai":
+            try:
+                lm_get("/v1/models"); st["server"] = st["loaded"] = True
+            except Exception as e:
+                st["note"] = f"no model server at {CFG['lmstudio']}: {e}"
+            return st
         lms = lms_bin()
         try:
             lm_get("/v1/models"); st["server"] = True
@@ -550,6 +562,9 @@ def build_messages(body):
            "max_tokens": CFG["max_tokens_think"] if think else CFG["max_tokens_plain"]}
     if not think:
         req["reasoning_effort"] = "none"
+    elif CFG["reasoning_effort_think"]:
+        req["reasoning_effort"] = CFG["reasoning_effort_think"]
+    req.update(CFG["extra_request"])
     if use_tools:
         req["tools"] = CALC_TOOL
     return req, hits
@@ -586,7 +601,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if u.path == "/api/status":
             st = ensure_lmstudio(load=False)
             st["courses"] = [{"code": c, "name": v["name"]} for c, v in COURSES.items()]
-            st["config"] = {k: CFG[k] for k in ("model", "model_key", "gpu", "context")}
+            st["config"] = {k: CFG[k] for k in ("backend", "model", "model_key", "gpu", "context")}
             return self.send_json(st)
         if u.path == "/api/find":
             q = parse_qs(u.query)
