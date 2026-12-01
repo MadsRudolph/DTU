@@ -6,9 +6,9 @@ links to where the file actually lives in the vault.*
 ## 0 - Course info and material
 
 - [[Courses/34840 Fundamentals of Acoustics and Noise Control/Literature/Fundamentals_of_acoustics_2022.pdf|Fundamentals_of_acoustics_2022]]
-- [[Courses/34840 Fundamentals of Acoustics and Noise Control/Literature/Introduction to Loudspeakers -2021.pdf|Introduction to Loudspeakers -2021]]
 - [[Courses/34840 Fundamentals of Acoustics and Noise Control/Literature/34840 lecture plan 2026_v1.pdf|34840 lecture plan 2026_v1]]
 - [[Courses/34840 Fundamentals of Acoustics and Noise Control/Slides/34840_Lecture1_waveequation_26.pptx|34840_Lecture1_waveequation_26]]
+- [[Courses/34840 Fundamentals of Acoustics and Noise Control/Literature/Introduction to Loudspeakers2026 - Copy.pdf|Introduction to Loudspeakers2026]]
 
 ## 00 - Prerequisites
 
@@ -82,6 +82,7 @@ links to where the file actually lives in the vault.*
 - [[Courses/34840 Fundamentals of Acoustics and Noise Control/Slides/34840_Lecture8_2026.pptx|34840_Lecture8_2026]]
 - [[Courses/34840 Fundamentals of Acoustics and Noise Control/Exercises/34840_Problems_8.pdf|34840_Problems_8]]
 - [[Courses/34840 Fundamentals of Acoustics and Noise Control/Exercises/34840_Solutions8_2026.pdf|34840_Solutions8_2026]]
+- [[Courses/34840 Fundamentals of Acoustics and Noise Control/_Learn/8 - Loudspeakers/Introduction to Loudspeakers2026.pdf|Introduction to Loudspeakers2026]]
 
 ## 9 - Our hearing: Frequency selectivity and masking
 
@@ -133,3 +134,8 @@ links to where the file actually lives in the vault.*
 ### Old videos
 
 - [[Courses/34840 Fundamentals of Acoustics and Noise Control/_Learn/12 - Sound insulation/Old videos/31200_soundinsulation_2020.mp4|31200_soundinsulation_2020]]
+
+## 13 - Summary, evaluation and Exam
+
+- [[Courses/34840 Fundamentals of Acoustics and Noise Control/_Learn/13 - Summary, evaluation and Exam/Summary_34840_2026.pdf|Summary_34840_2026]]
+- [[Courses/34840 Fundamentals of Acoustics and Noise Control/_Learn/13 - Summary, evaluation and Exam/Summary_34840_2026.pptx|Summary_34840_2026]]

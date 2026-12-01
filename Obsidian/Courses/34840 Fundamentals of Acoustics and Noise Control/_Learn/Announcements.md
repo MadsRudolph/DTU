@@ -1,5 +1,12 @@
 # Announcements
 
+## 2026-12-01 — Summary Slides and updated note on loudspeakers
+
+Dear all
+I've uploaded the summary slides Summary_34840_2026, Summary_34840_2026, including added material on loudspeakers not shown in todays lecture.
+I've also updated the note on loudspeakers Introduction to Loudspeakers2026, with additional information on the loudspeaker enclosure
+Finn
+
 ## 2026-11-30 — Last lecture
 
 Dear all

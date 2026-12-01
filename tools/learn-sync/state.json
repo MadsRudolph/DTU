@@ -1,7 +1,7 @@
 {
   "announcements": {
     "34654": "193641",
-    "34840": "193644",
+    "34840": "193707",
     "34870": "193229",
     "62755": "191497"
   },
@@ -1338,6 +1338,30 @@
       "sha256": "ca88f0670e9af1e7433132e3352cc37cf4fd23b0173824a3c962d48cdc065934",
       "synced_at": "2026-11-28T11:07:51+00:00",
       "vault_path": "Obsidian/Courses/62755 Power Electronics/_Learn/Revision/Part 1.pdf"
+    },
+    "1311022": {
+      "revision": "2026-12-01T10:43:13.023Z",
+      "sha256": "b35d97653c924e97c45561e9ede13c40e7879532bccd576fef4c9902086393a4",
+      "synced_at": "2026-12-01T11:10:22+00:00",
+      "vault_path": "Obsidian/Courses/34840 Fundamentals of Acoustics and Noise Control/_Learn/13 - Summary, evaluation and Exam/Summary_34840_2026.pdf"
+    },
+    "1311023": {
+      "revision": "2026-12-01T10:43:13.847Z",
+      "sha256": "0ce49193e697b76eff7af686ff9cf479db9a0e0f2d930e18dd3b43156aedbc91",
+      "synced_at": "2026-12-01T11:10:24+00:00",
+      "vault_path": "Obsidian/Courses/34840 Fundamentals of Acoustics and Noise Control/_Learn/13 - Summary, evaluation and Exam/Summary_34840_2026.pptx"
+    },
+    "1311024": {
+      "revision": "2026-12-01T10:43:38.310Z",
+      "sha256": "e8855ed319e88dd52fdc66072ad494c28ca059732bedf3392b9b50d22820b03c",
+      "synced_at": "2026-12-01T11:10:21+00:00",
+      "vault_path": "Obsidian/Courses/34840 Fundamentals of Acoustics and Noise Control/_Learn/8 - Loudspeakers/Introduction to Loudspeakers2026.pdf"
+    },
+    "1311025": {
+      "revision": "2026-12-01T10:44:03.143Z",
+      "sha256": "e8855ed319e88dd52fdc66072ad494c28ca059732bedf3392b9b50d22820b03c",
+      "synced_at": "2026-12-01T11:10:19+00:00",
+      "vault_path": "Obsidian/Courses/34840 Fundamentals of Acoustics and Noise Control/Literature/Introduction to Loudspeakers2026 - Copy.pdf"
     }
   }
 }
