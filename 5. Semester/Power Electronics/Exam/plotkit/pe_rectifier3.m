@@ -33,4 +33,5 @@ r.sequence = 'D1-D2, D2-D3, D3-D4, D4-D5, D5-D6, D6-D1 (60 deg each)';
 fprintf('Vdc = %.4g V (= 1.654 Vm), Vrms = %.4g V, Idc = %.4g A, PIV = %.4g V, per diode Iavg = %.4g A, Irms = %.4g A\n', ...
     r.Vdc, r.Vrms, r.Idc, r.PIV, r.ID_avg, r.ID_rms);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

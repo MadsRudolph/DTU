@@ -24,4 +24,5 @@ yline(r.Idc, '--', sprintf('I_{dc} = %.4g A', r.Idc)); ylabel('i (A)'); xlabel('
 legend('i_o', 'i_s', 'Location', 'eastoutside')
 fprintf('I0 = %.4g A, Idc = %.4g A, Irms = %.4g A\n', r.I0, r.Idc, r.Irms);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

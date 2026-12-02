@@ -33,4 +33,5 @@ fprintf('I1 = %.4g A, I2 = %.4g A, dI = %.4g A (max ripple at k = 0.5: %.4g A)\n
 fprintf('Ia = %.4g A, Io(rms) = %.4g A, Is = %.4g A, Ri = Vs/Is = %.4g Ohm\n', r.Ia, r.Io, r.Is, r.Ri);
 fprintf('continuous: %d (needs E < %.4g V, i.e. I1 >= 0)\n', r.continuous, r.E_crit);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

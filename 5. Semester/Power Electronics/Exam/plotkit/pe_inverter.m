@@ -35,4 +35,5 @@ fprintf('Io1 = %.4g A, Io = %.4g A, THD_i = %.4g %%, P0 = %.4g W, P01 = %.4g W, 
     r.Io1, r.Io, 100*r.THD, r.P0, r.P01, r.Is);
 fprintf('per transistor: I_rms = %.4g A, I_peak = %.4g A (true peak of the plotted io)\n', r.IQ_rms, r.IQ_peak);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

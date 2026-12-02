@@ -20,4 +20,5 @@ subplot(3,1,3); plot(t*1e3, vo, 'Color', pk_col(3)); hold on; plot(t*1e3, r.V1*s
 ylabel('v_o (V)'); xlabel('t (ms)'); grid on; legend('v_o', 'v_{o1}', 'Location', 'eastoutside')
 fprintf('fundamental peak V1 = %.4g V (ma*Vs = %.4g V)\n', r.V1, ma*Vs);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

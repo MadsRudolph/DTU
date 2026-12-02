@@ -23,4 +23,5 @@ legend('|v_s|', 'v_o', 'Location', 'southoutside', 'Orientation', 'horizontal')
 title(sprintf('C filter: R = %g \\Omega, C = %.4g \\muF, V_{r(pp)} = %.4g V', R, C*1e6, r.Vrpp))
 fprintf('Vdc = %.4g V, ripple pp = %.4g V (linear estimate: Vr = %.4g V, Vdc = %.4g V)\n', r.Vdc, r.Vrpp, r.Vr_lin, r.Vdc_lin);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

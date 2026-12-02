@@ -22,4 +22,5 @@ xlabel('t (ms)'); ylabel('i (A)'); grid on; ylim([-0.05 1.15]*Ip)
 title(sprintf('%s pulse: I_p = %g A, T_0 = %g ms, T = %g ms', opts.Shape, Ip, T0*1e3, T*1e3))
 fprintf('I_rms = %.4g A, I_avg = %.4g A\n', r.Irms, r.Iavg);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

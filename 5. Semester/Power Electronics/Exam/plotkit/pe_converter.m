@@ -34,5 +34,6 @@ end
 fprintf('R load: Vdc = %.4g V, Vrms = %.4g V, Idc = %.4g A, Irms = %.4g A\n', r.VdcR, r.VrmsR, r.IdcR, r.IrmsR);
 fprintf('inductive (ripple-free Ia): Vdc = %.4g V%s\n', r.VdcL, ternary(ind, sprintf(', input PF = %.4g', 2*sqrt(2)/pi*cosd(alpha)), ''));
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end
 function s = ternary(c, a, b), if c, s = a; else, s = b; end, end

@@ -23,4 +23,5 @@ xlabel('\omegat (deg)'); ylabel('v_o (V)'); legend('v_o', 'v_{o1}', 'Location', 
 title(sprintf('Cascaded %d-level inverter: %d H-bridges of %g V', levels, s, Vcell))
 fprintf('%d cells, angles = %s deg, V1 = %.4g V peak, Vrms = %.4g V, THD = %.4g %%\n', s, mat2str(round(a, 2)), r.V1, r.Vrms, 100*r.THD);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end

@@ -46,4 +46,5 @@ fprintf('Vdc = %.4g V, Vrms = %.4g V, Idc = %.4g A, Irms = %.4g A\n', r.Vdc, r.V
 fprintf('eta = %.4g, FF = %.4g, RF = %.4g, TUF = %.4g, PIV = %.4g V, CF = %.4g, PF = %.4g\n', ...
     r.eta, r.FF, r.RF, r.TUF, r.PIV, r.CF, r.PF);
 pk_save(fig, opts.Save);
+if nargout == 0, clear r, end
 end
