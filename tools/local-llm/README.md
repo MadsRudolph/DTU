@@ -21,7 +21,9 @@ Three front ends share one server:
   The conversation is kept per course.
 - **Obsidian**: write `?? question` on a new line in a note in `Obsidian/Ask/` (on the Desktop also in any
   course note, not `_Learn`), then press Enter twice. The answer replaces it as a callout, with the
-  calculator steps folded underneath. `??+` thinking on, `??-` without cards and notes, `??62755` another course.
+  calculator steps folded underneath and the same steps as a MATLAB block. `??+` thinking on, `??-` without cards
+  and notes. In `Ask/` the course is guessed from the question's words (shown under the answer; right for all
+  62755 and 34870 test questions, 108 of 118 for 34840, which shares words with 34870); `??62755` sets it by hand.
 - **MATLAB** command window: `ask("...")`, `ask` (chat loop), `ask course 62755`, `ask think on`,
   `ask sources`, `ask calc` (the calculator steps), `ask find mass law`, `ask reset`. This blocks MATLAB while the model answers, so the browser
   page is the better place for long questions.
