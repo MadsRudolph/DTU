@@ -20,6 +20,10 @@ function pe_help
 %   pe_multilevel(Vcell, levels)             cascaded H-bridge staircase   Angles=[deg] optional
 %   pe_converter(Vm, R, alpha)               1-phase full converter (thyristors) at alpha   Ia=load current for the inductive case
 %
+% Hand-in helpers:
+%   tidy_mlx('Exam.mlx')                     pasted $..$, **bold**, '- ' lines -> real equations, bold, bullets
+%   make_handin_pdf('Exam.mlx')              re-run everything and export the PDF
+%
 % All functions take f=50 by default (pass f=60 etc. as a name-value pair, except
 % pe_chopper where f is the switching frequency and positional).
 help pe_help
