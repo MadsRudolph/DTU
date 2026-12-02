@@ -167,8 +167,9 @@ Mandatory courses already in the plan:
 > - 34840 Fundamentals of Acoustics and Noise Control (5 ECTS) — *E3A*
 > - 34654 Circuit Technology and EMC (5 ECTS) — *E4A*
 >
-> **January 2027 (3-week intensive) — 5 ECTS:**
-> - 34871 Nonlinear Transducers (5 ECTS) — fills the previously-empty January slot
+> **January 2027: no course** (decided 30-Nov-2026)
+> - 34871 Nonlinear Transducers is **not pre-approved** for the 2024 intake and the Study Planner refuses the registration. The only pre-approved January course, 34338, is blocked by 34315. The head of studies refused on 1-Dec-2026: for students admitted from 1-Sep-2023 he may no longer approve MSc courses outside the pre-approved list. **Rule for future planning: MSc-level electives only from the pre-approved list** (e.g. 34652, 34374, 34656, 34657), so 34871, 34848 and 34653 are out for the diploma.
+> - The plan was 205 of 210 ECTS: the missing 5 = **34723 Introduction to PLC** (pre-approved, self-study, pass/fail), placed in **autumn 2027** with 62999 Innovation Pilot + the diploma project. 34871 stays an MSc-level option for a later January.
 >
 > **Change vs. June-2026 plan:** **62999 Innovation Pilot (10 ECTS) was dropped**; **34840** (originally a 7th-term Option B candidate) moved up instead — autumn is 25 ECTS, not 30. The full acoustics trio (34870 + 34840 + 34871) now lands in one year. See the 34374 note below for why the wanted IoT/PCB course didn't make it.
 
@@ -266,6 +267,9 @@ Mandatory courses already in the plan:
 ---
 
 ## ⚡ 7th Term — Autumn 2027 Tilvalg (10 ECTS)
+
+> [!important] Actual plan in the Study Planner (30-Nov-2026)
+> Autumn 2027 = Diplomingeniørprojekt (20) + 62999 Innovation Pilot (10) + **34723 Introduction to PLC** (5) = 35 ECTS, which brings the total to 210. All 35 elective ECTS were already used by 34315, 34620, 34655, 34870, 34840 and 34654, so the options below are history.
 
 You already have:
 - Diplomingeniørprojekt (20 ECTS)
@@ -384,6 +388,14 @@ You need **10 ECTS tilvalg** on top.
 > [!important] Wanted now, but couldn't fit the Diplom plan
 > Strongly wanted (5th term), but it's a **13-week spring (F4B)** course: autumn 2026 is already full at 30 ECTS and it can't compress into the January 2027 3-week slot. Reserved for **MSc** — or revisit if a 6th-term spring window opens around the internship. In the meantime, **34654 (5th term autumn) covers much of the PCB/EMC overlap**.
 
+> [!todo] Open route: take it in spring 2027 during the internship (noted 1-Dec-2026)
+> 34374 is on the **pre-approved** list (MSc level, but approved for the diploma), so it can be the 5 ECTS the plan was missing, **instead of 34723 PLC** in autumn 2027.
+> - Runs **spring only, F4B (Fri 8–12), Lyngby**, 13 weeks. Pass/not pass on exercises + a final report, no exam. Altium, STM32, power/battery management, GPS + LoRa, Gerbers + BOM. Max 60.
+> - [ ] Ask the **study guidance**: may a 5 ECTS course be followed during the internship semester?
+> - [ ] Ask the **internship company** (once there is a placement): Friday mornings at Lyngby for 13 weeks?
+> - [ ] If both say yes: register 34374 for spring 2027 and remove 34723 from autumn 2027.
+> - Fallback: keep PLC for the diploma and take 34374 in an MSc. Spring 2028 inside the diploma would delay graduation by a semester.
+
 > [!note] Course Overview
 > Focus on **embedded hardware and PCB design** for IoT devices.
 >
@@ -419,6 +431,7 @@ You need **10 ECTS tilvalg** on top.
 > - [x] ~~Verify 34871 runs in January 2027~~ (Confirmed — 3-week intensive, 34870 recommended as prereq)
 
 > [!todo] Immediate Actions (5th Term)
+> - [ ] **34374 in spring 2027?** Ask the study guidance and the internship company (see the 34374 section); if yes it replaces 34723 PLC.
 > - [x] ~~Register for 5th term courses~~ (Done Aug 2026 — enrolled: 34870, 62755, 34840, 34654 autumn + 34871 January; **62999 dropped**, autumn = 25 ECTS)
 > - [x] ~~**34722 LCD1 re-exam**~~ — **passed** at the oral re-exam, 25 August 2026. Course materials archived to `Archive/4th Semester/34722 Linear Control Design 1/`.
 > - [ ] Work through the 34840 `00 - Prerequisites` material before **Tue 1 September** (complex numbers + signals refresher, Finn Agerkvist's strong recommendation)

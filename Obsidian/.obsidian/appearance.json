@@ -4,5 +4,6 @@
     "dashboard",
     "course-colors",
     "typography"
-  ]
+  ],
+  "showRibbon": true
 }

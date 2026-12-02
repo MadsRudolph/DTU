@@ -9,7 +9,7 @@ tags: [dashboard, home]
 > **Programme:** Diplomingeniør, Electrical Engineering
 > **Focus:** Electroacoustics, Acoustics & noise, Power electronics, PCB/EMC
 > **Autumn total:** 25 ECTS (34870 + 62755 + 34840 + 34654)
-> **January:** 34871 Nonlinear Transducers (5 ECTS, 3-week)
+> **January:** no course (34871 is not pre-approved for the 2024 intake; the missing 5 ECTS = 34723 PLC in autumn 2027)
 > **Term starts:** Monday **31 August 2026**
 >
 > [[DTU Study Path|Full study plan and career track]]
@@ -62,7 +62,7 @@ tags: [dashboard, home]
 
 > [!course-34871] 34871 -- Nonlinear Transducers
 > **Loudspeaker nonlinearity, distortion, compensation**
-> `5 ECTS` | January 2027 (3-week intensive) | Oral, no aids
+> `5 ECTS` | January (3-week intensive) | Oral, no aids | **not taken in Jan 2027** (not pre-approved)
 >
 > [[34871 Nonlinear Transducers|Open course page]]
 
@@ -97,7 +97,10 @@ tags: [dashboard, home]
 > - [ ] **9–10 Dec** — 34870 **oral** (30 min, written aids allowed)
 > - [ ] **11 Dec** — 34840 **written** (4 h, all aids, no internet)
 > - [ ] **TBC** — 62755 written (4 h) — *placement conflict E1A vs E2B, confirm week 1*
-> - [ ] **January 2027** — 34871, 3-week block, oral with **no aids**
+> - [x] ~~**January 2027** — 34871~~ — dropped 30-Nov-2026: the Study Planner refuses it (not pre-approved); January is free
+
+> [!todo] Study plan
+> - [ ] **34374 IoT Hardware and PCB Design in spring 2027?** Ask the study guidance (course during the internship semester) and the internship company (Fri 8–12 at Lyngby). If yes it replaces 34723 PLC in autumn 2027. Details in [[DTU Study Path]].
 
 > [!success] Done
 > - [x] ~~**34722 LCD1 re-exam**~~ — **passed, oral, 25 August 2026** 🎉 → archived to `Archive/4th Semester/`
