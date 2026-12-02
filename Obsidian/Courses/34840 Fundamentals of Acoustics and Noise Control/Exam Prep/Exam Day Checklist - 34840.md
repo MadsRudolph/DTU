@@ -12,6 +12,9 @@ tags: [Acoustics, exam-prep, checklist]
 > Part 1 = 2–3 problems like the hand-in, answered as a PDF (40 %). Part 2 = about 15 multiple-choice questions (60 %), the last 3–4 on hearing.
 > Main tools: [[Cheat Sheet - 34840]] ([[Cheat Sheet - 34840.pdf|PDF]]), [[Quick Tables - 34840]] ([[Quick Tables - 34840.pdf|PDF]]), [[MC Bank - 34840]], [[Old Exams 2022-2024 - Worked]], MATLAB toolkit `5. Semester/Acoustics and Noise Control/Exam/toolkit/` (T01–T20), formula sheets `Exam/formulas/acoustics-formulas.html`.
 
+> [!success] Exam laptop passed the real Wi-Fi-off test on 2-Dec-2026
+> Mads turned Wi-Fi off on `omarchy`, started the full MATLAB desktop and worked in it: it started and ran normally. The `unshare -rn` hangs below were an artifact of the network namespace. Simulink still does not matter (no exam needs it). Repeat the same quick check the evening before each exam.
+
 > [!danger] Test MATLAB offline NOW, not on the day
 > On this desktop PC, MATLAB R2026a is activated with **online licensing** (`licmode = onlinelicensing` in `/usr/local/MATLAB/R2026a/licenses/license_info.xml`). Online licensing checks the licence over the internet when MATLAB starts. **With Wi-Fi off it will most likely refuse to start.** Check the exam laptop the same way.
 >

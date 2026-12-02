@@ -12,6 +12,9 @@ tags: [PowerElectronics, exam-prep, checklist]
 > 4 questions of about 25 % each, every one a mix of short theory answers ("explain", "plot", "describe") and calculations. The reports (assignments, labs) count too.
 > Main tools: [[00 Exam Hub - 62755]], the cheat sheet ([[Cheat Sheet - 62755.pdf|PDF]]), the offline formula sheet `5. Semester/Power Electronics/Exam/formulas/power-formulas.html`, the MATLAB toolkit `5. Semester/Power Electronics/Exam/toolkit/`, and the worked sample exams [[Sample Exam 2023 - Worked]] and [[Sample Exam 2022 - Worked]].
 
+> [!success] Exam laptop passed the real Wi-Fi-off test on 2-Dec-2026
+> Mads turned Wi-Fi off on `omarchy`, started the full MATLAB desktop and worked in it: it started and ran normally. The `unshare -rn` hangs below were an artifact of the network namespace. Simulink still does not matter (no exam needs it). Repeat the same quick check the evening before each exam.
+
 > [!danger] MATLAB uses online licensing: it does not start offline
 > MATLAB R2026a on the Desktop PC is activated with **online licensing** (`licmode = onlinelicensing` in `/usr/local/MATLAB/R2026a/licenses/license_info.xml`), which checks the licence over the internet every time MATLAB starts.
 > **Tested 29-Nov-2026** by starting MATLAB in a network namespace with no internet (`unshare -rn matlab -batch ...`, see the box below): **MATLAB did not start.** `matlab -batch "disp(version)"` hung for 4 minutes without printing anything and was killed by the timeout (exit 124). Online licensing = **no MATLAB in the exam** unless you change the licence first. The HTML formula sheet worked offline in the same kind of test.
@@ -42,7 +45,7 @@ tags: [PowerElectronics, exam-prep, checklist]
 
 ## 1. Before the exam (this week)
 
-- [ ] **Licence**: offline licence file activated (box above), offline test passes: `run_all_checks` prints all checks passed.
+- [x] **Licence**: real Wi-Fi-off test passed on the laptop 2-Dec (no licence file needed so far); offline test passes: `run_all_checks` prints all checks passed.
 - [ ] **Toolkit** offline: `run_all_checks` prints **196 of 196 checks passed**. (The Optimization Toolbox is *not* installed — `fsolve` fails — so the harmonic-elimination templates use `fminsearch`; nothing to do.)
 - [ ] **Waveform plots** offline: run `T13_waveform_plots` with Wi-Fi off; nine PNGs appear in `toolkit/plots/`. (No Simulink: it does not load offline.)
 - [ ] **Formula sheet** opens offline: double-click `power-formulas.html` with Wi-Fi off; type `Vm = 230`, `R = 10` on *Single-phase rectifier, R load* and check V_dc = 146.4 V appears.
