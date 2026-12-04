@@ -1,5 +1,22 @@
 # Announcements
 
+## 2026-12-04 — Missing Learning Reflections
+
+Dear all,
+Thank you again for joining this course and all your engagement. 🙏
+I have now sent emails to the student-emailadresses to all, who have not shared at least 3 out of 4 learning reflections yet:
+
+Passives,
+Electromagnetic Compatibility,
+Printed Circuit Boards, and
+Environment.
+
+For you to pass the course, I am asking you share the answers to the first question "What have you learned about..." in at least 3 of them.
+Please check your email, if you are in doubt.
+🫶 I wish all of you good luck with all your exams and take good care of yourself.
+All good
+Arnold
+
 ## 2026-11-30 — Last lecture tomorrow
 
 Dear all,
