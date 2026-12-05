@@ -39,6 +39,8 @@
 {\color{sec}\bfseries\large 62755 Power Electronics --- exam cheat sheet}\\
 {\scriptsize Mon 7 Dec 2026, 4 h, all aids, no internet. 4 questions $\approx$25\,\% each: theory + numbers. Tools: \texttt{Exam/formulas/power-formulas.html} (offline), MATLAB \texttt{Exam/toolkit/T01--T12}. Rashid 4th ed.\ notation. \trap{Write every assumption down.}}
 
+\noindent\fcolorbox{trap}{white}{\parbox{0.96\linewidth}{\scriptsize\textbf{Symbols.} $v,i$ = instantaneous; $V_m,I_m,I_p$ = peak; $V_{dc},I_{dc},V_a,I_a$ = average; capital $V_s,I_s,V_o,I_o$ = rms (or DC). \trap{\textbf{Power, PF, TUF, VA: rms$\times$rms, never $V_m$}} (2023 Q2a: $V_s=230/\sqrt2=162.6$\,V $\Rightarrow$ PF $=1$). \textbf{$V_s$ is:} rms AC in rectifiers, controlled rectifiers, AC controllers (3$\phi$: phase, $V_{LL}=\sqrt3V_s$); \textbf{DC} in choppers, buck/boost, inverters.}}
+
 \section{1. Switches, losses, protection}
 \textbf{Ideal}: $I_F\to\infty$, $V_{ON},R_{ON}\to0$; $V_{BR},R_{OFF}\to\infty$, $I_{OFF}\to0$; $t_d,t_r,t_s,t_f\to0$; gate power/voltage/current $\to0$; controllable on \emph{and} off; $dv/dt,di/dt,I^2t\to\infty$; $R_{JA}\to0$; cheap.
 \textbf{Practical}: finite times ($t_{on}=t_d+t_r$, $t_{off}=t_s+t_f$), $V_{on}\approx1$--3\,V, leakage, limited $V,I,dv/dt,di/dt$, SOA, $T_J\le150$--$200^\circ$C, gate drive costs power $\Rightarrow$ conduction + switching loss, $f_s$ limit.
@@ -138,7 +140,7 @@ PNPN, J1 J2 J3; forward blocking (J2 reverse), $V_{BO}$; latches if $I_A>I_L$, t
 
 \section{9. Exam traps}
 \begin{itemize}
-\item $V_m$ peak vs $V_s$ rms: ``220 V supply'' = rms; ``$V_m=230$'' = peak.
+\item $V_m$ peak vs $V_s$ rms: ``220 V supply'' = rms; ``$V_m=230$'' = peak. PF/TUF with $V_m$ gives 0.707 instead of 1.
 \item Transformer ``2:1'' = $N_p{:}N_s$ (step down). Say it.
 \item ``Maximum ripple'' = $\Delta I$ at the given $k$ \emph{or} the worst case at $k=0.5$: give both.
 \item $R_i$: $V_s/I_s$ with $I_s=kI_a$ (RLE). Slide: $V_s/I_a=R/k$ (R load only).

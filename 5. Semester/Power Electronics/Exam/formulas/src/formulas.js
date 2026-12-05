@@ -25,6 +25,7 @@
     {
       notes: [['Topic 1', 'Lecture Notes/Topic 1 - Introduction, Switches, Protection and Losses.md']],
       id: 'wave', title: 'Waveforms, losses, heat sink',
+      sym: 'I_p or I_m = peak of the pulse, I_rms = rms, I_avg = average. Check the pulse shape (rectangle, half-sine, triangle) before picking the formula.',
       blurb: 'Average and rms of the standard current pulses, form and crest factor, conduction and switching losses, the thermal chain from junction to air.',
       vars: {
         Ip: ['I_p', 'A', 'peak of the pulse'], T0: ['T_0', 's', 'pulse width (conduction time)'], T: ['T', 's', 'period'], f: ['f', 'Hz', 'frequency 1/T'],
@@ -68,6 +69,7 @@
     {
       notes: [['Topic 2', 'Lecture Notes/Topic 2 - Power Diodes and Diode Circuits.md']],
       id: 'diode', title: 'Power diodes and diode circuits',
+      sym: 'V_s here is a DC source (a battery switched in by the diode), not an AC rms value.',
       blurb: 'Shockley equation, reverse recovery, series sharing, and a diode switching a DC source onto RC, RL, LC and RLC loads.',
       vars: {
         TK: ['T', 'K', 'junction temperature in kelvin (273 + °C)'], VT: ['V_T', 'V', 'thermal voltage'], n: ['n', '', 'emission coefficient (1…2)'],
@@ -116,6 +118,7 @@
     {
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md'], ['Lecture 3', 'Lecture Notes/Lecture 3 - Diode Rectifiers (pre-read).md']],
       id: 'rect1', title: 'Single-phase rectifier, R load',
+      sym: 'V_m = PEAK of the secondary (v_s = V_m sin ωt). V_s = V_m/√2 = its RMS. Power, TUF and PF always use rms: V_s·I_s, never V_m. Only PIV and peak currents use V_m.',
       blurb: 'Full-wave bridge (and centre-tap) into a resistor: the performance parameters of Problem 3.1 and exam 2023 Q2a.',
       vars: {
         Vm: ['V_m', 'V', 'peak secondary voltage'], Vs: ['V_s', 'V', 'rms secondary voltage'], R: ['R', 'Ω', 'load resistance'],
@@ -127,7 +130,7 @@
         Isct: ['I_s^{ct}', 'A', 'rms current, one half of a centre-tapped secondary'], TUFct: ['TUF^{ct}', '', 'TUF, centre-tap', 'unit'], PIVct: ['PIV^{ct}', 'V', 'PIV, centre-tap'],
       },
       formulas: [
-        { name: 'rms of the secondary', tex: 'V_s = \\dfrac{V_m}{\\sqrt 2}', txt: 'Vs = Vm/sqrt(2)', vars: ['Vs', 'Vm'], f: v => v.Vs - v.Vm / Math.SQRT2 },
+        { name: 'rms of the secondary', tex: 'V_s = \\dfrac{V_m}{\\sqrt 2}', txt: 'Vs = Vm/sqrt(2)', vars: ['Vs', 'Vm'], f: v => v.Vs - v.Vm / Math.SQRT2, note: 'Peak to rms. This V_s, not V_m, goes into TUF and PF.' },
         { name: 'Average output', tex: 'V_{dc} = \\dfrac{2V_m}{\\pi} = 0.6366\\,V_m', txt: 'Vdc = 2*Vm/pi', vars: ['Vdc', 'Vm'], f: v => v.Vdc - 2 * v.Vm / PI, note: 'Half-wave: V_m/π, V_rms = V_m/2.' },
         { name: 'rms output', tex: 'V_{rms} = \\dfrac{V_m}{\\sqrt 2} = 0.707\\,V_m', txt: 'Vrms = Vm/sqrt(2)', vars: ['Vrms', 'Vm'], f: v => v.Vrms - v.Vm / Math.SQRT2 },
         { name: 'Average current', tex: 'I_{dc} = \\dfrac{V_{dc}}{R}', txt: 'Idc = Vdc/R', vars: ['Idc', 'Vdc', 'R'], f: v => v.Idc - v.Vdc / v.R },
@@ -139,11 +142,11 @@
         { name: 'Form factor', tex: 'FF = \\dfrac{V_{rms}}{V_{dc}}', txt: 'FF = Vrms/Vdc', vars: ['FF', 'Vrms', 'Vdc'], f: v => v.FF - v.Vrms / v.Vdc, note: '1.11 full-wave, 1.57 half-wave.' },
         { name: 'Ripple factor', tex: 'RF = \\dfrac{V_{ac}}{V_{dc}} = \\sqrt{FF^2 - 1}', txt: 'RF = Vac/Vdc', vars: ['RF', 'Vac', 'Vdc'], f: v => v.RF - v.Vac / v.Vdc, note: '48.2 % full-wave, 121 % half-wave.' },
         { name: 'Secondary current (bridge)', tex: 'I_s = I_{rms}', txt: 'Is = Irms', vars: ['Is', 'Irms'], f: v => v.Is - v.Irms, note: 'In a bridge the whole secondary carries the load current, alternately in each direction.' },
-        { name: 'Transformer utilisation factor (bridge)', tex: 'TUF = \\dfrac{P_{dc}}{V_s I_s}', txt: 'TUF = Pdc/(Vs*Is)', vars: ['TUF', 'Pdc', 'Vs', 'Is'], f: v => v.TUF - v.Pdc / (v.Vs * v.Is), note: 'Bridge with R load: 0.8106.' },
+        { name: 'Transformer utilisation factor (bridge)', tex: 'TUF = \\dfrac{P_{dc}}{V_s I_s}', txt: 'TUF = Pdc/(Vs*Is)', vars: ['TUF', 'Pdc', 'Vs', 'Is'], f: v => v.TUF - v.Pdc / (v.Vs * v.Is), note: 'V_s and I_s are both RMS (V_s = V_m/√2, not V_m). Bridge with R load: 0.8106 = η.' },
         { name: 'Peak inverse voltage (bridge)', tex: 'PIV = V_m', txt: 'PIV = Vm', vars: ['PIV', 'Vm'], f: v => v.PIV - v.Vm },
         { name: 'Peak input current', tex: 'I_{s,pk} = \\dfrac{V_m}{R}', txt: 'Ispk = Vm/R', vars: ['Ispk', 'Vm', 'R'], f: v => v.Ispk - v.Vm / v.R },
-        { name: 'Crest factor of the input current', tex: 'CF = \\dfrac{I_{s,pk}}{I_s}', txt: 'CF = Ispk/Is', vars: ['CF', 'Ispk', 'Is'], f: v => v.CF - v.Ispk / v.Is, note: '√2 for the bridge (sinusoidal input current).' },
-        { name: 'Input power factor', tex: 'PF = \\dfrac{P_{ac}}{V_s I_s}', txt: 'PF = Pac/(Vs*Is)', vars: ['PF', 'Pac', 'Vs', 'Is'], f: v => v.PF - v.Pac / (v.Vs * v.Is), note: 'Bridge with R: exactly 1. Centre-tap: 0.707.' },
+        { name: 'Crest factor of the input current', tex: 'CF = \\dfrac{I_{s,pk}}{I_s}', txt: 'CF = Ispk/Is', vars: ['CF', 'Ispk', 'Is'], f: v => v.CF - v.Ispk / v.Is, note: 'Peak over RMS. √2 for the bridge (sinusoidal input current).' },
+        { name: 'Input power factor', tex: 'PF = \\dfrac{P_{ac}}{V_s I_s}', txt: 'PF = Pac/(Vs*Is)', vars: ['PF', 'Pac', 'Vs', 'Is'], f: v => v.PF - v.Pac / (v.Vs * v.Is), note: 'Apparent power = RMS × RMS: V_s = V_m/√2, never the peak V_m (that gives 0.707 by mistake). Bridge with R: exactly 1. Centre-tap: 0.707.' },
         { name: 'Centre-tap: current in each half', tex: 'I_s^{ct} = \\dfrac{I_{rms}}{\\sqrt 2}', txt: 'Isct = Irms/sqrt(2)', vars: ['Isct', 'Irms'], f: v => v.Isct - v.Irms / Math.SQRT2, note: 'Each half winding conducts every other half cycle. V_s here is the voltage of one half.' },
         { name: 'Centre-tap: TUF', tex: 'TUF^{ct} = \\dfrac{P_{dc}}{2V_s I_s^{ct}}', txt: 'TUFct = Pdc/(2*Vs*Isct)', vars: ['TUFct', 'Pdc', 'Vs', 'Isct'], f: v => v.TUFct - v.Pdc / (2 * v.Vs * v.Isct), note: '0.5732 with an R load.' },
         { name: 'Centre-tap: PIV', tex: 'PIV^{ct} = 2V_m', txt: 'PIVct = 2*Vm', vars: ['PIVct', 'Vm'], f: v => v.PIVct - 2 * v.Vm },
@@ -153,6 +156,7 @@
     {
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'rectRL', title: 'Single-phase bridge, RL + E load',
+      sym: 'V_s = RMS supply voltage; the peak is √2·V_s. Every formula on this page takes the rms value.',
       blurb: 'Continuous and discontinuous load current with a battery or back-emf E (A.3.1, exam 2022 Q2), and the highly inductive load (A.3.2).',
       vars: {
         Vs: ['V_s', 'V', 'rms input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'angular frequency'],
@@ -181,6 +185,7 @@
     {
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'filter', title: 'Rectifier output filters',
+      sym: 'V_m = PEAK of the input voltage (the capacitor charges to the peak).',
       blurb: 'Smoothing capacitor across the load, and an L_e–C_e filter for a given ripple factor (single-phase full-wave, A.3.4).',
       vars: {
         Vm: ['V_m', 'V', 'peak input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'supply angular frequency'],
@@ -200,6 +205,7 @@
     {
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'rect3', title: 'Three-phase and multiphase rectifiers',
+      sym: "V_m = PEAK PHASE voltage; V_s = rms PHASE voltage; V_LL = rms LINE voltage = √3·V_s. A '400 V' supply is usually V_LL rms.",
       blurb: 'Six-diode bridge into R (Problem 3.4), q-phase star rectifier (Problem 3.3), and the voltage lost to commutation.',
       vars: {
         Vm: ['V_m', 'V', 'peak phase voltage'], Vph: ['V_s', 'V', 'rms phase voltage'], VLL: ['V_{LL}', 'V', 'rms line-to-line voltage'], R: ['R', 'Ω', 'load resistance'],
@@ -226,7 +232,7 @@
         { name: 'Average diode current', tex: 'I_{D,av} = \\dfrac{I_{dc}}{3} = 0.3183\\,I_m', txt: 'Idav = Idc/3', vars: ['Idav', 'Idc'], f: v => v.Idav - v.Idc / 3, note: 'Each diode conducts 120° of 360°.' },
         { name: 'rms diode current', tex: 'I_{D,rms} = I_m\\sqrt{\\tfrac1\\pi\\left(\\tfrac\\pi6 + \\tfrac12\\sin\\tfrac{2\\pi}{6}\\right)} = 0.5518\\,I_m', txt: 'Idrms = Im*sqrt((pi/6 + sin(2*pi/6)/2)/pi)', vars: ['Idrms', 'Im'], f: v => v.Idrms - v.Im * sq((PI / 6 + Math.sin(2 * PI / 6) / 2) / PI) },
         { name: 'Secondary (line) rms current', tex: 'I_s = \\sqrt 2\\,I_{D,rms} = 0.7804\\,I_m', txt: 'Is = sqrt(2)*Idrms', vars: ['Is', 'Idrms'], f: v => v.Is - sq(2) * v.Idrms, note: 'Two diodes per line, one per half cycle.' },
-        { name: 'Transformer utilisation factor', tex: 'TUF = \\dfrac{P_{dc}}{3V_s I_s}', txt: 'TUF = Pdc/(3*Vph*Is)', vars: ['TUF', 'Pdc', 'Vph', 'Is'], f: v => v.TUF - v.Pdc / (3 * v.Vph * v.Is), note: 'Bridge: 0.9542.' },
+        { name: 'Transformer utilisation factor', tex: 'TUF = \\dfrac{P_{dc}}{3V_s I_s}', txt: 'TUF = Pdc/(3*Vph*Is)', vars: ['TUF', 'Pdc', 'Vph', 'Is'], f: v => v.TUF - v.Pdc / (3 * v.Vph * v.Is), note: 'V_s and I_s are RMS PHASE values. Bridge: 0.9542.' },
         { name: 'Peak inverse voltage', tex: 'PIV = \\sqrt3\\,V_m', txt: 'PIV = sqrt(3)*Vm', vars: ['PIV', 'Vm'], f: v => v.PIV - sq(3) * v.Vm, note: 'Peak line-to-line voltage. Same for a 3-phase star (q = 3).' },
         { name: 'q-phase star: average output', tex: 'V_{dc} = V_m\\,\\dfrac{q}{\\pi}\\sin\\dfrac{\\pi}{q}', txt: 'Vdcq = Vm*q/pi*sin(pi/q)', vars: ['Vdcq', 'Vm', 'q'], f: v => v.Vdcq - v.Vm * v.q / PI * Math.sin(PI / v.q), note: 'q = 2: 0.6366 V_m (centre-tap). q = 3: 0.827 V_m. The output ripple is at q·f.' },
         { name: 'q-phase star: rms output', tex: 'V_{rms} = V_m\\sqrt{\\dfrac{q}{2\\pi}\\left(\\dfrac\\pi q + \\tfrac12\\sin\\dfrac{2\\pi}{q}\\right)}', txt: 'Vrmsq = Vm*sqrt(q/(2*pi)*(pi/q + sin(2*pi/q)/2))', vars: ['Vrmsq', 'Vm', 'q'], f: v => v.Vrmsq - v.Vm * sq(v.q / (2 * PI) * (PI / v.q + Math.sin(2 * PI / v.q) / 2)) },
@@ -237,6 +243,7 @@
     {
       notes: [['Topic 5', 'Lecture Notes/Topic 5 - DC-DC Converters.md'], ['Lecture 5', 'Lecture Notes/Lecture 5 - DC-DC Converters.md']],
       id: 'chopper', title: 'DC chopper (step-down, step-up)',
+      sym: 'V_s = DC supply voltage. No rms or peak here: the source is DC.',
       blurb: 'Switch + freewheeling diode into R or R-L-E: Assignment 5.1–5.4, exam 2023 Q3b and 2022 Q3b–g.',
       vars: {
         Vs: ['V_s', 'V', 'dc supply'], k: ['k', '', 'duty cycle t₁/T', 'unit'], f: ['f', 'Hz', 'chopping frequency'], T: ['T', 's', 'period'],
@@ -329,6 +336,7 @@
       return {
         notes: [['Topic 5', 'Lecture Notes/Topic 5 - DC-DC Converters.md'], ['Lecture 5', 'Lecture Notes/Lecture 5 - DC-DC Converters.md']],
         id: kind, title: B,
+        sym: 'V_s = DC input voltage, V_a = DC (average) output. No rms or peak here: the source is DC.',
         blurb: { buck: 'Lossless, continuous inductor current, linear ramps (Assignment 5.5, 3.5).', boost: 'Output above the input; continuous input current (Assignment 3.6).', buckboost: 'Inverted output, below or above the input (Assignment 3.7).' }[kind],
         vars, formulas: F,
       };
@@ -337,6 +345,7 @@
     {
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'inv1', title: 'Single-phase square-wave inverter',
+      sym: 'V_s = DC input (link) voltage. The outputs V_o, V_o1, V_on are rms values.',
       blurb: 'Half bridge (n_b = 1) or full bridge (n_b = 2) with 180° gating: Fourier series, THD, and the load current of an R, RL or RLC load (exams 2022 Q4c, 2023 Q4c).',
       vars: {
         nb: ['n_b', '', '1 = half bridge, 2 = full bridge', 'int'], Vs: ['V_s', 'V', 'dc input'], Vsq: ['V_{sq}', 'V', 'height of the output square wave'],
@@ -375,6 +384,7 @@
     {
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'inv3', title: 'Three-phase inverter',
+      sym: 'V_s = DC input (link) voltage. V_L and V_p are rms line and phase outputs.',
       blurb: '180° conduction (and 120°) six-step inverter into a Y load (A.6.4).',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], VL: ['V_L', 'V', 'rms line voltage'], VL1: ['V_{L1}', 'V', 'rms fundamental line voltage'], n: ['n', '', 'harmonic order', 'int'],
@@ -402,6 +412,7 @@
     {
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'pwm', title: 'PWM, SVPWM, harmonic elimination',
+      sym: 'V_s = DC input (link) voltage. Outputs are rms.',
       blurb: 'Voltage control and harmonic reduction: single-pulse, multiple-pulse, sinusoidal PWM, space-vector PWM, notches.',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], n: ['n', '', 'harmonic order', 'int'],
@@ -437,6 +448,7 @@
     {
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'multi', title: 'Multilevel inverters',
+      sym: 'V_dc = total DC-link voltage, E_m = the step per capacitor. Not rms values.',
       blurb: 'Diode-clamped, flying-capacitor and cascaded H-bridge: counts, levels, and the staircase spectrum (exams 2023 Q3c, 2022 Q6a–b, A.6.7).',
       vars: {
         m: ['m', '', 'number of levels (phase leg)'], Vdc: ['V_{dc}', 'V', 'total dc-link voltage'], Em: ['E_m', 'V', 'voltage per capacitor (step)'],
@@ -460,6 +472,7 @@
     {
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'thyr', title: 'Thyristor device and protection',
+      sym: 'V_s = the voltage across the thyristor when it blocks (a DC or peak value).',
       blurb: 'Two-transistor model, times, and the di/dt (series L) and dv/dt (RC snubber) protection.',
       vars: {
         IA: ['I_A', 'A', 'anode current'], IG: ['I_G', 'A', 'gate current'], al1: ['\\alpha_1', '', 'common-base gain, PNP part', 'unit'], al2: ['\\alpha_2', '', 'common-base gain, NPN part', 'unit'],
@@ -484,6 +497,7 @@
     {
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'ctrl1', title: 'Controlled rectifier, single-phase',
+      sym: "V_s = RMS secondary voltage, V_m = its PEAK = √2·V_s. Check which one the question gives: the figure's v_s = V_m sin ωt means 'V_m' is the peak.",
       blurb: 'Full converter with a ripple-free current (A.7.1, exam 2022 Q6c), the same bridge into R only (2022 Q5f, 2023 Q3d), the semiconverter, RLE load, and overlap.',
       vars: {
         Vp: ['V_p', 'V', 'rms primary voltage'], ntr: ['a', '', 'turns ratio N_p : N_s'], Vs: ['V_s', 'V', 'rms secondary voltage'], Vm: ['V_m', 'V', 'peak secondary voltage'],
@@ -527,6 +541,7 @@
     {
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'ctrl3', title: 'Controlled rectifier, three-phase',
+      sym: "V_m = PEAK PHASE voltage; V_LL = rms LINE voltage = √3·V_m/√2. A '400 V' supply is usually V_LL rms.",
       blurb: 'Six-thyristor full converter with a ripple-free current, and the overlap loss.',
       vars: {
         Vm: ['V_m', 'V', 'peak phase voltage'], VLL: ['V_{LL}', 'V', 'rms line-to-line voltage'], alpha: ['\\alpha', '°', 'delay angle', 'deg180'],
@@ -552,6 +567,7 @@
     {
       notes: [['Topic 9', 'Lecture Notes/Topic 9 - AC Voltage Controllers and Cycloconverters.md']],
       id: 'acctrl', title: 'AC voltage controller',
+      sym: 'V_s = RMS supply voltage (phase voltage for the 3φ star, line voltage across each delta branch).',
       blurb: 'Two anti-parallel thyristors (or a TRIAC) in series with the load: on-off control, phase control with an R load (A.7.9), an RL load (extinction angle), three-phase star and delta.',
       vars: {
         non: ['n', '', 'cycles on'], moff: ['m', '', 'cycles off'], kon: ['k', '', 'on fraction n/(n+m)', 'unit'],

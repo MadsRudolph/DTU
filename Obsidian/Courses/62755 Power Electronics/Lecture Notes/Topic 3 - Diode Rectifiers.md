@@ -50,10 +50,10 @@ Symbols used everywhere below:
 | AC component of output | $V_{ac} = \sqrt{V_{rms}^2 - V_{dc}^2}$ | rms of the ripple alone | 0 |
 | Form factor | $FF = V_{rms}/V_{dc}$ | shape of the output | 1 |
 | Ripple factor | $RF = V_{ac}/V_{dc} = \sqrt{FF^2 - 1}$ | ripple content | 0 |
-| Transformer utilization factor | $TUF = \dfrac{P_{dc}}{V_sI_s}$ | how much DC you get per VA of transformer | 1 |
+| Transformer utilization factor | $TUF = \dfrac{P_{dc}}{V_sI_s}$, $V_s$ and $I_s$ **rms** | how much DC you get per VA of transformer | 1 |
 | Displacement angle / factor | $\phi$ = angle between $v_s$ and the **fundamental** of $i_s$; $DF = \cos\phi$ | phase shift | 1 |
 | Harmonic factor = THD | $HF = \sqrt{\dfrac{I_s^2 - I_{s1}^2}{I_{s1}^2}} = \sqrt{\left(\dfrac{I_s}{I_{s1}}\right)^2 - 1}$ | distortion of the input current | 0 |
-| Power factor | $PF = \dfrac{V_sI_{s1}}{V_sI_s}\cos\phi = \dfrac{I_{s1}}{I_s}\cos\phi$ (general: $PF = P/(V_sI_s)$) | real power / apparent power | 1 |
+| Power factor | $PF = \dfrac{V_sI_{s1}}{V_sI_s}\cos\phi = \dfrac{I_{s1}}{I_s}\cos\phi$ (general: $PF = P/(V_sI_s)$, $V_s$ and $I_s$ **rms**) | real power / apparent power | 1 |
 | Crest factor | $CF = I_{s(peak)}/I_s$ | how peaky the input current is | $\sqrt2$ (sine) |
 
 > [!tip] "Efficiency" here is not about losses
@@ -61,6 +61,9 @@ Symbols used everywhere below:
 
 > [!note] Two ways the decks write PF
 > Revision slide 5 writes $PF = P_{ac}/(V_sI_s)$ (true power over VA, valid for an R load where all the power goes into R). Slide 16 writes $PF = (I_{s1}/I_s)\cos\phi$ (distortion × displacement). They are the same thing; use the second when the input current is non-sinusoidal (inductive load).
+
+> [!warning] V_s in PF and TUF is the RMS value, never the peak V_m
+> Apparent power is always **rms × rms**. If the question gives $v_s = V_m\sin\omega t$ with $V_m$ = 230 V, then $V_s = V_m/\sqrt2$ = 162.6 V goes into PF and TUF. Plugging in $V_m$ makes the bridge's PF come out as 0.707 instead of 1, and TUF wrong by the same √2 (exam 2023 Q2a). Only PIV and peak currents use $V_m$. Full list of what each symbol means per topic: [[Symbols - peak, rms, average and what Vs means]].
 
 ## 2. Single-phase rectifiers with a resistive load (Rev. slides 6–8)
 
