@@ -159,6 +159,14 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 
 .mlblock { font: 12px/1.5 var(--mono); color: var(--fg); background: var(--side); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; overflow-x: auto; cursor: copy; white-space: pre; }
 .mlblock:hover { border-color: var(--accent); }
+
+.givens { margin: 10px 0 22px; padding: 12px 16px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--side); }
+.givens h3 { margin: 0 0 2px; }
+.givens .note { margin: 0 0 8px; }
+.givens .fields { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.givens .gname { font-size: 11.5px; color: var(--faint); margin-left: 4px; }
+.givens .to-table { margin-top: 10px; font-size: 13px; color: var(--accent); padding: 0; }
+.givens .to-table:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -528,6 +536,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'inv1', title: 'Single-phase square-wave inverter',
       sym: 'V_s = DC input (link) voltage. The outputs V_o, V_o1, V_on are rms values.',
       keys: 'fourier series load current harmonics harmonic table thd rl rlc load full bridge half bridge h-bridge transistor current supply current output power io1 p01 square-wave inverter',
+      givens: ['nb', 'Vs', 'R', 'L', 'C', 'f'],
       blurb: 'Half bridge (n_b = 1) or full bridge (n_b = 2) with 180° gating: Fourier series, THD, and the load current of an R, RL or RLC load (exams 2022 Q4c, 2023 Q4c).',
       vars: {
         nb: ['n_b', '', '1 = half bridge, 2 = full bridge', 'int'], Vs: ['V_s', 'V', 'dc input'], Vsq: ['V_{sq}', 'V', 'height of the output square wave'],
@@ -568,6 +577,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'inv3', title: 'Three-phase inverter',
       sym: 'V_s = DC input (link) voltage. V_L and V_p are rms line and phase outputs.',
       keys: 'six-step 180 120 conduction line phase voltage harmonics fourier y load',
+      givens: ['Vs', 'R', 'L', 'f'],
       blurb: '180° conduction (and 120°) six-step inverter into a Y load (A.6.4).',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], VL: ['V_L', 'V', 'rms line voltage'], VL1: ['V_{L1}', 'V', 'rms fundamental line voltage'], n: ['n', '', 'harmonic order', 'int'],
@@ -2577,6 +2587,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
           h('button', { onclick: clearTopic }, 'Clear'))),
       h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 220*sqrt(2), 80e6 or 2.2k. Angles are in degrees. Capital V, I = rms (or DC); lowercase v, i = instantaneous; subscript m or p = peak; dc, a, avg = average. Power, PF and TUF use rms.')
     );
+    main.append(givensPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
     markNav();
@@ -2585,6 +2596,35 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
       const el = document.getElementById(`f-${t.id}-${focusFormula}`);
       if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); const i = $('input', el); if (i) i.focus(); }
     } else main.scrollTop = 0, window.scrollTo(0, 0);
+  }
+
+  // The page's input quantities (never the result of a formula, or the topic's own list) in one place.
+  function givenKeys(t) {
+    if (t.givens) return t.givens;
+    const out = new Set(t.formulas.map(F => F.vars[0]));
+    return [...new Set(t.formulas.flatMap(F => F.vars))].filter(k => !out.has(k));
+  }
+  function givensPanel(t) {
+    const keys = givenKeys(t);
+    const fields = keys.map(k => varField(t, k));
+    return h('section', { class: 'givens', id: 'givens' },
+      h('h3', {}, 'Givens'),
+      h('p', { class: 'note' }, 'Type the numbers from the question here once. Every formula below, the tables and the MATLAB lines pick them up. Leave a box empty if the question does not have it.'),
+      h('div', { class: 'fields' }, fields),
+      (t.widgets || []).length ? h('button', { class: 'to-table', onclick: () => { const w = $('.widget'); if (w) w.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 'Jump to the table and its MATLAB block ↓') : null);
+  }
+  function varField(t, k) {
+    const [sym, unit, name] = t.vars[k];
+    const inp = h('input', { 'data-key': k, inputmode: 'decimal', spellcheck: 'false', autocomplete: 'off', 'aria-label': name });
+    inp.addEventListener('input', () => {
+      const s = inp.value;
+      if (s.trim() === '') delete store.topics[t.id][k]; else store.topics[t.id][k] = s;
+      save(); refresh(inp);
+    });
+    inp.addEventListener('focus', () => { if (inp.classList.contains('computed')) inp.select(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; inp.dispatchEvent(new Event('input')); } });
+    return h('label', { class: 'field', title: name + (unit ? ` (${unit})` : '') },
+      h('span', { class: 'sym', html: tex(sym) }), inp, unit ? h('span', { class: 'unit' }, unit) : null, h('span', { class: 'gname' }, name));
   }
 
   function formulaRow(t, F, i) {
@@ -2632,6 +2672,13 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
     const consts = constValues();
     const res = E.propagate(t, givenNumbers(t), consts);
     lastResult = res;
+    document.querySelectorAll('#givens input[data-key]').forEach(inp => {
+      const k = inp.dataset.key, unit = t.vars[k][1], raw = raws[k];
+      inp.classList.remove('computed', 'given', 'invalid');
+      if (raw !== undefined) { inp.classList.add(Number.isFinite(E.parseInput(raw)) ? 'given' : 'invalid'); if (inp !== activeInput) inp.value = raw; }
+      else if (k in res.info) { inp.classList.add('computed'); if (inp !== activeInput) inp.value = E.fmt(res.values[k], unit); }
+      else if (inp !== activeInput) inp.value = '';
+    });
     document.querySelectorAll('#main .formula').forEach(sec => {
       const i = +sec.dataset.i, F = t.formulas[i], row = res.rows[i];
       sec.querySelectorAll('input[data-key]').forEach(inp => {

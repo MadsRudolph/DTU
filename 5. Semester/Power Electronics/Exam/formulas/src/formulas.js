@@ -349,6 +349,7 @@
       id: 'inv1', title: 'Single-phase square-wave inverter',
       sym: 'V_s = DC input (link) voltage. The outputs V_o, V_o1, V_on are rms values.',
       keys: 'fourier series load current harmonics harmonic table thd rl rlc load full bridge half bridge h-bridge transistor current supply current output power io1 p01 square-wave inverter',
+      givens: ['nb', 'Vs', 'R', 'L', 'C', 'f'],
       blurb: 'Half bridge (n_b = 1) or full bridge (n_b = 2) with 180° gating: Fourier series, THD, and the load current of an R, RL or RLC load (exams 2022 Q4c, 2023 Q4c).',
       vars: {
         nb: ['n_b', '', '1 = half bridge, 2 = full bridge', 'int'], Vs: ['V_s', 'V', 'dc input'], Vsq: ['V_{sq}', 'V', 'height of the output square wave'],
@@ -389,6 +390,7 @@
       id: 'inv3', title: 'Three-phase inverter',
       sym: 'V_s = DC input (link) voltage. V_L and V_p are rms line and phase outputs.',
       keys: 'six-step 180 120 conduction line phase voltage harmonics fourier y load',
+      givens: ['Vs', 'R', 'L', 'f'],
       blurb: '180° conduction (and 120°) six-step inverter into a Y load (A.6.4).',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], VL: ['V_L', 'V', 'rms line voltage'], VL1: ['V_{L1}', 'V', 'rms fundamental line voltage'], n: ['n', '', 'harmonic order', 'int'],

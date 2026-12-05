@@ -89,6 +89,7 @@
           h('button', { onclick: clearTopic }, 'Clear'))),
       h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 220*sqrt(2), 80e6 or 2.2k. Angles are in degrees. Capital V, I = rms (or DC); lowercase v, i = instantaneous; subscript m or p = peak; dc, a, avg = average. Power, PF and TUF use rms.')
     );
+    main.append(givensPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
     markNav();
@@ -97,6 +98,35 @@
       const el = document.getElementById(`f-${t.id}-${focusFormula}`);
       if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); const i = $('input', el); if (i) i.focus(); }
     } else main.scrollTop = 0, window.scrollTo(0, 0);
+  }
+
+  // The page's input quantities (never the result of a formula, or the topic's own list) in one place.
+  function givenKeys(t) {
+    if (t.givens) return t.givens;
+    const out = new Set(t.formulas.map(F => F.vars[0]));
+    return [...new Set(t.formulas.flatMap(F => F.vars))].filter(k => !out.has(k));
+  }
+  function givensPanel(t) {
+    const keys = givenKeys(t);
+    const fields = keys.map(k => varField(t, k));
+    return h('section', { class: 'givens', id: 'givens' },
+      h('h3', {}, 'Givens'),
+      h('p', { class: 'note' }, 'Type the numbers from the question here once. Every formula below, the tables and the MATLAB lines pick them up. Leave a box empty if the question does not have it.'),
+      h('div', { class: 'fields' }, fields),
+      (t.widgets || []).length ? h('button', { class: 'to-table', onclick: () => { const w = $('.widget'); if (w) w.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 'Jump to the table and its MATLAB block ↓') : null);
+  }
+  function varField(t, k) {
+    const [sym, unit, name] = t.vars[k];
+    const inp = h('input', { 'data-key': k, inputmode: 'decimal', spellcheck: 'false', autocomplete: 'off', 'aria-label': name });
+    inp.addEventListener('input', () => {
+      const s = inp.value;
+      if (s.trim() === '') delete store.topics[t.id][k]; else store.topics[t.id][k] = s;
+      save(); refresh(inp);
+    });
+    inp.addEventListener('focus', () => { if (inp.classList.contains('computed')) inp.select(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; inp.dispatchEvent(new Event('input')); } });
+    return h('label', { class: 'field', title: name + (unit ? ` (${unit})` : '') },
+      h('span', { class: 'sym', html: tex(sym) }), inp, unit ? h('span', { class: 'unit' }, unit) : null, h('span', { class: 'gname' }, name));
   }
 
   function formulaRow(t, F, i) {
@@ -144,6 +174,13 @@
     const consts = constValues();
     const res = E.propagate(t, givenNumbers(t), consts);
     lastResult = res;
+    document.querySelectorAll('#givens input[data-key]').forEach(inp => {
+      const k = inp.dataset.key, unit = t.vars[k][1], raw = raws[k];
+      inp.classList.remove('computed', 'given', 'invalid');
+      if (raw !== undefined) { inp.classList.add(Number.isFinite(E.parseInput(raw)) ? 'given' : 'invalid'); if (inp !== activeInput) inp.value = raw; }
+      else if (k in res.info) { inp.classList.add('computed'); if (inp !== activeInput) inp.value = E.fmt(res.values[k], unit); }
+      else if (inp !== activeInput) inp.value = '';
+    });
     document.querySelectorAll('#main .formula').forEach(sec => {
       const i = +sec.dataset.i, F = t.formulas[i], row = res.rows[i];
       sec.querySelectorAll('input[data-key]').forEach(inp => {

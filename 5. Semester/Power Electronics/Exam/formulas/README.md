@@ -7,7 +7,8 @@ results chain. Fields take arithmetic (`220*sqrt(2)`, `80e6`, `2.2k`, `15e-3`).
 **Angles are in degrees everywhere** (α, θ, μ, notch angles, SVPWM sector angle).
 
 - **Open:** double-click `power-formulas.html`. No internet, no install. Inputs are kept in the browser between visits.
-- **Keys:** `/` search, Enter opens the first hit, Esc clears a field.
+- **Givens panel:** the top of every page has one box per input quantity (the ones no formula on that page produces; the inverter pages list n_b, V_s, R, L, C, f₀). Type the question's numbers there once: every row, the tables and the MATLAB lines pick them up.
+- **Keys:** `/` search (pages and formulas), Enter opens the first hit, Esc clears a field.
 - **MATLAB:** every formula shows its MATLAB line (element-wise, so vectors work; `sind/cosd/atand` for angles); click it to copy.
   The line is always solved for the unknown: when the page works something out from a row, the line switches
   to that variable, and "MATLAB for" lets you pick any variable by hand.
