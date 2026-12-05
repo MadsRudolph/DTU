@@ -178,3 +178,19 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 .rp-val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
 .rp-name { color: var(--muted); }
 .rp-from { color: var(--faint); font-size: 12px; }
+
+/* plots */
+.plots-link { font-weight: 600; }
+.plots-panel { margin: 0 0 22px; padding: 10px 16px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.pp-all { font-size: 12.5px; }
+.pp-list { display: grid; gap: 12px; margin-top: 8px; }
+.pp-card { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: start; }
+.pp-card img, .pf-card img { width: 100%; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.pp-card.off { opacity: .55; }
+.pp-name { font-weight: 600; margin-bottom: 4px; }
+.pp-card code.ml, .pf-card code.ml { display: block; cursor: pointer; padding: 4px 8px; border-radius: 5px; background: var(--side); font-size: 13px; }
+.pp-num { display: block; color: var(--muted); font-size: 12px; margin: 3px 0 0 8px; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin-top: 12px; }
+.pf-card { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; }
+.pf-card h3 { margin: 0; font-size: 15px; }
+.pf-sig { margin: 0; font-size: 12.5px; font-family: ui-monospace, monospace; }

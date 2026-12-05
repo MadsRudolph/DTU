@@ -51,3 +51,4 @@
 - **Keep this brief up to date.** When you finish a deliverable, tick it here and add a line under "Log", so a fresh session can pick up from this file.
 - **Exam constraints:** written exams allow all aids but **no internet**, so every tool must work fully offline. The oral exam allows only **printed or handwritten** aids.
 - 5-Dec: Demo `Exam/practice/Exam_2023_demo.mlx` + `.pdf` (19 pages): the whole 2023 exam built only from formula-sheet copies (Givens → ticks → Copy ticked + answer line) + plotkit + short bullets, tidy_mlx → run → export. Values match the worked note. Mads's own Exam_2023.mlx untouched.
+- 5-Dec: Formula sheet: *Plot functions* page (13 previews, base64 in src/previews.js from tools/make_previews.*), *Plot it in MATLAB* box per page + 📈 rows in Results, ticked plots appended to Copy ticked as MATLAB (with the vars they need, e.g. Vm from Vs). Copied rect1 block + pe_rectifier ran in MATLAB. 2575/0.

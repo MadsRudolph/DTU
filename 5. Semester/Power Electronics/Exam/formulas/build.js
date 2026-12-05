@@ -45,6 +45,8 @@ const html = `<!DOCTYPE html>
 <script>${safeJs(read(path.join(ROOT, 'src', 'engine.js')))}</script>
 <script>${safeJs(read(path.join(ROOT, 'src', 'calc.js')))}</script>
 <script>${safeJs(read(path.join(ROOT, 'src', 'inverses.js')))}</script>
+<script>${safeJs(read(path.join(ROOT, 'src', 'plots.js')))}</script>
+<script>${safeJs(read(path.join(ROOT, 'src', 'previews.js')))}</script>
 <script>${safeJs(read(path.join(ROOT, 'src', 'app.js')))}</script>
 </body>
 </html>

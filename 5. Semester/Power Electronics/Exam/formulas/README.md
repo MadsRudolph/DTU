@@ -11,6 +11,11 @@ results chain. Fields take arithmetic and engineering units (`220*sqrt(2)`, `50m
 - **Results panel** (under Givens): every value worked out, with a tick box each. *Copy ticked as MATLAB* copies the
   givens and only the ticked results plus whatever they depend on, in order; *Copy answer line* gives
   `% Answer: TUF = 0.8106, PF = 1`. The inverter tables appear there too (tick = include the whole harmonic sum).
+- **Plots:** the sidebar's *Plot functions* page shows every plotkit function (`pe_…`) with a preview, its signature and an
+  example. Each formula page with a matching function has *Plot it in MATLAB*: the call written with the page's
+  variable names (and the same line with your numbers), and a 📈 row in Results, so the ticked plot is pasted at the end
+  of *Copy ticked as MATLAB*. Calls live in `src/plots.js`; previews: `matlab -batch "run('tools/make_previews.m')"`,
+  then `python3 tools/make_previews.py` (writes `src/previews.js`), then `node build.js`.
 - **Live-script format:** copied MATLAB puts each formula's name and equation on `%|` comment lines above its line
   (`%| **Input power factor**`, `%| $$PF = \frac{P_{ac}}{V_s I_s}$$`). In a plain script they are comments; in a live
   script, save and run `tidy_mlx('Exam_2023.mlx')` (plotkit) and they become bold text and equations between the code,

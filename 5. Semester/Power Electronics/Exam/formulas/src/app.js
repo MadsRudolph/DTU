@@ -4,6 +4,8 @@
   const { TOPICS, CONSTANTS, COURSE_DIR, EXAM_NOTES } = window.FORMULAS;
   const obsidian = rel => 'obsidian://open?path=' + encodeURIComponent(COURSE_DIR + rel);
   const E = window.ENGINE;
+  const PLOTS = window.PLOTS, PREVIEWS = window.PLOT_PREVIEWS || {};
+  const FUNC = fn => PLOTS.FUNCS.find(f => f.fn === fn);
   const $ = (sel, el = document) => el.querySelector(sel);
   const h = (tag, attrs = {}, ...kids) => {
     const el = document.createElement(tag);
@@ -40,6 +42,7 @@
   function buildSidebar() {
     const nav = $('#topics');
     nav.innerHTML = '';
+    nav.append(h('a', { href: '#plots', 'data-id': 'plots', class: 'plots-link' }, '📈 Plot functions (pe_…)'));
     TOPICS.forEach(t => {
       nav.append(h('a', { href: '#' + t.id, 'data-id': t.id }, t.title));
     });
@@ -90,6 +93,7 @@
       h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic and units, like 220*sqrt(2), 50mH, 200uF (or µF), 2.2k, 6us, 80%. Angles are in degrees. Capital V, I = rms (or DC); lowercase v, i = instantaneous; subscript m or p = peak; dc, a, avg = average. Power, PF and TUF use rms.')
     );
     main.append(givensPanel(t), resultsPanel(t));
+    if (PLOTS.ON_PAGE[t.id]) main.append(plotsPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
     markNav();
@@ -144,6 +148,7 @@
     const t = current, p = picks(t);
     Object.keys(lastResult.info).forEach(k => { p[k] = on; });
     document.querySelectorAll('.widget').forEach((w, j) => { p['#w' + j] = on; });
+    (PLOTS.ON_PAGE[t.id] || []).forEach((x, j) => { p['#p' + j] = on; });
     save(); refresh();
   }
   function updateResults(t, res) {
@@ -169,6 +174,45 @@
       cb.addEventListener('change', () => { picks(t)['#w' + j] = cb.checked; save(); });
       list.append(h('label', { class: 'rp-row', 'data-key': '#w' + j }, cb, h('span', { class: 'rp-sym' }, '▦'), h('span', { class: 'rp-val' }, 'table'),
         h('span', { class: 'rp-name' }, $('h3', w).textContent + ': the whole sum as a MATLAB block'), h('span', {})));
+    });
+    plotCalls(t, res).filter(p => p.line).forEach(p => {
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#p' + p.j] !== false;
+      cb.addEventListener('change', () => { picks(t)['#p' + p.j] = cb.checked; save(); });
+      list.append(h('label', { class: 'rp-row', 'data-key': '#p' + p.j }, cb, h('span', { class: 'rp-sym' }, '📈'), h('span', { class: 'rp-val' }, 'plot'),
+        h('span', { class: 'rp-name' }, p.name + ': ' + p.line), h('a', { class: 'rp-from', href: '#plots-here', onclick: e => { e.preventDefault(); $('#plots-here').scrollIntoView({ behavior: 'smooth' }); } }, 'preview')));
+    });
+  }
+
+  // The page's plotkit calls: the MATLAB line uses the page's variable names, so it runs after the givens block.
+  const pageValues = res => Object.fromEntries(Object.entries(res.values || {}).filter(([, v]) => Number.isFinite(v)));
+  const plotCalls = (t, res) => (PLOTS.ON_PAGE[t.id] || []).map((p, j) => {
+    const v = pageValues(res);
+    const line = p.need.every(k => k in v) ? p.call(v) : null;
+    return { ...p, j, line, missing: p.need.filter(k => !(k in v)) };
+  });
+  // the same line with the numbers put in, to show what MATLAB will get
+  const withNumbers = (t, line, res) => line.replace(/\b([A-Za-z]\w*)\b(?!\s*[=(])/g, (m, k) =>
+    t.vars[k] && Number.isFinite(res.values[k]) ? E.matlabInput(E.fmt(res.values[k])) : m);
+  function plotsPanel(t) {
+    return h('section', { class: 'plots-panel', id: 'plots-here' },
+      h('div', { class: 'rp-head' }, h('h3', {}, 'Plot it in MATLAB'),
+        h('a', { href: '#plots', class: 'pp-all' }, 'all plot functions →')),
+      h('p', { class: 'note' }, 'One line draws the figure and prints the key numbers. Ticked plots are added at the end of "Copy ticked as MATLAB" (and always to "Copy as MATLAB").'),
+      h('div', { class: 'pp-list' }));
+  }
+  function updatePlots(t, res) {
+    const list = $('#plots-here .pp-list');
+    if (!list) return;
+    list.innerHTML = '';
+    plotCalls(t, res).forEach(p => {
+      const card = h('div', { class: 'pp-card' + (p.line ? '' : ' off') },
+        PREVIEWS[p.preview || p.fn] ? h('img', { src: PREVIEWS[p.preview || p.fn], alt: p.fn, loading: 'lazy' }) : null,
+        h('div', {},
+          h('div', { class: 'pp-name' }, p.name),
+          p.line ? h('code', { class: 'ml', title: 'Click to copy', onclick: () => copyText(p.line, 'Plot line copied') }, p.line) : h('p', { class: 'note' }, 'Needs: ' + p.missing.map(k => t.vars[k][2]).join(', ')),
+          p.line ? h('code', { class: 'pp-num' }, '= ' + withNumbers(t, p.line, res)) : null,
+          h('p', { class: 'note' }, FUNC(p.fn).what)));
+      list.append(card);
     });
   }
 
@@ -285,6 +329,7 @@
     });
     document.querySelectorAll('#main .widget').forEach(w => w._update && w._update(res));
     updateResults(t, res);
+    updatePlots(t, res);
     markNav();
   }
 
@@ -363,6 +408,12 @@
       const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
       solved.forEach(([k]) => { if (picked(t, k)) add(k); });
     }
+    const plots = plotCalls(t, res).filter(p => p.line && (ticked !== true || picks(t)['#p' + p.j] !== false));
+    plots.forEach(p => p.need.concat(['E', 'f', 'L', 'C', 'Ia', 'mf', 'fc', 'fo', 'nb']).forEach(k => {
+      if (!new RegExp('\\b' + k + '\\b').test(p.line) || want.has(k) || !(k in res.info)) return;
+      const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
+      add(k);
+    }));
     const body = [];
     solved.filter(([k]) => want.has(k)).forEach(([k, inf]) => {
       const F = t.formulas[inf.from];
@@ -372,6 +423,7 @@
     const tables = [...document.querySelectorAll('.widget')].map((w, j) => [w, j])
       .filter(([w, j]) => w._matlab && (ticked !== true || picks(t)['#w' + j] !== false));
     tables.forEach(([w]) => body.push(`%| **${$('h3', w).textContent}**`, ...w._matlab.split('\n').filter(l => !l.startsWith('%% ') && !/% givens$/.test(l))));
+    plots.forEach(p => body.push(`%| **Plot: ${p.name.toLowerCase()}**`, p.line));
     const text = body.join('\n');
     const consts = Object.keys(CONSTANTS).filter(k => new RegExp('\\b' + k + '\\b').test(text));
     const c = constValues();
@@ -458,6 +510,30 @@
     main.append(list);
     current = null; markNav();
     return hits;
+  }
+
+  // ---------------- the plot functions page ----------------
+  function showPlotsPage() {
+    current = null;
+    const main = $('#main');
+    main.innerHTML = '';
+    main.append(
+      h('header', { class: 'topic-head' }, h('div', {},
+        h('h1', {}, 'Plot functions'),
+        h('p', { class: 'blurb' }, 'The plotkit (Exam/plotkit, on the MATLAB path from startup.m). One call draws the figure for a "plot / sketch the waveform" question and prints the key numbers; r = pe_…(…) also returns them in a struct. Add Save="name" to also write plots/name.png.'),
+        h('p', { class: 'symwarn' }, h('b', {}, 'AC sources are the PEAK Vm. '), 'If the paper gives an rms value, pass sqrt(2)*Vs. Angles in degrees. On a formula page the same calls appear filled in with your givens, under "Plot it in MATLAB".'))),
+      h('div', { class: 'pf-grid' }, PLOTS.FUNCS.map(f => {
+        const t = TOPICS.find(x => x.id === f.topic);
+        return h('article', { class: 'pf-card', id: 'pf-' + f.fn },
+          h('h3', {}, f.title),
+          PREVIEWS[f.fn] ? h('img', { src: PREVIEWS[f.fn], alt: f.fn + ' preview', loading: 'lazy' }) : null,
+          h('code', { class: 'ml', title: 'Click to copy the example', onclick: () => copyText(f.example, 'Example copied') }, f.example),
+          h('p', { class: 'pf-sig' }, h('b', {}, f.fn), ': ', f.sig),
+          h('p', { class: 'note' }, f.what),
+          t ? h('a', { href: '#' + t.id }, 'Formula page: ' + t.title + ' →') : null);
+      })));
+    document.querySelectorAll('#topics a').forEach(a => a.classList.toggle('active', a.dataset.id === 'plots'));
+    window.scrollTo(0, 0);
   }
 
   // ---------------- widgets ----------------
@@ -559,6 +635,7 @@
   // ---------------- routing, keys, theme ----------------
   function route() {
     const [id, i] = location.hash.slice(1).split('/');
+    if (id === 'plots') { showPlotsPage(); return; }
     showTopic(id || (store.last || TOPICS[0].id), i !== undefined ? +i : undefined);
     store.last = current.id; save();
   }
