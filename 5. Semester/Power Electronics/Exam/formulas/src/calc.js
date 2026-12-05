@@ -32,6 +32,44 @@
       const IQav = three ? Is / 3 : Is / 2;
       return { rows, I1, Io, THDv, DFv, THDi, P0, P01, Is, peak, sum9, IQrms: Io / Math.SQRT2, IQav, LOH: rows[1] ? rows[1].n : null };
     },
+    // The same harmonic sum as MATLAB lines, with the given values filled in (shown under the table, and in Copy as MATLAB)
+    invloadMatlab({ Vs, nb, R, L, C, f, nmax, three }) {
+      const g = x => String(+x.toPrecision(10));
+      const hasL = Number.isFinite(L) && L > 0, hasC = Number.isFinite(C) && C > 0;
+      const giv = [three ? null : `nb = ${g(nb)};`, `Vs = ${g(Vs)};`, `R = ${g(R)};`, hasL ? `L = ${g(L)};` : null, hasC ? `C = ${g(C)};` : null, `f = ${g(f)};`].filter(Boolean).join(' ');
+      const X = [hasL ? 'n*w*L' : '', hasC ? '1./(n*w*C)' : ''];
+      const Xline = hasL && hasC ? 'Xn = n*w*L - 1./(n*w*C);' : hasL ? 'Xn = n*w*L;' : hasC ? 'Xn = -1./(n*w*C);' : 'Xn = 0*n;';
+      const L_ = [];
+      if (three) {
+        L_.push('%% Three-phase six-step inverter into a Y-connected R-L load: sum over the harmonics', `${giv}   % givens`,
+          'w = 2*pi*f;', `n = 1:2:${nmax};  n = n(mod(n, 3) ~= 0);   % odd harmonics, triplens cancel`,
+          'Vn = 4*Vs*cos(n*pi/6)./(sqrt(3)*n*pi);       % peak phase-voltage harmonics (signed)');
+      } else {
+        L_.push(`%% Square-wave ${nb === 1 ? 'half' : 'full'}-bridge inverter into a series R-L-C load: sum over the harmonics`, `${giv}   % givens`,
+          'w = 2*pi*f;', `n = 1:2:${nmax};`.padEnd(40) + `% odd harmonics only`,
+          'Vsq = nb*Vs/2;                          % height of the square wave (full bridge: Vs)',
+          'Vn = 4*Vsq./(n*pi);                     % peak of each voltage harmonic');
+      }
+      L_.push(Xline.padEnd(40) + '% net reactance at n*w',
+        'Zn = sqrt(R^2 + Xn.^2);                 % impedance at n*w',
+        'thn = atand(Xn/R);                      % load angle at n*w, deg',
+        'In = abs(Vn)./Zn;                       % peak of each current harmonic',
+        'table_n_Vn_Zn_thn_In = [n(1:5); Vn(1:5); Zn(1:5); thn(1:5); In(1:5)].\'',
+        '% Fourier series: io(t) = sum In*sin(n*w*t - thn)',
+        'Io1 = In(1)/sqrt(2)                     % rms fundamental current',
+        'Io = sqrt(sum(In.^2)/2)                 % rms load current (add squares)',
+        'THDi = sqrt(Io^2 - Io1^2)/Io1           % THD of the current',
+        three ? 'P0 = 3*Io^2*R                           % output power, three phases' : 'P0 = Io^2*R                             % output power',
+        three ? 'P01 = 3*Io1^2*R                         % fundamental power' : 'P01 = Io1^2*R                           % fundamental power',
+        'Is = P0/Vs                              % average supply current (lossless)',
+        three ? 'IQav = Is/3                             % average transistor current' : 'IQav = Is/2                             % average transistor current',
+        'IQrms = Io/sqrt(2)                      % rms transistor current (conducts half the time)',
+        't = linspace(0, 1/f, 20001);',
+        'io = sum(sign(Vn).\'.*In.\'.*sind(n.\'*w*t*180/pi - thn.\'), 1);   % io(t) rebuilt from the series',
+        'Ipeak = max(abs(io))                    % true peak current',
+        'Ipeak_rashid = sum(In(n <= 9))          % Rashid: sum of harmonic peaks to n = 9');
+      return L_.join('\n');
+    },
     // staircase with one step E per positive angle: B_n = 4E/(nπ) Σ cos(nα_k)
     stair(E, angles, nmax) {
       const a = angles.map(x => x * Math.PI / 180);

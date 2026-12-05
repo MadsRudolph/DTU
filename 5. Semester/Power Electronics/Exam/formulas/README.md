@@ -41,6 +41,6 @@ Edit the formulas in `src/formulas.js` (residual form, one line each), then:
 `sample.js` picks one consistent sample point per formula (seeded), shared by the test, the symbolic solve and the
 MATLAB check. `src/calc.js` holds the harmonic sums behind the tables (also tested by `test.js`).
 
-Last checked 5-Dec-2026 (symbol boxes added): `node test.js` 2559 passed / 0 failed; `check_matlab_lines` 858 of 858 match (R2026a);
+Last checked 5-Dec-2026 (symbol boxes, page search, MATLAB block under the inverter tables: generated code run in R2026a gives the table values exactly): `node test.js` 2559 passed / 0 failed; `check_matlab_lines` 858 of 858 match (R2026a);
 page smoke-tested in headless Chromium (no console errors, 2023 Q4c values reproduced in the table).
 Engine and UI are the 34840 formula sheets' (`5. Semester/Acoustics and Noise Control/Exam/formulas/`), adapted.

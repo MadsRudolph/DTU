@@ -266,6 +266,7 @@
       lines.push(line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
     });
     if (!solved.length) lines.push('% Nothing worked out yet: every formula line on this page:', ...t.formulas.map(F => E.toMatlab(F)));
+    document.querySelectorAll('.widget').forEach(w => { if (w._matlab) lines.push('', w._matlab); });
     copyText(lines.join('\n'), 'MATLAB copied');
   }
   function copyText(text, msg) {
@@ -363,6 +364,7 @@
         body.innerHTML = '';
         const v = res.values, nmax = Math.max(1, Math.round(E.parseInput(st.nmax) || 199));
         const need = three ? ['Vs', 'R', 'f'] : ['nb', 'Vs', 'R', 'f'];
+        w._matlab = null;
         if (!need.every(k => Number.isFinite(v[k]))) { body.append(h('p', { class: 'alt' }, `Fill in ${need.map(k => plainSym(t, k)).join(', ')} above${three ? ' (and L)' : ' (and L, C if the load has them)'}.`)); return; }
         const r = CALC.invload({ Vs: v.Vs, nb: v.nb, R: v.R, L: v.L, C: v.C, f: v.f, nmax, three });
         const tbl = h('table', { class: 'bands' }, h('tr', {}, h('th', {}, 'n'), h('th', {}, three ? 'V_pn rms (V)' : 'V_on rms (V)'), h('th', {}, 'Z_n (Ω)'), h('th', {}, 'I_n rms (A)'), h('th', {}, 'I_n peak (A)'), h('th', {}, 'θ_n (°)')));
@@ -382,6 +384,11 @@
           out('Peak current (time domain)', E.fmt(r.peak), 'A'),
           out('Peak, Rashid: Σ peaks n ≤ 9', E.fmt(r.sum9), 'A')),
           h('p', { class: 'alt' }, `Summed to n = ${nmax}. The time-domain peak is the true one; Rashid's book adds the harmonic peaks (a safe upper bound): say which you use.`));
+        const mcode = CALC.invloadMatlab({ Vs: v.Vs, nb: v.nb, R: v.R, L: v.L, C: v.C, f: v.f, nmax, three });
+        w._matlab = mcode;
+        const pre = h('pre', { class: 'mlblock', title: 'Click to copy' }, mcode);
+        pre.addEventListener('click', () => copyText(mcode, 'MATLAB block copied'));
+        body.append(h('h3', { class: 'sub' }, 'The same in MATLAB (click to copy)'), pre);
       };
       w.addEventListener('recalc', () => refresh());
       return w;
