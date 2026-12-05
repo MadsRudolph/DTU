@@ -112,12 +112,29 @@
   }
 
   // Parse a number or a small arithmetic expression: 2*(5*8+5*3), 1.5e-3, 2k, sqrt(2), pi, 10^(3/10)
+  // Engineering notation: a number may carry an SI prefix and/or a unit, e.g. 50mH, 200uF, 200 µF, 2.2k, 10Ω, 50Hz, 6us, 80%, 45°.
+  const PREFIX = { p: 1e-12, n: 1e-9, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6, G: 1e9 };
+  function expandUnits(s) {
+    return s.replace(/(\d*\.?\d+(?:[eE][+\-]?\d+)?)\s*([pnuµμmkKMG])?(Hz|H|F|V|A|Ω|ohms?|Ohms?|s|W|%|°)?(?![A-Za-z0-9_(])/g, (all, num, pre, unit) => {
+      if (!pre && !unit) return all;
+      let f = pre ? PREFIX[pre] : 1;
+      if (unit === '%') f /= 100;
+      return f === 1 ? num : `(${num}*${f})`;
+    }).replace(/\)\s*(Hz|H|F|V|A|Ω|ohms?|Ohms?|s|W|°)$/, ')');   // unit after an expression: 220*sqrt(2) V
+  }
+  // A raw field as MATLAB: kept as typed if MATLAB reads it the same way, else the number.
+  function matlabInput(raw) {
+    const s = String(raw).trim(), v = parseInput(s);
+    const plain = s.replace(/\b(sqrt|exp|sin|cos|tan|asin|acos|atan|abs|pi)\b/g, '').replace(/[0-9eE.+\-*/()^\s]/g, '') === '';
+    return plain ? s : String(+v.toPrecision(12));
+  }
+
   function parseInput(raw) {
     if (raw === undefined || raw === null) return undefined;
     let s = String(raw).trim();
     if (!s) return undefined;
     s = s.replace(/,/g, '.').replace(/[×·]/g, '*').replace(/−/g, '-').replace(/π/g, 'pi').replace(/√/g, 'sqrt');
-    s = s.replace(/(\d)\s*k\b/g, '$1e3').replace(/(\d)\s*M\b/g, '$1e6');
+    s = expandUnits(s);
     const check = s.replace(/\b(sqrt|log10|log|ln|exp|sin|cos|tan|asin|acos|atan|abs|pi)\b/g, '').replace(/[0-9eE.+\-*/()^\s]/g, '');
     if (check.length) return NaN;
     const js = s.replace(/\^/g, '**')
@@ -168,7 +185,7 @@
     return `${lhs} = ${rhs}`;
   }
 
-  const api = { solve1, propagate, parseInput, fmt, substitute, toMatlab };
+  const api = { solve1, propagate, parseInput, matlabInput, fmt, substitute, toMatlab };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ENGINE = api;
 })(typeof self !== 'undefined' ? self : this);

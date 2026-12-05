@@ -87,7 +87,7 @@
           h('button', { onclick: copyMatlab, title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
           h('button', { onclick: copyWorking, title: 'Copy the given values and every worked step as plain text' }, 'Copy working'),
           h('button', { onclick: clearTopic }, 'Clear'))),
-      h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 220*sqrt(2), 80e6 or 2.2k. Angles are in degrees. Capital V, I = rms (or DC); lowercase v, i = instantaneous; subscript m or p = peak; dc, a, avg = average. Power, PF and TUF use rms.')
+      h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic and units, like 220*sqrt(2), 50mH, 200uF (or µF), 2.2k, 6us, 80%. Angles are in degrees. Capital V, I = rms (or DC); lowercase v, i = instantaneous; subscript m or p = peak; dc, a, avg = average. Power, PF and TUF use rms.')
     );
     main.append(givensPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
@@ -295,7 +295,7 @@
     const t = current, res = lastResult, raws = store.topics[t.id] || {};
     const lines = [`%% ${t.title}`, CONST_LINE()];
     const given = Object.keys(raws).filter(k => Number.isFinite(E.parseInput(raws[k])));
-    given.forEach(k => lines.push(`${k} = ${raws[k].trim()};${' '.repeat(Math.max(1, 14 - k.length - raws[k].trim().length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`));
+    given.forEach(k => lines.push(`${k} = ${E.matlabInput(raws[k])};${' '.repeat(Math.max(1, 14 - k.length - E.matlabInput(raws[k]).length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`));
     const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
     solved.forEach(([k, inf]) => {
       const F = t.formulas[inf.from];

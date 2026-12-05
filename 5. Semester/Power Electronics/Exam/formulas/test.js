@@ -109,6 +109,24 @@ const st = C.stair(1, el.angles, 999); close(st.B1, 0.8 * 4 * 5 / Math.PI, 1e-9,
 close(E.parseInput('220*sqrt(2)'), 311.127, 1e-6, 'expression');
 close(E.parseInput('2.2k'), 2200, 0, 'k suffix');
 close(E.parseInput('80e6'), 8e7, 0, 'exponent');
+close(E.parseInput('50mH'), 0.05, 1e-15, 'mH');
+close(E.parseInput('200uF'), 200e-6, 1e-18, 'uF');
+close(E.parseInput('200 µF'), 200e-6, 1e-18, 'µF with space');
+close(E.parseInput('200μF'), 200e-6, 1e-18, 'Greek mu');
+close(E.parseInput('6us'), 6e-6, 1e-18, 'us');
+close(E.parseInput('15e-3'), 0.015, 1e-15, 'exponent with minus');
+close(E.parseInput('10Ω'), 10, 0, 'ohm sign');
+close(E.parseInput('2.2kΩ'), 2200, 1e-9, 'kOhm');
+close(E.parseInput('50Hz'), 50, 0, 'Hz');
+close(E.parseInput('50 kHz'), 50e3, 1e-9, 'kHz');
+close(E.parseInput('230 V'), 230, 0, 'V');
+close(E.parseInput('80%'), 0.8, 1e-15, 'percent');
+close(E.parseInput('45°'), 45, 0, 'degree');
+close(E.parseInput('220*sqrt(2) V'), 311.127, 1e-3, 'expression with unit');
+close(E.parseInput('2M'), 2e6, 0, 'M suffix');
+close(E.parseInput('1e9'), 1e9, 0, 'big exponent');
+if (!Number.isNaN(E.parseInput('5mx'))) { console.log('FAIL junk accepted'); process.exitCode = 1; }
+if (E.matlabInput('50mH') !== '0.05' || E.matlabInput('220*sqrt(2)') !== '220*sqrt(2)') { console.log('FAIL matlabInput', E.matlabInput('50mH')); process.exitCode = 1; }
 ok(Number.isNaN(E.parseInput('alert(1)')), 'rejects code');
 
 // 5. every Obsidian link points at an existing note (the exam notes may still be on their way)
