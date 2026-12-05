@@ -26,6 +26,7 @@
       notes: [['Topic 1', 'Lecture Notes/Topic 1 - Introduction, Switches, Protection and Losses.md']],
       id: 'wave', title: 'Waveforms, losses, heat sink',
       sym: 'I_p or I_m = peak of the pulse, I_rms = rms, I_avg = average. Check the pulse shape (rectangle, half-sine, triangle) before picking the formula.',
+      givens: [['Pulse', ['Ip', 'T0', 'T', 'f']], ['Ramp on a pedestal', ['I1', 'I2']], ['Form / crest factor', ['Xrms', 'Xav', 'Xpk']], ['Conduction loss', ['V0', 'Ron', 'Id_av', 'Id_rms']], ['Switching loss', ['Vsw', 'Isw', 'ton', 'toff', 'fs']], ['Heat sink', ['Ta', 'PT', 'Rjc', 'Rcs', 'Rsa']]],
       blurb: 'Average and rms of the standard current pulses, form and crest factor, conduction and switching losses, the thermal chain from junction to air.',
       vars: {
         Ip: ['I_p', 'A', 'peak of the pulse'], T0: ['T_0', 's', 'pulse width (conduction time)'], T: ['T', 's', 'period'], f: ['f', 'Hz', 'frequency 1/T'],
@@ -70,6 +71,7 @@
       notes: [['Topic 2', 'Lecture Notes/Topic 2 - Power Diodes and Diode Circuits.md']],
       id: 'diode', title: 'Power diodes and diode circuits',
       sym: 'V_s here is a DC source (a battery switched in by the diode), not an AC rms value.',
+      givens: [['Reverse recovery', ['trr', 'SF', 'didt', 'ta', 'tb']], ['Shockley', ['Is', 'VD', 'n', 'TK']], ['Series diodes', ['VDt', 'Rsh', 'IS1', 'IS2', 'R2']], ['RC / RL / LC circuit', ['Vs', 'Vc0', 'R', 'L', 'C', 't']]],
       blurb: 'Shockley equation, reverse recovery, series sharing, and a diode switching a DC source onto RC, RL, LC and RLC loads.',
       vars: {
         TK: ['T', 'K', 'junction temperature in kelvin (273 + °C)'], VT: ['V_T', 'V', 'thermal voltage'], n: ['n', '', 'emission coefficient (1…2)'],
@@ -120,6 +122,7 @@
       id: 'rect1', title: 'Single-phase rectifier, R load',
       sym: 'V_m = PEAK of the secondary (v_s = V_m sin ωt). V_s = V_m/√2 = its RMS. Power, TUF and PF always use rms: V_s·I_s, never V_m. Only PIV and peak currents use V_m.',
       keys: 'efficiency form factor ripple factor tuf piv crest factor power factor bridge centre tap',
+      givens: ['Vm', 'Vs', 'R'],
       blurb: 'Full-wave bridge (and centre-tap) into a resistor: the performance parameters of Problem 3.1 and exam 2023 Q2a.',
       vars: {
         Vm: ['V_m', 'V', 'peak secondary voltage'], Vs: ['V_s', 'V', 'rms secondary voltage'], R: ['R', 'Ω', 'load resistance'],
@@ -158,6 +161,7 @@
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'rectRL', title: 'Single-phase bridge, RL + E load',
       sym: 'V_s = RMS supply voltage; the peak is √2·V_s. Every formula on this page takes the rms value.',
+      givens: ['Vs', 'f', 'R', 'L', 'E', 'Ia', 'wt'],
       blurb: 'Continuous and discontinuous load current with a battery or back-emf E (A.3.1, exam 2022 Q2), and the highly inductive load (A.3.2).',
       vars: {
         Vs: ['V_s', 'V', 'rms input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'angular frequency'],
@@ -187,6 +191,7 @@
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'filter', title: 'Rectifier output filters',
       sym: 'V_m = PEAK of the input voltage (the capacitor charges to the peak).',
+      givens: ['Vm', 'f', 'R', 'C', 'Le', 'Ce'],
       blurb: 'Smoothing capacitor across the load, and an L_e–C_e filter for a given ripple factor (single-phase full-wave, A.3.4).',
       vars: {
         Vm: ['V_m', 'V', 'peak input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'supply angular frequency'],
@@ -207,6 +212,7 @@
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'rect3', title: 'Three-phase and multiphase rectifiers',
       sym: "V_m = PEAK PHASE voltage; V_s = rms PHASE voltage; V_LL = rms LINE voltage = √3·V_s. A '400 V' supply is usually V_LL rms.",
+      givens: ['Vm', 'Vph', 'VLL', 'R', 'f', 'q', 'Lc'],
       blurb: 'Six-diode bridge into R (Problem 3.4), q-phase star rectifier (Problem 3.3), and the voltage lost to commutation.',
       vars: {
         Vm: ['V_m', 'V', 'peak phase voltage'], Vph: ['V_s', 'V', 'rms phase voltage'], VLL: ['V_{LL}', 'V', 'rms line-to-line voltage'], R: ['R', 'Ω', 'load resistance'],
@@ -246,6 +252,7 @@
       id: 'chopper', title: 'DC chopper (step-down, step-up)',
       sym: 'V_s = DC supply voltage. No rms or peak here: the source is DC.',
       keys: 'dc-dc rle load back emf ripple continuous discontinuous i1 i2 four-quadrant',
+      givens: ['Vs', 'k', 'f', 'R', 'L', 'E', 'vch'],
       blurb: 'Switch + freewheeling diode into R or R-L-E: Assignment 5.1–5.4, exam 2023 Q3b and 2022 Q3b–g.',
       vars: {
         Vs: ['V_s', 'V', 'dc supply'], k: ['k', '', 'duty cycle t₁/T', 'unit'], f: ['f', 'Hz', 'chopping frequency'], T: ['T', 's', 'period'],
@@ -338,6 +345,7 @@
       return {
         notes: [['Topic 5', 'Lecture Notes/Topic 5 - DC-DC Converters.md'], ['Lecture 5', 'Lecture Notes/Lecture 5 - DC-DC Converters.md']],
         id: kind, title: B,
+        givens: ['Vs', 'k', 'f', 'L', 'C', 'R'],
         sym: 'V_s = DC input voltage, V_a = DC (average) output. No rms or peak here: the source is DC.',
         blurb: { buck: 'Lossless, continuous inductor current, linear ramps (Assignment 5.5, 3.5).', boost: 'Output above the input; continuous input current (Assignment 3.6).', buckboost: 'Inverted output, below or above the input (Assignment 3.7).' }[kind],
         vars, formulas: F,
@@ -420,6 +428,7 @@
       id: 'pwm', title: 'PWM, SVPWM, harmonic elimination',
       sym: 'V_s = DC input (link) voltage. Outputs are rms.',
       keys: 'modulation techniques sinusoidal spwm space vector svpwm notches harmonic elimination modulation index',
+      givens: [['Single / multiple pulse', ['Vs', 'dsp', 'p', 'n']], ['Sinusoidal PWM', ['M', 'Ar', 'Ac', 'fc', 'fo']], ['SVPWM', ['Vref', 'Ts', 'thv']], ['Notches', ['a1', 'a2']]],
       blurb: 'Voltage control and harmonic reduction: single-pulse, multiple-pulse, sinusoidal PWM, space-vector PWM, notches.',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], n: ['n', '', 'harmonic order', 'int'],
@@ -457,6 +466,7 @@
       id: 'multi', title: 'Multilevel inverters',
       sym: 'V_dc = total DC-link voltage, E_m = the step per capacitor. Not rms values.',
       keys: 'multilevel levels staircase spectrum switching angles cascaded h-bridge diode clamped flying capacitor 7-level 5-level',
+      givens: ['Vdc', 'm', 's', 'kd'],
       blurb: 'Diode-clamped, flying-capacitor and cascaded H-bridge: counts, levels, and the staircase spectrum (exams 2023 Q3c, 2022 Q6a–b, A.6.7).',
       vars: {
         m: ['m', '', 'number of levels (phase leg)'], Vdc: ['V_{dc}', 'V', 'total dc-link voltage'], Em: ['E_m', 'V', 'voltage per capacitor (step)'],
@@ -481,6 +491,7 @@
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'thyr', title: 'Thyristor device and protection',
       sym: 'V_s = the voltage across the thyristor when it blocks (a DC or peak value).',
+      givens: [['Two-transistor model', ['al1', 'al2', 'IG', 'Ic1', 'Ic2']], ['Times', ['td', 'tr', 'trr', 'trc']], ['Protection', ['Vs', 'didt', 'dvdt', 'Rs', 'Cs', 'ITD']]],
       blurb: 'Two-transistor model, times, and the di/dt (series L) and dv/dt (RC snubber) protection.',
       vars: {
         IA: ['I_A', 'A', 'anode current'], IG: ['I_G', 'A', 'gate current'], al1: ['\\alpha_1', '', 'common-base gain, PNP part', 'unit'], al2: ['\\alpha_2', '', 'common-base gain, NPN part', 'unit'],
@@ -507,6 +518,7 @@
       id: 'ctrl1', title: 'Controlled rectifier, single-phase',
       sym: "V_s = RMS secondary voltage, V_m = its PEAK = √2·V_s. Check which one the question gives: the figure's v_s = V_m sin ωt means 'V_m' is the peak.",
       keys: 'thyristor full converter firing angle alpha delay semiconverter',
+      givens: [['Supply', ['Vp', 'ntr', 'Vs', 'Vm', 'f']], ['Converter and load', ['alpha', 'Ia', 'R', 'L', 'E', 'Lc']]],
       blurb: 'Full converter with a ripple-free current (A.7.1, exam 2022 Q6c), the same bridge into R only (2022 Q5f, 2023 Q3d), the semiconverter, RLE load, and overlap.',
       vars: {
         Vp: ['V_p', 'V', 'rms primary voltage'], ntr: ['a', '', 'turns ratio N_p : N_s'], Vs: ['V_s', 'V', 'rms secondary voltage'], Vm: ['V_m', 'V', 'peak secondary voltage'],
@@ -551,6 +563,7 @@
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'ctrl3', title: 'Controlled rectifier, three-phase',
       sym: "V_m = PEAK PHASE voltage; V_LL = rms LINE voltage = √3·V_m/√2. A '400 V' supply is usually V_LL rms.",
+      givens: ['VLL', 'Vm', 'alpha', 'Ia', 'f', 'Lc'],
       blurb: 'Six-thyristor full converter with a ripple-free current, and the overlap loss.',
       vars: {
         Vm: ['V_m', 'V', 'peak phase voltage'], VLL: ['V_{LL}', 'V', 'rms line-to-line voltage'], alpha: ['\\alpha', '°', 'delay angle', 'deg180'],
@@ -578,6 +591,7 @@
       id: 'acctrl', title: 'AC voltage controller',
       sym: 'V_s = RMS supply voltage (phase voltage for the 3φ star, line voltage across each delta branch).',
       keys: 'ac voltage controller triac phase control on-off integral cycle',
+      givens: [['Supply and load', ['Vs', 'VLL', 'f', 'R', 'L', 'alpha']], ['On-off control', ['non', 'moff']]],
       blurb: 'Two anti-parallel thyristors (or a TRIAC) in series with the load: on-off control, phase control with an R load (A.7.9), an RL load (extinction angle), three-phase star and delta.',
       vars: {
         non: ['n', '', 'cycles on'], moff: ['m', '', 'cycles off'], kon: ['k', '', 'on fraction n/(n+m)', 'unit'],

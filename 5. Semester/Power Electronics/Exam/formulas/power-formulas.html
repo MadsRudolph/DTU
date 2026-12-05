@@ -167,6 +167,25 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 .givens .gname { font-size: 11.5px; color: var(--faint); margin-left: 4px; }
 .givens .to-table { margin-top: 10px; font-size: 13px; color: var(--accent); padding: 0; }
 .givens .to-table:hover { text-decoration: underline; }
+
+.ggroup { display: flex; align-items: baseline; gap: 12px; padding: 3px 0; }
+.ggroup.labelled { border-top: 1px dashed var(--rule); padding-top: 6px; }
+.ggroup.labelled:first-of-type { border-top: 0; }
+.glabel { flex: none; width: 150px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.results-panel { margin: 0 0 22px; padding: 10px 16px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.results-panel.empty .rp-actions { opacity: .4; }
+.rp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.rp-head h3 { margin: 0; }
+.rp-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.rp-actions button { font-size: 12.5px; color: var(--muted); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--rule); }
+.rp-actions button.main { color: var(--accent); border-color: var(--accent); }
+.rp-actions button:hover { background: var(--side); }
+.rp-list { margin-top: 8px; display: grid; gap: 1px; }
+.rp-row { display: grid; grid-template-columns: 20px 70px 120px 1fr auto; align-items: baseline; gap: 10px; padding: 3px 4px; border-radius: 4px; font-size: 13.5px; cursor: pointer; }
+.rp-row:hover { background: var(--side); }
+.rp-val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
+.rp-name { color: var(--muted); }
+.rp-from { color: var(--faint); font-size: 12px; }
 </style>
 </head>
 <body>
@@ -213,6 +232,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 1', 'Lecture Notes/Topic 1 - Introduction, Switches, Protection and Losses.md']],
       id: 'wave', title: 'Waveforms, losses, heat sink',
       sym: 'I_p or I_m = peak of the pulse, I_rms = rms, I_avg = average. Check the pulse shape (rectangle, half-sine, triangle) before picking the formula.',
+      givens: [['Pulse', ['Ip', 'T0', 'T', 'f']], ['Ramp on a pedestal', ['I1', 'I2']], ['Form / crest factor', ['Xrms', 'Xav', 'Xpk']], ['Conduction loss', ['V0', 'Ron', 'Id_av', 'Id_rms']], ['Switching loss', ['Vsw', 'Isw', 'ton', 'toff', 'fs']], ['Heat sink', ['Ta', 'PT', 'Rjc', 'Rcs', 'Rsa']]],
       blurb: 'Average and rms of the standard current pulses, form and crest factor, conduction and switching losses, the thermal chain from junction to air.',
       vars: {
         Ip: ['I_p', 'A', 'peak of the pulse'], T0: ['T_0', 's', 'pulse width (conduction time)'], T: ['T', 's', 'period'], f: ['f', 'Hz', 'frequency 1/T'],
@@ -257,6 +277,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 2', 'Lecture Notes/Topic 2 - Power Diodes and Diode Circuits.md']],
       id: 'diode', title: 'Power diodes and diode circuits',
       sym: 'V_s here is a DC source (a battery switched in by the diode), not an AC rms value.',
+      givens: [['Reverse recovery', ['trr', 'SF', 'didt', 'ta', 'tb']], ['Shockley', ['Is', 'VD', 'n', 'TK']], ['Series diodes', ['VDt', 'Rsh', 'IS1', 'IS2', 'R2']], ['RC / RL / LC circuit', ['Vs', 'Vc0', 'R', 'L', 'C', 't']]],
       blurb: 'Shockley equation, reverse recovery, series sharing, and a diode switching a DC source onto RC, RL, LC and RLC loads.',
       vars: {
         TK: ['T', 'K', 'junction temperature in kelvin (273 + °C)'], VT: ['V_T', 'V', 'thermal voltage'], n: ['n', '', 'emission coefficient (1…2)'],
@@ -307,6 +328,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'rect1', title: 'Single-phase rectifier, R load',
       sym: 'V_m = PEAK of the secondary (v_s = V_m sin ωt). V_s = V_m/√2 = its RMS. Power, TUF and PF always use rms: V_s·I_s, never V_m. Only PIV and peak currents use V_m.',
       keys: 'efficiency form factor ripple factor tuf piv crest factor power factor bridge centre tap',
+      givens: ['Vm', 'Vs', 'R'],
       blurb: 'Full-wave bridge (and centre-tap) into a resistor: the performance parameters of Problem 3.1 and exam 2023 Q2a.',
       vars: {
         Vm: ['V_m', 'V', 'peak secondary voltage'], Vs: ['V_s', 'V', 'rms secondary voltage'], R: ['R', 'Ω', 'load resistance'],
@@ -345,6 +367,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'rectRL', title: 'Single-phase bridge, RL + E load',
       sym: 'V_s = RMS supply voltage; the peak is √2·V_s. Every formula on this page takes the rms value.',
+      givens: ['Vs', 'f', 'R', 'L', 'E', 'Ia', 'wt'],
       blurb: 'Continuous and discontinuous load current with a battery or back-emf E (A.3.1, exam 2022 Q2), and the highly inductive load (A.3.2).',
       vars: {
         Vs: ['V_s', 'V', 'rms input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'angular frequency'],
@@ -374,6 +397,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'filter', title: 'Rectifier output filters',
       sym: 'V_m = PEAK of the input voltage (the capacitor charges to the peak).',
+      givens: ['Vm', 'f', 'R', 'C', 'Le', 'Ce'],
       blurb: 'Smoothing capacitor across the load, and an L_e–C_e filter for a given ripple factor (single-phase full-wave, A.3.4).',
       vars: {
         Vm: ['V_m', 'V', 'peak input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'supply angular frequency'],
@@ -394,6 +418,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'rect3', title: 'Three-phase and multiphase rectifiers',
       sym: "V_m = PEAK PHASE voltage; V_s = rms PHASE voltage; V_LL = rms LINE voltage = √3·V_s. A '400 V' supply is usually V_LL rms.",
+      givens: ['Vm', 'Vph', 'VLL', 'R', 'f', 'q', 'Lc'],
       blurb: 'Six-diode bridge into R (Problem 3.4), q-phase star rectifier (Problem 3.3), and the voltage lost to commutation.',
       vars: {
         Vm: ['V_m', 'V', 'peak phase voltage'], Vph: ['V_s', 'V', 'rms phase voltage'], VLL: ['V_{LL}', 'V', 'rms line-to-line voltage'], R: ['R', 'Ω', 'load resistance'],
@@ -433,6 +458,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'chopper', title: 'DC chopper (step-down, step-up)',
       sym: 'V_s = DC supply voltage. No rms or peak here: the source is DC.',
       keys: 'dc-dc rle load back emf ripple continuous discontinuous i1 i2 four-quadrant',
+      givens: ['Vs', 'k', 'f', 'R', 'L', 'E', 'vch'],
       blurb: 'Switch + freewheeling diode into R or R-L-E: Assignment 5.1–5.4, exam 2023 Q3b and 2022 Q3b–g.',
       vars: {
         Vs: ['V_s', 'V', 'dc supply'], k: ['k', '', 'duty cycle t₁/T', 'unit'], f: ['f', 'Hz', 'chopping frequency'], T: ['T', 's', 'period'],
@@ -525,6 +551,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       return {
         notes: [['Topic 5', 'Lecture Notes/Topic 5 - DC-DC Converters.md'], ['Lecture 5', 'Lecture Notes/Lecture 5 - DC-DC Converters.md']],
         id: kind, title: B,
+        givens: ['Vs', 'k', 'f', 'L', 'C', 'R'],
         sym: 'V_s = DC input voltage, V_a = DC (average) output. No rms or peak here: the source is DC.',
         blurb: { buck: 'Lossless, continuous inductor current, linear ramps (Assignment 5.5, 3.5).', boost: 'Output above the input; continuous input current (Assignment 3.6).', buckboost: 'Inverted output, below or above the input (Assignment 3.7).' }[kind],
         vars, formulas: F,
@@ -607,6 +634,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'pwm', title: 'PWM, SVPWM, harmonic elimination',
       sym: 'V_s = DC input (link) voltage. Outputs are rms.',
       keys: 'modulation techniques sinusoidal spwm space vector svpwm notches harmonic elimination modulation index',
+      givens: [['Single / multiple pulse', ['Vs', 'dsp', 'p', 'n']], ['Sinusoidal PWM', ['M', 'Ar', 'Ac', 'fc', 'fo']], ['SVPWM', ['Vref', 'Ts', 'thv']], ['Notches', ['a1', 'a2']]],
       blurb: 'Voltage control and harmonic reduction: single-pulse, multiple-pulse, sinusoidal PWM, space-vector PWM, notches.',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], n: ['n', '', 'harmonic order', 'int'],
@@ -644,6 +672,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'multi', title: 'Multilevel inverters',
       sym: 'V_dc = total DC-link voltage, E_m = the step per capacitor. Not rms values.',
       keys: 'multilevel levels staircase spectrum switching angles cascaded h-bridge diode clamped flying capacitor 7-level 5-level',
+      givens: ['Vdc', 'm', 's', 'kd'],
       blurb: 'Diode-clamped, flying-capacitor and cascaded H-bridge: counts, levels, and the staircase spectrum (exams 2023 Q3c, 2022 Q6a–b, A.6.7).',
       vars: {
         m: ['m', '', 'number of levels (phase leg)'], Vdc: ['V_{dc}', 'V', 'total dc-link voltage'], Em: ['E_m', 'V', 'voltage per capacitor (step)'],
@@ -668,6 +697,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'thyr', title: 'Thyristor device and protection',
       sym: 'V_s = the voltage across the thyristor when it blocks (a DC or peak value).',
+      givens: [['Two-transistor model', ['al1', 'al2', 'IG', 'Ic1', 'Ic2']], ['Times', ['td', 'tr', 'trr', 'trc']], ['Protection', ['Vs', 'didt', 'dvdt', 'Rs', 'Cs', 'ITD']]],
       blurb: 'Two-transistor model, times, and the di/dt (series L) and dv/dt (RC snubber) protection.',
       vars: {
         IA: ['I_A', 'A', 'anode current'], IG: ['I_G', 'A', 'gate current'], al1: ['\\alpha_1', '', 'common-base gain, PNP part', 'unit'], al2: ['\\alpha_2', '', 'common-base gain, NPN part', 'unit'],
@@ -694,6 +724,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'ctrl1', title: 'Controlled rectifier, single-phase',
       sym: "V_s = RMS secondary voltage, V_m = its PEAK = √2·V_s. Check which one the question gives: the figure's v_s = V_m sin ωt means 'V_m' is the peak.",
       keys: 'thyristor full converter firing angle alpha delay semiconverter',
+      givens: [['Supply', ['Vp', 'ntr', 'Vs', 'Vm', 'f']], ['Converter and load', ['alpha', 'Ia', 'R', 'L', 'E', 'Lc']]],
       blurb: 'Full converter with a ripple-free current (A.7.1, exam 2022 Q6c), the same bridge into R only (2022 Q5f, 2023 Q3d), the semiconverter, RLE load, and overlap.',
       vars: {
         Vp: ['V_p', 'V', 'rms primary voltage'], ntr: ['a', '', 'turns ratio N_p : N_s'], Vs: ['V_s', 'V', 'rms secondary voltage'], Vm: ['V_m', 'V', 'peak secondary voltage'],
@@ -738,6 +769,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'ctrl3', title: 'Controlled rectifier, three-phase',
       sym: "V_m = PEAK PHASE voltage; V_LL = rms LINE voltage = √3·V_m/√2. A '400 V' supply is usually V_LL rms.",
+      givens: ['VLL', 'Vm', 'alpha', 'Ia', 'f', 'Lc'],
       blurb: 'Six-thyristor full converter with a ripple-free current, and the overlap loss.',
       vars: {
         Vm: ['V_m', 'V', 'peak phase voltage'], VLL: ['V_{LL}', 'V', 'rms line-to-line voltage'], alpha: ['\\alpha', '°', 'delay angle', 'deg180'],
@@ -765,6 +797,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       id: 'acctrl', title: 'AC voltage controller',
       sym: 'V_s = RMS supply voltage (phase voltage for the 3φ star, line voltage across each delta branch).',
       keys: 'ac voltage controller triac phase control on-off integral cycle',
+      givens: [['Supply and load', ['Vs', 'VLL', 'f', 'R', 'L', 'alpha']], ['On-off control', ['non', 'moff']]],
       blurb: 'Two anti-parallel thyristors (or a TRIAC) in series with the load: on-off control, phase control with an R load (A.7.9), an RL load (extinction angle), three-phase star and delta.',
       vars: {
         non: ['n', '', 'cycles on'], moff: ['m', '', 'cycles off'], kon: ['k', '', 'on fraction n/(n+m)', 'unit'],
@@ -2599,12 +2632,12 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
           t.sym ? h('p', { class: 'symwarn' }, h('b', {}, 'Symbols on this page: '), t.sym) : null,
           t.notes ? h('p', { class: 'notes' }, 'In Obsidian: ', ...t.notes.flatMap(([label, rel], j) => [j ? ' · ' : '', h('a', { href: obsidian(rel), title: rel.split('/').pop().replace(/\.md$/, '') }, label)])) : null),
         h('div', { class: 'actions' },
-          h('button', { onclick: copyMatlab, title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
+          h('button', { onclick: () => copyMatlab(false), title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
           h('button', { onclick: copyWorking, title: 'Copy the given values and every worked step as plain text' }, 'Copy working'),
           h('button', { onclick: clearTopic }, 'Clear'))),
       h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic and units, like 220*sqrt(2), 50mH, 200uF (or µF), 2.2k, 6us, 80%. Angles are in degrees. Capital V, I = rms (or DC); lowercase v, i = instantaneous; subscript m or p = peak; dc, a, avg = average. Power, PF and TUF use rms.')
     );
-    main.append(givensPanel(t));
+    main.append(givensPanel(t), resultsPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
     markNav();
@@ -2615,21 +2648,78 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
     } else main.scrollTop = 0, window.scrollTo(0, 0);
   }
 
-  // The page's input quantities (never the result of a formula, or the topic's own list) in one place.
-  function givenKeys(t) {
-    if (t.givens) return t.givens;
+  // The page's input quantities, in groups: the topic's own list, or every quantity no formula produces
+  // (plus t.extraGivens), grouped by the first formula that uses it ("RC: peak current" -> "RC").
+  function givenGroups(t) {
+    if (t.givens) return Array.isArray(t.givens[0]) ? t.givens : [['', t.givens]];
     const out = new Set(t.formulas.map(F => F.vars[0]));
-    return [...new Set(t.formulas.flatMap(F => F.vars))].filter(k => !out.has(k));
+    const keys = [...new Set(t.formulas.flatMap(F => F.vars))].filter(k => !out.has(k) || (t.extraGivens || []).includes(k));
+    const groups = [];
+    keys.forEach(k => {
+      const F = t.formulas.find(F => F.vars.includes(k));
+      const label = F.name.split(/[:,]/)[0].trim();
+      const g = groups.find(g => g[0] === label);
+      if (g) g[1].push(k); else groups.push([label, [k]]);
+    });
+    return groups;
   }
   function givensPanel(t) {
-    const keys = givenKeys(t);
-    const fields = keys.map(k => varField(t, k));
+    const groups = givenGroups(t);
+    const n = groups.reduce((s, g) => s + g[1].length, 0);
     return h('section', { class: 'givens', id: 'givens' },
       h('h3', {}, 'Givens'),
-      h('p', { class: 'note' }, 'Type the numbers from the question here once. Every formula below, the tables and the MATLAB lines pick them up. Leave a box empty if the question does not have it.'),
-      h('div', { class: 'fields' }, fields),
+      h('p', { class: 'note' }, 'Type the numbers from the question here once (units are fine: 50mH, 200uF, 6us). Every formula below, the tables and the MATLAB pick them up. Leave a box empty if the question does not have it.'),
+      ...groups.map(([label, keys]) => h('div', { class: 'ggroup' + (groups.length > 1 ? ' labelled' : '') },
+        groups.length > 1 && label ? h('span', { class: 'glabel' }, label) : null,
+        h('div', { class: 'fields' }, keys.map(k => varField(t, k))))),
       (t.widgets || []).length ? h('button', { class: 'to-table', onclick: () => { const w = $('.widget'); if (w) w.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 'Jump to the table and its MATLAB block ↓') : null);
   }
+  // Everything worked out, with a tick box each: copy only what you need, as MATLAB or as an answer line.
+  function resultsPanel(t) {
+    return h('section', { class: 'results-panel', id: 'results' },
+      h('div', { class: 'rp-head' },
+        h('h3', {}, 'Results'),
+        h('span', { class: 'rp-actions' },
+          h('button', { onclick: () => setPicks(true) }, 'all'),
+          h('button', { onclick: () => setPicks(false) }, 'none'),
+          h('button', { class: 'main', onclick: () => copyMatlab(true), title: 'Givens + the ticked results, each with its formula as text, ready for a live script (run tidy_mlx after pasting to turn the %| lines into text and equations)' }, 'Copy ticked as MATLAB'),
+          h('button', { class: 'main', onclick: copyAnswer, title: 'One comment line with the ticked values and units' }, 'Copy answer line'))),
+      h('div', { class: 'rp-list' }));
+  }
+  const picks = t => (store.picks = store.picks || {}, store.picks[t.id] = store.picks[t.id] || {});
+  const picked = (t, k) => picks(t)[k] !== false;
+  function setPicks(on) {
+    const t = current, p = picks(t);
+    Object.keys(lastResult.info).forEach(k => { p[k] = on; });
+    document.querySelectorAll('.widget').forEach((w, j) => { p['#w' + j] = on; });
+    save(); refresh();
+  }
+  function updateResults(t, res) {
+    const list = $('#results .rp-list');
+    if (!list) return;
+    list.innerHTML = '';
+    const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
+    const tables = [...document.querySelectorAll('.widget')].map((w, j) => [w, j]).filter(([w]) => w._matlab);
+    $('#results').classList.toggle('empty', !solved.length && !tables.length);
+    if (!solved.length && !tables.length) { list.append(h('p', { class: 'note' }, 'Nothing worked out yet. Type the givens above.')); return; }
+    solved.forEach(([k, inf]) => {
+      const [sym, unit, name] = t.vars[k];
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picked(t, k);
+      cb.addEventListener('change', () => { picks(t)[k] = cb.checked; save(); });
+      list.append(h('label', { class: 'rp-row' }, cb,
+        h('span', { class: 'rp-sym', html: tex(sym) }),
+        h('span', { class: 'rp-val' }, `${E.fmt(res.values[k], unit)}${unit ? ' ' + unit : ''}`),
+        h('span', { class: 'rp-name' }, name),
+        h('a', { class: 'rp-from', href: `#${t.id}/${inf.from}` }, t.formulas[inf.from].name)));
+    });
+    tables.forEach(([w, j]) => {
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#w' + j] !== false;
+      cb.addEventListener('change', () => { picks(t)['#w' + j] = cb.checked; save(); });
+      list.append(h('label', { class: 'rp-row' }, cb, h('span', { class: 'rp-sym' }, '▦'), h('span', { class: 'rp-val' }, 'table'),
+        h('span', { class: 'rp-name' }, $('h3', w).textContent + ': the whole sum as a MATLAB block'), h('span', {})));
+    });
+  }
+
   function varField(t, k) {
     const [sym, unit, name] = t.vars[k];
     const inp = h('input', { 'data-key': k, inputmode: 'decimal', spellcheck: 'false', autocomplete: 'off', 'aria-label': name });
@@ -2742,6 +2832,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
       }
     });
     document.querySelectorAll('#main .widget').forEach(w => w._update && w._update(res));
+    updateResults(t, res);
     markNav();
   }
 
@@ -2805,21 +2896,47 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
   }
   const CONST_LINE = () => { const c = constValues(); return Object.keys(CONSTANTS).map(k => `${k} = ${c[k]};`).join(' '); };
 
-  // Paste-ready MATLAB: constants, given values, then each formula used, in the order it was solved.
-  function copyMatlab() {
+  // MATLAB's equation editor knows \frac, not \dfrac/\tfrac
+  const mtex = s => s.replace(/\\[dt]frac/g, '\\frac').replace(/\\,|\;|\\quad/g, ' ');
+  // Paste-ready MATLAB for a live script: givens, then each formula used (in the order it was solved) as
+  // "%| **name**" + "%| $$formula$$" + the MATLAB line. "%|" lines are plain comments in a script; tidy_mlx
+  // turns them into text and equations in a live script. ticked = only the ticked results (+ what they need).
+  function copyMatlab(ticked) {
     const t = current, res = lastResult, raws = store.topics[t.id] || {};
-    const lines = [`%% ${t.title}`, CONST_LINE()];
-    const given = Object.keys(raws).filter(k => Number.isFinite(E.parseInput(raws[k])));
-    given.forEach(k => lines.push(`${k} = ${E.matlabInput(raws[k])};${' '.repeat(Math.max(1, 14 - k.length - E.matlabInput(raws[k]).length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`));
     const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
-    solved.forEach(([k, inf]) => {
+    let want = new Set(solved.map(([k]) => k));
+    if (ticked === true) {
+      want = new Set();
+      const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
+      solved.forEach(([k]) => { if (picked(t, k)) add(k); });
+    }
+    const body = [];
+    solved.filter(([k]) => want.has(k)).forEach(([k, inf]) => {
       const F = t.formulas[inf.from];
       const line = matlabLine(t, F, inf.from, k);
-      lines.push(line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
+      body.push(`%| **${F.name}**`, `%| $$${mtex(F.tex)}$$`, line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
     });
-    if (!solved.length) lines.push('% Nothing worked out yet: every formula line on this page:', ...t.formulas.map(F => E.toMatlab(F)));
-    document.querySelectorAll('.widget').forEach(w => { if (w._matlab) lines.push('', w._matlab); });
-    copyText(lines.join('\n'), 'MATLAB copied');
+    const tables = [...document.querySelectorAll('.widget')].map((w, j) => [w, j])
+      .filter(([w, j]) => w._matlab && (ticked !== true || picks(t)['#w' + j] !== false));
+    tables.forEach(([w]) => body.push(`%| **${$('h3', w).textContent}**`, ...w._matlab.split('\n').filter(l => !l.startsWith('%% '))));
+    const text = body.join('\n');
+    const consts = Object.keys(CONSTANTS).filter(k => new RegExp('\\b' + k + '\\b').test(text));
+    const c = constValues();
+    const lines = [`%| **${t.title}**`];
+    const given = Object.keys(raws).filter(k => Number.isFinite(E.parseInput(raws[k])));
+    if (given.length) {
+      lines.push('%| Givens:');
+      given.forEach(k => { const v = E.matlabInput(raws[k]); lines.push(`${k} = ${v};${' '.repeat(Math.max(1, 14 - k.length - v.length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`); });
+    }
+    if (consts.length) lines.push(consts.map(k => `${k} = ${c[k]};`).join(' ') + '   % constants');
+    if (!body.length) lines.push('% Nothing worked out yet: every formula line on this page:', ...t.formulas.map(F => E.toMatlab(F)));
+    copyText(lines.concat(body).join('\n'), ticked === true ? 'Ticked results copied as MATLAB' : 'MATLAB copied');
+  }
+  function copyAnswer() {
+    const t = current, res = lastResult;
+    const items = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order).filter(([k]) => picked(t, k))
+      .map(([k]) => `${plainSym(t, k)} = ${E.fmt(res.values[k], t.vars[k][1])}${t.vars[k][1] ? ' ' + t.vars[k][1] : ''}`);
+    copyText(`% Answer: ${items.join(', ')}`, 'Answer line copied');
   }
   function copyText(text, msg) {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(msg || 'Copied'), () => fallbackCopy(text, msg));

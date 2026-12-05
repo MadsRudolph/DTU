@@ -84,12 +84,12 @@
           t.sym ? h('p', { class: 'symwarn' }, h('b', {}, 'Symbols on this page: '), t.sym) : null,
           t.notes ? h('p', { class: 'notes' }, 'In Obsidian: ', ...t.notes.flatMap(([label, rel], j) => [j ? ' · ' : '', h('a', { href: obsidian(rel), title: rel.split('/').pop().replace(/\.md$/, '') }, label)])) : null),
         h('div', { class: 'actions' },
-          h('button', { onclick: copyMatlab, title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
+          h('button', { onclick: () => copyMatlab(false), title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
           h('button', { onclick: copyWorking, title: 'Copy the given values and every worked step as plain text' }, 'Copy working'),
           h('button', { onclick: clearTopic }, 'Clear'))),
       h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic and units, like 220*sqrt(2), 50mH, 200uF (or µF), 2.2k, 6us, 80%. Angles are in degrees. Capital V, I = rms (or DC); lowercase v, i = instantaneous; subscript m or p = peak; dc, a, avg = average. Power, PF and TUF use rms.')
     );
-    main.append(givensPanel(t));
+    main.append(givensPanel(t), resultsPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
     markNav();
@@ -100,21 +100,78 @@
     } else main.scrollTop = 0, window.scrollTo(0, 0);
   }
 
-  // The page's input quantities (never the result of a formula, or the topic's own list) in one place.
-  function givenKeys(t) {
-    if (t.givens) return t.givens;
+  // The page's input quantities, in groups: the topic's own list, or every quantity no formula produces
+  // (plus t.extraGivens), grouped by the first formula that uses it ("RC: peak current" -> "RC").
+  function givenGroups(t) {
+    if (t.givens) return Array.isArray(t.givens[0]) ? t.givens : [['', t.givens]];
     const out = new Set(t.formulas.map(F => F.vars[0]));
-    return [...new Set(t.formulas.flatMap(F => F.vars))].filter(k => !out.has(k));
+    const keys = [...new Set(t.formulas.flatMap(F => F.vars))].filter(k => !out.has(k) || (t.extraGivens || []).includes(k));
+    const groups = [];
+    keys.forEach(k => {
+      const F = t.formulas.find(F => F.vars.includes(k));
+      const label = F.name.split(/[:,]/)[0].trim();
+      const g = groups.find(g => g[0] === label);
+      if (g) g[1].push(k); else groups.push([label, [k]]);
+    });
+    return groups;
   }
   function givensPanel(t) {
-    const keys = givenKeys(t);
-    const fields = keys.map(k => varField(t, k));
+    const groups = givenGroups(t);
+    const n = groups.reduce((s, g) => s + g[1].length, 0);
     return h('section', { class: 'givens', id: 'givens' },
       h('h3', {}, 'Givens'),
-      h('p', { class: 'note' }, 'Type the numbers from the question here once. Every formula below, the tables and the MATLAB lines pick them up. Leave a box empty if the question does not have it.'),
-      h('div', { class: 'fields' }, fields),
+      h('p', { class: 'note' }, 'Type the numbers from the question here once (units are fine: 50mH, 200uF, 6us). Every formula below, the tables and the MATLAB pick them up. Leave a box empty if the question does not have it.'),
+      ...groups.map(([label, keys]) => h('div', { class: 'ggroup' + (groups.length > 1 ? ' labelled' : '') },
+        groups.length > 1 && label ? h('span', { class: 'glabel' }, label) : null,
+        h('div', { class: 'fields' }, keys.map(k => varField(t, k))))),
       (t.widgets || []).length ? h('button', { class: 'to-table', onclick: () => { const w = $('.widget'); if (w) w.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 'Jump to the table and its MATLAB block ↓') : null);
   }
+  // Everything worked out, with a tick box each: copy only what you need, as MATLAB or as an answer line.
+  function resultsPanel(t) {
+    return h('section', { class: 'results-panel', id: 'results' },
+      h('div', { class: 'rp-head' },
+        h('h3', {}, 'Results'),
+        h('span', { class: 'rp-actions' },
+          h('button', { onclick: () => setPicks(true) }, 'all'),
+          h('button', { onclick: () => setPicks(false) }, 'none'),
+          h('button', { class: 'main', onclick: () => copyMatlab(true), title: 'Givens + the ticked results, each with its formula as text, ready for a live script (run tidy_mlx after pasting to turn the %| lines into text and equations)' }, 'Copy ticked as MATLAB'),
+          h('button', { class: 'main', onclick: copyAnswer, title: 'One comment line with the ticked values and units' }, 'Copy answer line'))),
+      h('div', { class: 'rp-list' }));
+  }
+  const picks = t => (store.picks = store.picks || {}, store.picks[t.id] = store.picks[t.id] || {});
+  const picked = (t, k) => picks(t)[k] !== false;
+  function setPicks(on) {
+    const t = current, p = picks(t);
+    Object.keys(lastResult.info).forEach(k => { p[k] = on; });
+    document.querySelectorAll('.widget').forEach((w, j) => { p['#w' + j] = on; });
+    save(); refresh();
+  }
+  function updateResults(t, res) {
+    const list = $('#results .rp-list');
+    if (!list) return;
+    list.innerHTML = '';
+    const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
+    const tables = [...document.querySelectorAll('.widget')].map((w, j) => [w, j]).filter(([w]) => w._matlab);
+    $('#results').classList.toggle('empty', !solved.length && !tables.length);
+    if (!solved.length && !tables.length) { list.append(h('p', { class: 'note' }, 'Nothing worked out yet. Type the givens above.')); return; }
+    solved.forEach(([k, inf]) => {
+      const [sym, unit, name] = t.vars[k];
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picked(t, k);
+      cb.addEventListener('change', () => { picks(t)[k] = cb.checked; save(); });
+      list.append(h('label', { class: 'rp-row' }, cb,
+        h('span', { class: 'rp-sym', html: tex(sym) }),
+        h('span', { class: 'rp-val' }, `${E.fmt(res.values[k], unit)}${unit ? ' ' + unit : ''}`),
+        h('span', { class: 'rp-name' }, name),
+        h('a', { class: 'rp-from', href: `#${t.id}/${inf.from}` }, t.formulas[inf.from].name)));
+    });
+    tables.forEach(([w, j]) => {
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#w' + j] !== false;
+      cb.addEventListener('change', () => { picks(t)['#w' + j] = cb.checked; save(); });
+      list.append(h('label', { class: 'rp-row' }, cb, h('span', { class: 'rp-sym' }, '▦'), h('span', { class: 'rp-val' }, 'table'),
+        h('span', { class: 'rp-name' }, $('h3', w).textContent + ': the whole sum as a MATLAB block'), h('span', {})));
+    });
+  }
+
   function varField(t, k) {
     const [sym, unit, name] = t.vars[k];
     const inp = h('input', { 'data-key': k, inputmode: 'decimal', spellcheck: 'false', autocomplete: 'off', 'aria-label': name });
@@ -227,6 +284,7 @@
       }
     });
     document.querySelectorAll('#main .widget').forEach(w => w._update && w._update(res));
+    updateResults(t, res);
     markNav();
   }
 
@@ -290,21 +348,47 @@
   }
   const CONST_LINE = () => { const c = constValues(); return Object.keys(CONSTANTS).map(k => `${k} = ${c[k]};`).join(' '); };
 
-  // Paste-ready MATLAB: constants, given values, then each formula used, in the order it was solved.
-  function copyMatlab() {
+  // MATLAB's equation editor knows \frac, not \dfrac/\tfrac
+  const mtex = s => s.replace(/\\[dt]frac/g, '\\frac').replace(/\\,|\;|\\quad/g, ' ');
+  // Paste-ready MATLAB for a live script: givens, then each formula used (in the order it was solved) as
+  // "%| **name**" + "%| $$formula$$" + the MATLAB line. "%|" lines are plain comments in a script; tidy_mlx
+  // turns them into text and equations in a live script. ticked = only the ticked results (+ what they need).
+  function copyMatlab(ticked) {
     const t = current, res = lastResult, raws = store.topics[t.id] || {};
-    const lines = [`%% ${t.title}`, CONST_LINE()];
-    const given = Object.keys(raws).filter(k => Number.isFinite(E.parseInput(raws[k])));
-    given.forEach(k => lines.push(`${k} = ${E.matlabInput(raws[k])};${' '.repeat(Math.max(1, 14 - k.length - E.matlabInput(raws[k]).length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`));
     const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
-    solved.forEach(([k, inf]) => {
+    let want = new Set(solved.map(([k]) => k));
+    if (ticked === true) {
+      want = new Set();
+      const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
+      solved.forEach(([k]) => { if (picked(t, k)) add(k); });
+    }
+    const body = [];
+    solved.filter(([k]) => want.has(k)).forEach(([k, inf]) => {
       const F = t.formulas[inf.from];
       const line = matlabLine(t, F, inf.from, k);
-      lines.push(line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
+      body.push(`%| **${F.name}**`, `%| $$${mtex(F.tex)}$$`, line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
     });
-    if (!solved.length) lines.push('% Nothing worked out yet: every formula line on this page:', ...t.formulas.map(F => E.toMatlab(F)));
-    document.querySelectorAll('.widget').forEach(w => { if (w._matlab) lines.push('', w._matlab); });
-    copyText(lines.join('\n'), 'MATLAB copied');
+    const tables = [...document.querySelectorAll('.widget')].map((w, j) => [w, j])
+      .filter(([w, j]) => w._matlab && (ticked !== true || picks(t)['#w' + j] !== false));
+    tables.forEach(([w]) => body.push(`%| **${$('h3', w).textContent}**`, ...w._matlab.split('\n').filter(l => !l.startsWith('%% '))));
+    const text = body.join('\n');
+    const consts = Object.keys(CONSTANTS).filter(k => new RegExp('\\b' + k + '\\b').test(text));
+    const c = constValues();
+    const lines = [`%| **${t.title}**`];
+    const given = Object.keys(raws).filter(k => Number.isFinite(E.parseInput(raws[k])));
+    if (given.length) {
+      lines.push('%| Givens:');
+      given.forEach(k => { const v = E.matlabInput(raws[k]); lines.push(`${k} = ${v};${' '.repeat(Math.max(1, 14 - k.length - v.length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`); });
+    }
+    if (consts.length) lines.push(consts.map(k => `${k} = ${c[k]};`).join(' ') + '   % constants');
+    if (!body.length) lines.push('% Nothing worked out yet: every formula line on this page:', ...t.formulas.map(F => E.toMatlab(F)));
+    copyText(lines.concat(body).join('\n'), ticked === true ? 'Ticked results copied as MATLAB' : 'MATLAB copied');
+  }
+  function copyAnswer() {
+    const t = current, res = lastResult;
+    const items = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order).filter(([k]) => picked(t, k))
+      .map(([k]) => `${plainSym(t, k)} = ${E.fmt(res.values[k], t.vars[k][1])}${t.vars[k][1] ? ' ' + t.vars[k][1] : ''}`);
+    copyText(`% Answer: ${items.join(', ')}`, 'Answer line copied');
   }
   function copyText(text, msg) {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(msg || 'Copied'), () => fallbackCopy(text, msg));

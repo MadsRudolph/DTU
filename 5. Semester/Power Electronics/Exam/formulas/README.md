@@ -8,6 +8,13 @@ results chain. Fields take arithmetic and engineering units (`220*sqrt(2)`, `50m
 
 - **Open:** double-click `power-formulas.html`. No internet, no install. Inputs are kept in the browser between visits.
 - **Givens panel:** the top of every page has one box per input quantity (the ones no formula on that page produces; the inverter pages list n_b, V_s, R, L, C, f₀). Type the question's numbers there once: every row, the tables and the MATLAB lines pick them up.
+- **Results panel** (under Givens): every value worked out, with a tick box each. *Copy ticked as MATLAB* copies the
+  givens and only the ticked results plus whatever they depend on, in order; *Copy answer line* gives
+  `% Answer: TUF = 0.8106, PF = 1`. The inverter tables appear there too (tick = include the whole harmonic sum).
+- **Live-script format:** copied MATLAB puts each formula's name and equation on `%|` comment lines above its line
+  (`%| **Input power factor**`, `%| $$PF = \frac{P_{ac}}{V_s I_s}$$`). In a plain script they are comments; in a live
+  script, save and run `tidy_mlx('Exam_2023.mlx')` (plotkit) and they become bold text and equations between the code,
+  then Run All.
 - **Keys:** `/` search (pages and formulas), Enter opens the first hit, Esc clears a field.
 - **MATLAB:** every formula shows its MATLAB line (element-wise, so vectors work; `sind/cosd/atand` for angles); click it to copy.
   The line is always solved for the unknown: when the page works something out from a row, the line switches

@@ -9,6 +9,8 @@ function tidy_mlx(mlx)
 %   $...$      -> inline equation          $$...$$  -> display equation
 %   **...**    -> bold
 %   "- " or "* " or "• " at the start of a line -> bullet list item
+%   code lines starting with "%|" -> text paragraphs between the code (the formula sheet's Copy as MATLAB
+%   writes the formula name and equation that way), so pasted formula-sheet code ends up like the worked Q2a
 % and repairs equations that ended up with a stray $ inside them.
 %
 % The file is closed in the editor if it is open (save it first!), a backup
@@ -42,6 +44,28 @@ tmp = tempname; mkdir(tmp); cleanup = onCleanup(@() rmdir(tmp, 's'));
 unzip(file, tmp);
 docFile = fullfile(tmp, 'matlab', 'document.xml');
 xml = fileread(docFile, 'Encoding', 'UTF-8');
+
+% Code lines that start with "%|" (what the formula sheet's Copy as MATLAB writes) become text
+% paragraphs between the code, so the bold names and $$equations$$ below are formatted too.
+nSplit = 0;
+codePat = '<w:p><w:pPr><w:pStyle w:val="code"/></w:pPr><w:r><w:t><!\[CDATA\[(.*?)\]\]></w:t></w:r></w:p>';
+[cps, cgaps] = regexp(xml, codePat, 'tokens', 'split');
+if any(cellfun(@(c) ~isempty(regexp(c{1}, '(^|\n)\s*%\|', 'once')), cps))
+    out = cgaps{1};
+    for i = 1:numel(cps)
+        [x, n] = splitCode(cps{i}{1});
+        out = [out x cgaps{i+1}]; %#ok<AGROW>
+        nSplit = nSplit + n;
+    end
+    xml = out;
+    % the stored outputs belong to the old code lines: drop them, Run All brings them back
+    outFile = fullfile(tmp, 'matlab', 'output.xml');
+    if isfile(outFile)
+        o = fileread(outFile, 'Encoding', 'UTF-8');
+        o = regexprep(o, '<outputArray type="array">.*</outputArray>', '<outputArray type="array"/>');
+        fid = fopen(outFile, 'w', 'n', 'UTF-8'); fwrite(fid, o, 'char'); fclose(fid);
+    end
+end
 
 [paras, gaps] = regexp(xml, '<w:p>.*?</w:p>', 'match', 'split');
 nEq = 0; nBold = 0; nList = 0;
@@ -80,9 +104,36 @@ rel = cellfun(@(d, n) erase(fullfile(d, n), [tmp filesep]), {items.folder}, {ite
 zipOut = [tempname '.zip'];
 zip(zipOut, rel, tmp);
 movefile(zipOut, file, 'f');
-fprintf('tidy_mlx: %d equations, %d bold, %d bullets in %s (backup %s_before_tidy%s)\n', ...
-    nEq, nBold, nList, [name ext], name, ext);
+fprintf('tidy_mlx: %d text lines from %%| comments, %d equations, %d bold, %d bullets in %s (backup %s_before_tidy%s)\n', ...
+    nSplit, nEq, nBold, nList, [name ext], name, ext);
+if nSplit, fprintf('tidy_mlx: code was split, so press Run All to bring the outputs back.\n'); end
 if wasOpen, open(file); end
+end
+
+function [x, n] = splitCode(code)
+% One code block -> alternating code and text paragraphs at the "%|" lines.
+lines = splitlines(string(code)); x = ''; n = 0; buf = strings(0);
+for k = 1:numel(lines)
+    tok = regexp(lines(k), '^\s*%\|\s?(.*)$', 'tokens', 'once');
+    if isempty(tok)
+        buf(end+1) = lines(k); %#ok<AGROW>
+    else
+        x = [x flushCode(buf)]; buf = strings(0); %#ok<AGROW>
+        t = char(tok{1});
+        t = strrep(strrep(strrep(t, '&', '&amp;'), '<', '&lt;'), '>', '&gt;');
+        x = [x '<w:p><w:pPr><w:pStyle w:val="text"/><w:jc w:val="left"/></w:pPr><w:r><w:t>' t '</w:t></w:r></w:p>']; %#ok<AGROW>
+        n = n + 1;
+    end
+end
+x = [x flushCode(buf)];
+end
+
+function x = flushCode(buf)
+% Code paragraph from the collected lines, without blank lines at either end.
+while ~isempty(buf) && strtrim(buf(1)) == "", buf(1) = []; end
+while ~isempty(buf) && strtrim(buf(end)) == "", buf(end) = []; end
+if isempty(buf), x = ''; return; end
+x = ['<w:p><w:pPr><w:pStyle w:val="code"/></w:pPr><w:r><w:t><![CDATA[' char(strjoin(buf, newline)) ']]></w:t></w:r></w:p>'];
 end
 
 function [x, ne, nb] = convertRun(t)

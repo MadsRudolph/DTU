@@ -159,3 +159,22 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 .givens .gname { font-size: 11.5px; color: var(--faint); margin-left: 4px; }
 .givens .to-table { margin-top: 10px; font-size: 13px; color: var(--accent); padding: 0; }
 .givens .to-table:hover { text-decoration: underline; }
+
+.ggroup { display: flex; align-items: baseline; gap: 12px; padding: 3px 0; }
+.ggroup.labelled { border-top: 1px dashed var(--rule); padding-top: 6px; }
+.ggroup.labelled:first-of-type { border-top: 0; }
+.glabel { flex: none; width: 150px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.results-panel { margin: 0 0 22px; padding: 10px 16px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.results-panel.empty .rp-actions { opacity: .4; }
+.rp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.rp-head h3 { margin: 0; }
+.rp-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.rp-actions button { font-size: 12.5px; color: var(--muted); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--rule); }
+.rp-actions button.main { color: var(--accent); border-color: var(--accent); }
+.rp-actions button:hover { background: var(--side); }
+.rp-list { margin-top: 8px; display: grid; gap: 1px; }
+.rp-row { display: grid; grid-template-columns: 20px 70px 120px 1fr auto; align-items: baseline; gap: 10px; padding: 3px 4px; border-radius: 4px; font-size: 13.5px; cursor: pointer; }
+.rp-row:hover { background: var(--side); }
+.rp-val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
+.rp-name { color: var(--muted); }
+.rp-from { color: var(--faint); font-size: 12px; }
