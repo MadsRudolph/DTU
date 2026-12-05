@@ -126,7 +126,7 @@ close(E.parseInput('220*sqrt(2) V'), 311.127, 1e-3, 'expression with unit');
 close(E.parseInput('2M'), 2e6, 0, 'M suffix');
 close(E.parseInput('1e9'), 1e9, 0, 'big exponent');
 if (!Number.isNaN(E.parseInput('5mx'))) { console.log('FAIL junk accepted'); process.exitCode = 1; }
-if (E.matlabInput('50mH') !== '0.05' || E.matlabInput('220*sqrt(2)') !== '220*sqrt(2)') { console.log('FAIL matlabInput', E.matlabInput('50mH')); process.exitCode = 1; }
+if (E.matlabInput('6us') !== '6e-6' || E.matlabInput('50kHz') !== '50000' || E.matlabInput('50mH') !== '0.05' || E.matlabInput('220*sqrt(2)') !== '220*sqrt(2)') { console.log('FAIL matlabInput', E.matlabInput('50mH')); process.exitCode = 1; }
 ok(Number.isNaN(E.parseInput('alert(1)')), 'rejects code');
 
 // 5. every Obsidian link points at an existing note (the exam notes may still be on their way)

@@ -126,7 +126,9 @@
   function matlabInput(raw) {
     const s = String(raw).trim(), v = parseInput(s);
     const plain = s.replace(/\b(sqrt|exp|sin|cos|tan|asin|acos|atan|abs|pi)\b/g, '').replace(/[0-9eE.+\-*/()^\s]/g, '') === '';
-    return plain ? s : String(+v.toPrecision(12));
+    if (plain) return s;
+    const x = +v.toPrecision(12), ax = Math.abs(x);
+    return ax !== 0 && (ax < 1e-3 || ax >= 1e6) ? x.toExponential().replace('e+', 'e') : String(x);
   }
 
   function parseInput(raw) {

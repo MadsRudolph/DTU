@@ -969,7 +969,9 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
   function matlabInput(raw) {
     const s = String(raw).trim(), v = parseInput(s);
     const plain = s.replace(/\b(sqrt|exp|sin|cos|tan|asin|acos|atan|abs|pi)\b/g, '').replace(/[0-9eE.+\-*/()^\s]/g, '') === '';
-    return plain ? s : String(+v.toPrecision(12));
+    if (plain) return s;
+    const x = +v.toPrecision(12), ax = Math.abs(x);
+    return ax !== 0 && (ax < 1e-3 || ax >= 1e6) ? x.toExponential().replace('e+', 'e') : String(x);
   }
 
   function parseInput(raw) {
@@ -2706,7 +2708,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
       const [sym, unit, name] = t.vars[k];
       const cb = h('input', { type: 'checkbox' }); cb.checked = picked(t, k);
       cb.addEventListener('change', () => { picks(t)[k] = cb.checked; save(); });
-      list.append(h('label', { class: 'rp-row' }, cb,
+      list.append(h('label', { class: 'rp-row', 'data-key': k }, cb,
         h('span', { class: 'rp-sym', html: tex(sym) }),
         h('span', { class: 'rp-val' }, `${E.fmt(res.values[k], unit)}${unit ? ' ' + unit : ''}`),
         h('span', { class: 'rp-name' }, name),
@@ -2715,7 +2717,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
     tables.forEach(([w, j]) => {
       const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#w' + j] !== false;
       cb.addEventListener('change', () => { picks(t)['#w' + j] = cb.checked; save(); });
-      list.append(h('label', { class: 'rp-row' }, cb, h('span', { class: 'rp-sym' }, '▦'), h('span', { class: 'rp-val' }, 'table'),
+      list.append(h('label', { class: 'rp-row', 'data-key': '#w' + j }, cb, h('span', { class: 'rp-sym' }, '▦'), h('span', { class: 'rp-val' }, 'table'),
         h('span', { class: 'rp-name' }, $('h3', w).textContent + ': the whole sum as a MATLAB block'), h('span', {})));
     });
   }
@@ -2838,6 +2840,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
 
   const GREEK = { alpha: 'α', tau: 'τ', lambda: 'λ', omega: 'ω', varphi: 'φ', phi: 'φ', rho: 'ρ', theta: 'θ', zeta: 'ζ', xi: 'ξ', eta: 'η', nu: 'ν', Omega: 'Ω', Delta: 'Δ', ell: 'ℓ', max: 'max', min: 'min' };
   const plainSym = (t, k) => t.vars[k][0]
+    .replace(/\^\{?\\(frown|sqcap|triangle|uparrow)\}?/g, '')
     .replace(/\\(rm|mathrm|bar|hat)\b ?/g, '')
     .replace(/\\([A-Za-z]+)/g, (m, w) => GREEK[w] || w)
     .replace(/[{}]/g, '').replace(/_/g, '').replace(/\s+/g, '');
@@ -2918,7 +2921,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
     });
     const tables = [...document.querySelectorAll('.widget')].map((w, j) => [w, j])
       .filter(([w, j]) => w._matlab && (ticked !== true || picks(t)['#w' + j] !== false));
-    tables.forEach(([w]) => body.push(`%| **${$('h3', w).textContent}**`, ...w._matlab.split('\n').filter(l => !l.startsWith('%% '))));
+    tables.forEach(([w]) => body.push(`%| **${$('h3', w).textContent}**`, ...w._matlab.split('\n').filter(l => !l.startsWith('%% ') && !/% givens$/.test(l))));
     const text = body.join('\n');
     const consts = Object.keys(CONSTANTS).filter(k => new RegExp('\\b' + k + '\\b').test(text));
     const c = constValues();
@@ -2936,6 +2939,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
     const t = current, res = lastResult;
     const items = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order).filter(([k]) => picked(t, k))
       .map(([k]) => `${plainSym(t, k)} = ${E.fmt(res.values[k], t.vars[k][1])}${t.vars[k][1] ? ' ' + t.vars[k][1] : ''}`);
+    document.querySelectorAll('.widget').forEach((w, j) => { if (w._answer && picks(t)['#w' + j] !== false) items.push(w._answer); });
     copyText(`% Answer: ${items.join(', ')}`, 'Answer line copied');
   }
   function copyText(text, msg) {
@@ -3055,6 +3059,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
           h('p', { class: 'alt' }, `Summed to n = ${nmax}. The time-domain peak is the true one; Rashid's book adds the harmonic peaks (a safe upper bound): say which you use.`));
         const mcode = CALC.invloadMatlab({ Vs: v.Vs, nb: v.nb, R: v.R, L: v.L, C: v.C, f: v.f, nmax, three });
         w._matlab = mcode;
+        w._answer = `${three ? 'Ia1' : 'Io1'} = ${E.fmt(r.I1)} A, ${three ? 'Ia' : 'Io'} = ${E.fmt(r.Io)} A, THD = ${E.fmt(100 * r.THDi)} %, P0 = ${E.fmt(r.P0)} W, P01 = ${E.fmt(r.P01)} W, Is = ${E.fmt(r.Is)} A, IQ,rms = ${E.fmt(r.IQrms)} A, IQ,peak = ${E.fmt(r.peak)} A (Rashid's sum of peaks ${E.fmt(r.sum9)} A)`;
         const pre = h('pre', { class: 'mlblock', title: 'Click to copy' }, mcode);
         pre.addEventListener('click', () => copyText(mcode, 'MATLAB block copied'));
         body.append(h('h3', { class: 'sub' }, 'The same in MATLAB (click to copy)'), pre);
