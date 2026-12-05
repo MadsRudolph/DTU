@@ -309,15 +309,24 @@
   function search(q) {
     const main = $('#main');
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = [];
+    const hits = TOPICS
+      .filter(t => { const hay = [t.title, t.blurb || '', t.sym || '', t.keys || ''].join(' ').toLowerCase(); return words.every(w => hay.includes(w)); })
+      .map(t => ({ t, page: true }));
+    const nPages = hits.length;
     TOPICS.forEach(t => t.formulas.forEach((F, i) => {
       const hay = [t.title, t.sym || '', F.name, F.note || '', F.txt, ...F.vars.map(k => t.vars[k][2])].join(' ').toLowerCase();
       if (words.every(w => hay.includes(w))) hits.push({ t, F, i });
     }));
     main.innerHTML = '';
-    main.append(h('header', { class: 'topic-head' }, h('div', {}, h('h1', {}, 'Search'), h('p', { class: 'blurb' }, hits.length ? `${hits.length} formula${hits.length > 1 ? 's' : ''} match “${q}”. Enter opens the first.` : `Nothing matches “${q}”.`))));
+    main.append(h('header', { class: 'topic-head' }, h('div', {}, h('h1', {}, 'Search'), h('p', { class: 'blurb' }, hits.length ? `${nPages ? nPages + ' page' + (nPages > 1 ? 's' : '') + ' and ' : ''}${hits.length - nPages} formula${hits.length - nPages === 1 ? '' : 's'} match “${q}”. Enter opens the first.` : `Nothing matches “${q}”.`))));
     const list = h('div', { class: 'results' });
-    hits.forEach(({ t, F, i }, n) => {
+    hits.forEach(({ t, F, i, page }, n) => {
+      if (page) {
+        list.append(h('a', { class: 'result page' + (n === 0 ? ' first' : ''), href: `#${t.id}`, onclick: () => { $('#search').value = ''; } },
+          h('span', { class: 'r-name' }, 'Page: ' + t.title), h('span', { class: 'r-topic' }, (t.widgets || []).length ? 'with table' : ''),
+          h('span', { class: 'r-blurb' }, t.blurb)));
+        return;
+      }
       list.append(h('a', { class: 'result' + (n === 0 ? ' first' : ''), href: `#${t.id}/${i}`, onclick: () => { $('#search').value = ''; } },
         h('span', { class: 'r-name' }, F.name), h('span', { class: 'r-topic' }, t.title),
         h('span', { class: 'r-tex', html: tex(F.tex) })));
@@ -429,7 +438,7 @@
     let hits = [];
     s.addEventListener('input', () => { if (s.value.trim()) hits = search(s.value.trim()); else route(); });
     s.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && hits.length) { location.hash = `${hits[0].t.id}/${hits[0].i}`; s.value = ''; s.blur(); if (location.hash === `#${hits[0].t.id}/${hits[0].i}`) route(); }
+      if (e.key === 'Enter' && hits.length) { const want = hits[0].page ? `#${hits[0].t.id}` : `#${hits[0].t.id}/${hits[0].i}`; s.value = ''; s.blur(); if (location.hash === want) route(); else location.hash = want; }
       if (e.key === 'Escape') { s.value = ''; s.blur(); route(); }
     });
     document.addEventListener('keydown', e => {

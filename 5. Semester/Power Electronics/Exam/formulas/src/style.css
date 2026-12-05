@@ -103,6 +103,8 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 .result { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 12px 8px; border-bottom: 1px solid var(--rule); border-radius: 6px; }
 .result:hover, .result.first { background: var(--side); }
 .r-name { font-weight: 500; }
+.result.page .r-name { color: var(--accent); }
+.r-blurb { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
 .r-topic { color: var(--faint); font-size: 13px; text-align: right; }
 .r-tex { grid-column: 1 / -1; color: var(--muted); overflow-x: auto; }
 

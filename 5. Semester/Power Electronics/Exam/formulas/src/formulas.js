@@ -119,6 +119,7 @@
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md'], ['Lecture 3', 'Lecture Notes/Lecture 3 - Diode Rectifiers (pre-read).md']],
       id: 'rect1', title: 'Single-phase rectifier, R load',
       sym: 'V_m = PEAK of the secondary (v_s = V_m sin ωt). V_s = V_m/√2 = its RMS. Power, TUF and PF always use rms: V_s·I_s, never V_m. Only PIV and peak currents use V_m.',
+      keys: 'efficiency form factor ripple factor tuf piv crest factor power factor bridge centre tap',
       blurb: 'Full-wave bridge (and centre-tap) into a resistor: the performance parameters of Problem 3.1 and exam 2023 Q2a.',
       vars: {
         Vm: ['V_m', 'V', 'peak secondary voltage'], Vs: ['V_s', 'V', 'rms secondary voltage'], R: ['R', 'Ω', 'load resistance'],
@@ -244,6 +245,7 @@
       notes: [['Topic 5', 'Lecture Notes/Topic 5 - DC-DC Converters.md'], ['Lecture 5', 'Lecture Notes/Lecture 5 - DC-DC Converters.md']],
       id: 'chopper', title: 'DC chopper (step-down, step-up)',
       sym: 'V_s = DC supply voltage. No rms or peak here: the source is DC.',
+      keys: 'dc-dc rle load back emf ripple continuous discontinuous i1 i2 four-quadrant',
       blurb: 'Switch + freewheeling diode into R or R-L-E: Assignment 5.1–5.4, exam 2023 Q3b and 2022 Q3b–g.',
       vars: {
         Vs: ['V_s', 'V', 'dc supply'], k: ['k', '', 'duty cycle t₁/T', 'unit'], f: ['f', 'Hz', 'chopping frequency'], T: ['T', 's', 'period'],
@@ -346,6 +348,7 @@
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'inv1', title: 'Single-phase square-wave inverter',
       sym: 'V_s = DC input (link) voltage. The outputs V_o, V_o1, V_on are rms values.',
+      keys: 'fourier series load current harmonics harmonic table thd rl rlc load full bridge half bridge h-bridge transistor current supply current output power io1 p01 square-wave inverter',
       blurb: 'Half bridge (n_b = 1) or full bridge (n_b = 2) with 180° gating: Fourier series, THD, and the load current of an R, RL or RLC load (exams 2022 Q4c, 2023 Q4c).',
       vars: {
         nb: ['n_b', '', '1 = half bridge, 2 = full bridge', 'int'], Vs: ['V_s', 'V', 'dc input'], Vsq: ['V_{sq}', 'V', 'height of the output square wave'],
@@ -385,6 +388,7 @@
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'inv3', title: 'Three-phase inverter',
       sym: 'V_s = DC input (link) voltage. V_L and V_p are rms line and phase outputs.',
+      keys: 'six-step 180 120 conduction line phase voltage harmonics fourier y load',
       blurb: '180° conduction (and 120°) six-step inverter into a Y load (A.6.4).',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], VL: ['V_L', 'V', 'rms line voltage'], VL1: ['V_{L1}', 'V', 'rms fundamental line voltage'], n: ['n', '', 'harmonic order', 'int'],
@@ -413,6 +417,7 @@
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'pwm', title: 'PWM, SVPWM, harmonic elimination',
       sym: 'V_s = DC input (link) voltage. Outputs are rms.',
+      keys: 'modulation techniques sinusoidal spwm space vector svpwm notches harmonic elimination modulation index',
       blurb: 'Voltage control and harmonic reduction: single-pulse, multiple-pulse, sinusoidal PWM, space-vector PWM, notches.',
       vars: {
         Vs: ['V_s', 'V', 'dc input'], n: ['n', '', 'harmonic order', 'int'],
@@ -449,6 +454,7 @@
       notes: [['Topic 6', 'Lecture Notes/Topic 6 - Inverters.md']],
       id: 'multi', title: 'Multilevel inverters',
       sym: 'V_dc = total DC-link voltage, E_m = the step per capacitor. Not rms values.',
+      keys: 'multilevel levels staircase spectrum switching angles cascaded h-bridge diode clamped flying capacitor 7-level 5-level',
       blurb: 'Diode-clamped, flying-capacitor and cascaded H-bridge: counts, levels, and the staircase spectrum (exams 2023 Q3c, 2022 Q6a–b, A.6.7).',
       vars: {
         m: ['m', '', 'number of levels (phase leg)'], Vdc: ['V_{dc}', 'V', 'total dc-link voltage'], Em: ['E_m', 'V', 'voltage per capacitor (step)'],
@@ -498,6 +504,7 @@
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'ctrl1', title: 'Controlled rectifier, single-phase',
       sym: "V_s = RMS secondary voltage, V_m = its PEAK = √2·V_s. Check which one the question gives: the figure's v_s = V_m sin ωt means 'V_m' is the peak.",
+      keys: 'thyristor full converter firing angle alpha delay semiconverter',
       blurb: 'Full converter with a ripple-free current (A.7.1, exam 2022 Q6c), the same bridge into R only (2022 Q5f, 2023 Q3d), the semiconverter, RLE load, and overlap.',
       vars: {
         Vp: ['V_p', 'V', 'rms primary voltage'], ntr: ['a', '', 'turns ratio N_p : N_s'], Vs: ['V_s', 'V', 'rms secondary voltage'], Vm: ['V_m', 'V', 'peak secondary voltage'],
@@ -568,6 +575,7 @@
       notes: [['Topic 9', 'Lecture Notes/Topic 9 - AC Voltage Controllers and Cycloconverters.md']],
       id: 'acctrl', title: 'AC voltage controller',
       sym: 'V_s = RMS supply voltage (phase voltage for the 3φ star, line voltage across each delta branch).',
+      keys: 'ac voltage controller triac phase control on-off integral cycle',
       blurb: 'Two anti-parallel thyristors (or a TRIAC) in series with the load: on-off control, phase control with an R load (A.7.9), an RL load (extinction angle), three-phase star and delta.',
       vars: {
         non: ['n', '', 'cycles on'], moff: ['m', '', 'cycles off'], kon: ['k', '', 'on fraction n/(n+m)', 'unit'],
