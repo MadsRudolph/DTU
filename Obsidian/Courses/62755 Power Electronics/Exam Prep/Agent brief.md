@@ -50,3 +50,4 @@
 - **Before quoting a number, check it.** Run every calculation in MATLAB headless (see memory `feedback-matlab-headless`) or Python, and compare it with the official solution wherever one exists.
 - **Keep this brief up to date.** When you finish a deliverable, tick it here and add a line under "Log", so a fresh session can pick up from this file.
 - **Exam constraints:** written exams allow all aids but **no internet**, so every tool must work fully offline. The oral exam allows only **printed or handwritten** aids.
+- 5-Dec: Demo `Exam/practice/Exam_2023_demo.mlx` + `.pdf` (19 pages): the whole 2023 exam built only from formula-sheet copies (Givens → ticks → Copy ticked + answer line) + plotkit + short bullets, tidy_mlx → run → export. Values match the worked note. Mads's own Exam_2023.mlx untouched.
