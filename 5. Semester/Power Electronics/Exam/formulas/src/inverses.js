@@ -1179,71 +1179,75 @@
   "Is1": "Is1 = Ia./sqrt(HF.^2 + 1)"
  },
  "ctrl1_8": {
+  "PF": "PF = 2*sqrt(2)/pi*cosd(alpha)",
+  "alpha": "alpha = acosd(sqrt(2)*PF*pi/4)"
+ },
+ "ctrl1_9": {
   "DF": "DF = cosd(alpha)",
   "alpha": "alpha = acosd(DF)"
  },
- "ctrl1_9": {
+ "ctrl1_10": {
   "PF": "PF = Is1./Ia.*DF",
   "Is1": "Is1 = Ia.*PF./DF",
   "Ia": "Ia = DF.*Is1./PF",
   "DF": "DF = Ia.*PF./Is1"
  },
- "ctrl1_10": {
+ "ctrl1_11": {
   "VdcR": "VdcR = Vm/pi.*(1 + cosd(alpha))",
   "Vm": "Vm = VdcR*pi./(cosd(alpha) + 1)",
   "alpha": "alpha = acosd(VdcR*pi./Vm - 1)"
  },
- "ctrl1_11": {
+ "ctrl1_12": {
   "VrmsR": "VrmsR = Vm/sqrt(2).*sqrt((pi - alpha*pi/180 + sind(2*alpha)/2)/pi)",
   "Vm": "Vm = sqrt(2)*VrmsR.*sqrt(pi)./sqrt(pi + sin(alpha*pi/90)/2 - alpha*pi/180)",
   "alpha": "alpha = fzero(@(alpha) Vm/sqrt(2).*sqrt((pi - alpha*pi/180 + sind(2*alpha)/2)/pi) - (VrmsR), GUESS)"
  },
- "ctrl1_12": {
+ "ctrl1_13": {
   "IdcR": "IdcR = VdcR./R",
   "VdcR": "VdcR = IdcR.*R",
   "R": "R = VdcR./IdcR"
  },
- "ctrl1_13": {
+ "ctrl1_14": {
   "IrmsR": "IrmsR = VrmsR./R",
   "VrmsR": "VrmsR = IrmsR.*R",
   "R": "R = VrmsR./IrmsR"
  },
- "ctrl1_14": {
+ "ctrl1_15": {
   "DFs": "DFs = cosd(alpha/2)",
   "alpha": "alpha = 360*acos(DFs)/pi"
  },
- "ctrl1_15": {
+ "ctrl1_16": {
   "PFs": "PFs = sqrt(2)*(1 + cosd(alpha))./sqrt(pi*(pi - alpha*pi/180))",
   "alpha": "alpha = fzero(@(alpha) sqrt(2)*(1 + cosd(alpha))./sqrt(pi*(pi - alpha*pi/180)) - (PFs), GUESS)"
  },
- "ctrl1_16": {
+ "ctrl1_17": {
   "w": "w = 2*pi*f",
   "f": "f = w/(2*pi)"
  },
- "ctrl1_17": {
+ "ctrl1_18": {
   "Z": "Z = sqrt(R.^2 + (w.*L).^2)",
   "R": "R = sqrt(Z + L.*w).*sqrt(Z - L.*w)",
   "w": "w = sqrt(Z.^2 - R.^2)./L",
   "L": "L = sqrt(Z.^2 - R.^2)./w"
  },
- "ctrl1_18": {
+ "ctrl1_19": {
   "th": "th = atand(w.*L./R)",
   "w": "w = R.*tand(th)./L",
   "L": "L = R.*tand(th)./w",
   "R": "R = L.*w./tand(th)"
  },
- "ctrl1_19": {
+ "ctrl1_20": {
   "ILo": "ILo = sqrt(2)*Vs./Z.*(-sind(alpha - th).*(1 + exp(-R./L*pi./w)))./(1 - exp(-R./L*pi./w)) - E./R",
   "Vs": "Vs = sqrt(2)*Z.*(exp(-R*pi./(L.*w)) - 1).*(ILo + E./R)./(2*sind(alpha - th).*(exp(-R*pi./(L.*w)) + 1))",
   "Z": "Z = sqrt(2)*R.*Vs.*sind(alpha - th).*(exp(-R*pi./(L.*w)) + 1)./((exp(-R*pi./(L.*w)) - 1).*(E + ILo.*R))",
-  "alpha": "alpha = fzero(@(alpha) sqrt(2)*Vs./Z.*(-sind(alpha - th).*(1 + exp(-R./L*pi./w)))./(1 - exp(-R./L*pi./w)) - E./R - (ILo), GUESS)",
-  "th": "th = fzero(@(th) sqrt(2)*Vs./Z.*(-sind(alpha - th).*(1 + exp(-R./L*pi./w)))./(1 - exp(-R./L*pi./w)) - E./R - (ILo), GUESS)",
+  "alpha": "alpha = 180*(asin(sqrt(2)*Z.*(exp(-R*pi./(L.*w)) - 1).*(ILo + E./R)./(2*Vs.*(exp(-R*pi./(L.*w)) + 1))) + th*pi/180)/pi",
+  "th": "th = -180*(asin(sqrt(2)*Z.*(exp(-R*pi./(L.*w)) - 1).*(ILo + E./R)./(2*Vs.*(exp(-R*pi./(L.*w)) + 1))) - alpha*pi/180)/pi",
   "R": "R = fzero(@(R) sqrt(2)*Vs./Z.*(-sind(alpha - th).*(1 + exp(-R./L*pi./w)))./(1 - exp(-R./L*pi./w)) - E./R - (ILo), GUESS)",
   "L": "L = -R*pi./(w.*log((sqrt(2)*E.*Z + 2*R.*Vs.*sind(alpha - th) + sqrt(2)*ILo.*R.*Z)./(sqrt(2)*E.*Z - 2*R.*Vs.*sind(alpha - th) + sqrt(2)*ILo.*R.*Z)))",
   "w": "w = -R*pi./(L.*log((sqrt(2)*E.*Z + 2*R.*Vs.*sind(alpha - th) + sqrt(2)*ILo.*R.*Z)./(sqrt(2)*E.*Z - 2*R.*Vs.*sind(alpha - th) + sqrt(2)*ILo.*R.*Z)))",
   "E": "E = -R.*(ILo - sqrt(2)*Vs.*sind(alpha - th).*(exp(-R*pi./(L.*w)) + 1)./(Z.*(exp(-R*pi./(L.*w)) - 1)))"
  },
- "ctrl1_20": {
+ "ctrl1_21": {
   "mu": "mu = acosd(cosd(alpha) - 2*w.*Lc.*Ia./Vm) - alpha",
   "alpha": "alpha = 360*atan((Vm.*sind(mu) - sqrt(2)*sqrt(Vm.^2 - Vm.^2.*cosd(mu) - 2*Ia.^2.*Lc.^2.*w.^2))./(Vm - Vm.*cosd(mu) + 2*Ia.*Lc.*w))/pi",
   "w": "w = -Vm.*(cosd(alpha + mu) - cosd(alpha))./(2*Ia.*Lc)",
@@ -1251,7 +1255,7 @@
   "Ia": "Ia = -Vm.*(cosd(alpha + mu) - cosd(alpha))./(2*Lc.*w)",
   "Vm": "Vm = -2*Ia.*Lc.*w./(cosd(alpha + mu) - cosd(alpha))"
  },
- "ctrl1_21": {
+ "ctrl1_22": {
   "Vx": "Vx = 4*f.*Lc.*Ia",
   "f": "f = Vx./(4*Ia.*Lc)",
   "Lc": "Lc = Vx./(4*Ia.*f)",

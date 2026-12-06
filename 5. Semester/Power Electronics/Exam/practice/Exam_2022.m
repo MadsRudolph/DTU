@@ -233,7 +233,8 @@ clear; close all; clc
 % ripple, alpha = pi/4. Calculate (1) Vdc, (2) Vrms, (3) HF, (4) DF, (5) PF.
 %
 % Formula sheet page: *Controlled rectifier, single-phase* (Supply group: primary
-% voltage and turns ratio). Write which way round you read 2:1.
+% voltage and turns ratio). Write which way round you read 2:1. 
+% I_a is not given: type I_a = 1 (HF, DF and PF do not depend on it).
 
 % Paste here:
 

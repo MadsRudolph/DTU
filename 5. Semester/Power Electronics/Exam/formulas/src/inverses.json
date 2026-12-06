@@ -1164,66 +1164,72 @@
     "Is1": "Ia_v/(HF_v^2 + 1)^(1/2)"
   },
   "ctrl1_8": {
+    "PF": "(2*2^(1/2)*cos((alpha_v*pi)/180))/pi",
+    "alpha": "(180*acos((2^(1/2)*PF_v*pi)/4))/pi"
+  },
+  "ctrl1_9": {
     "DF": "cos((alpha_v*pi)/180)",
     "alpha": "(180*acos(DF_v))/pi"
   },
-  "ctrl1_9": {
+  "ctrl1_10": {
     "PF": "(DF_v*Is1_v)/Ia_v",
     "Is1": "(Ia_v*PF_v)/DF_v",
     "Ia": "(DF_v*Is1_v)/PF_v",
     "DF": "(Ia_v*PF_v)/Is1_v"
   },
-  "ctrl1_10": {
+  "ctrl1_11": {
     "VdcR": "(Vm_v*(cos((alpha_v*pi)/180) + 1))/pi",
     "Vm": "(VdcR_v*pi)/(cos((alpha_v*pi)/180) + 1)",
     "alpha": "(180*acos((VdcR_v*pi)/Vm_v - 1))/pi"
   },
-  "ctrl1_11": {
+  "ctrl1_12": {
     "VrmsR": "(2^(1/2)*Vm_v*(pi + sin((alpha_v*pi)/90)/2 - (alpha_v*pi)/180)^(1/2))/(2*pi^(1/2))",
     "Vm": "(2^(1/2)*VrmsR_v*pi^(1/2))/(pi + sin((alpha_v*pi)/90)/2 - (alpha_v*pi)/180)^(1/2)"
   },
-  "ctrl1_12": {
+  "ctrl1_13": {
     "IdcR": "VdcR_v/R_v",
     "VdcR": "IdcR_v*R_v",
     "R": "VdcR_v/IdcR_v"
   },
-  "ctrl1_13": {
+  "ctrl1_14": {
     "IrmsR": "VrmsR_v/R_v",
     "VrmsR": "IrmsR_v*R_v",
     "R": "VrmsR_v/IrmsR_v"
   },
-  "ctrl1_14": {
+  "ctrl1_15": {
     "DFs": "cos((alpha_v*pi)/360)",
     "alpha": "(360*acos(DFs_v))/pi"
   },
-  "ctrl1_15": {
+  "ctrl1_16": {
     "PFs": "(6*10^(1/2)*(cos((alpha_v*pi)/180) + 1))/(pi*(180 - alpha_v)^(1/2))"
   },
-  "ctrl1_16": {
+  "ctrl1_17": {
     "w": "2*f_v*pi",
     "f": "w_v/(2*pi)"
   },
-  "ctrl1_17": {
+  "ctrl1_18": {
     "Z": "(R_v^2 + L_v^2*w_v^2)^(1/2)",
     "R": "(Z_v + L_v*w_v)^(1/2)*(Z_v - L_v*w_v)^(1/2)",
     "w": "(Z_v^2 - R_v^2)^(1/2)/L_v",
     "L": "(Z_v^2 - R_v^2)^(1/2)/w_v"
   },
-  "ctrl1_18": {
+  "ctrl1_19": {
     "th": "(180*atan((L_v*w_v)/R_v))/pi",
     "w": "(R_v*tan((th_v*pi)/180))/L_v",
     "L": "(R_v*tan((th_v*pi)/180))/w_v",
     "R": "(L_v*w_v)/tan((th_v*pi)/180)"
   },
-  "ctrl1_19": {
+  "ctrl1_20": {
     "ILo": "(2^(1/2)*Vs_v*sin((pi*(alpha_v - th_v))/180)*(exp(-(R_v*pi)/(L_v*w_v)) + 1))/(Z_v*(exp(-(R_v*pi)/(L_v*w_v)) - 1)) - E_v/R_v",
     "Vs": "(2^(1/2)*Z_v*(exp(-(R_v*pi)/(L_v*w_v)) - 1)*(ILo_v + E_v/R_v))/(2*sin((pi*(alpha_v - th_v))/180)*(exp(-(R_v*pi)/(L_v*w_v)) + 1))",
     "Z": "(2^(1/2)*R_v*Vs_v*sin((pi*(alpha_v - th_v))/180)*(exp(-(R_v*pi)/(L_v*w_v)) + 1))/((exp(-(R_v*pi)/(L_v*w_v)) - 1)*(E_v + ILo_v*R_v))",
+    "alpha": "(180*(asin((2^(1/2)*Z_v*(exp(-(R_v*pi)/(L_v*w_v)) - 1)*(ILo_v + E_v/R_v))/(2*Vs_v*(exp(-(R_v*pi)/(L_v*w_v)) + 1))) + (th_v*pi)/180))/pi",
+    "th": "-(180*(asin((2^(1/2)*Z_v*(exp(-(R_v*pi)/(L_v*w_v)) - 1)*(ILo_v + E_v/R_v))/(2*Vs_v*(exp(-(R_v*pi)/(L_v*w_v)) + 1))) - (alpha_v*pi)/180))/pi",
     "L": "-(R_v*pi)/(w_v*log((2^(1/2)*E_v*Z_v + 2*R_v*Vs_v*sin((pi*(alpha_v - th_v))/180) + 2^(1/2)*ILo_v*R_v*Z_v)/(2^(1/2)*E_v*Z_v - 2*R_v*Vs_v*sin((pi*(alpha_v - th_v))/180) + 2^(1/2)*ILo_v*R_v*Z_v)))",
     "w": "-(R_v*pi)/(L_v*log((2^(1/2)*E_v*Z_v + 2*R_v*Vs_v*sin((pi*(alpha_v - th_v))/180) + 2^(1/2)*ILo_v*R_v*Z_v)/(2^(1/2)*E_v*Z_v - 2*R_v*Vs_v*sin((pi*(alpha_v - th_v))/180) + 2^(1/2)*ILo_v*R_v*Z_v)))",
     "E": "-R_v*(ILo_v - (2^(1/2)*Vs_v*sin((pi*(alpha_v - th_v))/180)*(exp(-(R_v*pi)/(L_v*w_v)) + 1))/(Z_v*(exp(-(R_v*pi)/(L_v*w_v)) - 1)))"
   },
-  "ctrl1_20": {
+  "ctrl1_21": {
     "mu": "(180*acos(cos((alpha_v*pi)/180) - (2*Ia_v*Lc_v*w_v)/Vm_v) - alpha_v*pi)/pi",
     "alpha": "(360*atan((Vm_v*sin((mu_v*pi)/180) - 2^(1/2)*(Vm_v^2 - Vm_v^2*cos((mu_v*pi)/180) - 2*Ia_v^2*Lc_v^2*w_v^2)^(1/2))/(Vm_v - Vm_v*cos((mu_v*pi)/180) + 2*Ia_v*Lc_v*w_v)))/pi",
     "w": "-(Vm_v*(cos((pi*(alpha_v + mu_v))/180) - cos((alpha_v*pi)/180)))/(2*Ia_v*Lc_v)",
@@ -1231,7 +1237,7 @@
     "Ia": "-(Vm_v*(cos((pi*(alpha_v + mu_v))/180) - cos((alpha_v*pi)/180)))/(2*Lc_v*w_v)",
     "Vm": "-(2*Ia_v*Lc_v*w_v)/(cos((pi*(alpha_v + mu_v))/180) - cos((alpha_v*pi)/180))"
   },
-  "ctrl1_21": {
+  "ctrl1_22": {
     "Vx": "4*Ia_v*Lc_v*f_v",
     "f": "Vx_v/(4*Ia_v*Lc_v)",
     "Lc": "Vx_v/(4*Ia_v*f_v)",
