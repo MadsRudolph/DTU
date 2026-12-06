@@ -41,4 +41,4 @@ Do this at the end (and once at the halfway point, so a PDF already exists if ti
 5. **Export:** Live Editor tab → **Export** → **Export to PDF** (or in the Command Window: `export('Exam_2026.mlx', 'Exam_2026.pdf')`; add `CatchError=true` if it stops at an error).
 6. Open the PDF and check it (equations rendered, figures present, nothing cut off). Then upload that PDF in the exam system.
 
-Running `tidy_mlx` twice is harmless: text that is already formatted is left alone.
+Running `tidy_mlx` twice changes nothing in the script (tested), but the second run overwrites `old/…_before_tidy.mlx` with the already-tidied version, so copy the backup somewhere if you want to keep the raw one.
