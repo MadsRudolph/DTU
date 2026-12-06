@@ -869,65 +869,76 @@
   "Vo1": "Vo1 = Vo./sqrt(THDv.^2 + 1)"
  },
  "inv1_6": {
+  "DFn": "DFn = HFn./n.^2",
+  "HFn": "HFn = DFn.*n.^2"
+ },
+ "inv1_7": {
+  "DF": "DF = sqrt(sum(1./(3:2:999).^6))"
+ },
+ "inv1_8": {
+  "VBR": "VBR = Vs",
+  "Vs": "Vs = VBR"
+ },
+ "inv1_9": {
   "w": "w = 2*pi*f",
   "f": "f = w/(2*pi)"
  },
- "inv1_7": {
+ "inv1_10": {
   "Zn": "Zn = sqrt(R.^2 + (n.*w.*L - 1./(n.*w.*C)).^2)",
   "R": "R = sqrt((C.*L.*n.^2.*w.^2 + C.*Zn.*n.*w - 1).*(C.*Zn.*n.*w - C.*L.*n.^2.*w.^2 + 1))./(C.*n.*w)",
   "w": "w = (sqrt(4*L - C.*R.^2 + C.*Zn.^2) + sqrt(C).*sqrt(Zn.^2 - R.^2))./(2*sqrt(C).*L.*n)",
   "L": "L = (C.*n.*w.*sqrt(Zn.^2 - R.^2) + 1)./(C.*n.^2.*w.^2)",
   "C": "C = -1./(n.*w.*(sqrt(Zn.^2 - R.^2) - L.*n.*w))"
  },
- "inv1_8": {
+ "inv1_11": {
   "Ion": "Ion = Von./Zn",
   "Von": "Von = Ion.*Zn",
   "Zn": "Zn = Von./Ion"
  },
- "inv1_9": {
+ "inv1_12": {
   "thn": "thn = atand((n.*w.*L - 1./(n.*w.*C))./R)",
   "w": "w = (sqrt(4*L + C.*R.^2.*tand(thn).^2) + sqrt(C).*R.*tand(thn))./(2*sqrt(C).*L.*n)",
   "L": "L = (C.*R.*n.*w.*tand(thn) + 1)./(C.*n.^2.*w.^2)",
   "C": "C = 1./(L.*n.^2.*w.^2 - R.*n.*w.*tand(thn))",
   "R": "R = (C.*L.*n.^2.*w.^2 - 1)./(C.*n.*w.*tand(thn))"
  },
- "inv1_10": {
+ "inv1_13": {
   "Z1": "Z1 = sqrt(R.^2 + (w.*L - 1./(w.*C)).^2)",
   "R": "R = sqrt((C.*Z1.*w + C.*L.*w.^2 - 1).*(C.*Z1.*w - C.*L.*w.^2 + 1))./(C.*w)",
-  "w": "w = (sqrt(4*L - C.*R.^2 + C.*Z1.^2) + sqrt(C).*sqrt(Z1.^2 - R.^2))./(2*sqrt(C).*L)",
-  "L": "L = (C.*w.*sqrt(Z1.^2 - R.^2) + 1)./(C.*w.^2)",
-  "C": "C = 1./(w.*(L.*w - sqrt(Z1.^2 - R.^2)))"
+  "w": "w = (sqrt(4*L - C.*R.^2 + C.*Z1.^2) - sqrt(C).*sqrt(Z1.^2 - R.^2))./(2*sqrt(C).*L)",
+  "L": "L = -(C.*w.*sqrt(Z1.^2 - R.^2) - 1)./(C.*w.^2)",
+  "C": "C = 1./(w.*(L.*w + sqrt(Z1.^2 - R.^2)))"
  },
- "inv1_11": {
+ "inv1_14": {
   "Io1": "Io1 = Vo1./Z1",
   "Vo1": "Vo1 = Io1.*Z1",
   "Z1": "Z1 = Vo1./Io1"
  },
- "inv1_12": {
+ "inv1_15": {
   "P01": "P01 = Io1.^2.*R",
   "Io1": "Io1 = sqrt(P01)./sqrt(R)",
   "R": "R = P01./Io1.^2"
  },
- "inv1_13": {
+ "inv1_16": {
   "Po": "Po = Vo.^2./R",
   "Vo": "Vo = sqrt(Po).*sqrt(R)",
   "R": "R = Vo.^2./Po"
  },
- "inv1_14": {
+ "inv1_17": {
   "Is": "Is = Po./Vs",
   "Po": "Po = Is.*Vs",
   "Vs": "Vs = Po./Is"
  },
- "inv1_15": {
+ "inv1_18": {
   "Ip": "Ip = Vsq./R",
   "Vsq": "Vsq = Ip.*R",
   "R": "R = Vsq./Ip"
  },
- "inv1_16": {
+ "inv1_19": {
   "IQav": "IQav = Ip./2",
   "Ip": "Ip = 2*IQav"
  },
- "inv1_17": {
+ "inv1_20": {
   "IQrms": "IQrms = Ip./sqrt(2)",
   "Ip": "Ip = sqrt(2)*IQrms"
  },
