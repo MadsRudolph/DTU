@@ -207,6 +207,9 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 .rp-row.dep .rp-name::after { content: '  · needed'; color: var(--accent); font-size: 11.5px; }
 .rp-row.on .rp-val { font-weight: 700; }
 .rp-count { margin: 6px 0 0; }
+
+.bands tr.loh td { font-weight: 700; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.bands tr.gone td { opacity: .5; }
 </style>
 </head>
 <body>
@@ -627,7 +630,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         { name: 'Average transistor current, R load', tex: 'I_{Q,av} = \\dfrac{I_p}{2}', txt: 'IQav = Ip/2', vars: ['IQav', 'Ip'], f: v => v.IQav - v.Ip / 2, note: 'Each transistor conducts half the period.' },
         { name: 'rms transistor current, R load', tex: 'I_{Q,rms} = \\dfrac{I_p}{\\sqrt2}', txt: 'IQrms = Ip/sqrt(2)', vars: ['IQrms', 'Ip'], f: v => v.IQrms - v.Ip / sq(2) },
       ],
-      widgets: ['invload'],
+      widgets: ['invload', 'loh'],
     },
     // ------------------------------------------------------------------
     {
@@ -3339,6 +3342,37 @@ window.PLOT_PREVIEWS = {
         body.append(h('h3', { class: 'sub' }, 'The same in MATLAB (click to copy)'), pre);
       };
       w.addEventListener('recalc', () => refresh());
+      return w;
+    },
+
+    loh(t) {
+      const w = h('section', { class: 'widget' }, h('h3', {}, 'Which harmonics exist, and which one is the LOH?'));
+      const body = h('div', {});
+      w.append(
+        h('p', { class: 'note' }, 'Step 1: the Fourier series of the square wave is v_o = Σ 4V_sq/(nπ) · sin(nωt). The second half-period is the first one upside down (half-wave symmetry), so every EVEN n cancels: only n = 1, 3, 5, 7, … exist.'),
+        h('p', { class: 'note' }, 'Step 2: the n-th harmonic is 1/n of the fundamental. LOH = the lowest n above 1 that exists AND is at least 3 % of the fundamental. Read it off the table:'),
+        body);
+      w._update = res => {
+        body.innerHTML = '';
+        const Vsq = res.values.Vsq, has = Number.isFinite(Vsq), V1 = has ? 4 * Vsq / (Math.PI * Math.SQRT2) : NaN;
+        let loh = null;
+        const tbl = h('table', { class: 'bands' }, h('tr', {}, h('th', {}, 'n'), h('th', {}, 'exists?'), h('th', {}, 'V_on rms (V)'), h('th', {}, '% of V_o1'), h('th', {}, 'verdict')));
+        for (let n = 1; n <= 11; n++) {
+          const odd = n % 2 === 1, frac = odd ? 1 / n : 0;
+          let verdict;
+          if (n === 1) verdict = 'fundamental (the wanted output)';
+          else if (!odd) verdict = '0: cancelled by half-wave symmetry';
+          else if (frac >= 0.03 && loh === null) { loh = n; verdict = `≥ 3 % and the lowest that exists → LOH = ${n}`; }
+          else verdict = 'exists, but higher than the LOH';
+          tbl.append(h('tr', { class: n === loh ? 'loh' : (odd ? '' : 'gone') },
+            h('td', { class: 'num' }, String(n)), h('td', {}, odd ? 'yes (odd)' : 'no (even)'),
+            h('td', { class: 'num' }, has ? E.fmt(V1 * frac) : '–'), h('td', { class: 'num' }, odd ? E.fmt(100 * frac) : '0'), h('td', {}, verdict)));
+        }
+        body.append(tbl, h('div', { class: 'outs' }, out('LOH', String(loh)), out('HF_LOH = V_o3/V_o1', pct(1 / loh)), has ? out('V_o3 (rms)', E.fmt(V1 / loh), 'V') : null),
+          h('p', { class: 'alt' }, 'Other waveforms, same two steps: a three-phase line voltage also loses every multiple of 3 (LOH = 5); a quasi-square wave with a 120° pulse loses the 3rd (LOH = 5); sinusoidal PWM moves the harmonics up next to the carrier (LOH ≈ 2m_f − 1). See Topic 6.'));
+        w._answer = `LOH = ${loh} (half-wave symmetry removes even n; V_on = V_o1/n, so V_o3 = 33.3 % of V_o1 ≥ 3 %)`;
+        w._matlab = `%| **Which harmonics exist (square wave)**\n%| $$v_o = \\sum_{n=1,3,5,\\ldots} \\frac{4V_{sq}}{n\\pi}\\sin n\\omega t$$ (even n cancel: half-wave symmetry)\nn = 1:11;\nVon = 4*Vsq./(n*pi)/sqrt(2);  Von(mod(n,2) == 0) = 0;   % rms of each harmonic\npctOfFund = 100*Von/Von(1);\ntable(n', Von', pctOfFund', 'VariableNames', {'n','Von_rms','pct_of_Vo1'})\nLOH = n(find(n > 1 & pctOfFund >= 3, 1))   % lowest harmonic >= 3 % of the fundamental`;
+      };
       return w;
     },
 

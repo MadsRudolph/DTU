@@ -400,7 +400,7 @@
         { name: 'Average transistor current, R load', tex: 'I_{Q,av} = \\dfrac{I_p}{2}', txt: 'IQav = Ip/2', vars: ['IQav', 'Ip'], f: v => v.IQav - v.Ip / 2, note: 'Each transistor conducts half the period.' },
         { name: 'rms transistor current, R load', tex: 'I_{Q,rms} = \\dfrac{I_p}{\\sqrt2}', txt: 'IQrms = Ip/sqrt(2)', vars: ['IQrms', 'Ip'], f: v => v.IQrms - v.Ip / sq(2) },
       ],
-      widgets: ['invload'],
+      widgets: ['invload', 'loh'],
     },
     // ------------------------------------------------------------------
     {

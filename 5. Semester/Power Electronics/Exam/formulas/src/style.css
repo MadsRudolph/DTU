@@ -199,3 +199,6 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 .rp-row.dep .rp-name::after { content: '  · needed'; color: var(--accent); font-size: 11.5px; }
 .rp-row.on .rp-val { font-weight: 700; }
 .rp-count { margin: 6px 0 0; }
+
+.bands tr.loh td { font-weight: 700; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.bands tr.gone td { opacity: .5; }
