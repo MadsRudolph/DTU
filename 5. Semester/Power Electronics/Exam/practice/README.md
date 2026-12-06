@@ -10,7 +10,7 @@
 | `old/` | backups (`_before_tidy`, earlier saves). Safe to delete after the exam |
 
 Workflow per calculation: formula sheet page → Givens → tick → *Copy ticked as MATLAB* → paste → *Copy answer line*.
-When done: save, `tidy_mlx('Exam_2025.mlx')`, Run All. Explain answers to copy: `Exam Prep/Explain Answers - 62755.md` in Obsidian.
+When done: see *Hand-in* below (save → `tidy_mlx` → Run All → Export to PDF). Explain answers to copy: `Exam Prep/Explain Answers - 62755.md` in Obsidian.
 
 ## New paper on exam day: `exam2mlx`
 
@@ -26,3 +26,19 @@ It writes `Exam_2026.m`, `Exam_2026.mlx` and `Exam_2026_figures/` here (default 
 - Scanned paper (no text layer): pages are read with tesseract automatically (`--ocr force` to always OCR). OCR loses subscripts and µ/Ω, so check the givens line.
 - It never overwrites a file it did not make (`Exam_2023`, `Exam_2025`, `Exam_2022` are safe); `--force` only regenerates an earlier `exam2mlx` output.
 - `Exam_2022_auto`, `Exam_2023_auto`, `Exam_2025_auto` are the tool run on the three sample papers.
+
+## Hand-in: from the finished live script to the PDF
+
+Do this at the end (and once at the halfway point, so a PDF already exists if time runs out).
+
+1. **Save** the live script (Ctrl+S). `tidy_mlx` refuses an unsaved file.
+2. In the Command Window: `tidy_mlx('Exam_2026.mlx')` (your file name). It
+   - turns the pasted `%|` lines into text paragraphs and equations, `$…$` into equations, `**…**` into bold and `- ` lines into bullets;
+   - writes a backup `old/Exam_2026_before_tidy.mlx` first (if anything looks wrong: open the backup);
+   - closes and reopens the file in the Live Editor.
+3. If it prints *"code was split, so press Run All"*: press **Run All** (Live Editor tab, or F5) so every result and figure is back under its code. Fix any red error before going on (an error stops the rest of the script running).
+4. Scroll through once: every question has its answer, the `% Answer:` lines are filled in, the figures are there.
+5. **Export:** Live Editor tab → **Export** → **Export to PDF** (or in the Command Window: `export('Exam_2026.mlx', 'Exam_2026.pdf')`; add `CatchError=true` if it stops at an error).
+6. Open the PDF and check it (equations rendered, figures present, nothing cut off). Then upload that PDF in the exam system.
+
+Running `tidy_mlx` twice is harmless: text that is already formatted is left alone.

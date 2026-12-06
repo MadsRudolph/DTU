@@ -50,7 +50,14 @@ tags: [PowerElectronics, exam-prep, checklist]
 - [ ] **Waveform plots** offline: run `T13_waveform_plots` with Wi-Fi off; nine PNGs appear in `toolkit/plots/`. (No Simulink: it does not load offline.)
 - [ ] **Formula sheet** opens offline: double-click `power-formulas.html` with Wi-Fi off; type `Vm = 230`, `R = 10` on *Single-phase rectifier, R load* and check V_dc = 146.4 V appears.
 - [ ] **Files are on the laptop**: `git pull` in `~/DTU`, and Syncthing has delivered the PDFs: `_Learn/Revision/Part 1–6.pdf`, `_Learn/Exam samples/*.pdf`, the lecture decks under `_Learn/Lecture */`, `Exercises/Assignment 1–4.pdf`. Open two of them with Wi-Fi off.
-- [ ] **Answer document** that works offline. Easiest: Obsidian note → *Export to PDF*, or LibreOffice Writer → PDF. For hand-drawn waveforms: paper, then photograph/scan (check the DTU rules for which camera device is allowed; a phone normally is not) or draw on the laptop. Test the whole route once: drawing → image → one PDF.
+- [ ] **Answer document = the live script → PDF.** At the end (and once halfway as a safety copy):
+  1. Ctrl+S.
+  2. `tidy_mlx('Exam_2026.mlx')` in the Command Window (formats the pasted `%|` lines, `$…$`, `**…**` and bullets; backup in `old/`).
+  3. If it says *"code was split"*: **Run All**, and fix any red error.
+  4. Scroll through: every answer and figure present.
+  5. Live Editor → **Export → Export to PDF** (or `export('Exam_2026.mlx','Exam_2026.pdf')`).
+  6. Open the PDF, check it, upload it.
+  (Full version: `5. Semester/Power Electronics/Exam/practice/README.md`, section *Hand-in*.)
 - [ ] **LaTeX only if already tested**: tectonic downloads packages on first use and fails offline for packages it has not cached.
 - [ ] **Charger, extension lead, calculator.**
 - [ ] The evening before: read cheat sheet §9 *Exam traps* and the assumption boxes in the two worked exams.
