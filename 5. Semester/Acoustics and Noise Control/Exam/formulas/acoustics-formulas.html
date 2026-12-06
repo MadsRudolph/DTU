@@ -279,6 +279,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 1', 'Lecture Notes/Lecture 1 - Introduction and Plane Waves.md'], ['Lecture 3', 'Lecture Notes/Lecture 3 - Decibels Frequency Analysis and Measurements.md'], ['Lecture 4', 'Lecture Notes/Lecture 4 - Impedance Intensity and Sound Power.md'], ['Week 1 worked', 'Exercises/Work/Week 1 - Fundamental Concepts and Plane Waves.md'], ['Week 3 worked', 'Exercises/Work/Week 3 - Decibels Frequency Analysis and Measurements.md'], ['Week 4 worked', 'Exercises/Work/Week 4 - Impedance Intensity and Sound Power.md']],
       id: 'levels', title: 'Levels and waves',
       blurb: 'Pressure, intensity and power, and their decibel levels.',
+      assume: 'c = 343 m/s and ρ = 1.2 kg/m³ are on every cover page (sidebar). A complex value like 0.4 + j0.4 Pa is an AMPLITUDE: rms = |p|/√2. Several frequencies in one band add as p²; two waves at the same frequency add as complex numbers first.',
       vars: {
         f: ['f', 'Hz', 'frequency'], w: ['\\omega', 'rad/s', 'angular frequency'],
         lam: ['\\lambda', 'm', 'wavelength'], k: ['k', 'rad/m', 'wavenumber'],
@@ -310,9 +311,12 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
     {
       notes: [['Lecture 1', 'Lecture Notes/Lecture 1 - Introduction and Plane Waves.md'], ['Lecture 2', 'Lecture Notes/Lecture 2 - Plane Waves Reflection and Spherical Waves.md'], ['Lecture 4', 'Lecture Notes/Lecture 4 - Impedance Intensity and Sound Power.md'], ['Week 1 worked', 'Exercises/Work/Week 1 - Fundamental Concepts and Plane Waves.md'], ['Week 2 worked', 'Exercises/Work/Week 2 - Reflection and Spherical Waves.md'], ['Week 4 worked', 'Exercises/Work/Week 4 - Impedance Intensity and Sound Power.md']],
       id: 'plane', title: 'Plane waves and tubes',
+      extraGivens: ['Z'],
       blurb: 'Reflection at a surface, standing waves, transmission between media, tube resonances.',
+      assume: 'α gives only |R| = √(1 − α): the sign has to be given or argued. Hard or high impedance (rigid wall, water seen from air) → R > 0, pressure maximum at the surface; soft (open tube end, bubbles in water) → R < 0. The other sign appears as "Other solution" under the row. "Acoustic properties of water": ρ₂ = 1000 kg/m³, c₂ = 1480 m/s (Z = 1.48e6 Pa·s/m, R ≈ +1). A wall vibrating uniformly in a tube sends a plane wave p = ρcu when nothing comes back.',
       vars: {
-        Z: ['Z', 'Pa·s/m', 'surface impedance p/u at the surface (real)'], R: ['R', '', 'pressure reflection coefficient p_r/p_i', 'sym'],
+        Z: ['Z', 'Pa·s/m', 'surface impedance p/u at the surface (real)'], rhoW: ['\\rho_2', 'kg/m³', 'density of the material (medium 2)'], cW: ['c_2', 'm/s', 'speed of sound in it'],
+        uw: ['u_w', 'm/s', 'velocity amplitude of the wall'], pw: ['p_w', 'Pa', 'pressure amplitude of the plane wave'], R: ['R', '', 'pressure reflection coefficient p_r/p_i', 'sym'],
         alpha: ['\\alpha', '', 'absorption coefficient', 'unit'],
         Lmax: ['L_{\\max}', 'dB', 'level at a maximum', 'db'], Lmin: ['L_{\\min}', 'dB', 'level at a minimum', 'db'],
         dL: ['\\Delta L', 'dB', 'max − min', 'db'], s: ['s', '', 'standing wave ratio', 'ge1'],
@@ -344,6 +348,8 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         { name: 'Speed of sound and temperature', tex: 'c(T) = 20.05\\sqrt{T}', txt: 'cT = 20.05*sqrt(TK)', vars: ['cT', 'TK'], f: v => v.cT - 20.05 * sq(v.TK), note: 'T in kelvin (°C + 273.15). Fixed geometry: every resonance scales with c, so f₂/f₁ = √(T₂/T₁) (Week 1 P4: 110 → 106.9 Hz).' },
         { name: 'Adiabatic compression of a small cavity', tex: '|p| = \\gamma P_0\\,\\dfrac{\\Delta V}{V},\\quad \\gamma = 1.4', txt: 'pc = 1.4*Ps*dVV', vars: ['pc', 'Ps', 'dVV'], f: v => v.pc - 1.4 * v.Ps * v.dVV, note: 'P₀ ≈ 101.3·10³ Pa. Week 1 P3: 0.002 % gives 2.84 Pa (with γ = 1.401). Same as ρc²ΔV/V.' },
         { name: 'First pressure minimum in front of a hard wall', tex: 'd_{\\min} = \\dfrac{\\lambda}{4} = \\dfrac{c}{4f}', txt: 'dmin = c/(4*f)', vars: ['dmin', 'f'], f: v => v.dmin - v.c / (4 * v.f) },
+        { name: 'Characteristic impedance of a material', tex: 'Z = \\rho_2 c_2', txt: 'Z = rhoW*cW', vars: ['Z', 'rhoW', 'cW'], f: v => v.Z - v.rhoW * v.cW, note: 'Water 1000·1480 = 1.48e6, steel 7800·5900 ≈ 4.6e7 Pa·s/m, air 1.2·343 = 412. Seen from air, all of them reflect with R ≈ +1.' },
+        { name: 'Plane wave from a vibrating wall', tex: '\\hat p = \\rho c\\,\\hat u', txt: 'pw = rho*c*uw', vars: ['pw', 'uw'], f: v => v.pw - v.rho * v.c * v.uw, note: 'Only when nothing comes back (a long tube or an absorber with α = 1 at the far end): 2023 P1.1, 1 mm/s → 0.412 Pa, 83.3 dB. With a reflection the wall velocity sets the sum of both waves (worked 2023 P1.2).' },
       ],
     },
     // ------------------------------------------------------------------
@@ -351,6 +357,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 2', 'Lecture Notes/Lecture 2 - Plane Waves Reflection and Spherical Waves.md'], ['Lecture 5', 'Lecture Notes/Lecture 5 - Radiation Monopoles Dipoles and Pistons.md'], ['Week 2 worked', 'Exercises/Work/Week 2 - Reflection and Spherical Waves.md'], ['Week 5 worked', 'Exercises/Work/Week 5 - Radiation Monopoles Dipoles and Pistons.md']],
       id: 'sources', title: 'Point sources',
       blurb: 'The monopole, its near field, directivity and distance.',
+      assume: 'Infinite baffle or rigid wall with the source ON it (ka ≪ 1): Q = 2 (2πr, 2πr²); free space Q = 1. A source NEAR a wall (not on it): image source, Two sources page. No distance is needed for the power. Volume velocity Q_v, not the directivity Q: watch the two Qs.',
       vars: {
         f: ['f', 'Hz', 'frequency'], k: ['k', 'rad/m', 'wavenumber'], r: ['r', 'm', 'distance'],
         kr: ['kr', '', 'Helmholtz number'], phi: ['\\varphi', '°', 'phase of p ahead of u', 'deg90'],
@@ -382,6 +389,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 3', 'Lecture Notes/Lecture 3 - Decibels Frequency Analysis and Measurements.md'], ['Lecture 5', 'Lecture Notes/Lecture 5 - Radiation Monopoles Dipoles and Pistons.md'], ['Week 5 worked', 'Exercises/Work/Week 5 - Radiation Monopoles Dipoles and Pistons.md']],
       id: 'interference', title: 'Two sources',
       blurb: 'Adding two tones, path differences, the dipole and a source above a floor.',
+      assume: '"Monopole 2 is 10 % louder" = pressure 10 % higher: a = 1.1 (+0.83 dB). Driven in phase unless the paper says anti-phase (then add 180° to Δφ). A fully reflecting wall or baffle = an in-phase image source as far behind it as the source is in front (h = distance to the wall). "Flat pressure spectrum": the amplitude ratio is the same at every frequency.',
       vars: {
         f: ['f', 'Hz', 'frequency'], k: ['k', 'rad/m', 'wavenumber'],
         dr: ['\\Delta r', 'm', 'path difference'], dphi: ['\\Delta\\varphi', '°', 'phase difference', 'any'],
@@ -406,6 +414,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 6', 'Lecture Notes/Lecture 6 - Room Modes and the Diffuse Sound Field.md'], ['Week 6 worked', 'Exercises/Work/Week 6 - Room Modes and the Diffuse Sound Field.md']],
       id: 'modes', title: 'Room modes',
       blurb: 'Standing waves in a rectangular room, mode count and the Schroeder frequency.',
+      assume: 'Rigid walls unless the paper says otherwise. A mode belongs to a band if f_l ≤ f < f_u (edges on the Frequency bands page, or the box under "All modes").',
       vars: {
         Lx: ['L_x', 'm', 'length'], Ly: ['L_y', 'm', 'width'], Lz: ['L_z', 'm', 'height'],
         nx: ['n_x', '', 'mode number x', 'int'], ny: ['n_y', '', 'mode number y', 'int'], nz: ['n_z', '', 'mode number z', 'int'],
@@ -426,6 +435,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 6', 'Lecture Notes/Lecture 6 - Room Modes and the Diffuse Sound Field.md'], ['Lecture 7', 'Lecture Notes/Lecture 7 - Sound Absorption and Room Acoustic Design.md'], ['Week 6 worked', 'Exercises/Work/Week 6 - Room Modes and the Diffuse Sound Field.md'], ['Week 7 worked', 'Exercises/Work/Week 7 - Sound Absorbers.md']],
       id: 'reverb', title: 'Reverberation and the diffuse field',
       blurb: 'Absorption area, reverberation time, and the level in a room.',
+      assume: 'No air absorption unless the paper gives m (leave mair empty). Q = 1 for a source in the room, 2 on the floor or a wall, 4 in an edge, 8 in a corner. Sabine unless the mean α is large (above about 0.2–0.3: Eyring). Reverberation time not split into bands: use it for all.',
       vars: {
         Lx: ['L_x', 'm', 'length'], Ly: ['L_y', 'm', 'width'], Lz: ['L_z', 'm', 'height'],
         V: ['V', 'm³', 'volume'], S: ['S', 'm²', 'total surface'], alpha: ['\\bar\\alpha', '', 'mean absorption coefficient', 'unit'],
@@ -458,6 +468,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 7', 'Lecture Notes/Lecture 7 - Sound Absorption and Room Acoustic Design.md'], ['Week 7 worked', 'Exercises/Work/Week 7 - Sound Absorbers.md']],
       id: 'absorbers', title: 'Absorbers',
       blurb: 'Panel, Helmholtz, perforated and porous absorbers.',
+      assume: 'Rigid backing and normal incidence unless the paper says otherwise. A porous layer starts to work when its depth (plus the air gap) is about λ/4 (Quick tables: absorber rules of thumb).',
       vars: {
         m: ['m', 'kg/m²', 'panel mass per area'], Lc: ['L', 'm', 'air gap behind'],
         fp: ['f_r', 'Hz', 'panel resonance'], fr: ['f_r', 'Hz', 'panel resonance (rule of thumb)'],
@@ -485,6 +496,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 3', 'Lecture Notes/Lecture 3 - Decibels Frequency Analysis and Measurements.md'], ['Week 3 worked', 'Exercises/Work/Week 3 - Decibels Frequency Analysis and Measurements.md']],
       id: 'bands', title: 'Frequency bands and weighting',
       blurb: 'Octave and third-octave bands, A- and C-weighting.',
+      assume: 'Octave bands unless it says third octave. A tone belongs to the band with f_l ≤ f < f_u. A-weighting: the course table (Quick tables) at the band centre; for a tone that sits on a third-octave centre (400, 630 Hz) use that row.',
       vars: {
         fc: ['f_c', 'Hz', 'centre frequency'], b: ['b', '', '1 = octave, 3 = third octave', 'int'],
         fl: ['f_l', 'Hz', 'lower edge'], fu: ['f_u', 'Hz', 'upper edge'], B: ['B', 'Hz', 'bandwidth'],
@@ -506,6 +518,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 9', 'Lecture Notes/Lecture 9 - Hearing - Frequency Selectivity and Masking.md'], ['Lecture 10', 'Lecture Notes/Lecture 10 - Physiological Acoustics.md'], ['Week 9 worked', 'Exercises/Work/Week 9 - Psychological Acoustics.md'], ['Week 10 worked', 'Exercises/Work/Week 10 - Physiological Acoustics.md']],
       id: 'hearing', title: 'Hearing',
       blurb: 'Auditory filters, masking, loudness, the cochlear map and evoked responses.',
+      assume: 'Normal hearing unless the paper says otherwise. ERB (Glasberg and Moore) unless it asks for the critical band (Zwicker).',
       vars: {
         f: ['f', 'Hz', 'frequency'], ERB: ['\\mathrm{ERB}', 'Hz', 'equivalent rectangular bandwidth'], CB: ['\\mathrm{CB}', 'Hz', 'critical band (Zwicker)'],
         N0: ['N_0', 'dB/Hz', 'noise spectrum level', 'db'], kdet: ['k', '', 'detection ratio (linear)'], Ls: ['L_s', 'dB', 'masked threshold', 'db'],
@@ -542,6 +555,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 11', 'Lecture Notes/Lecture 11 - Structure-borne Sound and Vibration Isolation.md'], ['Week 11 worked', 'Exercises/Work/Week 11 - Structure-borne Sound and Vibration Isolation.md']],
       id: 'vibration', title: 'Vibration isolation',
       blurb: 'A machine on springs: resonance, transmissibility and isolation.',
+      assume: 'No damping given → ζ = 0 (type 0 in ζ). Static deflection instead of stiffness → s = mg/δ. Several mounts: total stiffness with the total mass (or per mount with its share of the mass), same f₀ either way.',
       vars: {
         m: ['m', 'kg', 'mass'], s: ['s', 'N/m', 'spring stiffness'], dl: ['\\xi_0', 'm', 'static deflection'],
         f0: ['f_0', 'Hz', 'mounted resonance'], fv: ['f', 'Hz', 'forcing frequency'], r: ['r', '', 'frequency ratio f/f₀'],
@@ -571,6 +585,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 12', 'Lecture Notes/Lecture 12 - Sound Insulation.md'], ['Week 12 worked', 'Exercises/Work/Week 12 - Sound Insulation.md']],
       id: 'insulation', title: 'Sound insulation',
       blurb: 'Mass law, coincidence, double walls and the level in the receiving room.',
+      assume: 'Field incidence (R₀ − 5) unless it says normal or random incidence. If only the material is named, take ρ_M, E and f_c·h from Quick tables (Table 6.3.1); ν ≈ 0.3 if not given. Say which you assume in the answer.',
       vars: {
         f: ['f', 'Hz', 'frequency'], m: ['m', 'kg/m²', 'mass per area'],
         R0: ['R_0', 'dB', 'mass law, normal incidence', 'db'], Rf: ['R_{\\rm field}', 'dB', 'mass law, field incidence', 'db'],
@@ -618,6 +633,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 8', 'Lecture Notes/Lecture 8 - Loudspeakers.md'], ['Week 8 worked', 'Exercises/Work/Week 8 - Loudspeakers.md']],
       id: 'speaker', title: 'Loudspeakers',
       blurb: 'The driver as a mass on a spring, the closed box, and the radiated level.',
+      assume: '"Total damping" R_t: use it as given; if the electrical damping (Bl)²/R_e should be added, say which (2022 P1: it changes the result by about 2 %). Infinite baffle → Ω = 2π; free air → Ω = 4π. An rms voltage gives rms results; amplitude = rms·√2. B and l given separately: Bl = B·l.',
       vars: {
         a: ['a', 'm', 'piston radius'], Sd: ['S', 'm²', 'piston area'], K: ['K', 'N/m', 'suspension stiffness'], M: ['M', 'kg', 'moving mass'],
         Rt: ['R_t', 'N·s/m', 'total mechanical resistance'], fs: ['f_s', 'Hz', 'resonance in free air'], Qt: ['Q_t', '', 'total Q'],
@@ -650,6 +666,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Lecture 11', 'Lecture Notes/Lecture 11 - Structure-borne Sound and Vibration Isolation.md'], ['Lecture 12', 'Lecture Notes/Lecture 12 - Sound Insulation.md'], ['Week 11 worked', 'Exercises/Work/Week 11 - Structure-borne Sound and Vibration Isolation.md']],
       id: 'solids', title: 'Structure-borne sound',
       blurb: 'Waves in plates and rods, bending stiffness, the critical frequency and input mobility.',
+      assume: 'Thin-plate formulas unless the plate is thick against the bending wavelength. If only the material is named, take E, ρ_M and ν from Quick tables (Table 6.3.1).',
       vars: {
         E: ['E', 'Pa', 'Young’s modulus'], rhoM: ['\\rho_M', 'kg/m³', 'density of the solid'], nu: ['\\nu', '', 'Poisson’s ratio', 'unit'],
         cL2: ['c_{L}', 'm/s', 'longitudinal speed, rod'], cL1: ['c_{L}', 'm/s', 'longitudinal speed, plate'], cS: ['c_S', 'm/s', 'shear speed'],
@@ -998,6 +1015,15 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
  "plane_15": {
   "dmin": "dmin = c./(4*f)",
   "f": "f = c./(4*dmin)"
+ },
+ "plane_16": {
+  "Z": "Z = rhoW.*cW",
+  "rhoW": "rhoW = Z./cW",
+  "cW": "cW = Z./rhoW"
+ },
+ "plane_17": {
+  "pw": "pw = rho.*c.*uw",
+  "uw": "uw = pw./(c.*rho)"
  },
  "sources_0": {
   "k": "k = 2*pi*f./c",

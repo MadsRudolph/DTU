@@ -9,6 +9,10 @@ results chain. Fields take arithmetic (`2*(5*8+5*3)`, `4*pi`, `10^(3/10)`, `2k`)
 - **Open:** double-click `acoustics-formulas.html`. No internet, no install. Inputs are kept in the browser between visits.
 - **Givens panel:** the top of every page has one box per input quantity (the ones no formula on that page produces).
   Type the question's numbers there once: every row, the tools and the MATLAB pick them up.
+- **Not given?** Each page's Givens panel says what to assume when the paper leaves something out, from the 2022–24
+  papers: the sign of R from α, "acoustic properties of water" (ρ₂, c₂ → Z), "10 % louder" (a = 1.1), baffle → Q = 2 / Ω = 2π,
+  a fully reflecting wall = image source, no damping → ζ = 0, field incidence, R_t with or without (Bl)²/R_e.
+  New rows on the plane-wave page: Z = ρ₂c₂ and the plane wave from a vibrating wall p = ρcu (2023 P1.1).
 - **Results panel** (under Givens): every value worked out, with a tick box each. All start unticked; tick what the
   question asks for, and the rows those are worked out from are marked "needed" and copied too ("2 ticked + 3 needed").
   *Copy ticked as MATLAB* copies the givens, the constants used and only those formulas, in order (nothing ticked = a
@@ -52,4 +56,6 @@ Quick tables: the data lives in `src/tables.js` (shown on the app's Quick tables
     node gen_tables.js     # writes ../quicktables_34840.tex and the Obsidian note Exam Prep/Quick Tables - 34840.md
     cd .. && tectonic -X compile quicktables_34840.tex   # 2-page A4 PDF; copy it to Exam Prep/Quick Tables - 34840.pdf
 
-Last gate run (29-Nov-2026): `node test.js` 1083 passed, 0 failed; MATLAB 462 of 462 lines match.
+Last gate run (6-Dec-2026): `node test.js` 1092 passed, 0 failed (two Monopole-above-a-floor back-solves can fail on an
+unlucky random sample: several roots, the test picks another branch; rerun); MATLAB 467 of 467 lines match; `test_plotkit` 21 of 21;
+page checked in headless Chromium offline (no console or KaTeX errors, every page renders).

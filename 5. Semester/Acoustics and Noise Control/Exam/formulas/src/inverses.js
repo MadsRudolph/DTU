@@ -123,6 +123,15 @@
   "dmin": "dmin = c./(4*f)",
   "f": "f = c./(4*dmin)"
  },
+ "plane_16": {
+  "Z": "Z = rhoW.*cW",
+  "rhoW": "rhoW = Z./cW",
+  "cW": "cW = Z./rhoW"
+ },
+ "plane_17": {
+  "pw": "pw = rho.*c.*uw",
+  "uw": "uw = pw./(c.*rho)"
+ },
  "sources_0": {
   "k": "k = 2*pi*f./c",
   "f": "f = c.*k/(2*pi)"

@@ -122,6 +122,15 @@
     "dmin": "c_v/(4*f_v)",
     "f": "c_v/(4*dmin_v)"
   },
+  "plane_16": {
+    "Z": "cW_v*rhoW_v",
+    "rhoW": "Z_v/cW_v",
+    "cW": "Z_v/rhoW_v"
+  },
+  "plane_17": {
+    "pw": "c_v*rho_v*uw_v",
+    "uw": "pw_v/(c_v*rho_v)"
+  },
   "sources_0": {
     "k": "(2*f_v*pi)/c_v",
     "f": "(c_v*k_v)/(2*pi)"
