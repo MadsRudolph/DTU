@@ -100,6 +100,12 @@ for i = 1:numel(paras)
     if keep(i), out = [out paras{i}]; end %#ok<AGROW>
     out = [out gaps{i+1}]; %#ok<AGROW>
 end
+% removed sections leave section breaks behind: no doubles, none at the start or the end
+% (the Live Editor will not open a document that ends in a section break)
+brk = '<w:p><w:pPr><w:sectPr/></w:pPr></w:p>';
+out = regexprep(out, ['(' regexptranslate('escape', brk) '){2,}'], brk);
+out = regexprep(out, [regexptranslate('escape', brk) '(</w:body>)'], '$1');
+out = regexprep(out, ['(<w:body>)' regexptranslate('escape', brk)], '$1');
 fid = fopen(docFile, 'w', 'n', 'UTF-8'); fwrite(fid, out, 'char'); fclose(fid);
 items = dir(fullfile(tmp, '**', '*')); items = items(~[items.isdir]);
 rel = cellfun(@(d, n) erase(fullfile(d, n), [tmp filesep]), {items.folder}, {items.name}, 'UniformOutput', false);
