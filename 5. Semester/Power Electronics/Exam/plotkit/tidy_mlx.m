@@ -7,6 +7,7 @@ function tidy_mlx(mlx)
 % Markdown as plain characters, so it shows raw in the PDF. This converts, in
 % text paragraphs only (code is never touched):
 %   $...$      -> inline equation          $$...$$  -> display equation
+%   bare TeX (\frac, \alpha, V_{dc}, V_m … without $, as copied from Obsidian's reading view) -> inline equation
 %   **...**    -> bold
 %   "- " or "* " or "• " at the start of a line -> bullet list item
 %   code lines starting with "%|" -> text paragraphs between the code (the formula sheet's Copy as MATLAB
@@ -75,9 +76,28 @@ for i = 1:numel(paras)
     % stray $ inside equations: "I_{RR}$" -> "I_{RR}"
     p = regexprep(p, '(<w:customXml w:element="equation">.*?<w:t>(?:<!\[CDATA\[)?)\$+', '$1');
     p = regexprep(p, '\$+((?:\]\]>)?</w:t></w:r></w:customXml>)', '$1');
-    if isempty(regexp(p, '<w:pStyle w:val="text"/>', 'once')), paras{i} = p; continue; end
+    % an equation run must not carry run formatting (bold etc.), or it shows as raw TeX
+    p = strrep(p, '</w:customXmlPr><w:r><w:rPr><w:b/></w:rPr><w:t>', '</w:customXmlPr><w:r><w:t>');
+    if isempty(regexp(p, '<w:pStyle w:val="(text|ListParagraph)"/>', 'once')), paras{i} = p; continue; end
+    % bold runs: bare TeX inside them becomes an equation too (the rest stays bold)
+    [bruns, brest] = regexp(p, '<w:r><w:rPr><w:b/></w:rPr><w:t>([^<]*)</w:t></w:r>', 'tokens', 'split');
+    if ~isempty(bruns)
+        q = brest{1};
+        for k = 1:numel(bruns)
+            [b, nn] = bareRuns(bruns{k}{1});
+            b = strrep(b, '<w:r><w:t>', '<w:r><w:rPr><w:b/></w:rPr><w:t>');
+            b = strrep(b, '</w:customXmlPr><w:r><w:rPr><w:b/></w:rPr><w:t>', '</w:customXmlPr><w:r><w:t>');   % not inside equations
+            q = [q b brest{k+1}]; nEq = nEq + nn; %#ok<AGROW>
+        end
+        p = q;
+    end
     % merge neighbouring plain runs so a marker split over runs is found
-    p = strrep(p, '</w:t></w:r><w:r><w:t>', '');
+    % (only plain + plain: a plain run glued onto a bold run made the whole rest bold)
+    prev = '';
+    while ~strcmp(prev, p)
+        prev = p;
+        p = regexprep(p, '(<w:r><w:t>[^<]*)</w:t></w:r><w:r><w:t>', '$1');
+    end
     % bullet: first plain run starts with "- ", "* " or "• "
     tok = regexp(p, '^(<w:p><w:pPr>.*?</w:pPr>)(<w:r><w:t>)(?:- |\* |• )', 'tokens', 'once');
     if ~isempty(tok)
@@ -144,7 +164,7 @@ pat = '\$\$(.+?)\$\$|\$([^$]+?)\$|\*\*(.+?)\*\*';
 [toks, starts, ends] = regexp(t, pat, 'tokens', 'start', 'end');
 pos = 1;
 for k = 1:numel(toks)
-    x = [x plainRun(t(pos:starts(k)-1))]; %#ok<AGROW>
+    [b, nn] = bareRuns(t(pos:starts(k)-1)); x = [x b]; ne = ne + nn; %#ok<AGROW>
     m = t(starts(k):ends(k));
     if startsWith(m, '$$')
         x = [x eqRun(strtrim(m(3:end-2)), 'true')]; ne = ne + 1; %#ok<AGROW>
@@ -155,7 +175,45 @@ for k = 1:numel(toks)
     end
     pos = ends(k) + 1;
 end
-x = [x plainRun(t(pos:end))];
+[b, nn] = bareRuns(t(pos:end)); x = [x b]; ne = ne + nn;
+end
+
+function [x, n] = bareRuns(s)
+% TeX without $ around it (what Obsidian's reading view puts on the clipboard:
+% "V_{dc} = \frac{2V_m}{\pi}") -> inline equations. A span starts and ends with a
+% TeX-looking word (\command, X_{..}, V_m, ^{..}) and may hold =, +, -, numbers between.
+x = ''; n = 0;
+if isempty(s), return; end
+mathPat = '\\[a-zA-Z]+|(^|[^A-Za-z])[A-Za-z]{1,2}_(\{|[A-Za-z0-9]{1,4}($|[^A-Za-z0-9_]))|\^\{';
+if isempty(regexp(s, mathPat, 'once')), x = plainRun(s); return; end
+s = regexprep(s, '([A-Za-z]{2,}:)(?=\\|[A-Za-z]{1,2}_)', '$1 ');   % "harmonics:v_{an}" -> keep the word out of the equation
+parts = regexp(s, '\S+|\s+', 'match'); N = numel(parts);
+isW = false(1, N); isM = false(1, N); isC = false(1, N);
+for k = 1:N
+    q = parts{k};
+    if isempty(regexp(q, '\S', 'once')), isW(k) = true; continue; end
+    core = regexprep(q, '^[\(\[]+|[\)\]\.,;:]+$', '');
+    isM(k) = ~isempty(regexp(core, mathPat, 'once'));
+    isC(k) = ~isempty(regexp(core, '^(=|\+|-|−|±|·|\*|/|&lt;|&gt;|≤|≥|≈|\d+(\.\d+)?)$', 'once'));
+end
+buf = ''; k = 1;
+while k <= N
+    if ~isM(k), buf = [buf parts{k}]; k = k + 1; continue; end %#ok<AGROW>
+    j = k; last = k;
+    while j < N && (isW(j+1) || isM(j+1) || isC(j+1))
+        j = j + 1; if isM(j), last = j; end
+    end
+    m = [parts{k:last}]; pre = ''; post = '';
+    while ~isempty(m) && any(m(1) == '([') && sum(m == '(') + sum(m == '[') > sum(m == ')') + sum(m == ']')
+        pre = [pre m(1)]; m = m(2:end); %#ok<AGROW>
+    end
+    while ~isempty(m) && (any(m(end) == '.,;:') || (any(m(end) == ')]') && sum(m == '(') + sum(m == '[') < sum(m == ')') + sum(m == ']')))
+        post = [m(end) post]; m = m(1:end-1); %#ok<AGROW>
+    end
+    x = [x plainRun([buf pre]) eqRun(m, 'false')]; n = n + 1; %#ok<AGROW>
+    buf = post; k = last + 1;
+end
+x = [x plainRun(buf)];
 end
 
 function x = plainRun(s)
