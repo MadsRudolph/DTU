@@ -76,6 +76,13 @@ for i = 1:numel(paras)
     % stray $ inside equations: "I_{RR}$" -> "I_{RR}"
     p = regexprep(p, '(<w:customXml w:element="equation">.*?<w:t>(?:<!\[CDATA\[)?)\$+', '$1');
     p = regexprep(p, '\$+((?:\]\]>)?</w:t></w:r></w:customXml>)', '$1');
+    % MATLAB's equation renderer needs braces: \sqrt2 -> \sqrt{2}, \frac12 -> \frac{1}{2} (in every equation)
+    [eqs, eqGaps] = regexp(p, '<w:customXml w:element="equation">.*?</w:customXml>', 'match', 'split');
+    if ~isempty(eqs)
+        q = eqGaps{1};
+        for k = 1:numel(eqs), q = [q fixTex(eqs{k}) eqGaps{k+1}]; end %#ok<AGROW>
+        p = q;
+    end
     % an equation run must not carry run formatting (bold etc.), or it shows as raw TeX
     p = strrep(p, '</w:customXmlPr><w:r><w:rPr><w:b/></w:rPr><w:t>', '</w:customXmlPr><w:r><w:t>');
     if isempty(regexp(p, '<w:pStyle w:val="(text|ListParagraph)"/>', 'once')), paras{i} = p; continue; end
@@ -221,6 +228,16 @@ if isempty(s), x = ''; else, x = ['<w:r><w:t>' s '</w:t></w:r>']; end
 end
 
 function x = eqRun(latex, display)
+latex = fixTex(latex);
 x = ['<w:customXml w:element="equation"><w:customXmlPr><w:attr w:name="displayStyle" w:val="' display ...
      '"/></w:customXmlPr><w:r><w:t>' latex '</w:t></w:r></w:customXml>'];
+end
+
+function t = fixTex(t)
+% TeX shortcuts that MATLAB's equation renderer does not accept
+t = regexprep(t, '\\sqrt\s*(\d)', '\\sqrt{$1}');
+t = regexprep(t, '\\sqrt\s*(\\[a-zA-Z]+)', '\\sqrt{$1}');
+t = regexprep(t, '\\(?:d|t)?frac\s*(\d)\s*(\d)', '\\frac{$1}{$2}');
+t = regexprep(t, '\\(?:d|t)?frac(\{[^{}]*\})\s*(\d)', '\\frac$1{$2}');
+t = regexprep(t, '\\(?:d|t)?frac\s*(\d)(\{[^{}]*\})', '\\frac{$1}$2');
 end
