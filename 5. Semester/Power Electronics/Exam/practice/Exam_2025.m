@@ -198,7 +198,7 @@ clear; close all; clc
 % THD, (g) the DF, (h) the HF and the LOH.
 %
 % Formula sheet page: *Single-phase square-wave inverter*. Half bridge means
-% n_b = 1. For HF type n = 3 (the LOH).
+% n_b = 1. LOH, HF_3 and DF_3 appear on their own (no n to type).
 
 % Paste here:
 

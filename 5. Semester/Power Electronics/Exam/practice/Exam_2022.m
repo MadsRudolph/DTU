@@ -160,8 +160,8 @@ clear; close all; clc
 % the HF and LOH.
 %
 % Formula sheet page: *Single-phase square-wave inverter*. Look at Figure Q4: full
-% bridge (n_b = 2) or half bridge (n_b = 1)? Write the assumption. For HF type
-% n = 3.
+% bridge (n_b = 2) or half bridge (n_b = 1)? Write the assumption. LOH, HF_3 and DF_3
+% appear on their own (no n to type).
 
 % Paste here:
 

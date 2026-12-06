@@ -661,7 +661,7 @@ def build_m(name, pdfpath, questions, titles, etitles, figdir_rel, date):
                     tip = None
                 if topic == 'inv1':
                     tip = ('Half bridge means n_b = 1. ' if re.search(r'half[- ]bridge', ctx_text, re.I) else '') + \
-                          ('For HF type n = 3 (the LOH).' if re.search(r'\bHF\b|LOH', text) else '')
+                          ('LOH, HF_3 and DF_3 appear on their own (no n to type).' if re.search(r'\bHF\b|LOH', text) else '')
                 if tip:
                     hint.append(tip.strip())
                 if plot and topic in PLOTS and re.search(PLOT_WHEN.get(topic, ''), text, re.I):
