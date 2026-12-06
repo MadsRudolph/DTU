@@ -52,7 +52,7 @@ tags: [PowerElectronics, exam-prep, checklist]
 - [ ] **Files are on the laptop**: `git pull` in `~/DTU`, and Syncthing has delivered the PDFs: `_Learn/Revision/Part 1–6.pdf`, `_Learn/Exam samples/*.pdf`, the lecture decks under `_Learn/Lecture */`, `Exercises/Assignment 1–4.pdf`. Open two of them with Wi-Fi off.
 - [ ] **Answer document = the live script → PDF.** At the end (and once halfway as a safety copy):
   1. Ctrl+S.
-  2. `tidy_mlx('Exam_2026.mlx')` in the Command Window (formats the pasted `%|` lines, `$…$`, `**…**` and bullets; backup in `old/`).
+  2. **`final_mlx('Exam_2026.mlx')`** in the Command Window: removes all generated hint text (formula-sheet/bank pointers, *Paste here*, topic names in headings, unused sections), then formats the pasted `%|` lines, `$…$`, `**…**` and bullets. Backups in `old/`. Read what it lists as "still looks like a hint".
   3. If it says *"code was split"*: **Run All**, and fix any red error.
   4. Scroll through: every answer and figure present.
   5. Live Editor → **Export → Export to PDF** (or `export('Exam_2026.mlx','Exam_2026.pdf')`).

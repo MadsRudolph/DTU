@@ -568,7 +568,7 @@ def build_m(name, pdfpath, questions, titles, etitles, figdir_rel, date):
          '% the question, type the givens into the Givens box, tick what the question asks',
          '% for (plus the plot) in Results, press *Copy ticked as MATLAB*, paste it under',
          '% "Paste here", then *Copy answer line* below it. When everything is pasted:',
-         f"% save, run |tidy_mlx('{name}.mlx')| in the Command Window, then Run All.",
+         f"% save, run |final_mlx('{name}.mlx')| (removes these hints) in the Command Window, then Run All.",
          '%',
          '% *Explain questions:* write short bullets with the keywords in bold (**like',
          '% this**). The bank |Exam Prep/Explain Answers - 62755.md| has the section named',

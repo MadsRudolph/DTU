@@ -232,6 +232,10 @@
     "w0": "(ad_v^2 + wr_v^2)^(1/2)",
     "ad": "(w0_v + wr_v)^(1/2)*(w0_v - wr_v)^(1/2)"
   },
+  "diode_23": {
+    "t1r": "pi/wr_v",
+    "wr": "pi/t1r_v"
+  },
   "rect1_0": {
     "Vs": "(2^(1/2)*Vm_v)/2",
     "Vm": "2^(1/2)*Vs_v"
@@ -1159,6 +1163,19 @@
     "Cs": "tau_v/Rs_v"
   },
   "thyr_6": {
+    "dvdtR": "(79*RL_v*Vs_v)/(125*Cs_v*(RL_v + Rs_v)^2)",
+    "RL": "-(79*Vs_v^(1/2)*(Vs_v - (500*Cs_v*Rs_v*dvdtR_v)/79)^(1/2) - 79*Vs_v + 250*Cs_v*Rs_v*dvdtR_v)/(250*Cs_v*dvdtR_v)",
+    "Vs": "(125*Cs_v*dvdtR_v*(RL_v + Rs_v)^2)/(79*RL_v)",
+    "Cs": "(79*RL_v*Vs_v)/(125*dvdtR_v*(RL_v + Rs_v)^2)",
+    "Rs": "(395^(1/2)*RL_v^(1/2)*Vs_v^(1/2))/(25*Cs_v^(1/2)*dvdtR_v^(1/2)) - RL_v"
+  },
+  "thyr_7": {
+    "Ps": "(Cs_v*Vs_v^2*fsn_v)/2",
+    "Cs": "(2*Ps_v)/(Vs_v^2*fsn_v)",
+    "Vs": "(2^(1/2)*Ps_v^(1/2))/(Cs_v^(1/2)*fsn_v^(1/2))",
+    "fsn": "(2*Ps_v)/(Cs_v*Vs_v^2)"
+  },
+  "thyr_8": {
     "Rs": "Vs_v/ITD_v",
     "Vs": "ITD_v*Rs_v",
     "ITD": "Vs_v/Rs_v"

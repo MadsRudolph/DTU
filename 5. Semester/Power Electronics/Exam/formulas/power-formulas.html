@@ -270,7 +270,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         V0: ['V_0', 'V', 'threshold (knee) voltage of the device'], Ron: ['R_{on}', 'Ω', 'on-state resistance'],
         Id_av: ['I_{D,av}', 'A', 'average device current'], Id_rms: ['I_{D,rms}', 'A', 'rms device current'], Pc: ['P_{on}', 'W', 'conduction loss'],
         Vsw: ['V_{sw}', 'V', 'voltage switched (off-state voltage)'], Isw: ['I_{sw}', 'A', 'current switched (on-state current)'],
-        ton: ['t_{on}', 's', 'turn-on time t_d + t_r'], toff: ['t_{off}', 's', 'turn-off time t_s + t_f'], fs: ['f_s', 'Hz', 'switching frequency'],
+        ton: ['t_{on}', 's', 'switch-on edge: type the RISE time t_r (t_d adds no loss)'], toff: ['t_{off}', 's', 'switch-off edge: type the FALL time t_f (t_s adds no switching loss)'], fs: ['f_s', 'Hz', 'switching frequency'],
         PswL: ['P_{sw}^{L}', 'W', 'switching loss, inductive (clamped) load'], PswR: ['P_{sw}^{R}', 'W', 'switching loss, resistive load'],
         PT: ['P_T', 'W', 'total device loss'], Tj: ['T_J', '°C', 'junction temperature', 'any'], Ta: ['T_A', '°C', 'ambient temperature', 'any'],
         Rjc: ['R_{JC}', 'K/W', 'junction → case'], Rcs: ['R_{CS}', 'K/W', 'case → sink'], Rsa: ['R_{SA}', 'K/W', 'sink → ambient'],
@@ -318,7 +318,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         Iss: ['I_s', 'A', 'steady-state current V_s/R', 'any'], WL: ['W', 'J', 'energy stored in L'], di0: ['di/dt|_0', 'A/s', 'initial rate of rise V_s/L', 'any'],
         iLt: ['i(t)', 'A', 'RL current at t', 'any'],
         IpLC: ['I_p', 'A', 'peak current, LC', 'any'], t1: ['t_1', 's', 'conduction time, LC'], Vcf: ['V_c(t_1)', 'V', 'capacitor voltage when the diode stops, LC', 'any'],
-        ad: ['\\alpha', '1/s', 'damping factor R/2L'], w0: ['\\omega_0', 'rad/s', 'resonant frequency'], wr: ['\\omega_r', 'rad/s', 'ringing (damped) frequency'],
+        ad: ['\\alpha', '1/s', 'damping factor R/2L'], w0: ['\\omega_0', 'rad/s', 'resonant frequency'], wr: ['\\omega_r', 'rad/s', 'ringing (damped) frequency'], t1r: ['t_1^{RLC}', 's', 'conduction time, RLC (underdamped)'],
       },
       formulas: [
         { name: 'Thermal voltage', tex: 'V_T = \\dfrac{kT}{q}', txt: 'VT = kB*TK/qe', vars: ['VT', 'TK'], f: v => v.VT - v.kB * v.TK / v.qe, note: '25.7 mV at 25 °C (298 K). The exams often just say V_T = 25 mV.' },
@@ -344,6 +344,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         { name: 'RLC: damping factor', tex: '\\alpha = \\dfrac{R}{2L}', txt: 'ad = R/(2*L)', vars: ['ad', 'R', 'L'], f: v => v.ad - v.R / (2 * v.L) },
         { name: 'RLC: resonant frequency', tex: '\\omega_0 = \\dfrac{1}{\\sqrt{LC}}', txt: 'w0 = 1/sqrt(L*C)', vars: ['w0', 'L', 'C'], f: v => v.w0 - 1 / sq(v.L * v.C), note: 'α < ω₀ underdamped (rings), α = ω₀ critical, α > ω₀ overdamped.' },
         { name: 'RLC: ringing frequency', tex: '\\omega_r = \\sqrt{\\omega_0^2 - \\alpha^2}', txt: 'wr = sqrt(w0^2 - ad^2)', vars: ['wr', 'w0', 'ad'], f: v => v.wr - sq(v.w0 * v.w0 - v.ad * v.ad), note: 'Underdamped, from zero initial conditions: i(t) = (V_s/(ω_r L)) e^{−αt} sin ω_r t, and the diode conducts for t = π/ω_r.' },
+        { name: 'RLC: diode conduction time', tex: 't_1 = \\dfrac{\\pi}{\\omega_r}', txt: 't1r = pi/wr', vars: ['t1r', 'wr'], f: v => v.t1r - PI / v.wr, note: 'Underdamped: the current is a damped sine and stops after half a ringing period (Rashid Ex 2.7: 34.27 µs). With R = 0 it is π√(LC).' },
       ],
     },
     // ------------------------------------------------------------------
@@ -735,7 +736,7 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 7', 'Lecture Notes/Topic 7 - Thyristors and Controlled Rectifiers.md']],
       id: 'thyr', title: 'Thyristor device and protection',
       sym: 'V_s = the voltage across the thyristor when it blocks (a DC or peak value).',
-      givens: [['Two-transistor model', ['al1', 'al2', 'IG', 'Ic1', 'Ic2']], ['Times', ['td', 'tr', 'trr', 'trc']], ['Protection', ['Vs', 'didt', 'dvdt', 'Rs', 'Cs', 'ITD']]],
+      givens: [['Two-transistor model', ['al1', 'al2', 'IG', 'Ic1', 'Ic2']], ['Times', ['td', 'tr', 'trr', 'trc']], ['Protection', ['Vs', 'didt', 'dvdt', 'Rs', 'Cs', 'ITD']], ['Snubber with a load resistor (Rashid Ex 9.4)', ['RL', 'dvdtR', 'fsn']]],
       blurb: 'Two-transistor model, times, and the di/dt (series L) and dv/dt (RC snubber) protection.',
       vars: {
         IA: ['I_A', 'A', 'anode current'], IG: ['I_G', 'A', 'gate current'], al1: ['\\alpha_1', '', 'common-base gain, PNP part', 'unit'], al2: ['\\alpha_2', '', 'common-base gain, NPN part', 'unit'],
@@ -745,14 +746,18 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         Vs: ['V_s', 'V', 'supply voltage across the thyristor'], didt: ['(di/dt)_{max}', 'A/s', 'allowed rate of rise of current'], Ls: ['L_s', 'H', 'series di/dt inductor'],
         dvdt: ['(dv/dt)_{max}', 'V/s', 'allowed rate of rise of voltage'], Rs: ['R_s', 'Ω', 'snubber resistor'], Cs: ['C_s', 'F', 'snubber capacitor'], tau: ['\\tau', 's', 'R_s C_s'],
         ITD: ['I_{TD}', 'A', 'allowed capacitor discharge current at turn-on'],
+        RL: ['R', 'Ω', 'load resistance in the snubber charging path'], dvdtR: ['(dv/dt)_R', 'V/s', 'allowed dv/dt, snubber charged through the load R'],
+        fsn: ['f_s', 'Hz', 'thyristor switching frequency'], Ps: ['P_s', 'W', 'snubber loss (also the R_s power rating)'],
       },
       formulas: [
         { name: 'Two-transistor model', tex: 'I_A = \\dfrac{\\alpha_2 I_G + I_{CBO1} + I_{CBO2}}{1 - (\\alpha_1 + \\alpha_2)}', txt: 'IA = (al2*IG + Ic1 + Ic2)/(1 - (al1 + al2))', vars: ['IA', 'al2', 'IG', 'Ic1', 'Ic2', 'al1'], f: v => v.IA - (v.al2 * v.IG + v.Ic1 + v.Ic2) / (1 - (v.al1 + v.al2)), note: 'As α₁ + α₂ → 1 the current runs away: the regenerative latch-up that turns the thyristor on.' },
         { name: 'Turn-on time', tex: 't_{on} = t_d + t_r', txt: 'ton = td + tr', vars: ['ton', 'td', 'tr'], f: v => v.ton - (v.td + v.tr), note: 'Gate pulse width must exceed the time for I_A to reach the latching current I_L; in practice t_G > t_on.' },
         { name: 'Turn-off time', tex: 't_q = t_{rr} + t_{rc}', txt: 'tq = trr + trc', vars: ['tq', 'trr', 'trc'], f: v => v.tq - (v.trr + v.trc), note: 'The circuit must keep the thyristor reverse biased longer than t_q (circuit turn-off time t_c > t_q).' },
         { name: 'di/dt protection: series inductor', tex: 'L_s = \\dfrac{V_s}{(di/dt)_{max}}', txt: 'Ls = Vs/didt', vars: ['Ls', 'Vs', 'didt'], f: v => v.Ls - v.Vs / v.didt, note: 'Smallest series L that keeps di/dt = V_s/L_s within the rating.' },
-        { name: 'dv/dt protection: snubber time constant', tex: '\\dfrac{dv}{dt} = \\dfrac{0.632\\,V_s}{\\tau},\\quad \\tau = R_s C_s', txt: 'dvdt = 0.632*Vs/tau', vars: ['dvdt', 'Vs', 'tau'], f: v => v.dvdt - 0.632 * v.Vs / v.tau, note: 'Rashid: the voltage across the thyristor rises like 1 − e^{−t/τ}; 63.2 % of V_s in one τ.' },
+        { name: 'dv/dt protection: snubber time constant', tex: '\\dfrac{dv}{dt} = \\dfrac{0.632\\,V_s}{\\tau},\\quad \\tau = R_s C_s', txt: 'dvdt = 0.632*Vs/tau', vars: ['dvdt', 'Vs', 'tau'], f: v => v.dvdt - 0.632 * v.Vs / v.tau, note: 'Rashid eq. 9.15: the snubber charges through R_s only (inductive load, the L takes the step). If it charges through a load resistor R with no L, this row does not apply: use (dv/dt)_R below (eq. 9.21).' },
         { name: 'Snubber time constant', tex: '\\tau = R_s C_s', txt: 'tau = Rs*Cs', vars: ['tau', 'Rs', 'Cs'], f: v => v.tau - v.Rs * v.Cs },
+        { name: 'dv/dt with a load resistor (Rashid eq. 9.21)', tex: '\\left(\\dfrac{dv}{dt}\\right)_R = \\dfrac{0.632\\,R\\,V_s}{C_s\\,(R_s + R)^2}', txt: 'dvdtR = 0.632*RL*Vs/(Cs*(Rs + RL)^2)', vars: ['dvdtR', 'RL', 'Vs', 'Cs', 'Rs'], f: v => v.dvdtR - 0.632 * v.RL * v.Vs / (v.Cs * (v.Rs + v.RL) ** 2), note: 'Use this one when the snubber charges through the load R with no inductance (Rashid Ex 9.4: V_s 200 V, R 5 Ω, R_s 2 Ω, 100 V/µs → C_s = 0.129 µF). Type the dv/dt into (dv/dt)_R, not into (dv/dt)_max.' },
+        { name: 'Snubber loss', tex: 'P_s = \\tfrac12\\,C_s V_s^2 f_s', txt: 'Ps = Cs*Vs^2*fsn/2', vars: ['Ps', 'Cs', 'Vs', 'fsn'], f: v => v.Ps - v.Cs * v.Vs ** 2 * v.fsn / 2, note: 'Energy ½C_sV_s² is lost in R_s every cycle; R_s must be rated for it (Rashid Ex 9.4: 5.16 W at 2 kHz).' },
         { name: 'Snubber resistor', tex: 'R_s = \\dfrac{V_s}{I_{TD}}', txt: 'Rs = Vs/ITD', vars: ['Rs', 'Vs', 'ITD'], f: v => v.Rs - v.Vs / v.ITD, note: 'Limits the snubber capacitor’s discharge current into the thyristor when it turns on.' },
       ],
     },
@@ -1433,6 +1438,10 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
   "wr": "wr = sqrt(w0.^2 - ad.^2)",
   "w0": "w0 = sqrt(ad.^2 + wr.^2)",
   "ad": "ad = sqrt(w0 + wr).*sqrt(w0 - wr)"
+ },
+ "diode_23": {
+  "t1r": "t1r = pi./wr",
+  "wr": "wr = pi./t1r"
  },
  "rect1_0": {
   "Vs": "Vs = Vm./sqrt(2)",
@@ -2374,6 +2383,19 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
   "Cs": "Cs = tau./Rs"
  },
  "thyr_6": {
+  "dvdtR": "dvdtR = 0.632*RL.*Vs./(Cs.*(Rs + RL).^2)",
+  "RL": "RL = -(79*sqrt(Vs).*sqrt(Vs - Cs.*Rs.*dvdtR/0.158) - 79*Vs + 250*Cs.*Rs.*dvdtR)./(250*Cs.*dvdtR)",
+  "Vs": "Vs = Cs.*dvdtR.*(RL + Rs).^2./(0.632*RL)",
+  "Cs": "Cs = 0.632*RL.*Vs./(dvdtR.*(RL + Rs).^2)",
+  "Rs": "Rs = sqrt(395)*sqrt(RL).*sqrt(Vs)./(25*sqrt(Cs).*sqrt(dvdtR)) - RL"
+ },
+ "thyr_7": {
+  "Ps": "Ps = Cs.*Vs.^2.*fsn./2",
+  "Cs": "Cs = 2*Ps./(Vs.^2.*fsn)",
+  "Vs": "Vs = sqrt(2)*sqrt(Ps)./(sqrt(Cs).*sqrt(fsn))",
+  "fsn": "fsn = 2*Ps./(Cs.*Vs.^2)"
+ },
+ "thyr_8": {
   "Rs": "Rs = Vs./ITD",
   "Vs": "Vs = ITD.*Rs",
   "ITD": "ITD = Vs./Rs"

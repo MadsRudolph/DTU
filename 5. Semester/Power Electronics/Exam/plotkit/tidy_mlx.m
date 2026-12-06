@@ -77,6 +77,8 @@ for i = 1:numel(paras)
     p = regexprep(p, '(<w:customXml w:element="equation">.*?<w:t>(?:<!\[CDATA\[)?)\$+', '$1');
     p = regexprep(p, '\$+((?:\]\]>)?</w:t></w:r></w:customXml>)', '$1');
     % MATLAB's equation renderer needs braces: \sqrt2 -> \sqrt{2}, \frac12 -> \frac{1}{2} (in every equation)
+    % repair: equations nested in an equation (an earlier tidy_mlx ran twice) -> one flat equation
+    p = flattenEq(p);
     [eqs, eqGaps] = regexp(p, '<w:customXml w:element="equation">.*?</w:customXml>', 'match', 'split');
     if ~isempty(eqs)
         q = eqGaps{1};
@@ -113,13 +115,19 @@ for i = 1:numel(paras)
         p = strrep(p, '<w:r><w:t></w:t></w:r>', '');
         nList = nList + 1;
     end
-    % markers inside each plain run
-    [runs, rest] = regexp(p, '<w:r><w:t>([^<]*)</w:t></w:r>', 'tokens', 'split');
-    out = rest{1};
-    for k = 1:numel(runs)
-        [r, ne, nb] = convertRun(runs{k}{1});
-        out = [out r rest{k+1}]; %#ok<AGROW>
-        nEq = nEq + ne; nBold = nBold + nb;
+    % markers inside each plain run, but never inside an existing equation
+    [eqs, segs] = regexp(p, '<w:customXml w:element="equation">.*?</w:customXml>', 'match', 'split');
+    out = '';
+    for s = 1:numel(segs)
+        [runs, rest] = regexp(segs{s}, '<w:r><w:t>([^<]*)</w:t></w:r>', 'tokens', 'split');
+        seg = rest{1};
+        for k = 1:numel(runs)
+            [r, ne, nb] = convertRun(runs{k}{1});
+            seg = [seg r rest{k+1}]; %#ok<AGROW>
+            nEq = nEq + ne; nBold = nBold + nb;
+        end
+        out = [out seg]; %#ok<AGROW>
+        if s <= numel(eqs), out = [out eqs{s}]; end %#ok<AGROW>
     end
     paras{i} = out;
 end
@@ -240,4 +248,33 @@ t = regexprep(t, '\\sqrt\s*(\\[a-zA-Z]+)', '\\sqrt{$1}');
 t = regexprep(t, '\\(?:d|t)?frac\s*(\d)\s*(\d)', '\\frac{$1}{$2}');
 t = regexprep(t, '\\(?:d|t)?frac(\{[^{}]*\})\s*(\d)', '\\frac$1{$2}');
 t = regexprep(t, '\\(?:d|t)?frac\s*(\d)(\{[^{}]*\})', '\\frac{$1}$2');
+end
+
+function p = flattenEq(p)
+% An equation whose content holds further equations: join all its text into one equation run.
+open = '<w:customXml w:element="equation">';
+k = 1;
+while true
+    st = strfind(p(k:end), open); if isempty(st), return; end
+    st = st(1) + k - 1;
+    prEnd = strfind(p(st:end), '</w:customXmlPr>'); prEnd = st + prEnd(1) - 1 + numel('</w:customXmlPr>') - 1;
+    % find the balanced end of this customXml
+    depth = 0; q = st; fin = 0;
+    while q <= numel(p)
+        if strncmp(p(q:end), '<w:customXml ', 13), depth = depth + 1; q = q + 13;
+        elseif strncmp(p(q:end), '</w:customXml>', 14), depth = depth - 1;
+            if depth == 0, fin = q + 13; break; end
+            q = q + 14;
+        else, q = q + 1; end
+    end
+    if fin == 0, return; end
+    body = p(prEnd+1:fin-14);
+    if contains(body, open)
+        t = regexp(body, '<w:t[^>]*>([^<]*)</w:t>', 'tokens');
+        t = strjoin(cellfun(@(c) c{1}, t, 'UniformOutput', false), '');
+        t = regexprep(strtrim(t), '\s+', ' ');
+        p = [p(1:prEnd) '<w:r><w:t>' fixTex(t) '</w:t></w:r></w:customXml>' p(fin+1:end)];
+    end
+    k = st + numel(open);
+end
 end

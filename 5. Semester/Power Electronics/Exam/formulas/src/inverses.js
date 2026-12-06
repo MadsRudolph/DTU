@@ -234,6 +234,10 @@
   "w0": "w0 = sqrt(ad.^2 + wr.^2)",
   "ad": "ad = sqrt(w0 + wr).*sqrt(w0 - wr)"
  },
+ "diode_23": {
+  "t1r": "t1r = pi./wr",
+  "wr": "wr = pi./t1r"
+ },
  "rect1_0": {
   "Vs": "Vs = Vm./sqrt(2)",
   "Vm": "Vm = sqrt(2)*Vs"
@@ -1174,6 +1178,19 @@
   "Cs": "Cs = tau./Rs"
  },
  "thyr_6": {
+  "dvdtR": "dvdtR = 0.632*RL.*Vs./(Cs.*(Rs + RL).^2)",
+  "RL": "RL = -(79*sqrt(Vs).*sqrt(Vs - Cs.*Rs.*dvdtR/0.158) - 79*Vs + 250*Cs.*Rs.*dvdtR)./(250*Cs.*dvdtR)",
+  "Vs": "Vs = Cs.*dvdtR.*(RL + Rs).^2./(0.632*RL)",
+  "Cs": "Cs = 0.632*RL.*Vs./(dvdtR.*(RL + Rs).^2)",
+  "Rs": "Rs = sqrt(395)*sqrt(RL).*sqrt(Vs)./(25*sqrt(Cs).*sqrt(dvdtR)) - RL"
+ },
+ "thyr_7": {
+  "Ps": "Ps = Cs.*Vs.^2.*fsn./2",
+  "Cs": "Cs = 2*Ps./(Vs.^2.*fsn)",
+  "Vs": "Vs = sqrt(2)*sqrt(Ps)./(sqrt(Cs).*sqrt(fsn))",
+  "fsn": "fsn = 2*Ps./(Cs.*Vs.^2)"
+ },
+ "thyr_8": {
   "Rs": "Rs = Vs./ITD",
   "Vs": "Vs = ITD.*Rs",
   "ITD": "ITD = Vs./Rs"

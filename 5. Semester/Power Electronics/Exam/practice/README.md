@@ -17,7 +17,7 @@ Everything about running the tools in one place: Obsidian `Exam Prep/Exam Tools 
 `.m` files are in git; `.mlx` and `.pdf` travel by Syncthing.
 
 Workflow per calculation: formula sheet page → Givens → tick → *Copy ticked as MATLAB* → paste → *Copy answer line*.
-When done: see *Hand-in* below (save → `tidy_mlx` → Run All → Export to PDF).
+When done: see *Hand-in* below (save → `final_mlx` → Run All → Export to PDF).
 
 ## New paper on exam day: `exam2mlx`
 
@@ -43,7 +43,7 @@ Use the folded **Copy-ready** box under each answer in `Explain Answers - 62755.
 Do this at the end (and once at the halfway point, so a PDF already exists if time runs out).
 
 1. **Save** the live script (Ctrl+S). `tidy_mlx` refuses an unsaved file.
-2. In the Command Window: `tidy_mlx('Exam_2026.mlx')` (your file name). It
+2. In the Command Window: **`final_mlx('Exam_2026.mlx')`** (your file name). It first **removes every generated hint** (*Formula sheet page*, *Explain bank*, *Givens to type*, *Paste here*, the workflow paragraph, the topic after each question heading, commented `% pe_…` lines, unused blank-template sections; backup `old/…_before_final.mlx`), then runs `tidy_mlx`, which
    - turns the pasted `%|` lines into text paragraphs and equations, `$…$` into equations, `**…**` into bold and `- ` lines into bullets;
    - writes a backup `old/Exam_2026_before_tidy.mlx` first (if anything looks wrong: open the backup);
    - closes and reopens the file in the Live Editor.

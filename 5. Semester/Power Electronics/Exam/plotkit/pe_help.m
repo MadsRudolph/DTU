@@ -23,6 +23,7 @@ function pe_help
 %
 % Hand-in helpers:
 %   make_exam_mlx                            exam PDF -> live script with every question (file picker)
+%   final_mlx('Exam.mlx')                    HAND-IN: strip every generated hint, then tidy_mlx
 %   tidy_mlx('Exam.mlx')                     pasted $..$, **bold**, '- ' lines -> real equations, bold, bullets
 %   make_handin_pdf('Exam.mlx')              re-run everything and export the PDF
 %

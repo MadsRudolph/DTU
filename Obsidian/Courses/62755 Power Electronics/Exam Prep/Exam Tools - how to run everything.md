@@ -104,7 +104,11 @@ tidy_mlx('Exam_2026.mlx')     % your file name
 
 ## 6. Hand-in
 
-1. Ctrl+S → 2. `tidy_mlx('…')` → 3. **Run All**, fix red errors → 4. scroll through → 5. Live Editor → **Export → Export to PDF** (or `export('Exam_2026.mlx','Exam_2026.pdf')`, add `CatchError=true` if it stops at an error) → 6. open the PDF, check, upload. Export once halfway as a safety copy.
+> [!warning] Use `final_mlx`, not just `tidy_mlx`, before the PDF
+> `make_exam_mlx` and the blank template write helper text that must not reach the examiner: *Formula sheet page: …*, *Explain bank: …*, *Givens to type*, *Paste here*, the workflow paragraph at the top, the topic after each question heading ("Question 2a - single-phase rectifier, R load"), commented `% pe_…` plot lines, and blank-template sections you never used. `final_mlx('Exam_2026.mlx')` removes all of it, runs `tidy_mlx`, then lists anything left that still looks like a hint. Backup in `old/<name>_before_final.mlx`. It is safe to run twice. Your own answers, code and `%|` text are kept.
+
+
+1. Ctrl+S → 2. **`final_mlx('…')`** (removes every generated hint, then runs `tidy_mlx`) → 3. **Run All**, fix red errors → 4. scroll through → 5. Live Editor → **Export → Export to PDF** (or `export('Exam_2026.mlx','Exam_2026.pdf')`, add `CatchError=true` if it stops at an error) → 6. open the PDF, check, upload. Export once halfway as a safety copy.
 
 ## 7. Longer calculations: the toolkit
 
@@ -128,6 +132,8 @@ tidy_mlx('Exam_2026.mlx')     % your file name
 | Outputs/figures gone after `tidy_mlx` | Run All |
 | Export stops | fix the red error, or `export(…, CatchError=true)` |
 | Maths shows as raw `\frac…` in the PDF | run `tidy_mlx` again (or re-paste from the Copy-ready box) |
+| A √ shows without its number (`V_m/√`) | run `tidy_mlx` again: it now writes `\sqrt{2}` and repairs equations split by an earlier double run |
+| A hint line is still in the PDF | `final_mlx` lists what it left; delete those lines by hand |
 | `Undefined function pe_…` / `tidy_mlx` | `addpath(fullfile(getenv("HOME"),"DTU","5. Semester","Power Electronics","Exam","plotkit"))` |
 | Formula sheet shows old values | they are the last givens you typed: clear the Givens box; F5 for the newest version |
 | A pasted block errors because a variable is missing | paste the givens block of that page too (Copy ticked includes it) |

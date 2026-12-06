@@ -18,7 +18,7 @@
 % *Unclear or missing values:* write the assumption (f = 50 Hz, wL = R, how a 
 % turns ratio is read, and so on).
 %
-% *Hand-in:* Ctrl+S, then |tidy_mlx('Exam_2026_blank.mlx')|, then Run All, then 
+% *Hand-in:* Ctrl+S, then |final_mlx('Exam_2026_blank.mlx')| (removes these hints), then Run All, then 
 % Export to PDF, check the PDF, upload it. Export once halfway as a safety copy.
 clear; close all; clc
 %% Question 1a
