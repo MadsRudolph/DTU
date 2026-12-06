@@ -3,10 +3,21 @@
 One offline page per topic. Each formula is a live row: fill in what you know and every
 quantity that follows is worked out (in blue), with the substituted working underneath.
 Any quantity can be the unknown; values are shared between the formulas on a page, so
-results chain. Fields take arithmetic (`2*(5*8+5*3)`, `4*pi`, `10^(3/10)`, `2k`).
+results chain. Fields take arithmetic (`2*(5*8+5*3)`, `4*pi`, `10^(3/10)`, `2k`); `log()` is log10 and `ln()` the natural log
+(before 6-Dec both gave NaN).
 
 - **Open:** double-click `acoustics-formulas.html`. No internet, no install. Inputs are kept in the browser between visits.
-- **Keys:** `/` search, Enter opens the first hit, Esc clears a field.
+- **Givens panel:** the top of every page has one box per input quantity (the ones no formula on that page produces).
+  Type the question's numbers there once: every row, the tools and the MATLAB pick them up.
+- **Results panel** (under Givens): every value worked out, with a tick box each. All start unticked; tick what the
+  question asks for, and the rows those are worked out from are marked "needed" and copied too ("2 ticked + 3 needed").
+  *Copy ticked as MATLAB* copies the givens, the constants used and only those formulas, in order (nothing ticked = a
+  hint, not an empty copy); *Copy answer line* gives `% Answer: T = 0.6122 s, Lp = 81.66 dB`.
+- **Live-script format:** copied MATLAB puts each formula's name and equation on `%|` comment lines above its line
+  (`%| **Sabine**`, `%| $$T = \frac{55.3 V}{c A}$$`). In a plain script they are comments; in a live script, save and run
+  `tidy_mlx('Exam_2024.mlx')` (in the 62755 plotkit, on the MATLAB path from `startup.m`; backup in `old/`) and they become
+  bold text and equations between the code, then Run All. Tiny and huge givens are written as `2e-05`, `2e6`.
+- **Keys:** `/` search (pages and formulas), Enter opens the first hit, Esc clears a field.
 - **MATLAB:** every formula shows its MATLAB line (element-wise, so vectors work); click it to copy.
   The line is always solved for the unknown: when the page works something out from a row, the line switches
   to that variable (`R = sqrt(1 - alpha)`), and "MATLAB for" lets you pick any variable by hand.

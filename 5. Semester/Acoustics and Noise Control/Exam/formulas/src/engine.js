@@ -120,12 +120,23 @@
     if (check.length) return NaN;
     const js = s.replace(/\^/g, '**')
       .replace(/\bpi\b/g, '(Math.PI)')
-      .replace(/\bln\(/g, 'Math.log(').replace(/\blog\(/g, 'Math.log10(')
-      .replace(/\b(sqrt|log10|exp|sin|cos|tan|asin|acos|atan|abs)\(/g, 'Math.$1(');
+      .replace(/\bln\(/g, '\u0002(').replace(/\blog\(/g, '\u0003(')
+      .replace(/\b(sqrt|log10|exp|sin|cos|tan|asin|acos|atan|abs)\(/g, 'Math.$1(')
+      .replace(/\u0002/g, 'Math.log').replace(/\u0003/g, 'Math.log10');
     try {
       const v = Function('"use strict";return (' + js + ')')();
       return typeof v === 'number' ? v : NaN;
     } catch (e) { return NaN; }
+  }
+
+  // A raw field as MATLAB: kept as typed if MATLAB reads it the same way, else the number
+  // (2k, 1,5, π, ln(…) and log(…) = log10 here become numbers); tiny and huge numbers in exponent form.
+  function matlabInput(raw) {
+    const s = String(raw).trim(), v = parseInput(s);
+    const plain = s.replace(/\b(sqrt|log10|exp|sin|cos|tan|asin|acos|atan|abs|pi)\b/g, '').replace(/[0-9eE.+\-*/()^\s]/g, '') === '';
+    if (plain) return s;
+    const x = +v.toPrecision(12), ax = Math.abs(x);
+    return ax !== 0 && (ax < 1e-3 || ax >= 1e6) ? x.toExponential().replace('e+', 'e') : String(x);
   }
 
   function fmt(x, unit) {
@@ -166,7 +177,7 @@
     return `${lhs} = ${rhs}`;
   }
 
-  const api = { solve1, propagate, parseInput, fmt, substitute, toMatlab };
+  const api = { solve1, propagate, parseInput, matlabInput, fmt, substitute, toMatlab };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ENGINE = api;
 })(typeof self !== 'undefined' ? self : this);

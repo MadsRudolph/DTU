@@ -81,13 +81,15 @@
         h('div', {},
           h('h1', {}, t.title),
           h('p', { class: 'blurb' }, t.blurb),
+          t.sym ? h('p', { class: 'symwarn' }, h('b', {}, 'Watch out: '), t.sym) : null,
           t.notes ? h('p', { class: 'notes' }, 'In Obsidian: ', ...t.notes.flatMap(([label, rel], j) => [j ? ' · ' : '', h('a', { href: obsidian(rel), title: rel.split('/').pop().replace(/\.md$/, '') }, label)])) : null),
         t.formulas.length ? h('div', { class: 'actions' },
-          h('button', { onclick: copyMatlab, title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
+          h('button', { onclick: () => copyMatlab(false), title: 'Constants, your given values and the MATLAB line of every formula used, ready to paste into a live script' }, 'Copy as MATLAB'),
           h('button', { onclick: copyWorking, title: 'Copy the given values and every worked step as plain text' }, 'Copy working'),
           h('button', { onclick: clearTopic }, 'Clear')) : null),
-      t.formulas.length ? h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 2*(5*8 + 5*3) or 4*pi.') : null
+      t.formulas.length ? h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 2*(5*8 + 5*3), 4*pi, 10^(3/10) or 2k (= 2000). log() is log10 here, ln() the natural log.') : null
     );
+    if (t.formulas.length) main.append(givensPanel(t), resultsPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
     markNav();
@@ -97,6 +99,123 @@
       if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); const i = $('input', el); if (i) i.focus(); }
     } else main.scrollTop = 0, window.scrollTo(0, 0);
   }
+
+  // The page's input quantities, in groups: the topic's own list, or every quantity no formula produces
+  // (plus t.extraGivens), grouped by the first formula that uses it ("Room constant: ..." -> "Room constant").
+  function givenGroups(t) {
+    if (t.givens) return Array.isArray(t.givens[0]) ? t.givens : [['', t.givens]];
+    const out = new Set(t.formulas.map(F => F.vars[0]));
+    const keys = [...new Set(t.formulas.flatMap(F => F.vars))].filter(k => !out.has(k) || (t.extraGivens || []).includes(k));
+    const groups = [];
+    keys.forEach(k => {
+      const F = t.formulas.find(F => F.vars.includes(k));
+      const label = F.name.split(/[:,(]/)[0].trim();
+      const g = groups.find(g => g[0] === label);
+      if (g) g[1].push(k); else groups.push([label, [k]]);
+    });
+    return groups;
+  }
+  function givensPanel(t) {
+    const groups = givenGroups(t);
+    return h('section', { class: 'givens', id: 'givens' },
+      h('h3', {}, 'Givens'),
+      h('p', { class: 'note' }, 'Type the numbers from the question here once. Every formula below, the tools and the MATLAB pick them up. Leave a box empty if the question does not have it; anything else can still be typed in its formula row.'),
+      t.assume ? h('p', { class: 'assume' }, h('b', {}, 'Not given? '), t.assume) : null,
+      ...groups.map(([label, keys]) => h('div', { class: 'ggroup' + (groups.length > 1 ? ' labelled' : '') },
+        groups.length > 1 && label ? h('span', { class: 'glabel' }, label) : null,
+        h('div', { class: 'fields' }, keys.map(k => varField(t, k))))),
+      (t.widgets || []).length ? h('button', { class: 'to-table', onclick: () => { const w = $('.widget'); if (w) w.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 'Jump to the tools at the bottom ↓') : null);
+  }
+  function varField(t, k) {
+    const [sym, unit, name] = t.vars[k];
+    const inp = h('input', { 'data-key': k, inputmode: 'decimal', spellcheck: 'false', autocomplete: 'off', 'aria-label': name });
+    inp.addEventListener('input', () => {
+      const s = inp.value;
+      if (s.trim() === '') delete store.topics[t.id][k]; else store.topics[t.id][k] = s;
+      save(); refresh(inp);
+    });
+    inp.addEventListener('focus', () => { if (inp.classList.contains('computed')) inp.select(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; inp.dispatchEvent(new Event('input')); } });
+    return h('label', { class: 'field', title: name + (unit ? ` (${unit})` : '') },
+      h('span', { class: 'sym', html: tex(sym) }), inp, unit ? h('span', { class: 'unit' }, unit) : null, h('span', { class: 'gname' }, name));
+  }
+
+  // Everything worked out, with a tick box each: copy only what the question asks for, as MATLAB or as an answer line.
+  function resultsPanel(t) {
+    return h('section', { class: 'results-panel', id: 'results' },
+      h('div', { class: 'rp-head' },
+        h('h3', {}, 'Results'),
+        h('span', { class: 'rp-actions' },
+          h('button', { onclick: () => setPicks(true) }, 'all'),
+          h('button', { onclick: () => setPicks(false) }, 'none'),
+          h('button', { class: 'main', onclick: () => copyMatlab(true), title: 'Givens + the ticked results (and what they are worked out from), each with its formula as text, ready for a live script (run tidy_mlx after pasting to turn the %| lines into text and equations)' }, 'Copy ticked as MATLAB'),
+          h('button', { class: 'main', onclick: copyAnswer, title: 'One comment line with the ticked values and units' }, 'Copy answer line'))),
+      h('p', { class: 'rp-count note' }),
+      h('div', { class: 'rp-list' }));
+  }
+  // nothing is ticked until you tick it
+  const picks = t => (store.picks = store.picks || {}, store.picks[t.id] = store.picks[t.id] || {});
+  const picked = (t, k) => picks(t)[k] === true;
+  // the ticked results plus everything they are worked out from (what "Copy ticked" will contain)
+  function closure(t, res) {
+    const want = new Set();
+    const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
+    Object.keys(res.info).forEach(k => { if (picked(t, k)) add(k); });
+    plotCalls(t, res).filter(p => p.line && picks(t)['#p' + p.j] === true).forEach(p => Object.keys(res.info).forEach(k => { if (new RegExp('\\b' + k + '\\b').test(p.line)) add(k); }));
+    return want;
+  }
+  function markDeps(t, res) {
+    const want = closure(t, res);
+    let nt = 0, nd = 0;
+    document.querySelectorAll('#results .rp-row').forEach(r => {
+      const k = r.dataset.key, on = $('input', r).checked;
+      const dep = !on && want.has(k);
+      r.classList.toggle('dep', dep); r.classList.toggle('on', on);
+      if (on) nt++; if (dep) nd++;
+    });
+    const c = $('#results .rp-count');
+    if (c) c.textContent = nt ? `${nt} ticked${nd ? ` + ${nd} needed to work them out (marked "needed", copied too)` : ''}` : 'Tick what the question asks for.';
+  }
+  function setPicks(on) {
+    const t = current, p = picks(t);
+    Object.keys(lastResult.info).forEach(k => { p[k] = on; });
+    plotCalls(t, lastResult).forEach(x => { p['#p' + x.j] = on; });
+    save(); refresh();
+  }
+  function updateResults(t, res) {
+    const list = $('#results .rp-list');
+    if (!list) return;
+    list.innerHTML = '';
+    const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
+    const plots = plotCalls(t, res).filter(p => p.line);
+    $('#results').classList.toggle('empty', !solved.length);
+    if (!solved.length && !plots.length) { list.append(h('p', { class: 'note' }, 'Nothing worked out yet. Type the givens above.')); return; }
+    solved.forEach(([k, inf]) => {
+      const [sym, unit, name] = t.vars[k];
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picked(t, k);
+      cb.addEventListener('change', () => { picks(t)[k] = cb.checked; save(); markDeps(t, lastResult); });
+      list.append(h('label', { class: 'rp-row', 'data-key': k }, cb,
+        h('span', { class: 'rp-sym', html: tex(sym) }),
+        h('span', { class: 'rp-val' }, `${E.fmt(res.values[k], unit)}${unit ? ' ' + unit : ''}`),
+        h('span', { class: 'rp-name' }, name),
+        h('a', { class: 'rp-from', href: `#${t.id}/${inf.from}` }, t.formulas[inf.from].name)));
+    });
+    plots.forEach(p => {
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#p' + p.j] === true;
+      cb.addEventListener('change', () => { picks(t)['#p' + p.j] = cb.checked; save(); markDeps(t, lastResult); });
+      list.append(h('label', { class: 'rp-row', 'data-key': '#p' + p.j }, cb, h('span', { class: 'rp-sym' }, '📈'), h('span', { class: 'rp-val' }, 'plot'),
+        h('span', { class: 'rp-name' }, p.name + ': ' + p.line), h('a', { class: 'rp-from', href: '#plots-here', onclick: e => { e.preventDefault(); $('#plots-here').scrollIntoView({ behavior: 'smooth' }); } }, 'preview')));
+    });
+  }
+
+  // The page's plot calls (src/plots.js): the MATLAB line uses the page's variable names, so it runs after the givens block.
+  const PLOTS = window.PLOTS || { FUNCS: [], ON_PAGE: {} }, PREVIEWS = window.PLOT_PREVIEWS || {};
+  const pageValues = res => Object.fromEntries(Object.entries(res.values || {}).filter(([, v]) => Number.isFinite(v)));
+  const plotCalls = (t, res) => (PLOTS.ON_PAGE[t.id] || []).map((p, j) => {
+    const v = pageValues(res);
+    const line = p.need.every(k => k in v) ? p.call(v) : null;
+    return { ...p, j, line, missing: p.need.filter(k => !(k in v)) };
+  });
 
   function formulaRow(t, F, i) {
     const fields = F.vars.map(k => {
@@ -143,6 +262,13 @@
     const consts = constValues();
     const res = E.propagate(t, givenNumbers(t), consts);
     lastResult = res;
+    document.querySelectorAll('#givens input[data-key]').forEach(inp => {
+      const k = inp.dataset.key, unit = t.vars[k][1], raw = raws[k];
+      inp.classList.remove('computed', 'given', 'invalid');
+      if (raw !== undefined) { inp.classList.add(Number.isFinite(E.parseInput(raw)) ? 'given' : 'invalid'); if (inp !== activeInput) inp.value = raw; }
+      else if (k in res.info) { inp.classList.add('computed'); if (inp !== activeInput) inp.value = E.fmt(res.values[k], unit); }
+      else if (inp !== activeInput) inp.value = '';
+    });
     document.querySelectorAll('#main .formula').forEach(sec => {
       const i = +sec.dataset.i, F = t.formulas[i], row = res.rows[i];
       sec.querySelectorAll('input[data-key]').forEach(inp => {
@@ -189,12 +315,15 @@
       }
     });
     document.querySelectorAll('#main .widget').forEach(w => w._update && w._update(res));
+    updateResults(t, res);
+    if (window.updatePlotsPanel) window.updatePlotsPanel(t, res);
+    markDeps(t, res);
     markNav();
   }
 
   const GREEK = { alpha: 'α', tau: 'τ', lambda: 'λ', omega: 'ω', varphi: 'φ', phi: 'φ', rho: 'ρ', theta: 'θ', zeta: 'ζ', xi: 'ξ', eta: 'η', nu: 'ν', Omega: 'Ω', Delta: 'Δ', ell: 'ℓ', max: 'max', min: 'min' };
   const plainSym = (t, k) => t.vars[k][0]
-    .replace(/\\(rm|mathrm|bar|hat)\b ?/g, '')
+    .replace(/\\(rm|mathrm|bar|hat|tilde|text)\b ?/g, '')
     .replace(/\\([A-Za-z]+)/g, (m, w) => GREEK[w] || w)
     .replace(/[{}]/g, '').replace(/_/g, '').replace(/\s+/g, '');
 
@@ -252,20 +381,48 @@
   }
   const CONST_LINE = () => { const c = constValues(); return `rho = ${c.rho}; c = ${c.c}; p0 = 20e-6; I0 = 1e-12; W0 = 1e-12; g = 9.81;`; };
 
-  // Paste-ready MATLAB: constants, given values, then each formula used, in the order it was solved.
-  function copyMatlab() {
+  // MATLAB's equation editor knows \frac, not \dfrac/\tfrac
+  const mtex = s => s.replace(/\\[dt]frac/g, '\\frac').replace(/\\(textstyle|displaystyle)\s*/g, '').replace(/\\,|\\;|\\quad/g, ' ');
+  const mnum = x => { const ax = Math.abs(x); return ax !== 0 && (ax < 1e-3 || ax >= 1e6) ? (+x.toPrecision(12)).toExponential().replace('e+', 'e') : String(+x.toPrecision(12)); };
+  // Paste-ready MATLAB for a live script: givens, the constants used, then each formula used (in the order it was
+  // solved) as "%| **name**" + "%| $$formula$$" + the MATLAB line. "%|" lines are plain comments in a script;
+  // tidy_mlx turns them into text and equations in a live script. ticked = only the ticked results (+ what they need).
+  function copyMatlab(ticked) {
     const t = current, res = lastResult, raws = store.topics[t.id] || {};
-    const lines = [`%% ${t.title}`, CONST_LINE()];
-    const given = Object.keys(raws).filter(k => Number.isFinite(E.parseInput(raws[k])));
-    given.forEach(k => lines.push(`${k} = ${raws[k].trim()};${' '.repeat(Math.max(1, 14 - k.length - raws[k].trim().length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`));
     const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
-    solved.forEach(([k, inf]) => {
+    let want = new Set(solved.map(([k]) => k));
+    if (ticked === true) {
+      want = closure(t, res);
+      const anyTick = [...document.querySelectorAll('#results .rp-row input')].some(c => c.checked);
+      if (!anyTick) { toast('Nothing ticked yet: tick what the question asks for (or use Copy as MATLAB for the whole page)'); return; }
+    }
+    const plots = plotCalls(t, res).filter(p => p.line && (ticked !== true || picks(t)['#p' + p.j] === true));
+    const body = [];
+    solved.filter(([k]) => want.has(k)).forEach(([k, inf]) => {
       const F = t.formulas[inf.from];
       const line = matlabLine(t, F, inf.from, k);
-      lines.push(line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
+      body.push(`%| **${F.name}**`, `%| $$${mtex(F.tex)}$$`, line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
     });
-    if (!solved.length) lines.push('% Nothing worked out yet: every formula line on this page:', ...t.formulas.map(F => E.toMatlab(F)));
-    copyText(lines.join('\n'), 'MATLAB copied');
+    plots.forEach(p => body.push(`%| **Plot: ${p.name.toLowerCase()}**`, p.line));
+    const text = body.join('\n');
+    const c = constValues();
+    const consts = Object.keys(CONSTANTS).filter(k => !(k in raws) && new RegExp('\\b' + k + '\\b').test(text));
+    const lines = [`%| **${t.title}**`];
+    const given = Object.keys(raws).filter(k => Number.isFinite(E.parseInput(raws[k])));
+    if (given.length) {
+      lines.push('%| Givens:');
+      given.forEach(k => { const v = E.matlabInput(raws[k]); lines.push(`${k} = ${v};${' '.repeat(Math.max(1, 14 - k.length - v.length))}% ${t.vars[k][2]}${t.vars[k][1] ? ', ' + t.vars[k][1] : ''}`); });
+    }
+    if (consts.length) lines.push(consts.map(k => `${k} = ${mnum(c[k])};`).join(' ') + '   % constants');
+    if (!body.length) lines.push(CONST_LINE(), '% Nothing worked out yet: every formula line on this page:', ...t.formulas.map(F => E.toMatlab(F)));
+    copyText(lines.concat(body).join('\n'), ticked === true ? 'Ticked results copied as MATLAB' : 'MATLAB copied');
+  }
+  function copyAnswer() {
+    const t = current, res = lastResult;
+    const items = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order).filter(([k]) => picked(t, k))
+      .map(([k]) => `${plainSym(t, k)} = ${E.fmt(res.values[k], t.vars[k][1])}${t.vars[k][1] ? ' ' + t.vars[k][1] : ''}`);
+    if (!items.length) { toast('Nothing ticked yet: tick the values the question asks for'); return; }
+    copyText(`% Answer: ${items.join(', ')}`, 'Answer line copied');
   }
   function copyText(text, msg) {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(msg || 'Copied'), () => fallbackCopy(text, msg));
@@ -308,15 +465,24 @@
   function search(q) {
     const main = $('#main');
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = [];
+    const hits = TOPICS
+      .filter(t => { const hay = [t.title, t.blurb || '', t.sym || '', t.assume || '', t.keys || ''].join(' ').toLowerCase(); return words.every(w => hay.includes(w)); })
+      .map(t => ({ t, page: true }));
+    const nPages = hits.length;
     TOPICS.forEach(t => t.formulas.forEach((F, i) => {
       const hay = [t.title, F.name, F.note || '', F.txt, ...F.vars.map(k => t.vars[k][2])].join(' ').toLowerCase();
       if (words.every(w => hay.includes(w))) hits.push({ t, F, i });
     }));
     main.innerHTML = '';
-    main.append(h('header', { class: 'topic-head' }, h('div', {}, h('h1', {}, 'Search'), h('p', { class: 'blurb' }, hits.length ? `${hits.length} formula${hits.length > 1 ? 's' : ''} match “${q}”. Enter opens the first.` : `Nothing matches “${q}”.`))));
+    main.append(h('header', { class: 'topic-head' }, h('div', {}, h('h1', {}, 'Search'), h('p', { class: 'blurb' }, hits.length ? `${nPages ? nPages + ' page' + (nPages > 1 ? 's' : '') + ' and ' : ''}${hits.length - nPages} formula${hits.length - nPages === 1 ? '' : 's'} match “${q}”. Enter opens the first.` : `Nothing matches “${q}”.`))));
     const list = h('div', { class: 'results' });
-    hits.forEach(({ t, F, i }, n) => {
+    hits.forEach(({ t, F, i, page }, n) => {
+      if (page) {
+        list.append(h('a', { class: 'result page' + (n === 0 ? ' first' : ''), href: `#${t.id}`, onclick: () => { $('#search').value = ''; } },
+          h('span', { class: 'r-name' }, 'Page: ' + t.title), h('span', { class: 'r-topic' }, (t.widgets || []).length ? 'with tools' : ''),
+          h('span', { class: 'r-blurb' }, t.blurb)));
+        return;
+      }
       list.append(h('a', { class: 'result' + (n === 0 ? ' first' : ''), href: `#${t.id}/${i}`, onclick: () => { $('#search').value = ''; } },
         h('span', { class: 'r-name' }, F.name), h('span', { class: 'r-topic' }, t.title),
         h('span', { class: 'r-tex', html: tex(F.tex) })));
@@ -529,7 +695,7 @@
     let hits = [];
     s.addEventListener('input', () => { if (s.value.trim()) hits = search(s.value.trim()); else route(); });
     s.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && hits.length) { location.hash = `${hits[0].t.id}/${hits[0].i}`; s.value = ''; s.blur(); if (location.hash === `#${hits[0].t.id}/${hits[0].i}`) route(); }
+      if (e.key === 'Enter' && hits.length) { const want = hits[0].page ? `#${hits[0].t.id}` : `#${hits[0].t.id}/${hits[0].i}`; s.value = ''; s.blur(); if (location.hash === want) route(); else location.hash = want; }
       if (e.key === 'Escape') { s.value = ''; s.blur(); route(); }
     });
     document.addEventListener('keydown', e => {
