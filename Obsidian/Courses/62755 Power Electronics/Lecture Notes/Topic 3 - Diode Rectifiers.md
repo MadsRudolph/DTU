@@ -379,18 +379,20 @@ Why a smoothing capacitor makes the PF **worse** even though nothing is inductiv
 
 1. The capacitor holds $v_o$ near $V_m$. A diode pair can only conduct while $|v_s| > v_o$, which is a **short window just before each peak**.
 2. In that window the source has to recharge C (everything it lost through R over the half period) **and** feed R. The same charge arrives in a much shorter time, so the input current is a **tall, narrow pulse** near each peak.
-3. A narrow pulse has a high rms value for its fundamental (high crest factor, lots of 3rd, 5th, 7th … harmonics). The fundamental stays in phase with $v_s$ (**displacement factor ≈ 1**), but $I_{s1}/I_s$ falls, so $PF = \frac{I_{s1}}{I_s}\cos\phi$ **falls**. The loss is all distortion.
-4. A bigger C gives less ripple but **narrower pulses → lower PF**: there is a trade-off.
+3. A narrow pulse has a high rms value compared with its fundamental (high crest factor, lots of 3rd, 5th, 7th … harmonics), so the distortion part $I_{s1}/I_s$ falls. The pulse also sits *before* the voltage peak, so the fundamental leads $v_s$ a little (displacement factor 0.85–0.96). $PF = \frac{I_{s1}}{I_s}\cos\phi_1$ **falls**, mostly through the distortion.
+4. A bigger C gives less ripple but **narrower, taller pulses → lower PF**: there is a trade-off.
 
-Simulated, $V_m$ = 100 V, R = 20 Ω, 50 Hz (ideal source and diodes):
+Simulated, $V_m$ = 100 V, R = 20 Ω, 50 Hz, ideal source and diodes (`pe_capfilter(Vm, R, C, PF=true)`, checked against an independent ODE):
 
-| C | $\omega RC$ | $V_{dc}$ | $V_{r(pp)}$ | input PF | CF |
-|---|---|---|---|---|---|
-| 0 (R only) | 0 | 63.7 V | 100 V | 1.00 | 1.41 |
-| 100 µF | 0.6 | 65.6 V | 83 V | 0.81 | 2.3 |
-| 470 µF | 3.0 | 77.9 V | 48 V | 0.66 | 2.3 |
-| 1 mF | 6.3 | 85.8 V | 30 V | 0.59 | 2.9 |
-| 4.7 mF | 29.5 | 95.8 V | 8.7 V | 0.45 | 4.5 |
+| C | $\omega RC$ | $V_{dc}$ | $V_{r(pp)}$ | $\cos\phi_1$ | $I_{s1}/I_s$ | input PF | CF |
+|---|---|---|---|---|---|---|---|
+| 0 (R only) | 0 | 63.7 V | 100 V | 1 | 1 | 1.00 | 1.41 |
+| 100 µF | 0.6 | 65.8 V | 83.3 V | 0.92 | 0.97 | 0.89 | 1.47 |
+| 470 µF | 3.0 | 78.4 V | 48.3 V | 0.85 | 0.79 | 0.67 | 2.29 |
+| 1 mF | 6.3 | 86.4 V | 30.2 V | 0.89 | 0.67 | 0.60 | 2.94 |
+| 4.7 mF | 29.5 | 96.0 V | 8.7 V | 0.96 | 0.47 | 0.45 | 4.48 |
+
+**To show it in the exam:** run `pe_capfilter(Vm, R, C, PF=true)` (top: $v_o$ with the ripple; bottom: the narrow $i_s$ pulses under $v_s$, with PF, $\cos\phi_1$, $I_{s1}/I_s$ and CF in the title). Run it once more with a 10× smaller or larger C and compare the two PFs, or compare with PF = 1 for the R load.
 
 What helps: a series inductor before C (**LC filter**, §7.3) widens the conduction window; a **PFC boost** stage (Topic 5 §7) forces a sinusoidal input current (PF ≈ 1); real source inductance also widens the pulses a little.
 

@@ -13,6 +13,7 @@ function pe_help
 %   pe_rectifier(Vm, R)                      1-phase diode rectifier, R Type="full"|"half"
 %   pe_rectifier_rle(Vm, R, L, E)            1-phase bridge, R-L-E load (continuous current)
 %   pe_capfilter(Vm, R, C)                   bridge + smoothing capacitor
+%   pe_capfilter(Vm, R, C, PF=true)          ... + input current pulses and the PF
 %   pe_rectifier3(Vm, R)                     3-phase bridge, R load     Vm = peak PHASE voltage
 %   pe_chopper(Vs, R, L, E, f, k)            step-down chopper, R-L-E load
 %   pe_inverter(Vs, R, L, C)                 square-wave inverter, R-L-C load   Bridge="full"|"half", C=Inf for none

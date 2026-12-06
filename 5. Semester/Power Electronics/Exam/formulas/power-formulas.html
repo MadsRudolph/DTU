@@ -2614,7 +2614,7 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
       example: 'pe_rectifier_rle(sqrt(2)*230, 2.5, 6.5e-3, 10)',
       what: 'Continuous load current with an inductor and a back-emf (Rashid 3.4). Prints I0, Idc, Irms and warns if the current is discontinuous.' },
     { fn: 'pe_capfilter', title: 'Rectifier with a smoothing capacitor', topic: 'filter',
-      sig: 'pe_capfilter(Vm, R, C)  |  …, f=60',
+      sig: 'pe_capfilter(Vm, R, C)  |  …, PF=true  |  …, f=60',
       example: 'pe_capfilter(sqrt(2)*220, 500, 150e-6)',
       what: '|v_s| and v_o: the capacitor charges at each peak and discharges through R. Prints the plotted Vdc and ripple and the linear estimates V_m/(2fRC).' },
     { fn: 'pe_rectifier3', title: 'Three-phase diode bridge (6-pulse)', topic: 'rect3',
@@ -2655,7 +2655,8 @@ if (typeof module === 'object' && module.exports) module.exports = INVERSES; els
     rectRL: [
       { fn: 'pe_rectifier_rle', name: 'Bridge into R-L-E', need: ['Vs', 'R', 'L'], call: v => `pe_rectifier_rle(sqrt(2)*Vs, R, L, ${has(v, 'E') ? 'E' : '0'}${fOpt(v)})` }],
     filter: [
-      { fn: 'pe_capfilter', name: 'Smoothing capacitor', need: ['Vm', 'R', 'C'], call: v => `pe_capfilter(Vm, R, C${fOpt(v)})` }],
+      { fn: 'pe_capfilter', name: 'Smoothing capacitor', need: ['Vm', 'R', 'C'], call: v => `pe_capfilter(Vm, R, C${fOpt(v)})` },
+      { fn: 'pe_capfilter', name: 'Smoothing capacitor + input current and PF', need: ['Vm', 'R', 'C'], call: v => `pe_capfilter(Vm, R, C, PF=true${fOpt(v)})` }],
     rect3: [
       { fn: 'pe_rectifier3', name: 'Three-phase bridge', need: ['Vm', 'R'], call: v => `pe_rectifier3(Vm, R${fOpt(v)})` }],
     chopper: [

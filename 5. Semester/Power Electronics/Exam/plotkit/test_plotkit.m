@@ -16,6 +16,8 @@ r = pe_rectifier(230, 10, Type="half");         c(end+1,:) = {'half TUF', r.TUF,
                                                 c(end+1,:) = {'half PF', r.PF, 0.7071, 1e-4};
 r = pe_rectifier_rle(sqrt(2)*230, 2.5, 6.5e-3, 10); c(end+1,:) = {'RLE I0 (2022 Q2)', r.I0, 62.53, 0.01};
 r = pe_capfilter(sqrt(2)*220, 500, 151.4e-6);   c(end+1,:) = {'capfilter linear Vdc', r.Vdc_lin, 290.6, 0.1};
+r = pe_capfilter(100, 20, 1e-3, PF=true);       c(end+1,:) = {'capfilter PF (ODE check 0.598)', r.PF, 0.596, 0.005};
+r = pe_capfilter(100, 20, 100e-6, PF=true);     c(end+1,:) = {'capfilter PF small C (ODE 0.893)', r.PF, 0.893, 0.005};
 r = pe_rectifier3(100, 10);                     c(end+1,:) = {'3ph Vdc/Vm', r.Vdc/100, 1.6540, 1e-4};
                                                 c(end+1,:) = {'3ph Vrms/Vm', r.Vrms/100, 1.6554, 1e-4};
 r = pe_chopper(220, 10, 15e-3, 20, 50e3, 0.8);  c(end+1,:) = {'chopper Ia', r.Ia, 15.6, 1e-9};
