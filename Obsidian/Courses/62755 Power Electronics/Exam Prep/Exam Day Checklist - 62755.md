@@ -57,7 +57,7 @@ tags: [PowerElectronics, exam-prep, checklist]
   4. Scroll through: every answer and figure present.
   5. Live Editor → **Export → Export to PDF** (or `export('Exam_2026.mlx','Exam_2026.pdf')`).
   6. Open the PDF, check it, upload it.
-  (Full version: `5. Semester/Power Electronics/Exam/practice/README.md`, section *Hand-in*.)
+  (All commands in one place: [[Exam Tools - how to run everything]]. Start file: `Exam/practice/Exam_2026_blank.mlx`, or `exam2mlx` from the exam PDF.)
 - [ ] **LaTeX only if already tested**: tectonic downloads packages on first use and fails offline for packages it has not cached.
 - [ ] **Charger, extension lead, calculator.**
 - [ ] The evening before: read cheat sheet §9 *Exam traps* and the assumption boxes in the two worked exams.

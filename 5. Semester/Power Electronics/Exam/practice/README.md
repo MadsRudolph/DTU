@@ -1,16 +1,23 @@
 # 62755 exam practice
 
-| File | What |
+**Exam day (Mon 7 Dec):** start from one of these, both in this folder:
+- `Exam_2026_blank.mlx`: empty live script, sections Question 1a … 6e with *Answer* and *Paste here* blocks, workflow and hand-in steps at the top. Delete the sections you don't need.
+- or generate `Exam_2026.mlx` from the exam PDF with `exam2mlx` (below): every question, figure and hint already in it.
+
+Everything about running the tools in one place: Obsidian `Exam Prep/Exam Tools - how to run everything.md`.
+
+| Folder / file | What |
 |---|---|
-| `Exam_2023.mlx` (+ `.pdf`) | your 2023 paper, worked in the live script |
-| `Exam_2025.mlx` | the 2025 paper: questions + "Paste here" blocks, nothing filled in |
-| `Exam_2022.mlx` | the 2022 paper (6 questions), same format; explain questions point to the bank answer [A1] etc. |
-| `Exam_2022.m`, `Exam_2023.m`, `Exam_2025.m` | plain-text sources of the starting versions (in git; the `.mlx` files travel by Syncthing) |
-| `demo/` | `Exam_2023_demo.pdf`: the whole 2023 paper done with the formula sheet + plotkit, as a model of the finished layout |
+| `Exam_2026_blank.mlx` (+ `.m` source) | the exam-day template |
+| `2022/` | `Exam_2022.mlx` (hand-made practice version), `Exam_2022_auto.mlx` (made by exam2mlx) |
+| `2023/` | `Exam_2023.mlx` + `.pdf` (your worked paper), `Exam_2023_auto.mlx`, `demo/` (the whole paper done with the formula sheet + plotkit, as a model of the finished layout) |
+| `2025/` | `Exam_2025.mlx` (hand-made), `Exam_2025_auto.mlx` + `.pdf` (the one you worked in) |
 | `old/` | backups (`_before_tidy`, earlier saves). Safe to delete after the exam |
 
+`.m` files are in git; `.mlx` and `.pdf` travel by Syncthing.
+
 Workflow per calculation: formula sheet page → Givens → tick → *Copy ticked as MATLAB* → paste → *Copy answer line*.
-When done: see *Hand-in* below (save → `tidy_mlx` → Run All → Export to PDF). Explain answers to copy: `Exam Prep/Explain Answers - 62755.md` in Obsidian.
+When done: see *Hand-in* below (save → `tidy_mlx` → Run All → Export to PDF).
 
 ## New paper on exam day: `exam2mlx`
 
@@ -24,8 +31,8 @@ It writes `Exam_2026.m`, `Exam_2026.mlx` and `Exam_2026_figures/` here (default 
 
 - Read the generated text against the paper: the hints come from keyword matching and can be wrong, and values printed only inside a figure are not picked up ("Not in the text: R" then means: read it off the figure).
 - Scanned paper (no text layer): pages are read with tesseract automatically (`--ocr force` to always OCR). OCR loses subscripts and µ/Ω, so check the givens line.
-- It never overwrites a file it did not make (`Exam_2023`, `Exam_2025`, `Exam_2022` are safe); `--force` only regenerates an earlier `exam2mlx` output.
-- `Exam_2022_auto`, `Exam_2023_auto`, `Exam_2025_auto` are the tool run on the three sample papers.
+- It never overwrites a file it did not make (your files and the year folders are safe); `--force` only regenerates an earlier `exam2mlx` output.
+- `2022/Exam_2022_auto`, `2023/Exam_2023_auto`, `2025/Exam_2025_auto` are the tool run on the three sample papers.
 
 ## Explain answers from the bank
 
