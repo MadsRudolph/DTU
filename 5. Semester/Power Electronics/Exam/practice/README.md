@@ -27,6 +27,10 @@ It writes `Exam_2026.m`, `Exam_2026.mlx` and `Exam_2026_figures/` here (default 
 - It never overwrites a file it did not make (`Exam_2023`, `Exam_2025`, `Exam_2022` are safe); `--force` only regenerates an earlier `exam2mlx` output.
 - `Exam_2022_auto`, `Exam_2023_auto`, `Exam_2025_auto` are the tool run on the three sample papers.
 
+## Explain answers from the bank
+
+Use the folded **Copy-ready** box under each answer in `Explain Answers - 62755.md` (copy button → paste into a code section → `tidy_mlx`). Copying the rendered note text loses the `$` around the maths; `tidy_mlx` now repairs most of that too, but the box is exact.
+
 ## Hand-in: from the finished live script to the PDF
 
 Do this at the end (and once at the halfway point, so a PDF already exists if time runs out).
