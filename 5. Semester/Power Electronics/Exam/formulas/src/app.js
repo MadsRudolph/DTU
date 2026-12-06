@@ -43,6 +43,7 @@
     const nav = $('#topics');
     nav.innerHTML = '';
     nav.append(h('a', { href: '#plots', 'data-id': 'plots', class: 'plots-link' }, '📈 Plot functions (pe_…)'));
+    nav.append(h('a', { href: '../book/book-search.html', target: '_blank', class: 'plots-link' }, '📖 Book search (Rashid)'));
     TOPICS.forEach(t => {
       nav.append(h('a', { href: '#' + t.id, 'data-id': t.id }, t.title));
     });

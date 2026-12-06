@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book search · Rashid 4th ed. · 62755</title>
+<style>
+:root {
+  --bg: #fbfbf9; --side: #f4f3ef; --fg: #1d1d1f; --muted: #7a7a7e; --faint: #a9a9ad;
+  --rule: #e7e5df; --accent: #1f5fa8; --accent-soft: #eaf1fa; --warn: #b4541f; --flash: #fff4d6; --hit: #ffe58a;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+[data-theme="dark"] {
+  --bg: #161618; --side: #1c1c1f; --fg: #e8e8e5; --muted: #8e8e93; --faint: #5f5f64;
+  --rule: #2b2b2f; --accent: #7fb0ef; --accent-soft: #1c2633; --warn: #e39a6a; --flash: #2e2a1c; --hit: #6b5a12;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+mark { background: var(--hit); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+.shell { display: grid; grid-template-columns: 250px 1fr; height: 100vh; }
+.side { overflow-y: auto; background: var(--side); border-right: 1px solid var(--rule);
+  padding: 24px 18px 18px; display: flex; flex-direction: column; gap: 16px; }
+.brand { font-weight: 600; letter-spacing: -0.01em; font-size: 16px; }
+.brand span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+#q { width: 100%; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 7px; background: var(--bg); outline: none; font-size: 14px; }
+#q:focus { border-color: var(--accent); }
+.hint { color: var(--faint); font-size: 12.5px; margin: -8px 0 0; }
+.filters { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.filters label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+.filters select { width: 100%; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); font-size: 13px; }
+#tabs { display: flex; flex-direction: column; gap: 1px; }
+#tabs a { padding: 5px 10px; border-radius: 6px; color: var(--muted); font-size: 14px; }
+#tabs a:hover { color: var(--fg); }
+#tabs a.active { color: var(--fg); background: var(--bg); font-weight: 500; }
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--muted); }
+#theme { align-self: flex-start; color: var(--muted); font-size: 13px; padding: 0; }
+#theme:hover { color: var(--fg); }
+kbd { font: 11.5px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--bg); }
+
+.main { display: grid; grid-template-columns: minmax(360px, 1fr) minmax(420px, 1.15fr); height: 100vh; min-width: 0; }
+.list { overflow-y: auto; padding: 26px 26px 80px 34px; border-right: 1px solid var(--rule); }
+.reader { overflow-y: auto; padding: 26px 34px 80px; }
+h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 4px; }
+.meta { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.res { display: block; padding: 11px 10px 12px; margin: 0 -10px; border-top: 1px solid var(--rule); cursor: pointer; border-radius: 6px; }
+.res:hover { background: var(--side); }
+.res.sel { background: var(--accent-soft); }
+.res .top { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; }
+.res .where { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res .where b { color: var(--fg); font-weight: 600; }
+.res .pg { font-size: 13px; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.res .snip { font-size: 13.5px; margin-top: 3px; color: var(--fg); }
+.res .tags { margin-top: 4px; display: flex; gap: 5px; flex-wrap: wrap; }
+.tag { font-size: 11.5px; color: var(--muted); border: 1px solid var(--rule); border-radius: 10px; padding: 0 7px; }
+.tag.ex { color: var(--accent); border-color: var(--accent); }
+.tag.pr { color: var(--warn); border-color: var(--warn); }
+.jump { border: 1px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; background: var(--accent-soft); cursor: pointer; }
+.jump b { color: var(--accent); }
+.empty { color: var(--muted); font-size: 14px; }
+.empty li { margin: 3px 0; }
+
+.toc-ch { margin: 0 0 4px; }
+.toc-ch > summary { cursor: pointer; padding: 6px 0; font-weight: 600; font-size: 14.5px; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.toc-ch > summary::-webkit-details-marker { display: none; }
+.toc-ch > summary::before { content: "▸"; color: var(--faint); margin-right: 6px; }
+.toc-ch[open] > summary::before { content: "▾"; }
+.toc-ch > summary span:first-child { flex: 1; }
+.row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 8px 3px 18px; font-size: 13.5px; border-radius: 5px; cursor: pointer; }
+.row:hover { background: var(--side); }
+.row.sub { padding-left: 36px; color: var(--muted); }
+.row .n { color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.row .p { color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grp { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); margin: 16px 0 4px; }
+
+.rhead { position: sticky; top: -26px; background: var(--bg); padding: 0 0 10px; border-bottom: 1px solid var(--rule); margin-bottom: 14px; z-index: 1; }
+.rhead .ch { font-size: 13px; color: var(--muted); }
+.rhead .sec { font-size: 16px; font-weight: 600; margin: 2px 0 6px; }
+.rbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.rbar button, .rbar a.btn { color: var(--muted); padding: 3px 9px; border-radius: 6px; border: 1px solid var(--rule); font-size: 13px; }
+.rbar button:hover, .rbar a.btn:hover { color: var(--fg); background: var(--side); }
+.rbar a.pdf { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.rbar .pn { color: var(--fg); font-weight: 600; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.rbar input { width: 64px; padding: 2px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); font-size: 13px; }
+.ptext { white-space: pre-wrap; font: 13.5px/1.55 var(--font); overflow-wrap: anywhere; }
+.reader .placeholder { color: var(--muted); }
+
+@media (max-width: 1100px) { .main { grid-template-columns: 1fr; height: auto; } .list, .reader { overflow: visible; } .shell { height: auto; } .side { height: 100vh; position: sticky; top: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">Book search<span>Rashid, Power Electronics, 4th ed.</span></div>
+    <input id="q" type="search" placeholder="Search the book…  ( / )" autocomplete="off" spellcheck="false">
+    <p class="hint">words = AND · "exact phrase" · <kbd>Enter</kbd> opens the first hit · <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> opens the PDF · <code>p 108</code> jumps to a page</p>
+    <div class="filters">
+      <select id="fch" aria-label="Chapter"><option value="">All chapters</option></select>
+      <label><input type="checkbox" id="fex"> Pages with an Example</label>
+      <label><input type="checkbox" id="fpr"> Problems pages only</label>
+      <label><input type="checkbox" id="ffig"> Pages with a Figure/Table caption</label>
+    </div>
+    <nav id="tabs">
+      <a href="#search" data-tab="search">🔎 Search results</a>
+      <a href="#toc" data-tab="toc">📚 Contents</a>
+      <a href="#examples" data-tab="examples">✏️ Examples</a>
+      <a href="#figures" data-tab="figures">🖼 Figures &amp; tables</a>
+      <a href="#problems" data-tab="problems">📝 Problem sets</a>
+    </nav>
+    <div class="side-foot">
+      <div>Printed page = PDF page − 1. Answers to selected problems: p. 1003.</div>
+      <button id="theme">Dark</button>
+    </div>
+  </aside>
+  <div class="main">
+    <section class="list" id="list"></section>
+    <section class="reader" id="reader"><p class="placeholder">Click a result to read the page here. The blue button opens the PDF at that page.</p></section>
+  </div>
+</div>
+<script>
+/*BOOK_DATA*/
+</script>
+<script>
+'use strict';
+(function () {
+  const B = window.BOOK;
+  const PDF_URL = B.pdf_url;
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // page tuple: [pdf, printed, chapter, section, problems, examples[], figures[], text]
+  const PAGES = B.pages.map(a => ({ pdf: a[0], printed: a[1], ch: a[2], sec: a[3], prob: !!a[4], ex: a[5], fig: a[6], text: a[7] }));
+  const CHLABEL = Object.fromEntries(B.chapters.map(c => [c.id, c.label]));
+  CHLABEL.front = 'Front matter';
+  const byPdf = p => PAGES[p - 1];
+  const pdfHref = p => PDF_URL + '#page=' + p;
+  const pgLabel = p => (p.printed != null ? 'p. ' + p.printed : '') + ' · pdf ' + p.pdf;
+
+  // --- normalised search key with a map back to the original text ---------
+  // lower case, dashes/soft hyphens dropped (so "single-phase" = "singlephase" = "single phase"? no: = "singlephase"),
+  // end-of-line hyphenation joined, all whitespace collapsed to one space.
+  const DASH = /[-‐‑‒–—−]/;
+  function keyOf(text, withMap) {
+    let out = '', map = withMap ? [] : null, sp = false;
+    for (let i = 0; i < text.length; i++) {
+      let c = text[i];
+      if (DASH.test(c)) {
+        // hyphen at a line end: skip it and the following whitespace
+        let j = i + 1; while (j < text.length && /\s/.test(text[j])) j++;
+        if (j > i + 1 && /\n/.test(text.slice(i + 1, j))) { i = j - 1; }
+        continue;
+      }
+      if (/\s/.test(c)) { sp = true; continue; }
+      if (sp && out.length) { out += ' '; if (map) map.push(i - 1); }
+      sp = false;
+      const l = c.toLowerCase();
+      out += l.length === 1 ? l : c;
+      if (map) map.push(i);
+    }
+    return withMap ? { key: out, map } : out;
+  }
+  const normQ = s => keyOf(s.normalize('NFKC'), false).trim();
+  let KEYS = null;
+  function ensureKeys() {
+    if (KEYS) return;
+    const t0 = performance.now();
+    KEYS = PAGES.map(p => keyOf(p.text, true));
+    console.log('index built in', Math.round(performance.now() - t0), 'ms');
+  }
+
+  // --- query parsing -------------------------------------------------------
+  function parseQuery(raw) {
+    const terms = [];
+    raw.replace(/"([^"]+)"|(\S+)/g, (m, ph, w) => { const k = normQ(ph || w); if (k) terms.push(k); return ''; });
+    // drop pure punctuation terms
+    return terms.filter(t => /[\p{L}\p{N}]/u.test(t));
+  }
+  const isDigit = c => c >= '0' && c <= '9';
+  function findAll(key, term, limit) {
+    const out = []; let i = 0;
+    const numEnd = isDigit(term[term.length - 1]);
+    const numStart = isDigit(term[0]);
+    while ((i = key.indexOf(term, i)) !== -1) {
+      const after = key[i + term.length], after2 = key[i + term.length + 1];
+      const before = key[i - 1];
+      const badEnd = numEnd && after !== undefined && (isDigit(after) || (after === '.' && after2 !== undefined && isDigit(after2)));
+      const badStart = numStart && before !== undefined && (isDigit(before) || before === '.');
+      if (!badEnd && !badStart) { out.push(i); if (out.length >= limit) break; }
+      i += 1;
+    }
+    return out;
+  }
+
+  // --- search --------------------------------------------------------------
+  let RESULTS = [], SEL = -1;
+  function filtersOk(p) {
+    const ch = $('#fch').value;
+    if (ch && p.ch !== ch) return false;
+    if ($('#fex').checked && !p.ex.length) return false;
+    if ($('#fpr').checked && !p.prob) return false;
+    if ($('#ffig').checked && !p.fig.length) return false;
+    return true;
+  }
+  function search(raw) {
+    ensureKeys();
+    const terms = parseQuery(raw);
+    if (!terms.length) return { terms, hits: [] };
+    const whole = normQ(raw.replace(/"/g, ''));
+    const exm = whole.match(/^(example|figure|table|problem)s? ?([a-z]?\d+\.\d+)$/);
+    const hits = [];
+    for (let k = 0; k < PAGES.length; k++) {
+      const p = PAGES[k];
+      if (!filtersOk(p)) continue;
+      const key = KEYS[k].key;
+      let score = 0, ok = true, pos = [];
+      for (const t of terms) {
+        const f = findAll(key, t, 40);
+        if (!f.length) { ok = false; break; }
+        score += 1 + Math.log2(1 + f.length) * 2;
+        pos.push(f);
+      }
+      if (!ok) continue;
+      if (terms.length > 1) { const ph = findAll(key, whole, 20).length; score += 6 * Math.log2(1 + ph); }
+      const sk = normQ(p.sec);
+      for (const t of terms) if (sk.includes(t)) score += 3;
+      if (exm) {
+        const num = exm[2];
+        if (exm[1] === 'example' && p.ex.includes(num)) score += 100;
+        if ((exm[1] === 'figure' || exm[1] === 'table') && p.fig.some(f => normQ(f) === exm[1] + ' ' + num)) score += 100;
+      }
+      if (p.ch === 'index' || p.ch === 'front') score *= 0.3;   // the book's index: useful, but rank below real pages
+      if (p.prob && !$('#fpr').checked) score *= 0.4;   // definitions before problem sets
+      if (/^(Summary|References|Review Questions)/.test(p.sec)) score *= 0.6;
+      hits.push({ k, score, pos });
+    }
+    hits.sort((a, b) => b.score - a.score || a.k - b.k);
+    return { terms, hits };
+  }
+
+  // highlight terms inside text[s..e) of page k (s,e in original-text indices)
+  function highlightRange(k, terms, s, e) {
+    const { key, map } = KEYS[k];
+    const ranges = [];
+    for (const t of terms) for (const i of findAll(key, t, 400)) {
+      const a = map[i], b = map[i + t.length - 1] + 1;
+      if (b > s && a < e) ranges.push([Math.max(a, s), Math.min(b, e)]);
+    }
+    ranges.sort((x, y) => x[0] - y[0]);
+    const text = PAGES[k].text;
+    let out = '', cur = s;
+    for (const [a, b] of ranges) {
+      if (a < cur) { if (b > cur) { out += '<mark>' + esc(text.slice(cur, b)) + '</mark>'; cur = b; } continue; }
+      out += esc(text.slice(cur, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>';
+      cur = b;
+    }
+    return out + esc(text.slice(cur, e));
+  }
+  function snippet(h, terms) {
+    const { key, map } = KEYS[h.k];
+    // centre on the first occurrence of the rarest term
+    let best = 0; h.pos.forEach((f, i) => { if (f.length < h.pos[best].length) best = i; });
+    const ki = h.pos[best][0];
+    const text = PAGES[h.k].text;
+    const c = map[ki];
+    let s = Math.max(0, c - 110), e = Math.min(text.length, c + 170);
+    while (s > 0 && !/\s/.test(text[s - 1])) s--;
+    while (e < text.length && !/\s/.test(text[e])) e++;
+    const html = highlightRange(h.k, terms, s, e).replace(/\s*\n\s*/g, ' ');
+    return (s > 0 ? '… ' : '') + html + (e < text.length ? ' …' : '');
+  }
+
+  // --- rendering -----------------------------------------------------------
+  let TAB = 'search', TERMS = [], CURPAGE = null;
+  const list = $('#list'), reader = $('#reader');
+  function tags(p) {
+    const t = [];
+    p.ex.forEach(n => t.push('<span class="tag ex">Example ' + esc(n) + '</span>'));
+    if (p.prob) t.push('<span class="tag pr">Problems</span>');
+    p.fig.slice(0, 4).forEach(f => t.push('<span class="tag">' + esc(f) + '</span>'));
+    if (p.fig.length > 4) t.push('<span class="tag">+' + (p.fig.length - 4) + '</span>');
+    return t.join('');
+  }
+  function renderSearch() {
+    const raw = $('#q').value.trim();
+    const pm = raw.match(/^(?:p|page|s|side)\.?\s*(\d{1,4})$/i);
+    const pdm = raw.match(/^pdf\s*(\d{1,4})$/i);
+    if (pm || pdm) {
+      const p = pdm ? byPdf(+pdm[1]) : PAGES.find(x => x.printed === +pm[1]);
+      list.innerHTML = '<h1>Go to page</h1>' + (p ? '<div class="jump" data-pdf="' + p.pdf + '"><b>' + pgLabel(p) + '</b> — ' + esc(CHLABEL[p.ch] || '') + ' · ' + esc(p.sec) + '</div>' : '<p class="empty">No such page.</p>');
+      RESULTS = p ? [{ k: p.pdf - 1 }] : []; SEL = -1; TERMS = [];
+      return;
+    }
+    if (!raw) {
+      RESULTS = []; SEL = -1; TERMS = [];
+      list.innerHTML = '<h1>Search the book</h1><div class="empty"><p>Type in the box on the left. Examples:</p><ul>' +
+        ['softness factor', '"transformer utilization factor"', 'Example 3.2', 'harmonic factor', 'discontinuous boost', 'ripple factor three-phase', 'p 108']
+          .map(s => '<li><a href="#" data-try="' + esc(s) + '">' + esc(s) + '</a></li>').join('') +
+        '</ul><p>Search ignores case, hyphens and ligatures (“ﬁ”). Words must all be on the same page; put a phrase in quotes to require it exactly.</p></div>';
+      return;
+    }
+    const t0 = performance.now();
+    const { terms, hits } = search(raw);
+    TERMS = terms; RESULTS = hits; SEL = -1;
+    const ms = Math.round(performance.now() - t0);
+    let html = '<h1>' + hits.length + ' page' + (hits.length === 1 ? '' : 's') + '</h1><p class="meta">for ' + terms.map(t => '“' + esc(t) + '”').join(' + ') + ' · ' + ms + ' ms</p>';
+    // direct jump card for "Example 3.2" etc.
+    const whole = normQ(raw.replace(/"/g, ''));
+    const exm = whole.match(/^examples? ?(\d+\.\d+)$/);
+    if (exm) {
+      const e = B.examples.find(x => x.num === exm[1]);
+      if (e) html += '<div class="jump" data-pdf="' + e.pdf + '"><b>Example ' + esc(e.num) + '</b> — ' + esc(e.title) + ' · p. ' + e.printed + ' (pdf ' + e.pdf + ')</div>';
+    }
+    html += hits.slice(0, 300).map((h, i) => {
+      const p = PAGES[h.k];
+      return '<div class="res" data-i="' + i + '"><div class="top"><div class="where"><b>' + esc(CHLABEL[p.ch] || p.ch) + '</b> · ' + esc(p.sec || '') + '</div><div class="pg">' + pgLabel(p) + '</div></div>' +
+        '<div class="snip">' + snippet(h, terms) + '</div>' + (p.ex.length || p.prob || p.fig.length ? '<div class="tags">' + tags(p) + '</div>' : '') + '</div>';
+    }).join('');
+    if (hits.length > 300) html += '<p class="meta">Showing the best 300. Add a word or pick a chapter to narrow it down.</p>';
+    if (!hits.length) html += '<p class="empty">Nothing found. Try fewer words, a shorter word stem (e.g. “rectif”), or clear the filters.</p>';
+    list.innerHTML = html;
+  }
+  const wordsOk = (s) => { const ts = parseQuery($('#q').value); const k = normQ(s); return ts.every(t => k.includes(t)); };
+  const chOk = id => !$('#fch').value || $('#fch').value === id;
+  function renderToc() {
+    let html = '<h1>Contents</h1><p class="meta">Click a line to read the page; the page number opens the PDF.</p>';
+    B.toc.forEach(c => {
+      if (!chOk(c.id)) return;
+      html += '<details class="toc-ch"' + ($('#fch').value ? ' open' : '') + '><summary><span>' + esc(c.label) + '</span><span class="p">p. ' + c.printed + '</span></summary>';
+      html += '<div class="row" data-pdf="' + c.pdf + '"><span>Chapter start</span><a class="p" href="' + pdfHref(c.pdf) + '" target="_blank">p. ' + c.printed + '</a></div>';
+      c.sections.forEach(s => {
+        const sub = (s.num.match(/\./g) || []).length > 1;
+        html += '<div class="row' + (sub ? ' sub' : '') + '" data-pdf="' + s.pdf + '"><span><span class="n">' + esc(s.num) + '</span>' + esc(s.title) + '</span><a class="p" href="' + pdfHref(s.pdf) + '" target="_blank">p. ' + s.printed + '</a></div>';
+      });
+      html += '</details>';
+    });
+    list.innerHTML = html;
+  }
+  function renderList(title, items, label, note) {
+    let html = '<h1>' + title + '</h1><p class="meta">' + note + '</p>', last = '';
+    let n = 0;
+    items.forEach(e => {
+      if (!chOk(e.ch) || !wordsOk(label(e))) return;
+      if (e.ch !== last) { html += '<div class="grp">' + esc(CHLABEL[e.ch] || e.ch) + '</div>'; last = e.ch; }
+      html += '<div class="row" data-pdf="' + e.pdf + '"><span>' + label(e, true) + '</span><a class="p" href="' + pdfHref(e.pdf) + '" target="_blank">p. ' + e.printed + '</a></div>';
+      n++;
+    });
+    if (!n) html += '<p class="empty">Nothing matches the search box / chapter filter.</p>';
+    list.innerHTML = html;
+  }
+  function render() {
+    document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.tab === TAB));
+    if (TAB === 'search') renderSearch();
+    else if (TAB === 'toc') renderToc();
+    else if (TAB === 'examples') renderList('Worked examples', B.examples, (e, h) => h ? '<span class="n">' + esc(e.num) + '</span>' + esc(e.title) : 'example ' + e.num + ' ' + e.title, B.examples.length + ' examples. The search box filters this list.');
+    else if (TAB === 'figures') renderList('Figures &amp; tables', B.figures, (e, h) => h ? '<span class="n">' + esc(e.kind + ' ' + e.num) + '</span>' + esc(e.caption || '') : e.kind + ' ' + e.num + ' ' + e.caption, 'Captions as printed (a few have no caption text). The search box filters this list.');
+    else if (TAB === 'problems') renderList('End-of-chapter problems', B.problems.map(b => ({ ...b, pdf: b.pdf_from, printed: b.printed_from })), (e, h) => h ? 'Problems, ' + esc(CHLABEL[e.ch]) + ' <span class="n">(p. ' + e.printed_from + '–' + e.printed_to + ')</span>' : CHLABEL[e.ch], 'Answers to selected problems start on p. 1003 (pdf 1004). Tick “Problems pages only” to search inside the problem sets.');
+  }
+
+  function showPage(pdf) {
+    ensureKeys();
+    const p = byPdf(pdf); if (!p) return;
+    CURPAGE = pdf;
+    const k = pdf - 1;
+    const body = TERMS.length ? highlightRange(k, TERMS, 0, p.text.length) : esc(p.text);
+    reader.innerHTML = '<div class="rhead"><div class="ch">' + esc(CHLABEL[p.ch] || '') + '</div><div class="sec">' + esc(p.sec || '') + '</div>' +
+      '<div class="rbar"><span class="pn">' + pgLabel(p) + '</span>' +
+      '<a class="btn pdf" id="openpdf" href="' + pdfHref(p.pdf) + '" target="_blank" title="Ctrl+Enter">Open PDF at this page ↗</a>' +
+      '<button id="prev" title="[">← prev</button><button id="next" title="]">next →</button>' +
+      (p.ex.length || p.prob || p.fig.length ? '<span class="tags" style="display:inline-flex;gap:5px;flex-wrap:wrap">' + tags(p) + '</span>' : '') +
+      '</div></div><div class="ptext">' + body + '</div>';
+    reader.scrollTop = 0;
+    const m = reader.querySelector('mark');
+    if (m) m.scrollIntoView({ block: 'center' });
+    $('#prev').onclick = () => showPage(Math.max(1, pdf - 1));
+    $('#next').onclick = () => showPage(Math.min(PAGES.length, pdf + 1));
+  }
+  function select(i) {
+    const rows = list.querySelectorAll('.res');
+    if (!rows.length) return;
+    SEL = Math.max(0, Math.min(rows.length - 1, i));
+    rows.forEach((r, j) => r.classList.toggle('sel', j === SEL));
+    rows[SEL].scrollIntoView({ block: 'nearest' });
+    showPage(PAGES[RESULTS[SEL].k].pdf);
+  }
+
+  // --- events --------------------------------------------------------------
+  list.addEventListener('click', e => {
+    if (e.target.closest('a.p')) return;            // PDF link: let the browser open it
+    const tr = e.target.closest('[data-try]');
+    if (tr) { e.preventDefault(); $('#q').value = tr.dataset.try; go(); return; }
+    const r = e.target.closest('.res');
+    if (r) { select(+r.dataset.i); return; }
+    const d = e.target.closest('[data-pdf]');
+    if (d) showPage(+d.dataset.pdf);
+  });
+  let timer = null;
+  const PAGEQ = /^(?:p|page|s|side|pdf)\.?\s*\d{1,4}$/i;
+  function go() { if ((TAB !== 'search' && TAB !== 'examples' && TAB !== 'figures') || PAGEQ.test($('#q').value.trim())) TAB = 'search'; render(); }
+  $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(go, 120); });
+  $('#q').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      clearTimeout(timer); go();
+      const j = list.querySelector('.jump');
+      if (e.ctrlKey || e.metaKey) {
+        const pdf = j ? +j.dataset.pdf : (RESULTS[0] ? PAGES[RESULTS[0].k].pdf : null);
+        if (pdf) window.open(pdfHref(pdf), '_blank');
+      } else if (j) showPage(+j.dataset.pdf);
+      else if (TAB === 'search' && RESULTS.length) select(0);
+      else { const r = list.querySelector('[data-pdf]'); if (r) showPage(+r.dataset.pdf); }
+      e.preventDefault();
+    } else if (e.key === 'ArrowDown') { select(SEL + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { select(SEL - 1); e.preventDefault(); }
+    else if (e.key === 'Escape') { $('#q').value = ''; go(); }
+  });
+  document.addEventListener('keydown', e => {
+    const inField = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+    if (e.key === '/' && !inField) { e.preventDefault(); $('#q').focus(); $('#q').select(); }
+    else if (!inField && CURPAGE && e.key === '[') showPage(Math.max(1, CURPAGE - 1));
+    else if (!inField && CURPAGE && e.key === ']') showPage(Math.min(PAGES.length, CURPAGE + 1));
+    else if (!inField && e.key === 'ArrowDown' && TAB === 'search') { select(SEL + 1); e.preventDefault(); }
+    else if (!inField && e.key === 'ArrowUp' && TAB === 'search') { select(SEL - 1); e.preventDefault(); }
+    else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && CURPAGE && !inField) window.open(pdfHref(CURPAGE), '_blank');
+  });
+  ['#fch', '#fex', '#fpr', '#ffig'].forEach(s => $(s).addEventListener('change', () => { render(); }));
+  document.querySelectorAll('#tabs a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); TAB = a.dataset.tab; location.hash = TAB; render(); }));
+
+  // chapter select
+  B.chapters.forEach(c => $('#fch').append(new Option(c.label, c.id)));
+
+  // theme
+  const TKEY = 'pe-book-search-theme';
+  const themeBtn = $('#theme');
+  const applyTheme = th => { document.documentElement.dataset.theme = th; themeBtn.textContent = th === 'dark' ? 'Light' : 'Dark'; };
+  let th = null; try { th = localStorage.getItem(TKEY); } catch (e) { }
+  applyTheme(th || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(TKEY, n); } catch (e) { } applyTheme(n); });
+
+  // start: hash can carry a tab, or q=... for a query
+  const hs = decodeURIComponent(location.hash.slice(1));
+  if (hs.startsWith('q=')) { $('#q').value = hs.slice(2); }
+  else if (['toc', 'examples', 'figures', 'problems', 'search'].includes(hs)) TAB = hs;
+  render();
+  setTimeout(ensureKeys, 0);
+  $('#q').focus();
+  window.__book = { search, PAGES, showPage, keyOf };   // for tests
+})();
+</script>
+</body>
+</html>

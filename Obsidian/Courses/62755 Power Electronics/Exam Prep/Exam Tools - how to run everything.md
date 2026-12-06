@@ -110,6 +110,16 @@ tidy_mlx('Exam_2026.mlx')     % your file name
 
 `Exam/toolkit/T01 … T14` are fill-in scripts (edit the `GIVEN` lines, F5). `run_all_checks` tests them all (196 checks). Use them when the formula sheet has no page for it (exact rms by `integral`, Fourier tables, harmonic elimination, AC voltage controllers T14). Worked sample exams: `Exam/worked/Exam2022.m`, `Exam2023.m`.
 
+## Book search (Rashid, 4th ed.)
+
+| What | How |
+|---|---|
+| Open | `Exam/book/book-search.html` (double-click), or the sidebar link **📖 Book search (Rashid)** in the formula sheet. Offline. |
+| Search | words = AND, `"exact phrase"`, `Example 3.2`, `Figure 5.3`, `p 108` jumps to printed page 108. `/` focuses the box, Enter opens the first hit, ↑/↓ move, Ctrl+Enter opens the PDF. |
+| Filters / lists | chapter, Example pages, Problems pages, Figure/Table pages; tabs Contents, Examples (144), Figures & tables, Problem sets. |
+| PDF | **Open PDF at this page** opens the book at the right page in the browser's PDF viewer. Printed page = PDF page − 1. |
+| Rebuild | `python3 Exam/book/extract_book.py` (≈ 6 s) |
+
 ## 8. When something goes wrong
 
 | Symptom | Fix |
