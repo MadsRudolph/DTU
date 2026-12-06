@@ -55,13 +55,39 @@ nHint = 0; nHead = 0; nCode = 0; nSect = 0;
 txt = cellfun(@plainText, paras, 'UniformOutput', false);
 isHead = cellfun(@(p) contains(p, '<w:pStyle w:val="heading"/>'), paras);
 
-% blank-template sections never filled in: heading ... "(question text)" ... up to the next heading
+% blank-template sections: a section is removed only if NOTHING in it was filled in
+% (placeholder question, empty "Answer:" line, "Paste here", no code). A section you
+% answered stays, even if "(question text)" was never replaced; only that placeholder goes.
+isPlace = @(t) ~isempty(regexp(strtrim(t), ['^(Q\d+[a-z]?\s*\(question text\)|Answer \d+[a-z]?:?|' ...
+    '\(list every assumption here as well\)|Paste here:?|)$'], 'once'));
+isCodeEmpty = @(p) isempty(regexprep(regexprep(strjoin(regexp(p, '<!\[CDATA\[(.*?)\]\]>', 'tokens', 'once'), ''), ...
+    '%\s*Paste here:?', ''), '\s', ''));
 h = find(isHead);
+nPlace = 0;
 for k = 1:numel(h)
     last = numel(paras); if k < numel(h), last = h(k+1) - 1; end
-    body = strjoin(txt(h(k):last), ' ');
-    if contains(body, '(question text)') || contains(body, '(list every assumption here as well)')
+    rng = h(k)+1:last;
+    if ~any(contains(txt(rng), '(question text)') | contains(txt(rng), '(list every assumption here as well)'))
+        continue
+    end
+    filled = false;
+    for i = rng
+        if contains(paras{i}, '<w:pStyle w:val="code"/>')
+            if ~isCodeEmpty(paras{i}), filled = true; end
+        elseif contains(paras{i}, '<w:sectPr/>')
+            % section break
+        elseif ~isPlace(txt{i})
+            filled = true;
+        end
+    end
+    if ~filled
         keep(h(k):last) = false; nSect = nSect + 1;
+    else
+        for i = rng
+            if contains(txt{i}, '(question text)') || contains(txt{i}, '(list every assumption here as well)')
+                keep(i) = false; nPlace = nPlace + 1;
+            end
+        end
     end
 end
 
@@ -112,8 +138,8 @@ rel = cellfun(@(d, n) erase(fullfile(d, n), [tmp filesep]), {items.folder}, {ite
 zipOut = [tempname '.zip'];
 zip(zipOut, rel, tmp);
 movefile(zipOut, file, 'f');
-fprintf('final_mlx: removed %d hint lines, %d code comments/commented plot calls, %d empty template sections; %d headings shortened (backup old/%s_before_final%s)\n', ...
-    nHint, nCode, nSect, nHead, name, ext);
+fprintf('final_mlx: removed %d hint lines, %d code comments/commented plot calls, %d empty template sections (+%d placeholders in answered ones); %d headings shortened (backup old/%s_before_final%s)\n', ...
+    nHint, nCode, nSect, nPlace, nHead, name, ext);
 
 tidy_mlx(file);
 
