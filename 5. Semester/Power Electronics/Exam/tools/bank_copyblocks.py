@@ -8,7 +8,7 @@ holding a ```matlab block: the answer's lines as "%| " comments, with the $math$
 **bold** and "- " bullets kept. Copy it with the block's copy button, paste it into a
 CODE section of the live script (e.g. under "Answer 1a:"), and tidy_mlx turns the
 %| lines into formatted text with real equations. The blocks sit between
-%% copy:CODE %% markers (Obsidian comments, hidden in reading view), so a second run replaces them instead of adding more.
+its callout title (no markers), so a second run replaces them instead of adding more.
 """
 import re
 from pathlib import Path
@@ -27,6 +27,8 @@ def main():
     text = BANK.read_text(encoding='utf-8')
     text = re.sub(r'\n?<!-- copy:[A-G]\d+ -->.*?<!-- /copy -->\n?', '\n', text, flags=re.S)   # old markers
     text = re.sub(r'\n?%% copy:[A-G]\d+ %%.*?%% /copy %%\n?', '\n', text, flags=re.S)
+    # current form: no markers, the block is found by its callout title down to the closing fence
+    text = re.sub(r'\n?> \[!example\]- Copy-ready for the live script[^\n]*\n(?:>[^\n]*\n)*?> ```[ \t]*(?:\n|$)', '\n', text)
     parts = re.split(r'(?m)^(?=### [A-G]\d+ )', text)
     out, n = [parts[0]], 0
     for part in parts[1:]:
@@ -38,9 +40,9 @@ def main():
         while body and not body[0].strip(): body.pop(0)
         if not body or any(l.lstrip().startswith('|') for l in body):   # tables do not survive as %| lines
             out.append(part); continue
-        block = '\n'.join(['', f'%% copy:{code} %%', '',
+        block = '\n'.join(['',
                            '> [!example]- Copy-ready for the live script (paste into a code section, then tidy_mlx)',
-                           '> ```matlab'] + ['> ' + to_copy(l) for l in body] + ['> ```', '', '%% /copy %%', ''])
+                           '> ```matlab'] + ['> ' + to_copy(l) for l in body] + ['> ```', ''])
         out.append(part.rstrip('\n') + '\n' + block + '\n')
         n += 1
     BANK.write_text(''.join(out).replace('\n\n\n\n', '\n\n'), encoding='utf-8')
