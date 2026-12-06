@@ -238,6 +238,25 @@ $$i_s(t) = \frac{4I_a}{\pi}\left(\sin\omega t + \frac13\sin3\omega t + \frac15\s
 
 So the PF is below 1 with **zero** phase shift: the whole loss is distortion. The motor still sees $V_{dc} = 2V_m/\pi$.
 
+### 4.1 A series inductor with an R load: what changes (2025 Q2d)
+
+Between the pure R load (§2) and the "highly inductive" limit above, the inductor works as a **current filter**:
+
+- **The output voltage does not change** while the current is continuous: one diode pair always conducts, so $v_o = |v_s|$ and $V_{dc} = 2V_m/\pi$, exactly as with R alone. (Only with a back-emf E, or a very small L, can the current reach zero; then $v_o$ follows E in the gaps, see §3.3.)
+- **The current is smoothed.** Write $v_o$ as its Fourier series (§2.4): the DC part $2V_m/\pi$ drives $I_{dc} = V_{dc}/R$ (L has no effect on DC), and each ripple harmonic at $n\cdot2f$ drives only $I_n = V_n/\sqrt{R^2 + (n2\omega L)^2}$. The larger $\omega L/R$, the flatter $i_o$.
+- **The input current changes shape:** $i_s = \pm i_o$, so it goes from a sine (R load) toward a **square wave** (large L), the PF falls from 1 toward 0.90 (§4) and the input harmonics rise.
+
+Simulated, $V_m$ = 100 V, R = 20 Ω ($I_{dc}$ = 3.18 A in every case):
+
+| L | $\omega L/R$ | $i_o$ swings between | input PF |
+|---|---|---|---|
+| 0 | 0 | 0 … 5.0 A (half-sines) | 1.00 |
+| 10 mH | 0.16 | 0.5 … 4.9 A | 0.99 |
+| 50 mH | 0.79 | 1.9 … 4.2 A | 0.93 |
+| 200 mH | 3.1 | 2.8 … 3.5 A | 0.90 |
+
+Plot: `pe_rectifier_rle(Vm, R, L, 0)` with your assumed L (it draws $v_o$ unchanged and $i_o$ smoothed).
+
 ## 5. Multiphase star rectifiers (Rev. slides 18–21)
 
 q secondary phases, one diode each, cathodes joined. The diode on the **most positive phase** conducts, for $2\pi/q$ each; output = the top of the q sine waves, ripple at $q\cdot f$. Integrating a cosine over $-\pi/q \dots \pi/q$:
@@ -353,6 +372,27 @@ For A 2.4 (R = 40 Ω, 50 Hz): $L_{cr}$ = **35.3 mH**, so $L_e$ = 36.8 mH is (jus
 
 > [!bug] Old slide 39: "$i_0(\omega t = \beta) = \pi + \alpha = 0$"
 > Garbled. Meant: the critical case is when the current just reaches zero at $\beta = \pi + \alpha$, i.e. $i_0(\pi + \alpha) = 0$.
+
+### 7.4 The capacitor and the input power factor (2025 Q2c)
+
+Why a smoothing capacitor makes the PF **worse** even though nothing is inductive:
+
+1. The capacitor holds $v_o$ near $V_m$. A diode pair can only conduct while $|v_s| > v_o$, which is a **short window just before each peak**.
+2. In that window the source has to recharge C (everything it lost through R over the half period) **and** feed R. The same charge arrives in a much shorter time, so the input current is a **tall, narrow pulse** near each peak.
+3. A narrow pulse has a high rms value for its fundamental (high crest factor, lots of 3rd, 5th, 7th … harmonics). The fundamental stays in phase with $v_s$ (**displacement factor ≈ 1**), but $I_{s1}/I_s$ falls, so $PF = \frac{I_{s1}}{I_s}\cos\phi$ **falls**. The loss is all distortion.
+4. A bigger C gives less ripple but **narrower pulses → lower PF**: there is a trade-off.
+
+Simulated, $V_m$ = 100 V, R = 20 Ω, 50 Hz (ideal source and diodes):
+
+| C | $\omega RC$ | $V_{dc}$ | $V_{r(pp)}$ | input PF | CF |
+|---|---|---|---|---|---|
+| 0 (R only) | 0 | 63.7 V | 100 V | 1.00 | 1.41 |
+| 100 µF | 0.6 | 65.6 V | 83 V | 0.81 | 2.3 |
+| 470 µF | 3.0 | 77.9 V | 48 V | 0.66 | 2.3 |
+| 1 mF | 6.3 | 85.8 V | 30 V | 0.59 | 2.9 |
+| 4.7 mF | 29.5 | 95.8 V | 8.7 V | 0.45 | 4.5 |
+
+What helps: a series inductor before C (**LC filter**, §7.3) widens the conduction window; a **PFC boost** stage (Topic 5 §7) forces a sinusoidal input current (PF ≈ 1); real source inductance also widens the pulses a little.
 
 ## 8. Effect of source inductance: commutation overlap (Rev. slides 32–33)
 

@@ -48,6 +48,21 @@ Two currents define latching:
 
 On the $i_T$–$v_{AK}$ characteristic (lecture slide 12): the forward breakover voltage drops as gate current rises ($I_{G3} > I_{G2} > I_{G1}$ → $V_3 < V_2 < V_1 < V_{BO}$). Enough gate current makes it behave like a diode.
 
+### 1.1 Thyristor vs diode vs transistor (2022 Q5a, 2023 Q4d, 2025 Q4d)
+
+| | Diode | Thyristor (SCR) | Transistor (BJT, MOSFET, IGBT) |
+|---|---|---|---|
+| Layers / terminals | p-n, A and K | p-n-p-n, A, K and **gate** | 3 layers (BJT/MOSFET) or 4 (IGBT), with a base or gate |
+| Turns on when | forward biased (no control) | forward biased **and** a gate pulse (or breakover, dv/dt, heat, light) | the gate/base signal is applied |
+| Stays on | while forward current flows | by itself after **latching** ($I_A > I_L$); the gate can be removed | **only while** the gate/base signal is kept on |
+| Turns off when | the current reverses (after $t_{rr}$) | the current falls below $I_H$ for $t_q$: **line or forced commutation**; the gate cannot turn it off | the gate/base signal is removed: **turn-off on command** |
+| Blocks reverse voltage | yes | yes (and forward, until fired) | usually not (anti-parallel diode) |
+| Control needs | none | short pulse, little energy | continuous drive (tiny for MOS gates) |
+| Ratings / speed | up to kV, kA | highest: several kV and kA, but slow ($t_q$ 5–100 µs) | MOSFET fast, IGBT medium, up to a few kV |
+| Typical use | uncontrolled rectifiers, freewheeling | controlled rectifiers, AC controllers, HVDC (line frequency) | choppers, inverters, SMPS (kHz–MHz) |
+
+In one sentence each: **a diode** conducts whenever it is forward biased; **a thyristor** waits for a gate pulse but then cannot be stopped from the gate (so it controls *when* conduction starts: the firing angle α); **a transistor** is on exactly as long as it is driven, so it can be switched on and off at will at high frequency.
+
 ## 2. Two-transistor model (lecture slide 10, Rev. slide 7)
 
 Split the pnpn into a **pnp** transistor Q1 (p-n-p = layers 1-2-3) and an **npn** Q2 (n-p-n = layers 2-3-4) sharing the two middle layers: Q1's collector feeds Q2's base and Q2's collector feeds Q1's base — positive feedback.

@@ -217,6 +217,22 @@ The gate voltage must be applied **between gate and source (or base and emitter)
 - **Parallel** (more current): devices share current according to their on-state characteristics. **Emitter (source) resistors $R_{e1}$, $R_{e2}$** force static sharing; **coupled inductors** force dynamic sharing (the same trick as for diodes in [[Topic 2 - Power Diodes and Diode Circuits]] §5). MOSFETs parallel easily because $R_{DS(on)}$ rises with temperature (the hotter device takes less current); BJTs do the opposite and risk thermal runaway.
 - **Series** (more voltage): devices must turn on and off at exactly the same time, or one takes the whole voltage; sharing resistors and capacitors as for diodes, plus synchronised gate signals (multi-secondary pulse transformer).
 
+## 12. What the drive circuit does (2025 Q1d)
+
+The drive circuit sits between the controller (a microcontroller or PWM chip giving a 3.3–5 V logic signal at mA) and the power switch. Each function comes from a property of the switch:
+
+| Function | Why it is needed | How (from §9–10) |
+|---|---|---|
+| **Level shifting and amplification** | a MOSFET/IGBT needs 10–15 V between gate and source; a BJT needs a base current of $I_C/\beta$ | a gate-driver IC or a totem-pole (NPN/PNP push-pull) stage |
+| **Fast switching** | the gate is a capacitor ($C_{iss}$, gate charge $Q_g$); the switching time is $t \approx Q_g/I_G$, so a slow drive means long $t_{on}$/$t_{off}$ and high switching loss | low output impedance, **source and sink** amps of peak current; speed-up RC network for a BJT |
+| **Isolation** | the source of a high-side switch floats at the switching node (it jumps between 0 and $V_s$), and the control side must be safe from the power side | **pulse transformer**, **optocoupler**, bootstrap supply (IR2110) or an isolated DC/DC for the gate supply |
+| **Clean turn-off** | the gate must be pulled down hard; a slow or floating gate can be turned back on by $dv/dt$ through the Miller capacitance | low-impedance pull-down, sometimes a **negative** gate voltage ($-5$ to $-15$ V) for IGBTs; base: negative $I_{B2}$ to remove the stored charge |
+| **Dead time** | two switches in one leg must never conduct together (shoot-through short-circuits $V_s$) | a short delay between turning one off and the other on |
+| **Protection** | an overloaded IGBT desaturates ($V_{CE}$ rises) within µs | desaturation / overcurrent detection with a **soft turn-off**, undervoltage lock-out of the gate supply |
+| **Thyristor firing** (Topic 7 §7) | the gate pulse must last until the anode current passes $I_L$ | pulse transformer, long pulse or pulse train |
+
+Short answer for the exam: **amplify, switch fast, isolate, turn off cleanly, insert dead time, protect.** Name one or two circuits (totem pole, pulse transformer, optocoupler, bootstrap) to show you know how.
+
 ## On the exam
 
 | Likely question | Section |

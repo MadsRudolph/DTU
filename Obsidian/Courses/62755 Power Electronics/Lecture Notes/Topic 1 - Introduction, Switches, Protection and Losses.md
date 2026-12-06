@@ -151,6 +151,25 @@ Further sorting on the same slides:
 
 Power modules put 2 (half bridge), 4 (full bridge) or 6 (three-phase) devices in one package; **intelligent modules** add the gate driver, isolation, and protection against overcurrent, short circuit, open load, overheating and overvoltage (Lecture 1, slides 63–64).
 
+### 3.4 Choosing a switch for a converter (2025 Q1c)
+
+The question "which specifications matter when you select a switch for a DC/DC converter" is really: **what must the switch survive, and what must it do?** Go through the converter's waveforms and the spec list of §3.2 in that order.
+
+**1. What it must survive (ratings)**
+- **Voltage:** in a buck/chopper the off switch blocks the whole supply $V_s$, in a boost the output $V_o$. Add the turn-off overshoot from stray inductance ($L_{stray}\,di/dt$) and pick a rating of **1.5–2 ×** that. Example 2025 Q3b: $V_s$ = 220 V → a 400–600 V device.
+- **Current:** the switch carries the load current only during $kT$, so its **average** current is $kI_a$ and its **rms** current is $\sqrt k\,I_o$ (roughly). It also needs the **peak** $I_2$ and a **surge** rating for start-up and faults, plus the $I^2t$ for fusing. Example 2025 Q3b: $I_2$ = 4.9 A peak, $I_{rms} \approx \sqrt{0.4}\cdot4.5$ = 2.9 A → a 10 A device leaves margin.
+- **Temperature:** the losses heat the junction. $T_{J,max}$ and $R_{JC}$ set how big the heat sink must be (§5).
+- **dv/dt, di/dt and the SOA:** a chopper switches hard at every period, so the device must take the edges and stay inside its safe operating area at turn-off, when full voltage and full current meet.
+
+**2. What it must do (performance)**
+- **Switch fast:** $t_{on} + t_{off}$ must be a small part of the period $1/f_s$, or the duty cycle range and the efficiency suffer. Choppers run at kHz to hundreds of kHz → MOSFET or IGBT, not a thyristor (that would need a forced-commutation circuit).
+- **Low conduction loss:** small $R_{DS(on)}$ (MOSFET) or $V_{CE(sat)}$ (IGBT), because $P_{cond} = R_{on}I_{rms}^2$ or $V_{on}I_{avg}$.
+- **Low switching loss:** $P_{sw} \approx \tfrac12V_sI(t_{on} + t_{off})f_s$ grows with $f_s$, so a fast device (small gate charge and capacitances) lets the converter use a higher $f_s$, and that shrinks L and C.
+- **Easy to drive:** a voltage-driven MOS gate (MOSFET, IGBT) needs almost no drive power; a BJT needs a continuous base current. Gate threshold, gate charge and whether the switch is high-side (floating drive needed, Topic 4 §12).
+- **The diode next to it:** the freewheeling diode's reverse recovery adds a current spike to the switch at every turn-on (Topic 2 §2), so pick a fast-recovery, Schottky or SiC diode, or use the MOSFET's body diode only if it is fast enough.
+
+**3. The typical choice:** MOSFET below about 200–600 V and at high frequency; IGBT at high voltage and power at lower frequency; SiC MOSFET when both high voltage and high frequency are needed (§7). Then cost, package and availability.
+
 ## 4. Protection: high current, high voltage, high temperature
 
 Both sample exams ask exactly this (2023 Q1b, 2022 Q1b). The slides give the pieces (snubbers, I²t, heat sinks); Rashid ch. 17 gives the full picture.
