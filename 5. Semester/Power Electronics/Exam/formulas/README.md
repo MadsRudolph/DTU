@@ -8,7 +8,7 @@ results chain. Fields take arithmetic and engineering units (`220*sqrt(2)`, `50m
 
 - **Open:** double-click `power-formulas.html`. No internet, no install. Inputs are kept in the browser between visits.
 - **Givens panel:** the top of every page has one box per input quantity (the ones no formula on that page produces; the inverter pages list n_b, V_s, R, L, C, f₀). Type the question's numbers there once: every row, the tables and the MATLAB lines pick them up.
-- **Results panel** (under Givens): every value worked out, with a tick box each. *Copy ticked as MATLAB* copies the
+- **Results panel** (under Givens): every value worked out, with a tick box each (all unticked at first; rows a ticked result needs are marked "needed" and copied too). *Copy ticked as MATLAB* copies the
   givens and only the ticked results plus whatever they depend on, in order; *Copy answer line* gives
   `% Answer: TUF = 0.8106, PF = 1`. The inverter tables appear there too (tick = include the whole harmonic sum).
 - **Plots:** the sidebar's *Plot functions* page shows every plotkit function (`pe_…`) with a preview, its signature and an

@@ -140,10 +140,32 @@
           h('button', { onclick: () => setPicks(false) }, 'none'),
           h('button', { class: 'main', onclick: () => copyMatlab(true), title: 'Givens + the ticked results, each with its formula as text, ready for a live script (run tidy_mlx after pasting to turn the %| lines into text and equations)' }, 'Copy ticked as MATLAB'),
           h('button', { class: 'main', onclick: copyAnswer, title: 'One comment line with the ticked values and units' }, 'Copy answer line'))),
+      h('p', { class: 'rp-count note' }),
       h('div', { class: 'rp-list' }));
   }
-  const picks = t => (store.picks = store.picks || {}, store.picks[t.id] = store.picks[t.id] || {});
-  const picked = (t, k) => picks(t)[k] !== false;
+  // nothing is ticked until you tick it (picks2: the old store ticked everything by default)
+  const picks = t => (store.picks2 = store.picks2 || {}, store.picks2[t.id] = store.picks2[t.id] || {});
+  const picked = (t, k) => picks(t)[k] === true;
+  // the ticked results plus everything they are worked out from (what "Copy ticked" will contain)
+  function closure(t, res) {
+    const want = new Set();
+    const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
+    Object.keys(res.info).forEach(k => { if (picked(t, k)) add(k); });
+    plotCalls(t, res).filter(p => p.line && picks(t)['#p' + p.j] === true).forEach(p => Object.keys(res.info).forEach(k => { if (new RegExp('\\b' + k + '\\b').test(p.line)) add(k); }));
+    return want;
+  }
+  function markDeps(t, res) {
+    const want = closure(t, res);
+    let nt = 0, nd = 0;
+    document.querySelectorAll('#results .rp-row').forEach(r => {
+      const k = r.dataset.key, on = $('input', r).checked;
+      const dep = !on && want.has(k);
+      r.classList.toggle('dep', dep); r.classList.toggle('on', on);
+      if (on) nt++; if (dep) nd++;
+    });
+    const c = $('#results .rp-count');
+    if (c) c.textContent = nt ? `${nt} ticked${nd ? ` + ${nd} needed to work them out (marked "needed", copied too)` : ''}` : 'Tick what the question asks for.';
+  }
   function setPicks(on) {
     const t = current, p = picks(t);
     Object.keys(lastResult.info).forEach(k => { p[k] = on; });
@@ -162,7 +184,7 @@
     solved.forEach(([k, inf]) => {
       const [sym, unit, name] = t.vars[k];
       const cb = h('input', { type: 'checkbox' }); cb.checked = picked(t, k);
-      cb.addEventListener('change', () => { picks(t)[k] = cb.checked; save(); });
+      cb.addEventListener('change', () => { picks(t)[k] = cb.checked; save(); markDeps(t, lastResult); });
       list.append(h('label', { class: 'rp-row', 'data-key': k }, cb,
         h('span', { class: 'rp-sym', html: tex(sym) }),
         h('span', { class: 'rp-val' }, `${E.fmt(res.values[k], unit)}${unit ? ' ' + unit : ''}`),
@@ -170,14 +192,14 @@
         h('a', { class: 'rp-from', href: `#${t.id}/${inf.from}` }, t.formulas[inf.from].name)));
     });
     tables.forEach(([w, j]) => {
-      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#w' + j] !== false;
-      cb.addEventListener('change', () => { picks(t)['#w' + j] = cb.checked; save(); });
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#w' + j] === true;
+      cb.addEventListener('change', () => { picks(t)['#w' + j] = cb.checked; save(); markDeps(t, lastResult); });
       list.append(h('label', { class: 'rp-row', 'data-key': '#w' + j }, cb, h('span', { class: 'rp-sym' }, '▦'), h('span', { class: 'rp-val' }, 'table'),
         h('span', { class: 'rp-name' }, $('h3', w).textContent + ': the whole sum as a MATLAB block'), h('span', {})));
     });
     plotCalls(t, res).filter(p => p.line).forEach(p => {
-      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#p' + p.j] !== false;
-      cb.addEventListener('change', () => { picks(t)['#p' + p.j] = cb.checked; save(); });
+      const cb = h('input', { type: 'checkbox' }); cb.checked = picks(t)['#p' + p.j] === true;
+      cb.addEventListener('change', () => { picks(t)['#p' + p.j] = cb.checked; save(); markDeps(t, lastResult); });
       list.append(h('label', { class: 'rp-row', 'data-key': '#p' + p.j }, cb, h('span', { class: 'rp-sym' }, '📈'), h('span', { class: 'rp-val' }, 'plot'),
         h('span', { class: 'rp-name' }, p.name + ': ' + p.line), h('a', { class: 'rp-from', href: '#plots-here', onclick: e => { e.preventDefault(); $('#plots-here').scrollIntoView({ behavior: 'smooth' }); } }, 'preview')));
     });
@@ -330,6 +352,7 @@
     document.querySelectorAll('#main .widget').forEach(w => w._update && w._update(res));
     updateResults(t, res);
     updatePlots(t, res);
+    markDeps(t, res);
     markNav();
   }
 
@@ -404,11 +427,11 @@
     const solved = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order);
     let want = new Set(solved.map(([k]) => k));
     if (ticked === true) {
-      want = new Set();
-      const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
-      solved.forEach(([k]) => { if (picked(t, k)) add(k); });
+      want = closure(t, res);
+      const anyTick = [...document.querySelectorAll('#results .rp-row input')].some(c => c.checked);
+      if (!anyTick) { toast('Nothing ticked yet: tick what the question asks for (or use Copy as MATLAB for the whole page)'); return; }
     }
-    const plots = plotCalls(t, res).filter(p => p.line && (ticked !== true || picks(t)['#p' + p.j] !== false));
+    const plots = plotCalls(t, res).filter(p => p.line && (ticked !== true || picks(t)['#p' + p.j] === true));
     plots.forEach(p => p.need.concat(['E', 'f', 'L', 'C', 'Ia', 'mf', 'fc', 'fo', 'nb']).forEach(k => {
       if (!new RegExp('\\b' + k + '\\b').test(p.line) || want.has(k) || !(k in res.info)) return;
       const add = k => { if (want.has(k) || !(k in res.info)) return; want.add(k); t.formulas[res.info[k].from].vars.forEach(add); };
@@ -421,7 +444,7 @@
       body.push(`%| **${F.name}**`, `%| $$${mtex(F.tex)}$$`, line || `${k} = ${E.fmt(res.values[k])}   % from ${E.toMatlab(F)}`);
     });
     const tables = [...document.querySelectorAll('.widget')].map((w, j) => [w, j])
-      .filter(([w, j]) => w._matlab && (ticked !== true || picks(t)['#w' + j] !== false));
+      .filter(([w, j]) => w._matlab && (ticked !== true || picks(t)['#w' + j] === true));
     tables.forEach(([w]) => body.push(`%| **${$('h3', w).textContent}**`, ...w._matlab.split('\n').filter(l => !l.startsWith('%% ') && !/% givens$/.test(l))));
     plots.forEach(p => body.push(`%| **Plot: ${p.name.toLowerCase()}**`, p.line));
     const text = body.join('\n');
@@ -441,7 +464,7 @@
     const t = current, res = lastResult;
     const items = Object.entries(res.info).sort((a, b) => a[1].order - b[1].order).filter(([k]) => picked(t, k))
       .map(([k]) => `${plainSym(t, k)} = ${E.fmt(res.values[k], t.vars[k][1])}${t.vars[k][1] ? ' ' + t.vars[k][1] : ''}`);
-    document.querySelectorAll('.widget').forEach((w, j) => { if (w._answer && picks(t)['#w' + j] !== false) items.push(w._answer); });
+    document.querySelectorAll('.widget').forEach((w, j) => { if (w._answer && picks(t)['#w' + j] === true) items.push(w._answer); });
     copyText(`% Answer: ${items.join(', ')}`, 'Answer line copied');
   }
   function copyText(text, msg) {

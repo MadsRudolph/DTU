@@ -194,3 +194,8 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
 .pf-card { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; }
 .pf-card h3 { margin: 0; font-size: 15px; }
 .pf-sig { margin: 0; font-size: 12.5px; font-family: ui-monospace, monospace; }
+
+.rp-row.dep { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.rp-row.dep .rp-name::after { content: '  · needed'; color: var(--accent); font-size: 11.5px; }
+.rp-row.on .rp-val { font-weight: 700; }
+.rp-count { margin: 6px 0 0; }
