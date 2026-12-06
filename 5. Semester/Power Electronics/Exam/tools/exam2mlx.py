@@ -558,8 +558,6 @@ def short_title(text, topic, sid, titles, etitles, explain_first):
 
 def build_m(name, pdfpath, questions, titles, etitles, figdir_rel, date):
     L = [f'%% 62755 Power Electronics - exam {date}'.rstrip(),
-         '% *Name:* Mads Rudolph',
-         '%',
          '% *Study number:* s246132',
          '%',
          MARKER + f': generated from |{os.path.basename(pdfpath)}|.',
