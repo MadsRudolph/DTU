@@ -17,6 +17,13 @@ results chain. Fields take arithmetic (`2*(5*8+5*3)`, `4*pi`, `10^(3/10)`, `2k`)
   (`%| **Sabine**`, `%| $$T = \frac{55.3 V}{c A}$$`). In a plain script they are comments; in a live script, save and run
   `tidy_mlx('Exam_2024.mlx')` (in the 62755 plotkit, on the MATLAB path from `startup.m`; backup in `old/`) and they become
   bold text and equations between the code, then Run All. Tiny and huge givens are written as `2e-05`, `2e6`.
+- **Plots:** the sidebar's *Plot functions* page shows the six plotkit functions (`ac_…`, folder `Exam/plotkit`, on the
+  MATLAB path from `~/Documents/MATLAB/startup.m` on both PCs) with a preview, the signature and an example. The plane-wave,
+  two-source, vibration, insulation and loudspeaker pages have *Plot it in MATLAB*: the call written with the page's
+  variable names (and the same line with your numbers), and a 📈 row in Results, so a ticked plot is pasted at the end of
+  *Copy ticked as MATLAB*. Calls live in `src/plots.js`; previews: `matlab -batch "run('tools/make_previews.m')"`, then
+  `python3 tools/make_previews.py` (writes `src/previews.js`), then `node build.js`. Gate: `matlab -batch test_plotkit`
+  in `Exam/plotkit` (21 checks, incl. 2024 P1.1's 0.89 and 0.86 Pa).
 - **Keys:** `/` search (pages and formulas), Enter opens the first hit, Esc clears a field.
 - **MATLAB:** every formula shows its MATLAB line (element-wise, so vectors work); click it to copy.
   The line is always solved for the unknown: when the page works something out from a row, the line switches

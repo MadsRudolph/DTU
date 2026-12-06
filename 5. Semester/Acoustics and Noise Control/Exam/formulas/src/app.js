@@ -40,6 +40,7 @@
   function buildSidebar() {
     const nav = $('#topics');
     nav.innerHTML = '';
+    nav.append(h('a', { href: '#plots', 'data-id': 'plots', class: 'plots-link' }, '📈 Plot functions (ac_…)'));
     TOPICS.forEach(t => {
       nav.append(h('a', { href: '#' + t.id, 'data-id': t.id }, t.title));
     });
@@ -90,6 +91,7 @@
       t.formulas.length ? h('p', { class: 'help' }, 'Type what you know. Whatever follows from it appears in blue, with the working underneath. Fields accept arithmetic, like 2*(5*8 + 5*3), 4*pi, 10^(3/10) or 2k (= 2000). log() is log10 here, ln() the natural log.') : null
     );
     if (t.formulas.length) main.append(givensPanel(t), resultsPanel(t));
+    if (PLOTS.ON_PAGE[t.id]) main.append(plotsPanel(t));
     t.formulas.forEach((F, i) => main.append(formulaRow(t, F, i)));
     (t.widgets || []).forEach(w => main.append(WIDGETS[w](t)));
     markNav();
@@ -216,6 +218,31 @@
     const line = p.need.every(k => k in v) ? p.call(v) : null;
     return { ...p, j, line, missing: p.need.filter(k => !(k in v)) };
   });
+  // the same line with the numbers put in, to show what MATLAB will get
+  const withNumbers = (t, line, res) => line.replace(/\b([A-Za-z]\w*)\b(?!\s*[=(])/g, (m, k) =>
+    (t.vars[k] || k in CONSTANTS) && Number.isFinite(res.values[k]) ? E.matlabInput(E.fmt(res.values[k])) : m);
+  function plotsPanel(t) {
+    return h('section', { class: 'plots-panel', id: 'plots-here' },
+      h('div', { class: 'rp-head' }, h('h3', {}, 'Plot it in MATLAB'),
+        h('a', { href: '#plots', class: 'pp-all' }, 'all plot functions →')),
+      h('p', { class: 'note' }, 'One line draws the figure and prints the key numbers, a check on the formulas below. Ticked plots are added at the end of "Copy ticked as MATLAB" (and always to "Copy as MATLAB").'),
+      h('div', { class: 'pp-list' }));
+  }
+  function updatePlots(t, res) {
+    const list = $('#plots-here .pp-list');
+    if (!list) return;
+    list.innerHTML = '';
+    plotCalls(t, res).forEach(p => {
+      const f = PLOTS.FUNCS.find(x => x.fn === p.fn);
+      list.append(h('div', { class: 'pp-card' + (p.line ? '' : ' off') },
+        PREVIEWS[p.preview || p.fn] ? h('img', { src: PREVIEWS[p.preview || p.fn], alt: p.fn, loading: 'lazy' }) : null,
+        h('div', {},
+          h('div', { class: 'pp-name' }, p.name),
+          p.line ? h('code', { class: 'ml', title: 'Click to copy', onclick: () => copyText(p.line, 'Plot line copied') }, p.line) : h('p', { class: 'note' }, 'Needs: ' + p.missing.map(k => t.vars[k][2]).join(', ')),
+          p.line ? h('code', { class: 'pp-num' }, '= ' + withNumbers(t, p.line, res)) : null,
+          h('p', { class: 'note' }, f ? f.what : ''))));
+    });
+  }
 
   function formulaRow(t, F, i) {
     const fields = F.vars.map(k => {
@@ -316,7 +343,7 @@
     });
     document.querySelectorAll('#main .widget').forEach(w => w._update && w._update(res));
     updateResults(t, res);
-    if (window.updatePlotsPanel) window.updatePlotsPanel(t, res);
+    updatePlots(t, res);
     markDeps(t, res);
     markNav();
   }
@@ -490,6 +517,30 @@
     main.append(list);
     current = null; markNav();
     return hits;
+  }
+
+  // ---------------- the plot functions page ----------------
+  function showPlotsPage() {
+    current = null;
+    const main = $('#main');
+    main.innerHTML = '';
+    main.append(
+      h('header', { class: 'topic-head' }, h('div', {},
+        h('h1', {}, 'Plot functions'),
+        h('p', { class: 'blurb' }, 'The plotkit (Exam/plotkit, on the MATLAB path from startup.m; ac_help lists them). One call draws the figure and prints the key numbers; r = ac_…(…) also returns them in a struct. Add Save="name" to also write plots/name.png for the hand-in.'),
+        h('p', { class: 'symwarn' }, h('b', {}, 'Amplitudes, not rms: '), 'ac_standing takes the incident pressure AMPLITUDE (complex allowed, 0.4+0.4j) and gives levels from amplitude/√2. c defaults to 343 m/s; on a formula page the call passes the sidebar c.'))),
+      h('div', { class: 'pf-grid' }, PLOTS.FUNCS.map(f => {
+        const t = TOPICS.find(x => x.id === f.topic);
+        return h('article', { class: 'pf-card', id: 'pf-' + f.fn },
+          h('h3', {}, f.title),
+          PREVIEWS[f.fn] ? h('img', { src: PREVIEWS[f.fn], alt: f.fn + ' preview', loading: 'lazy' }) : null,
+          h('code', { class: 'ml', title: 'Click to copy the example', onclick: () => copyText(f.example, 'Example copied') }, f.example),
+          h('p', { class: 'pf-sig' }, h('b', {}, f.fn), ': ', f.sig),
+          h('p', { class: 'note' }, f.what),
+          t ? h('a', { href: '#' + t.id }, 'Formula page: ' + t.title + ' →') : null);
+      })));
+    document.querySelectorAll('#topics a').forEach(a => a.classList.toggle('active', a.dataset.id === 'plots'));
+    window.scrollTo(0, 0);
   }
 
   // ---------------- widgets ----------------
@@ -685,6 +736,7 @@
   // ---------------- routing, keys, theme ----------------
   function route() {
     const [id, i] = location.hash.slice(1).split('/');
+    if (id === 'plots') { showPlotsPage(); return; }
     showTopic(id || (store.last || TOPICS[0].id), i !== undefined ? +i : undefined);
     store.last = current.id; save();
   }
