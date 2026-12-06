@@ -322,11 +322,13 @@ clear; close all; clc
 % Answer 5c:
 %
 
-%% Question 5d - what is the function of the circuit
+%% Question 5d - thyristor protection circuit (L_s, D_m, RC)
 % *Q5d* What is the function of the circuit shown in Figure Q5.d, explain its
 % operation.
 %
 % [[FIGURE:Exam_2022_auto_figures/Q5d.png]]
+%
+% Explain bank: *F4 Thyristor protection circuit (L_s, D_m, RC)*.
 %
 % Answer 5d:
 %

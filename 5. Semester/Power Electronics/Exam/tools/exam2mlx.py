@@ -89,6 +89,9 @@ EXPLAIN_RULES = [
     (r'mechanisms? to turn on', 'F2'),
     (r'SCR, TRIAC|TRIAC, DIAC|\bGTO\b', 'F3'),
     (r'different dc voltage levels', 'F5'),
+    (r'function of the circuit|snubber|di/dt|dv/dt', 'F4'),
+    (r'drive circuit', 'A4'),
+    (r'select a switch|choos\w* a switch', 'A3'),
     (r'basic operation of the thyristor|thyristors? .*differ', 'F1'),
     (r'ac voltage controller', 'G1'),
 ]
@@ -103,7 +106,7 @@ EXPLAIN_FALLBACK_TITLES = {
     'E1': 'Square-wave bridge: output current with R, RL, RLC', 'E2': 'Three modulation techniques to improve power quality',
     'E3': 'Cascaded multilevel inverter (5-level, 7-level)', 'E4': 'Multilevel types compared',
     'F1': 'Thyristor: basic operation, vs diode, vs transistor', 'F2': 'Thyristor turn-on mechanisms',
-    'F3': 'SCR, TRIAC, DIAC, GTO', 'F5': 'Controlled rectifier: how different DC levels are produced',
+    'F3': 'SCR, TRIAC, DIAC, GTO', 'F4': 'Thyristor protection circuit (L_s, D_m, RC)', 'F5': 'Controlled rectifier: how different DC levels are produced',
     'G1': 'AC voltage controller: on-off vs phase control',
 }
 
