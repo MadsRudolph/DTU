@@ -388,8 +388,8 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'rectRL', title: 'Single-phase bridge, RL + E load',
       sym: 'V_s = RMS supply voltage; the peak is √2·V_s. Every formula on this page takes the rms value.',
-      givens: ['Vs', 'f', 'R', 'L', 'E', 'Ia', 'wt'],
-      blurb: 'Continuous and discontinuous load current with a battery or back-emf E (A.3.1, exam 2022 Q2), and the highly inductive load (A.3.2).',
+      givens: ['Vs', 'f', 'R', 'L', 'wLR', 'xr', 'E', 'Ia', 'wt'],
+      blurb: 'Continuous and discontinuous load current with a battery or back-emf E (A.3.1, exam 2022 Q2), and the highly inductive load (A.3.2). No L or f given (2025 Q2d: "an inductor in series with the load")? Assume f = 50 Hz, type ωL/R = 1 (or a ripple target x_r) instead of L, and write the assumption.',
       vars: {
         Vs: ['V_s', 'V', 'rms input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'angular frequency'],
         R: ['R', 'Ω', 'load resistance'], L: ['L', 'H', 'load inductance'], E: ['E', 'V', 'battery / back-emf', 'any'],
@@ -399,6 +399,8 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         x: ['x', '', 'E / V_m'], xb: ['x_b', '', 'largest x with continuous current'],
         Ia: ['I_a', 'A', 'ripple-free load current (highly inductive load)'], Is1: ['I_{s1}', 'A', 'rms fundamental of the square-wave input current'],
         HFi: ['HF', '', 'harmonic factor of the input current'], PFi: ['PF', '', 'input power factor', 'unit'],
+        wLR: ['\\omega L/R', '', 'load ratio: type it instead of L when none is given'], xr: ['x_r', '', 'peak current ripple / I_dc (2nd harmonic)'],
+        Vdc: ['V_{dc}', 'V', 'average output voltage, continuous current'], Idc: ['I_{dc}', 'A', 'average load current'],
       },
       formulas: [
         { name: 'Angular frequency', tex: '\\omega = 2\\pi f', txt: 'w = 2*pi*f', vars: ['w', 'f'], f: v => v.w - 2 * PI * v.f },
@@ -406,6 +408,10 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
         { name: 'Load angle', tex: '\\theta = \\tan^{-1}\\dfrac{\\omega L}{R}', txt: 'th = atan(w*L/R)*180/pi', sym: 'tan(th*pi/180) == w*L/R', matlab: 'th = atand(w.*L./R)', vars: ['th', 'w', 'L', 'R'], f: v => tand(v.th) - v.w * v.L / v.R },
         { name: 'Current at ωt = 0, continuous', tex: 'I_0 = \\dfrac{\\sqrt2 V_s}{Z}\\,\\dfrac{1 + e^{-(R/L)(\\pi/\\omega)}}{1 - e^{-(R/L)(\\pi/\\omega)}}\\,\\sin\\theta - \\dfrac{E}{R}', txt: 'I0 = sqrt(2)*Vs/Z*(1 + exp(-R/L*pi/w))/(1 - exp(-R/L*pi/w))*sin(th*pi/180) - E/R', matlab: 'I0 = sqrt(2)*Vs./Z.*(1 + exp(-R./L*pi./w))./(1 - exp(-R./L*pi./w)).*sind(th) - E./R', vars: ['I0', 'Vs', 'Z', 'R', 'L', 'w', 'th', 'E'], f: v => v.I0 - (sq(2) * v.Vs / v.Z * (1 + ex(-v.R / v.L * PI / v.w)) / (1 - ex(-v.R / v.L * PI / v.w)) * sind(v.th) - v.E / v.R), note: 'Steady state, valid if I₀ ≥ 0. A negative result means the current is discontinuous: then find the extinction angle β numerically (toolkit T03).' },
         { name: 'Current inside the half cycle', tex: 'i_0 = \\dfrac{\\sqrt2 V_s}{Z}\\sin(\\omega t - \\theta) + \\left(I_0 + \\dfrac{E}{R} + \\dfrac{\\sqrt2 V_s}{Z}\\sin\\theta\\right)e^{-\\frac{R}{\\omega L}\\omega t} - \\dfrac{E}{R}', txt: 'io = sqrt(2)*Vs/Z*sin((wt - th)*pi/180) + (I0 + E/R + sqrt(2)*Vs/Z*sin(th*pi/180))*exp(-R/(w*L)*wt*pi/180) - E/R', matlab: 'io = sqrt(2)*Vs./Z.*sind(wt - th) + (I0 + E./R + sqrt(2)*Vs./Z.*sind(th)).*exp(-R./(w.*L).*wt*pi/180) - E./R', vars: ['io', 'Vs', 'Z', 'wt', 'th', 'I0', 'E', 'R', 'w', 'L'], f: v => v.io - (sq(2) * v.Vs / v.Z * sind(v.wt - v.th) + (v.I0 + v.E / v.R + sq(2) * v.Vs / v.Z * sind(v.th)) * ex(-v.R / (v.w * v.L) * v.wt * D) - v.E / v.R), note: '0 ≤ ωt ≤ 180°; the next half cycle repeats it. Average and rms of i₀ and of the diode currents need an integral: toolkit T03.' },
+        { name: 'Assumed inductor (none given)', tex: '\\dfrac{\\omega L}{R}\;\\Rightarrow\; L = \\dfrac{R}{\\omega}\\cdot\\dfrac{\\omega L}{R}', txt: 'wLR = w*L/R', vars: ['wLR', 'w', 'L', 'R'], f: v => v.wLR - v.w * v.L / v.R, note: 'Only ωL/R matters. 0.2: barely smoothed · 1: clearly smoothed, still rippled (a good default: L = R/ω = 64 mH for 20 Ω at 50 Hz) · 3 or more: almost flat (highly inductive). Assume f = 50 Hz if none is given and say so.' },
+        { name: 'Current ripple from ωL/R', tex: 'x_r = \\dfrac{\\hat I_2}{I_{dc}} = \\dfrac{2/3}{\\sqrt{1 + 4(\\omega L/R)^2}}', txt: 'xr = 2/(3*sqrt(1 + 4*wLR^2))', vars: ['xr', 'wLR'], f: v => v.xr - 2 / (3 * sq(1 + 4 * v.wLR ** 2)), note: 'E = 0, continuous current. The 2nd harmonic (at 2f, amplitude 4V_m/3π) dominates the ripple. Type x_r = 0.1 for the L that gives 10 % ripple (ωL/R = 3.3).' },
+        { name: 'Average output, continuous current', tex: 'V_{dc} = \\dfrac{2V_m}{\\pi} = \\dfrac{2\\sqrt2\\,V_s}{\\pi}', txt: 'Vdc = 2*sqrt(2)*Vs/pi', vars: ['Vdc', 'Vs'], f: v => v.Vdc - 2 * sq(2) * v.Vs / PI, note: 'The inductor does NOT change v_o while i_o is continuous: one diode pair always conducts, so v_o = |v_s|. Only the current is smoothed.' },
+        { name: 'Average load current', tex: 'I_{dc} = \\dfrac{V_{dc} - E}{R}', txt: 'Idc = (Vdc - E)/R', vars: ['Idc', 'Vdc', 'E', 'R'], f: v => v.Idc - (v.Vdc - v.E) / v.R, note: 'L has no effect on the DC part (ωL = 0 at DC). Type E = 0 if there is no back-emf.' },
         { name: 'Battery ratio', tex: 'x = \\dfrac{E}{V_m} = \\dfrac{E}{\\sqrt2 V_s}', txt: 'x = E/(sqrt(2)*Vs)', vars: ['x', 'E', 'Vs'], f: v => v.x - v.E / (sq(2) * v.Vs) },
         { name: 'Boundary of continuous current', tex: 'x_b = \\dfrac{1 + e^{-\\pi/\\tan\\theta}}{1 - e^{-\\pi/\\tan\\theta}}\\,\\sin\\theta\\cos\\theta', txt: 'xb = (1 + exp(-pi/tan(th*pi/180)))/(1 - exp(-pi/tan(th*pi/180)))*sin(th*pi/180)*cos(th*pi/180)', matlab: 'xb = (1 + exp(-pi./tand(th)))./(1 - exp(-pi./tand(th))).*sind(th).*cosd(th)', vars: ['xb', 'th'], f: v => v.xb - (1 + ex(-PI / tand(v.th))) / (1 - ex(-PI / tand(v.th))) * sind(v.th) * cosd(v.th), note: 'Continuous if x < x_b. x_b = 63.67 % as θ → 90°, 43.65 % at θ = 30°, 0 at θ = 0.' },
         { name: 'Highly inductive load: fundamental of i_s', tex: 'I_{s1} = \\dfrac{4 I_a}{\\pi\\sqrt 2} = 0.9003\\,I_a', txt: 'Is1 = 4*Ia/(pi*sqrt(2))', vars: ['Is1', 'Ia'], f: v => v.Is1 - 4 * v.Ia / (PI * sq(2)), note: 'The input current is a square wave of height I_a, so its rms is I_s = I_a.' },
@@ -418,8 +424,8 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
       notes: [['Topic 3', 'Lecture Notes/Topic 3 - Diode Rectifiers.md']],
       id: 'filter', title: 'Rectifier output filters',
       sym: 'V_m = PEAK of the input voltage (the capacitor charges to the peak).',
-      givens: ['Vm', 'f', 'R', 'C', 'Le', 'Ce'],
-      blurb: 'Smoothing capacitor across the load, and an L_e–C_e filter for a given ripple factor (single-phase full-wave, A.3.4).',
+      givens: ['Vm', 'f', 'R', 'C', 'Vrpp', 'Le', 'Ce'],
+      blurb: 'Smoothing capacitor across the load, and an L_e–C_e filter for a given ripple factor (single-phase full-wave, A.3.4). No C given (2025 Q2c)? Assume f = 50 Hz, type a ripple V_r(pp) of about 10 % of V_m instead of C, and write the assumption.',
       vars: {
         Vm: ['V_m', 'V', 'peak input voltage'], f: ['f', 'Hz', 'supply frequency'], w: ['\\omega', 'rad/s', 'supply angular frequency'],
         R: ['R', 'Ω', 'load resistance'], C: ['C', 'F', 'capacitor across the load'],
@@ -1555,24 +1561,44 @@ button.x { color: var(--faint); font-size: 15px; line-height: 1; }
   "L": "L = -R.*wt*pi./(180*w.*log((E.*Z + R.*Z.*io + sqrt(2)*R.*Vs.*sind(th - wt))./(E.*Z + I0.*R.*Z + sqrt(2)*R.*Vs.*sind(th))))"
  },
  "rectRL_5": {
+  "wLR": "wLR = w.*L./R",
+  "w": "w = R.*wLR./L",
+  "L": "L = R.*wLR./w",
+  "R": "R = L.*w./wLR"
+ },
+ "rectRL_6": {
+  "xr": "xr = 2./(3*sqrt(1 + 4*wLR.^2))",
+  "wLR": "wLR = sqrt(4 - 9*xr.^2)./(6*xr)"
+ },
+ "rectRL_7": {
+  "Vdc": "Vdc = 2*sqrt(2).*Vs./pi",
+  "Vs": "Vs = sqrt(2)*Vdc*pi/4"
+ },
+ "rectRL_8": {
+  "Idc": "Idc = (Vdc - E)./R",
+  "Vdc": "Vdc = E + Idc.*R",
+  "E": "E = Vdc - Idc.*R",
+  "R": "R = -(E - Vdc)./Idc"
+ },
+ "rectRL_9": {
   "x": "x = E./(sqrt(2).*Vs)",
   "E": "E = sqrt(2)*Vs.*x",
   "Vs": "Vs = sqrt(2)*E./(2*x)"
  },
- "rectRL_6": {
+ "rectRL_10": {
   "xb": "xb = (1 + exp(-pi./tand(th)))./(1 - exp(-pi./tand(th))).*sind(th).*cosd(th)",
   "th": "th = fzero(@(th) (1 + exp(-pi./tand(th)))./(1 - exp(-pi./tand(th))).*sind(th).*cosd(th) - (xb), GUESS)"
  },
- "rectRL_7": {
+ "rectRL_11": {
   "Is1": "Is1 = 4*Ia./(pi*sqrt(2))",
   "Ia": "Ia = sqrt(2)*Is1*pi/4"
  },
- "rectRL_8": {
+ "rectRL_12": {
   "HFi": "HFi = sqrt((Ia./Is1).^2 - 1)",
   "Ia": "Ia = Is1.*sqrt(HFi.^2 + 1)",
   "Is1": "Is1 = Ia./sqrt(HFi.^2 + 1)"
  },
- "rectRL_9": {
+ "rectRL_13": {
   "PFi": "PFi = Is1./Ia",
   "Is1": "Is1 = Ia.*PFi",
   "Ia": "Ia = Is1./PFi"

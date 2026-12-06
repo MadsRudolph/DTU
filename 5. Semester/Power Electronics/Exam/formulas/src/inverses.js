@@ -369,24 +369,44 @@
   "L": "L = -R.*wt*pi./(180*w.*log((E.*Z + R.*Z.*io + sqrt(2)*R.*Vs.*sind(th - wt))./(E.*Z + I0.*R.*Z + sqrt(2)*R.*Vs.*sind(th))))"
  },
  "rectRL_5": {
+  "wLR": "wLR = w.*L./R",
+  "w": "w = R.*wLR./L",
+  "L": "L = R.*wLR./w",
+  "R": "R = L.*w./wLR"
+ },
+ "rectRL_6": {
+  "xr": "xr = 2./(3*sqrt(1 + 4*wLR.^2))",
+  "wLR": "wLR = sqrt(4 - 9*xr.^2)./(6*xr)"
+ },
+ "rectRL_7": {
+  "Vdc": "Vdc = 2*sqrt(2).*Vs./pi",
+  "Vs": "Vs = sqrt(2)*Vdc*pi/4"
+ },
+ "rectRL_8": {
+  "Idc": "Idc = (Vdc - E)./R",
+  "Vdc": "Vdc = E + Idc.*R",
+  "E": "E = Vdc - Idc.*R",
+  "R": "R = -(E - Vdc)./Idc"
+ },
+ "rectRL_9": {
   "x": "x = E./(sqrt(2).*Vs)",
   "E": "E = sqrt(2)*Vs.*x",
   "Vs": "Vs = sqrt(2)*E./(2*x)"
  },
- "rectRL_6": {
+ "rectRL_10": {
   "xb": "xb = (1 + exp(-pi./tand(th)))./(1 - exp(-pi./tand(th))).*sind(th).*cosd(th)",
   "th": "th = fzero(@(th) (1 + exp(-pi./tand(th)))./(1 - exp(-pi./tand(th))).*sind(th).*cosd(th) - (xb), GUESS)"
  },
- "rectRL_7": {
+ "rectRL_11": {
   "Is1": "Is1 = 4*Ia./(pi*sqrt(2))",
   "Ia": "Ia = sqrt(2)*Is1*pi/4"
  },
- "rectRL_8": {
+ "rectRL_12": {
   "HFi": "HFi = sqrt((Ia./Is1).^2 - 1)",
   "Ia": "Ia = Is1.*sqrt(HFi.^2 + 1)",
   "Is1": "Is1 = Ia./sqrt(HFi.^2 + 1)"
  },
- "rectRL_9": {
+ "rectRL_13": {
   "PFi": "PFi = Is1./Ia",
   "Is1": "Is1 = Ia.*PFi",
   "Ia": "Ia = Is1./PFi"

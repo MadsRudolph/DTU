@@ -364,23 +364,43 @@
     "L": "-(R_v*wt_v*pi)/(180*w_v*log((E_v*Z_v + R_v*Z_v*io_v + 2^(1/2)*R_v*Vs_v*sin((pi*(th_v - wt_v))/180))/(E_v*Z_v + I0_v*R_v*Z_v + 2^(1/2)*R_v*Vs_v*sin((th_v*pi)/180))))"
   },
   "rectRL_5": {
+    "wLR": "(L_v*w_v)/R_v",
+    "w": "(R_v*wLR_v)/L_v",
+    "L": "(R_v*wLR_v)/w_v",
+    "R": "(L_v*w_v)/wLR_v"
+  },
+  "rectRL_6": {
+    "xr": "2/(3*(4*wLR_v^2 + 1)^(1/2))",
+    "wLR": "(4 - 9*xr_v^2)^(1/2)/(6*xr_v)"
+  },
+  "rectRL_7": {
+    "Vdc": "(2*2^(1/2)*Vs_v)/pi",
+    "Vs": "(2^(1/2)*Vdc_v*pi)/4"
+  },
+  "rectRL_8": {
+    "Idc": "-(E_v - Vdc_v)/R_v",
+    "Vdc": "E_v + Idc_v*R_v",
+    "E": "Vdc_v - Idc_v*R_v",
+    "R": "-(E_v - Vdc_v)/Idc_v"
+  },
+  "rectRL_9": {
     "x": "(2^(1/2)*E_v)/(2*Vs_v)",
     "E": "2^(1/2)*Vs_v*x_v",
     "Vs": "(2^(1/2)*E_v)/(2*x_v)"
   },
-  "rectRL_6": {
+  "rectRL_10": {
     "xb": "-(cos((th_v*pi)/180)*sin((th_v*pi)/180)*(exp(-pi/tan((th_v*pi)/180)) + 1))/(exp(-pi/tan((th_v*pi)/180)) - 1)"
   },
-  "rectRL_7": {
+  "rectRL_11": {
     "Is1": "(2*2^(1/2)*Ia_v)/pi",
     "Ia": "(2^(1/2)*Is1_v*pi)/4"
   },
-  "rectRL_8": {
+  "rectRL_12": {
     "HFi": "(Ia_v^2 - Is1_v^2)^(1/2)/Is1_v",
     "Ia": "Is1_v*(HFi_v^2 + 1)^(1/2)",
     "Is1": "Ia_v/(HFi_v^2 + 1)^(1/2)"
   },
-  "rectRL_9": {
+  "rectRL_13": {
     "PFi": "Is1_v/Ia_v",
     "Is1": "Ia_v*PFi_v",
     "Ia": "Is1_v/PFi_v"
