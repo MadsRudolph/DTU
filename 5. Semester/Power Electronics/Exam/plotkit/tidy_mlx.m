@@ -14,7 +14,7 @@ function tidy_mlx(mlx)
 % and repairs equations that ended up with a stray $ inside them.
 %
 % The file is closed in the editor if it is open (save it first!), a backup
-% <name>_before_tidy.mlx is written next to it, and the tidied file is reopened.
+% old/<name>_before_tidy.mlx is written in a subfolder next to it, and the tidied file is reopened.
 
 arguments
     mlx (1,:) char
@@ -39,7 +39,8 @@ catch err
     if strcmp(err.identifier, 'tidy_mlx:unsaved'), rethrow(err); end
 end
 
-copyfile(file, fullfile(folder, [name '_before_tidy' ext]));
+if ~exist(fullfile(folder, 'old'), 'dir'), mkdir(fullfile(folder, 'old')); end
+copyfile(file, fullfile(folder, 'old', [name '_before_tidy' ext]));
 tmp = tempname; mkdir(tmp); cleanup = onCleanup(@() rmdir(tmp, 's'));
 unzip(file, tmp);
 docFile = fullfile(tmp, 'matlab', 'document.xml');
@@ -104,7 +105,7 @@ rel = cellfun(@(d, n) erase(fullfile(d, n), [tmp filesep]), {items.folder}, {ite
 zipOut = [tempname '.zip'];
 zip(zipOut, rel, tmp);
 movefile(zipOut, file, 'f');
-fprintf('tidy_mlx: %d text lines from %%| comments, %d equations, %d bold, %d bullets in %s (backup %s_before_tidy%s)\n', ...
+fprintf('tidy_mlx: %d text lines from %%| comments, %d equations, %d bold, %d bullets in %s (backup old/%s_before_tidy%s)\n', ...
     nSplit, nEq, nBold, nList, [name ext], name, ext);
 if nSplit, fprintf('tidy_mlx: code was split, so press Run All to bring the outputs back.\n'); end
 if wasOpen, open(file); end
