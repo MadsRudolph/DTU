@@ -4,9 +4,9 @@
 % *Two ways to start* (both offline):
 %
 % * Use this live script: type or paste each question into its section below.
-% * Or generate one from the exam PDF: in a terminal in this folder run |python3 
-% ../tools/exam2mlx.py "<exam>.pdf" -o Exam_2026|, which writes |Exam_2026.mlx| 
-% with every question, figure and hint already in it.
+% * Or generate one from the exam PDF: type |make_exam_mlx| in the Command Window, 
+% pick the PDF, press OK. It writes and opens |Exam_2026.mlx| with every question, 
+% figure and hint already in it.
 %
 % *Per calculation:* formula sheet page, type the Givens, tick what is asked 
 % (and the plot row), *Copy ticked as MATLAB*, paste in the code block, then *Copy 

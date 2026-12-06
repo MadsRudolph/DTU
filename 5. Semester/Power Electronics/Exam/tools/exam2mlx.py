@@ -790,7 +790,8 @@ def insert_images(mlx, outdir):
 # ---------------------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description='Exam paper PDF -> MATLAB live script with every question in it.')
-    ap.add_argument('paper', help='the exam paper PDF')
+    ap.add_argument('paper', nargs='?', help='the exam paper PDF')
+    ap.add_argument('--insert-figures', metavar='MLX', help='only put the [[FIGURE:…]] images into an .mlx that MATLAB already built (used by make_exam_mlx)')
     ap.add_argument('-o', '--name', help='output name without extension (default Exam_<year>_auto)')
     ap.add_argument('--outdir', default=os.path.join(EXAM, 'practice'))
     ap.add_argument('--ocr', choices=['auto', 'force', 'off'], default='auto',
@@ -799,6 +800,12 @@ def main():
     ap.add_argument('--pdf', action='store_true', help='also run the live script and export <name>.pdf (check the layout)')
     ap.add_argument('--force', action='store_true', help='overwrite an earlier exam2mlx output with the same name')
     a = ap.parse_args()
+    if a.insert_figures:
+        mlx = os.path.abspath(a.insert_figures)
+        print(f'  {insert_images(mlx, os.path.dirname(mlx))} figures put into {mlx}')
+        return
+    if not a.paper:
+        ap.error('the exam paper PDF is missing')
     pdf = os.path.abspath(a.paper)
     from PIL import Image
 

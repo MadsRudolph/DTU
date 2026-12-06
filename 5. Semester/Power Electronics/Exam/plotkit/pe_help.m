@@ -22,6 +22,7 @@ function pe_help
 %   pe_converter(Vm, R, alpha)               1-phase full converter (thyristors) at alpha   Ia=load current for the inductive case
 %
 % Hand-in helpers:
+%   make_exam_mlx                            exam PDF -> live script with every question (file picker)
 %   tidy_mlx('Exam.mlx')                     pasted $..$, **bold**, '- ' lines -> real equations, bold, bullets
 %   make_handin_pdf('Exam.mlx')              re-run everything and export the PDF
 %

@@ -2,7 +2,7 @@
 
 **Exam day (Mon 7 Dec):** start from one of these, both in this folder:
 - `Exam_2026_blank.mlx`: empty live script, sections Question 1a … 6e with *Answer* and *Paste here* blocks, workflow and hand-in steps at the top. Delete the sections you don't need.
-- or generate `Exam_2026.mlx` from the exam PDF with `exam2mlx` (below): every question, figure and hint already in it.
+- or generate `Exam_2026.mlx` from the exam PDF: type `make_exam_mlx` in the MATLAB Command Window, pick the PDF, press OK. Every question, figure and hint is already in it (it runs `exam2mlx` below for you).
 
 Everything about running the tools in one place: Obsidian `Exam Prep/Exam Tools - how to run everything.md`.
 

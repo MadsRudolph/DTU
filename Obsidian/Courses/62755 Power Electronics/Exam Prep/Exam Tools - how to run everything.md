@@ -14,7 +14,7 @@ All paths below are inside `~/DTU/5. Semester/Power Electronics/Exam/` (called `
 
 ```mermaid
 flowchart LR
-  P[Exam PDF] -->|exam2mlx.py| L[Exam_2026.mlx]
+  P[Exam PDF] -->|make_exam_mlx| L[Exam_2026.mlx]
   B[Exam_2026_blank.mlx] -.or.-> L
   F[Formula sheet: Copy ticked as MATLAB] -->|paste in code block| L
   X[Explain bank: Copy-ready box] -->|paste in code block| L
@@ -33,18 +33,21 @@ flowchart LR
 
 **Option A: the blank template.** Open `Exam/practice/Exam_2026_blank.mlx`. Sections Question 1a … 6e, each with *Answer* and *Paste here*; the workflow and hand-in steps are at the top. Save it under a new name if you like (Save As), and use that name in `tidy_mlx` below.
 
-**Option B: generate it from the exam PDF** (the "live script generator"). Save the exam PDF, then in a terminal:
+**Option B: generate it from the exam PDF** (the "live script generator"). Save the exam PDF (e.g. in Downloads), then in the MATLAB **Command Window** type
 
-```bash
-cd ~/DTU/"5. Semester/Power Electronics/Exam/practice"
-python3 ../tools/exam2mlx.py ~/Downloads/<exam>.pdf -o Exam_2026
+```matlab
+make_exam_mlx
 ```
 
-- Takes about a minute (MATLAB builds the `.mlx`). Writes `Exam_2026.m`, `Exam_2026.mlx`, `Exam_2026_figures/` in `practice/`.
+1. A file picker opens (in Downloads): pick the exam PDF.
+2. A box asks for the name: press OK for `Exam_2026`.
+3. A progress bar runs for about half a minute; then `Exam_2026.mlx` opens by itself (in `Exam/practice/`, with `Exam_2026_figures/`).
+
 - Every part gets: the question text, the figure cropped from the paper, *Givens to type*, the formula sheet page, a tip, the commented `pe_` plot call, the explain-bank code, and empty *Paste here* / *Answer* blocks.
-- Options: `--pdf` (also run and export a PDF to look at the layout), `--no-mlx` (only the `.m`, no MATLAB needed), `--ocr force` (scanned paper), `--force` (regenerate its own earlier output).
+- It never overwrites anything: if `Exam_2026` exists it makes `Exam_2026_2`.
 - **Check every hint against the paper**: they come from keyword matching. Values printed only inside a figure are not read ("Not in the text: R" = read it off the figure).
-- It never overwrites a file it did not make.
+- If it shows an error box: use Option A (the blank template) and carry on; don't spend exam time debugging.
+- Same thing from a terminal, for reference: `python3 "Exam/tools/exam2mlx.py" <exam>.pdf -o Exam_2026` (options `--pdf`, `--no-mlx`, `--ocr force`, `--force`).
 
 ## 2. Calculations: the formula sheet
 
