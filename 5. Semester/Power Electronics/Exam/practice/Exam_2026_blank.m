@@ -1,5 +1,7 @@
 %% 62755 Power Electronics - exam 7 Dec 2026
-% Mads Rudolph · student number: ......
+% *Name:* Mads Rudolph
+%
+% *Study number:* s246132
 %
 % *Two ways to start* (both offline):
 %
