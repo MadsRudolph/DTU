@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 1: Analogies</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study page, calm and exact, a lab poster you learn from
+   IDEA the oral's blackboard: one driven resonator drawn three ways (sketch, circuits, curve) that move together
+   PICTURE live mass-spring-damper + |Z| and phase curve + IA and MA circuits, dominant element lit
+   COLOUR oxford-blue band, white panels; stiffness blue, damping amber, mass magenta
+   TYPE Red Hat Display for titles, Red Hat Text for body
+   LAYOUT blue band with title and the live board; then the five story steps as full-width bands with drawing beside text */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0b1226);--panel:light-dark(#ffffff,#121c38);--ink:light-dark(#141a2b,#e9ecf5);--mute:light-dark(#566079,#9aa5c2);--rule:light-dark(#d9dde8,#26335a);--band:#0b1f4b;--bandink:#f2f4fa;--k:light-dark(#1f6fd1,#6aa8ff);--r:light-dark(#c27a00,#f0b13a);--m:light-dark(#d10f5a,#ff5c95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);margin:0 0 10px}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--bandink)}
+.hero .say{color:#cdd5ea}
+.say{font-size:17px;max-width:70ch;margin:0}
+.say b{color:inherit}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;margin-top:22px}
+.card{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 6.5em;gap:6px 12px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;height:32px;accent-color:var(--m)}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:500;background:color-mix(in srgb,var(--now,#888) 14%,transparent);border-left:4px solid var(--now,#888)}
+.circs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.circs svg{width:100%;height:auto;display:block;color:var(--ink)}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.lit-k{color:var(--k)}.lit-r{color:var(--r)}.lit-m{color:var(--m)}
+.el{transition:color .2s,stroke-width .2s}
+.el.on{stroke-width:3.2}
+.step{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:18px;border-top:1px solid var(--rule)}
+.num{font:800 44px/1 "Red Hat Display",sans-serif;color:var(--m)}
+.time{font-size:14px;color:var(--mute);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.quote{border-left:4px solid var(--m);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:12px 0;font-style:italic}
+.els{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.els svg{width:100%;height:110px;color:var(--ink)}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+.trap{border-left:4px solid var(--r);padding:8px 12px;background:var(--panel);border-radius:0 8px 8px 0;margin:8px 0}
+.turn{background:var(--band);color:var(--bandink)}
+.turn ol{font-size:17px}
+@media(max-width:860px){.board,.two,.circs{grid-template-columns:1fr}.els{grid-template-columns:1fr}}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:4px}.num{font-size:34px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.el{transition:none}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+  <h1>Topic 1: one resonator, drawn three ways</h1>
+  <p class="say"><b>Opening line to say:</b> “Mechanical and acoustic systems obey the same kind of equations as electrical circuits, so I can draw them as circuits. There are two ways to map the variables, the impedance and the mobility analogy, and they are duals of each other.”</p>
+  <div class="board">
+    <div class="card">
+      <h3>The sketch: a driven mass on a spring and damper</h3>
+      <div class="fig" id="mfig" style="min-height:250px"><svg id="msvg" role="img" aria-label="Animated mass-spring-damper driven by a force"></svg></div>
+      <div class="ctrl">
+        <label for="f">Frequency</label><input id="f" type="range" min="0" max="1000" value="500"><output id="fo"></output>
+        <label for="q">Damping R</label><input id="q" type="range" min="0" max="100" value="35"><output id="qo"></output>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="card">
+      <h3>Its mechanical impedance Z<sub>M</sub> = f / u</h3>
+      <div class="fig" id="zfig" style="min-height:330px"><svg id="zsvg" role="img" aria-label="Magnitude and phase of the mechanical impedance with the three regions"></svg></div>
+      <p class="cap">Drag the frequency. Where |Z<sub>M</sub>| has its <b>minimum</b> and the phase crosses 0°, the spring and mass cancel: that is resonance, ω₀ = 1/√(M·C<sub>M</sub>).</p>
+    </div>
+  </div>
+  <div class="circs">
+    <div class="card"><h3>Impedance analogy (IA): force → voltage, velocity → current</h3><svg id="ia" viewBox="0 0 420 170" role="img" aria-label="Series L R C circuit driven by a voltage source"></svg><p class="cap">Same velocity through all three → they are in <b>series</b>. Mass = L, compliance = C, damper = R.</p></div>
+    <div class="card"><h3>Mobility analogy (MA): velocity → voltage, force → current</h3><svg id="ma" viewBox="0 0 420 170" role="img" aria-label="Parallel C, 1/R and L circuit driven by a current source"></svg><p class="cap">Same velocity across all three → <b>parallel</b>. Mass = C <b>to ground</b>, compliance = L, damper = 1/R. It looks like the sketch.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="step"><div class="num">1</div><div>
+    <h2>Network variables: across × through = power</h2><div class="time">0:30 at the board</div>
+    <p class="say">Every domain has an <b>across</b> variable (measured between two points) and a <b>through</b> variable (flowing through an element). Their product is power, and their ratio is the impedance.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Domain</th><th>Across</th><th>Through</th><th>Impedance (IA)</th><th>Power</th></tr></thead><tbody>
+      <tr><td>Electrical</td><td>voltage v [V]</td><td>current i [A]</td><td>Z<sub>E</sub> = v / i [Ω]</td><td>½ Re{v i*}</td></tr>
+      <tr><td>Mechanical</td><td>force f [N]</td><td>velocity u [m/s]</td><td>Z<sub>M</sub> = f / u [N·s/m]</td><td>½ Re{f u*}</td></tr>
+      <tr><td>Acoustic</td><td>pressure p [Pa]</td><td>volume velocity U [m³/s]</td><td>Z<sub>A</sub> = p / U [Pa·s/m³]</td><td>½ Re{p U*}</td></tr>
+    </tbody></table></div>
+    <p class="cap">Strictly, force acts “through” a mechanical element and velocity is “across” it, which is why the mobility analogy is the physically natural one. The impedance analogy pairs force with voltage because the equations then look like Kirchhoff’s voltage law.</p>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">2</div><div>
+    <h2>The elements come straight from physics</h2><div class="time">1:00</div>
+    <div class="els">
+      <div class="card"><svg viewBox="0 0 200 110"><rect x="60" y="25" width="80" height="60" rx="6" fill="none" stroke="var(--m)" stroke-width="3"/><text x="100" y="62" text-anchor="middle" fill="currentColor" font-size="16">M<tspan font-size="11" dy="4">M</tspan></text><line x1="10" y1="55" x2="58" y2="55" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/><text x="14" y="45" fill="currentColor" font-size="13">f</text><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs></svg>
+        <h3 class="lit-m">Mass (Newton)</h3><p>f = M<sub>M</sub>·du/dt → <b>Z = jωM<sub>M</sub></b>. Grows with frequency. IA: inductor. MA: capacitor to ground. Acoustic mass of a tube: M<sub>A</sub> = ρl/S.</p></div>
+      <div class="card"><svg viewBox="0 0 200 110"><line x1="10" y1="55" x2="40" y2="55" stroke="var(--k)" stroke-width="3"/><polyline points="40,55 50,30 65,80 80,30 95,80 110,30 125,80 140,30 150,55" fill="none" stroke="var(--k)" stroke-width="3"/><line x1="150" y1="55" x2="190" y2="55" stroke="var(--k)" stroke-width="3"/><text x="100" y="105" text-anchor="middle" fill="currentColor" font-size="14">k = 1/C<tspan font-size="10" dy="4">M</tspan></text></svg>
+        <h3 class="lit-k">Spring (Hooke)</h3><p>f = k·x = (1/C<sub>M</sub>)∫u dt → <b>Z = 1/(jωC<sub>M</sub>)</b>. Falls with frequency. IA: capacitor. MA: inductor. Acoustic: a closed volume, C<sub>A</sub> = V/(ρc²), always to ground.</p></div>
+      <div class="card"><svg viewBox="0 0 200 110"><line x1="10" y1="55" x2="70" y2="55" stroke="var(--r)" stroke-width="3"/><path d="M70 35 H130 M70 75 H130 M130 35 V75" fill="none" stroke="var(--r)" stroke-width="3"/><line x1="95" y1="45" x2="95" y2="65" stroke="var(--r)" stroke-width="5"/><line x1="95" y1="55" x2="190" y2="55" stroke="var(--r)" stroke-width="3"/></svg>
+        <h3 class="lit-r">Damper (friction)</h3><p>f = R<sub>M</sub>·u → <b>Z = R<sub>M</sub></b>, the same at every frequency and the only element that turns power into heat. IA: resistor R. MA: resistor 1/R. Acoustic: a fine mesh or felt, R<sub>A</sub>.</p></div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">3</div><div>
+    <h2>Two analogies, and they are duals</h2><div class="time">1:00</div>
+    <div class="two">
+      <div><p>To go from one to the other, swap everything at once:</p>
+        <ul><li>across ↔ through (f ↔ u)</li><li>series ↔ parallel</li><li>L ↔ C</li><li>R ↔ 1/R</li><li>voltage source ↔ current source</li></ul>
+        <p>Compare the two circuits in the blue band above: the same three elements, once in a loop, once side by side.</p></div>
+      <div class="card"><h3>The rule that decides series or parallel</h3><p><b>Elements that share the same velocity:</b> in series in IA, in parallel in MA.<br><b>Elements that share the same force:</b> in parallel in IA, in series in MA.</p><p><b>Acoustics always uses IA</b>, with p as voltage and U as current. A cavity compresses relative to the outside pressure, so an acoustic compliance always has one end on ground.</p></div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">4</div><div>
+    <h2>Resonance: read the three regions off the curve</h2><div class="time">1:30, the heart of the talk</div>
+    <div class="two">
+      <div>
+        <p>From Newton on the mass: f = M du/dt + R u + (1/C<sub>M</sub>)∫u dt, so</p>
+        <p class="quote" style="font-style:normal;font-size:18px">Z<sub>M</sub> = R<sub>M</sub> + j(ωM<sub>M</sub> − 1/(ωC<sub>M</sub>))</p>
+        <ul>
+          <li><b class="lit-k">Below ω₀: stiffness-controlled.</b> The spring term is biggest, phase → −90°. The mass hardly matters.</li>
+          <li><b class="lit-r">At ω₀: damping-controlled.</b> Spring and mass cancel, |Z| = R (its minimum), phase 0°, velocity largest for a given force.</li>
+          <li><b class="lit-m">Above ω₀: mass-controlled.</b> The mass term wins, phase → +90°.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Numbers to have ready</h3>
+        <p>ω₀ = 1/√(M<sub>M</sub>C<sub>M</sub>)</p><p>Q = ω₀M<sub>M</sub>/R<sub>M</sub> = 1/(ω₀C<sub>M</sub>R<sub>M</sub>)</p><p>−3 dB bandwidth = f₀/Q</p>
+        <p class="cap">Move the damping slider in the blue band: smaller R gives a deeper minimum, a faster phase swing and a higher Q. (Board Derivations D1–D2.)</p></div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">5</div><div>
+    <h2>Anti-resonance, our Lab A result, and where lumped stops</h2><div class="time">1:00</div>
+    <div class="two">
+      <div>
+        <p><b>Resonance</b> = impedance <b>minimum</b> (series L-C cancel). <b>Anti-resonance</b> = impedance <b>maximum</b> (a parallel L-C branch blocks).</p>
+        <p class="quote">Lab A part 1, the dual diaphragm with a soft link: resonance at <b>51.2 Hz</b>, anti-resonance at <b>1.29 kHz</b> where |Z<sub>M</sub>| = 334 N·s/m (the coil is held still while the outer cone swings in anti-phase), then a second resonance at <b>1.79 kHz</b>. With a stiff link there is only one resonance.</p>
+      </div>
+      <div class="card"><h3>Limits of the lumped model</h3><ul><li>Every part must be small compared with the wavelength: l &lt; λ/10. At 1 kHz in air λ = 34 cm, so parts under about 3 cm.</li><li>Linear: small amplitudes (no Bl(x), no stiffening).</li><li>Losses are lumped into R; real losses depend on frequency.</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">!</div><div>
+    <h2>Traps the quiz feedback caught</h2>
+    <div class="trap"><b>Say “impedance minimum”,</b> never “the peak in the velocity plot”. Show the phase zero crossing as the proof.</div>
+    <div class="trap"><b>Always magnitude and phase.</b> A curve without phase only tells half the story.</div>
+    <div class="trap"><b>Units with powers of ten,</b> and no H or F on mechanical elements: a mass is in kg, a compliance in m/N.</div>
+    <div class="trap"><b>In MA, the mass has one end on ground,</b> because its velocity is measured relative to the inertial frame.</div>
+  </div></div>
+</div></section>
+
+<section class="band turn"><div class="wrap">
+  <h2>Your turn: say it out loud</h2>
+  <ol>
+    <li>Close this page. Draw the mass-spring-damper, both circuits and the |Z| curve on paper.</li>
+    <li>Talk for 5 minutes, steps 1 to 5. Time it.</li>
+    <li>Then tell Claude: “I explained topic 1”. You’ll get the follow-up questions an examiner would ask.</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const M=0.02,K=2000,C=1/K,w0=Math.sqrt(K/M),f0=w0/2/Math.PI;
+const fmin=5,fmax=500;
+const fval=()=>fmin*Math.pow(fmax/fmin,$('f').value/1000);
+const Rval=()=>0.1*Math.pow(100,$('q').value/100);
+const Z=(f,R)=>{const w=2*Math.PI*f,X=w*M-1/(w*C);return{mag:Math.hypot(R,X),ph:Math.atan2(X,R)*180/Math.PI,X,xm:w*M,xk:1/(w*C)}};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function region(f,R){const z=Z(f,R);if(R>=z.xm&&R>=z.xk||Math.abs(z.X)<R)return'r';return z.xk>z.xm?'k':'m'}
+const say={k:'Below resonance: the <b>spring</b> controls. |Z| ≈ 1/(ωC<sub>M</sub>), the phase is near −90°, and the mass barely moves the curve.',r:'Around resonance: spring and mass cancel and the <b>damper</b> controls. |Z| ≈ R, phase ≈ 0°, the velocity is largest for a given force.',m:'Above resonance: the <b>mass</b> controls. |Z| ≈ ωM<sub>M</sub>, the phase is near +90°.'};
+const col={k:'--k',r:'--r',m:'--m'};
+function drawZ(){
+  const s=$('zsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const f=fval(),R=Rval(),pl=48,pr=12,gap=26,h1=(H-36-gap)*0.62,h2=(H-36-gap)*0.38;
+  const lx=v=>pl+(Math.log(v/fmin)/Math.log(fmax/fmin))*(W-pl-pr);
+  const zmin=0.05,zmax=400,ly=v=>8+h1*(1-Math.log(Math.max(v,zmin)/zmin)/Math.log(zmax/zmin));
+  const py=p=>8+h1+gap+h2*(1-(p+90)/180);
+  let o='';
+  const fb=[[fmin,f0/2,'k'],[f0/2,f0*2,'r'],[f0*2,fmax,'m']];
+  fb.forEach(([a,b,c])=>{o+=`<rect x="${lx(a)}" y="8" width="${lx(b)-lx(a)}" height="${h1+gap+h2}" fill="var(${col[c]})" opacity=".07"/>`});
+  [10,100].forEach(v=>o+=`<line x1="${lx(v)}" x2="${lx(v)}" y1="8" y2="${8+h1+gap+h2}" stroke="var(--rule)"/><text x="${lx(v)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${v} Hz</text>`);
+  [0.1,1,10,100].forEach(v=>o+=`<line x1="${pl}" x2="${W-pr}" y1="${ly(v)}" y2="${ly(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${ly(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`);
+  [-90,0,90].forEach(v=>o+=`<line x1="${pl}" x2="${W-pr}" y1="${py(v)}" y2="${py(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${py(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}°</text>`);
+  let pm='',pp='';
+  for(let i=0;i<=240;i++){const fr=fmin*Math.pow(fmax/fmin,i/240),z=Z(fr,R);pm+=(i?'L':'M')+lx(fr).toFixed(1)+','+ly(z.mag).toFixed(1);pp+=(i?'L':'M')+lx(fr).toFixed(1)+','+py(z.ph).toFixed(1)}
+  const asy=(fn,c)=>{let d='';for(let i=0;i<=60;i++){const fr=fmin*Math.pow(fmax/fmin,i/60);d+=(i?'L':'M')+lx(fr).toFixed(1)+','+ly(fn(2*Math.PI*fr)).toFixed(1)}return`<path d="${d}" fill="none" stroke="var(${c})" stroke-dasharray="4 4" stroke-width="1.5" opacity=".8"/>`};
+  o+=asy(w=>1/(w*C),'--k')+asy(w=>w*M,'--m')+`<line x1="${pl}" x2="${W-pr}" y1="${ly(R)}" y2="${ly(R)}" stroke="var(--r)" stroke-dasharray="4 4" stroke-width="1.5" opacity=".8"/>`;
+  o+=`<path d="${pm}" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="${pp}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`;
+  const z=Z(f,R),rg=region(f,R);
+  o+=`<line x1="${lx(f)}" x2="${lx(f)}" y1="8" y2="${8+h1+gap+h2}" stroke="var(${col[rg]})" stroke-width="2"/><circle cx="${lx(f)}" cy="${ly(z.mag)}" r="6" fill="var(${col[rg]})"/><circle cx="${lx(f)}" cy="${py(z.ph)}" r="6" fill="var(${col[rg]})"/>`;
+  o+=`<text x="${pl+4}" y="22" font-size="13" font-weight="700" fill="currentColor">|Z_M| [N·s/m]</text><text x="${pl+4}" y="${8+h1+gap+14}" font-size="13" font-weight="700" fill="currentColor">phase</text>`;
+  if(W>480){o+=`<text x="${lx(7)}" y="${ly(1/(2*Math.PI*7*C))+18}" font-size="12" fill="var(--k)">1/(ωC)</text><text x="${lx(fmax)-6}" y="${ly(2*Math.PI*fmax*M)+16}" text-anchor="end" font-size="12" fill="var(--m)">ωM</text>`}
+  o+=`<text x="${lx(f0)}" y="${8+h1-6}" text-anchor="middle" font-size="12" fill="var(--mute)">f₀ = ${f0.toFixed(1)} Hz</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.color=css('--ink');s.innerHTML=o;
+}
+let anim={x:0,amp:1,ph:0,t0:performance.now()};
+function drawM(t){
+  const s=$('msvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const f=fval(),R=Rval(),z=Z(f,R),w=2*Math.PI*f;
+  const xmag=1/(w*z.mag),ref=1/(2*Math.PI*f0*R);
+  const amp=Math.min(1,xmag/Math.min(ref,1/(2*Math.PI*fmin*Math.hypot(R,1/(2*Math.PI*fmin*C)))))*0.9;
+  const lag=(z.ph+90)*Math.PI/180;
+  const tt=(t-anim.t0)/1000*2*Math.PI*0.7;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const F=still?1:Math.cos(tt),X=amp*(still?Math.cos(-lag):Math.cos(tt-lag));
+  const wall=24,cy=H*0.42,mw=Math.min(90,W*0.2),cx=W*0.55+X*W*0.18;
+  const rg=region(f,R);
+  let o=`<rect x="0" y="${cy-70}" width="${wall}" height="140" fill="var(--rule)"/>`;
+  const sx=wall,ex=cx-mw/2;let pts=`${sx},${cy-28}`;for(let i=1;i<12;i++)pts+=` ${sx+(ex-sx)*i/12},${cy-28+(i%2?-12:12)}`;pts+=` ${ex},${cy-28}`;
+  o+=`<polyline points="${pts}" fill="none" stroke="var(--k)" stroke-width="${rg=='k'?4:2.5}"/>`;
+  const dm=(sx+ex)/2;o+=`<line x1="${sx}" y1="${cy+28}" x2="${dm-14}" y2="${cy+28}" stroke="var(--r)" stroke-width="${rg=='r'?4:2.5}"/><path d="M${dm-14} ${cy+16} H${dm+16} M${dm-14} ${cy+40} H${dm+16} M${dm+16} ${cy+16} V${cy+40}" fill="none" stroke="var(--r)" stroke-width="${rg=='r'?4:2.5}"/><line x1="${dm}" y1="${cy+20}" x2="${dm}" y2="${cy+36}" stroke="var(--r)" stroke-width="5"/><line x1="${dm}" y1="${cy+28}" x2="${ex}" y2="${cy+28}" stroke="var(--r)" stroke-width="${rg=='r'?4:2.5}"/>`;
+  o+=`<rect x="${ex}" y="${cy-48}" width="${mw}" height="96" rx="8" fill="color-mix(in srgb,var(--m) 18%,var(--panel))" stroke="var(--m)" stroke-width="${rg=='m'?4:2.5}"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">M</text>`;
+  const fx=cx+mw/2,fl=10+28*Math.abs(F),dir=F>=0?1:-1;
+  o+=`<line x1="${fx+4}" y1="${cy}" x2="${fx+4+dir*fl}" y2="${cy}" stroke="currentColor" stroke-width="3"/><polygon points="${fx+4+dir*(fl+10)},${cy} ${fx+4+dir*fl},${cy-6} ${fx+4+dir*fl},${cy+6}" fill="currentColor"/><text x="${fx+10}" y="${cy-14}" font-size="13" fill="currentColor">force f</text>`;
+  o+=`<line x1="0" y1="${cy+70}" x2="${W}" y2="${cy+70}" stroke="var(--rule)"/><text x="${wall+6}" y="${H-12}" font-size="13" fill="var(--mute)">The mass lags the force by ${(z.ph+90).toFixed(0)}°: ${rg=='k'?'in step with the force':rg=='m'?'almost opposite to it':'a quarter cycle behind'}.</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.color=css('--ink');s.innerHTML=o;
+}
+function res(x,y,w,vert){if(vert){let p=`M${x},${y}`;for(let i=0;i<6;i++)p+=` L${x+(i%2?-8:8)},${y+5+i*w/6}`;return p+` L${x},${y+w}`}let p=`M${x},${y}`;for(let i=0;i<6;i++)p+=` L${x+5+i*w/6},${y+(i%2?-8:8)}`;return p+` L${x+w},${y}`}
+function ind(x,y,w,vert){let p='';const n=4,s=w/n;for(let i=0;i<n;i++)p+=vert?`M${x},${y+i*s} a${s/2},${s/2} 0 0 1 0,${s} `:`M${x+i*s},${y} a${s/2},${s/2} 0 0 1 ${s},0 `;return p}
+function circuits(){
+  const rg=region(fval(),Rval()),cl=k=>`class="el${rg==k?' on':''}" stroke="var(${col[k]})"`;
+  $('ia').innerHTML=`<g fill="none" stroke="currentColor" stroke-width="2">
+   <circle cx="40" cy="95" r="18"/><path d="M33 95h14M40 88v14" />
+   <path d="M40 77V30H80M140 30H160M220 30H250M262 30H300V160H40V113"/>
+   <path ${cl('m')} fill="none" stroke-width="2.4" d="${ind(80,30,60,false)}"/>
+   <path ${cl('r')} fill="none" stroke-width="2.4" d="${res(160,30,60,false)}"/>
+   <path ${cl('k')} stroke-width="2.4" d="M250 15V45M262 15V45"/></g>
+   <g font-size="13" fill="currentColor"><text x="8" y="60">f</text><text x="98" y="16">M<tspan font-size="9" dy="3">M</tspan></text><text x="180" y="16">R<tspan font-size="9" dy="3">M</tspan></text><text x="246" y="62">C<tspan font-size="9" dy="3">M</tspan></text><text x="310" y="100">u (current)</text></g>`;
+  $('ma').innerHTML=`<g fill="none" stroke="currentColor" stroke-width="2">
+   <circle cx="40" cy="95" r="18"/><path d="M40 105V85M34 91l6-6 6 6"/>
+   <path d="M40 77V30H330M40 113V160H330"/>
+   <path d="M130 30V80M130 92V160M230 30V65M230 125V160M330 30V65M330 125V160"/>
+   <path ${cl('m')} stroke-width="2.4" d="M115 80H145M115 92H145"/>
+   <path ${cl('r')} fill="none" stroke-width="2.4" d="${res(230,65,60,true)}"/>
+   <path ${cl('k')} fill="none" stroke-width="2.4" d="${ind(330,65,60,true)}"/></g>
+   <g font-size="13" fill="currentColor"><text x="8" y="60">f</text><text x="152" y="90">M<tspan font-size="9" dy="3">M</tspan></text><text x="246" y="100">1/R<tspan font-size="9" dy="3">M</tspan></text><text x="346" y="100">C<tspan font-size="9" dy="3">M</tspan></text><text x="90" y="182" font-size="12">bottom rail = ground (inertial frame)</text></g>`;
+  $('ma').setAttribute('viewBox','0 0 420 190');
+}
+function update(){
+  const f=fval(),R=Rval(),rg=region(f,R);
+  $('fo').textContent=f.toFixed(f<100?1:0)+' Hz';
+  $('qo').textContent='Q = '+(w0*M/R).toFixed(1);
+  const v=$('verdict');v.innerHTML=say[rg];v.style.setProperty('--now',css(col[rg]));
+  drawZ();circuits();
+}
+$('f').addEventListener('input',update);$('q').addEventListener('input',update);
+const ro=new ResizeObserver(()=>{drawZ()});ro.observe($('zfig'));
+const loop=t=>{drawM(t);requestAnimationFrame(loop)};
+update();requestAnimationFrame(loop);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',update);
+new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
