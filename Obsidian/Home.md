@@ -94,7 +94,7 @@ tags: [dashboard, home]
 > - [ ] **3 Dec** — 34870 project presentations & demos
 
 > [!deadline] Exams
-> - [ ] **9–10 Dec** — 34870 **oral** (30 min, written aids allowed)
+> - [ ] **Thu 10 Dec 14:00** — 34870 **oral**, b.352 r.019 (written aids allowed)
 > - [ ] **11 Dec** — 34840 **written** (4 h, all aids, no internet)
 > - [ ] **TBC** — 62755 written (4 h) — *placement conflict E1A vs E2B, confirm week 1*
 > - [x] ~~**January 2027** — 34871~~ — dropped 30-Nov-2026: the Study Planner refuses it (not pre-approved); January is free

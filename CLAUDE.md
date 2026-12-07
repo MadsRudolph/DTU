@@ -27,7 +27,7 @@ Auto-loaded by Claude Code, travels with `git pull`. Records **where to pick up*
 
 Wed/Fri free — that is where 34654 group work and the 34870 labs/project have to go.
 
-**Exams:** 34870 oral **9–10 Dec** · 34840 written **11 Dec** · 62755 written 4 h (**placement unconfirmed**) · 34654 **no exam** (4 reports, pass/fail, 3 of 4 must pass).
+**Exams:** 34870 oral **Thu 10 Dec 14:00** (b.352 r.019) · 34840 written **11 Dec** · 62755 written 4 h (**placement unconfirmed**) · 34654 **no exam** (4 reports, pass/fail, 3 of 4 must pass).
 
 ### 🎓 Exam-prep agents (29-Nov-2026): start here when studying
 Four Claude agents, each in its own Herdr tab, built the exam tools. Each **brief** holds a checklist, a log and the house rules, and the agent resumes from it. Resume commands are in `tools/exam-agents-resume.md` (`claude --resume <id>`):
