@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 2: Elements</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study page, calm and exact, a lab poster you learn from (same family as topic 1)
+   IDEA air does two jobs: a plug that moves (mass) and a cushion that squeezes (spring); a bottle shows both at once
+   PICTURE live Helmholtz bottle with bouncing neck plug and breathing cavity, beside its circuit and the f0 read-out
+   COLOUR oxford-blue band, white panels; spring/compliance blue, resistance amber, mass magenta (same code as topic 1)
+   TYPE Red Hat Display titles, Red Hat Text body
+   LAYOUT blue band with title + live bottle + circuit; numbered story steps; radiation-impedance bench; traps; your turn */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0b1226);--panel:light-dark(#ffffff,#121c38);--ink:light-dark(#141a2b,#e9ecf5);--mute:light-dark(#566079,#9aa5c2);--rule:light-dark(#d9dde8,#26335a);--band:#0b1f4b;--bandink:#f2f4fa;--k:light-dark(#1f6fd1,#6aa8ff);--r:light-dark(#c27a00,#f0b13a);--m:light-dark(#d10f5a,#ff5c95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);margin:0 0 10px}h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px}h3{font-size:18px;margin:0 0 6px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--bandink)}.hero .say{color:#cdd5ea}
+.say{font-size:17px;max-width:70ch;margin:0}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.card{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 6.5em;gap:4px 12px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;height:32px;accent-color:var(--m)}
+.big{font:800 clamp(30px,4vw,44px)/1 "Red Hat Display",sans-serif;color:var(--m);font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.nums div{background:color-mix(in srgb,var(--rule) 35%,transparent);border-radius:8px;padding:8px 10px;font-size:14px}
+.nums b{display:block;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+svg.c{width:100%;height:auto;display:block;color:var(--ink)}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.lit-k{color:var(--k)}.lit-r{color:var(--r)}.lit-m{color:var(--m)}
+.step{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:18px;border-top:1px solid var(--rule)}
+.num{font:800 44px/1 "Red Hat Display",sans-serif;color:var(--m)}
+.time{font-size:14px;color:var(--mute);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.three svg{width:100%;height:110px;color:var(--ink)}
+.quote{border-left:4px solid var(--m);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:12px 0}
+.eq{font-size:19px;font-weight:700;margin:8px 0}
+ul,ol{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+.trap{border-left:4px solid var(--r);padding:8px 12px;background:var(--panel);border-radius:0 8px 8px 0;margin:8px 0}
+details{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}th{color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.turn{background:var(--band);color:var(--bandink)}.turn ol{font-size:17px}
+@media(max-width:860px){.board,.two,.three{grid-template-columns:1fr}}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:4px}.num{font-size:34px}.nums{grid-template-columns:1fr}table{font-size:13px}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+  <h1>Topic 2: air is a mass when it moves, a spring when it is trapped</h1>
+  <p class="say"><b>Opening line to say:</b> “A real object becomes a lumped element when it is small compared with the wavelength. Then a short open tube is a mass, a closed volume is a spring, and the air outside a radiating surface is the radiation impedance.”</p>
+  <div class="board">
+    <div class="card">
+      <h3>A bottle: the neck’s air plug bounces on the trapped air</h3>
+      <div class="fig" id="bfig"><svg id="bsvg" role="img" aria-label="Animated Helmholtz resonator: air plug in the neck moving on the cavity air"></svg></div>
+      <div class="ctrl">
+        <label for="V">Volume V</label><input id="V" type="range" min="0" max="100" value="52"><output id="Vo"></output>
+        <label for="L">Neck length l</label><input id="L" type="range" min="0" max="100" value="50"><output id="Lo"></output>
+        <label for="A">Neck radius a</label><input id="A" type="range" min="0" max="100" value="35"><output id="Ao"></output>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Its circuit (impedance analogy: p → voltage, U → current)</h3>
+      <svg class="c" viewBox="0 0 420 190" role="img" aria-label="Pressure source in series with the neck mass, cavity compliance to ground">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="40" cy="100" r="18"/><path d="M33 100h14M40 93v14"/>
+          <path d="M40 82V35H110M190 35H260V80M260 92V170H40V118"/>
+          <path stroke="var(--m)" stroke-width="2.6" d="M110 35a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0"/>
+          <path stroke="var(--k)" stroke-width="2.6" d="M245 80H275M245 92H275"/>
+        </g>
+        <g font-size="13" fill="currentColor">
+          <text x="4" y="66">p (outside)</text><text x="114" y="20">M<tspan font-size="9" dy="3">A</tspan> neck plug</text>
+          <text x="282" y="84">C<tspan font-size="9" dy="3">A</tspan> cavity</text><text x="282" y="100">to ground</text>
+          <text x="96" y="186" font-size="12">bottom rail = ambient pressure (ground)</text>
+        </g>
+      </svg>
+      <p style="margin:6px 0 0">Resonance where the plug’s mass and the cavity’s spring cancel:</p>
+      <div class="big" id="f0"></div>
+      <div class="nums">
+        <div>Neck mass M<sub>A</sub> = ρl′/S<b id="ma"></b></div>
+        <div>Cavity compliance C<sub>A</sub> = V/(ρc²)<b id="ca"></b></div>
+        <div>Effective length l′ = l + 1.46a<b id="le"></b></div>
+      </div>
+      <p class="cap">f₀ = (c/2π)·√(S/(V·l′)). Bigger bottle or longer neck → lower note; wider neck → higher note. The default is about a 0.75 L wine bottle.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="step"><div class="num">1</div><div>
+    <h2>Mechanical elements from real objects</h2><div class="time">0:45 at the board</div>
+    <div class="three">
+      <div class="card"><svg viewBox="0 0 200 110"><rect x="55" y="25" width="90" height="60" rx="6" fill="color-mix(in srgb,var(--m) 15%,transparent)" stroke="var(--m)" stroke-width="3"/><text x="100" y="62" text-anchor="middle" fill="currentColor" font-size="15">ρ, V</text></svg>
+        <h3 class="lit-m">Rigid body → mass</h3><p class="eq">M<sub>M</sub> = ρV</p><p>Everything moves together, so only its inertia counts.</p></div>
+      <div class="card"><svg viewBox="0 0 200 110"><rect x="10" y="20" width="14" height="70" fill="var(--rule)"/><rect x="24" y="47" width="150" height="16" fill="color-mix(in srgb,var(--k) 18%,transparent)" stroke="var(--k)" stroke-width="2.5"/><text x="100" y="40" text-anchor="middle" fill="currentColor" font-size="13">length L, area S, E</text><path d="M178 55h16" stroke="currentColor" stroke-width="2"/></svg>
+        <h3 class="lit-k">Elastic rod → compliance</h3><p class="eq">C<sub>M</sub> = L/(ES)</p><p>Longer or thinner rod = softer spring. E is Young’s modulus.</p></div>
+      <div class="card"><svg viewBox="0 0 200 110"><rect x="20" y="30" width="160" height="14" fill="var(--rule)"/><rect x="20" y="62" width="160" height="14" fill="color-mix(in srgb,var(--r) 25%,transparent)" stroke="var(--r)" stroke-width="2"/><path d="M30 53h140" stroke="var(--r)" stroke-dasharray="4 4"/><text x="100" y="98" text-anchor="middle" fill="currentColor" font-size="13">oil film, gap g, area A</text></svg>
+        <h3 class="lit-r">Viscous gap → resistance</h3><p class="eq">R<sub>M</sub> = μA/g</p><p>Thinner gap or bigger area = more drag.</p></div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">2</div><div>
+    <h2>Acoustic mass and acoustic compliance</h2><div class="time">1:15, derive both (D3, D4)</div>
+    <div class="two">
+      <div class="card">
+        <svg class="c" viewBox="0 0 360 130"><path d="M20 30H340M20 100H340" stroke="currentColor" stroke-width="3"/><rect id="plug" x="130" y="32" width="100" height="66" fill="color-mix(in srgb,var(--m) 22%,transparent)" stroke="var(--m)" stroke-width="2"/><text x="180" y="70" text-anchor="middle" fill="currentColor" font-size="14">air plug ρSl</text><text x="60" y="72" text-anchor="middle" fill="currentColor" font-size="14">p →</text><text x="180" y="122" text-anchor="middle" fill="var(--mute)" font-size="12">open at both ends, length l, area S</text></svg>
+        <h3 class="lit-m">Short open tube = mass</h3>
+        <p>The air can escape at the far end, so it moves as one plug. Newton on the plug: the force p·S accelerates its mass ρSl:</p>
+        <p class="eq">pS = ρSl · jωu, with U = Su ⇒ M<sub>A</sub> = p/(jωU) = ρl/S</p>
+        <p>Longer tube = more air to push. Wider tube = the same pressure moves more volume, so a smaller acoustic mass.</p>
+      </div>
+      <div class="card">
+        <svg class="c" viewBox="0 0 360 130"><rect x="120" y="15" width="200" height="100" fill="color-mix(in srgb,var(--k) 12%,transparent)" stroke="currentColor" stroke-width="3"/><path d="M20 50H120M20 80H120" stroke="currentColor" stroke-width="3"/><g fill="var(--k)" id="dots"></g><text x="220" y="125" text-anchor="middle" fill="var(--mute)" font-size="12">closed volume V</text><text x="60" y="70" text-anchor="middle" fill="currentColor" font-size="14">U →</text></svg>
+        <h3 class="lit-k">Closed box = spring</h3>
+        <p>The air cannot escape, so pushing volume in squeezes it. Adiabatic compression:</p>
+        <p class="eq">dp = −ρc²·dV/V ⇒ C<sub>A</sub> = V/(ρc²)</p>
+        <p>Bigger box = more air shares the squeeze = softer spring. One side of it is always the outside pressure, so <b>C<sub>A</sub> goes to ground</b>.</p>
+      </div>
+    </div>
+    <p class="quote">Mass or spring is decided by the <b>boundary</b>, not the shape: open (air flows through) → mass; closed (air is squeezed) → spring. Both are the low-frequency limits of a plane-wave tube, valid while kl ≲ 0.3.</p>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">3</div><div>
+    <h2>Losses and the copy-the-picture method</h2><div class="time">0:45</div>
+    <div class="two">
+      <div><p><b class="lit-r">Acoustic resistance R<sub>A</sub>:</b> air rubbing on the walls in thin viscous and thermal boundary layers, or forced through a fine screen or felt. It turns sound into heat.</p></div>
+      <div class="card"><h3>Same method as topic 1, now in acoustics</h3><ol><li>A dot for every air region with its own pressure; the <b>outside air is ground</b>.</li><li>Tube between two regions → <span class="lit-m">L</span> between the dots.</li><li>Cavity → <span class="lit-k">C</span> from its dot to ground.</li><li>Screen or felt between regions → <span class="lit-r">R</span> between the dots.</li></ol><p class="cap">This works directly because pressure is measured against the outside air, just as voltage is measured against ground.</p></div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">4</div><div>
+    <h2>Helmholtz resonator: a plug bouncing on a cushion</h2><div class="time">0:45</div>
+    <p>The bottle in the blue band is the whole story: the neck’s air plug is the mass, the belly is the spring, and they resonate at</p>
+    <p class="eq">f₀ = 1/(2π√(M<sub>A</sub>C<sub>A</sub>)) = (c/2π)·√(S/(V·l′))</p>
+    <details><summary>Exercise from our session: draw the bottle’s circuit yourself, then open</summary>
+      <p>Two pressure regions: the room (ground) and the belly (one dot). The neck connects them → M<sub>A</sub> between ground-side source and the dot. The belly is squeezed relative to the room → C<sub>A</sub> from the dot to ground. Result: M<sub>A</sub> in series with C<sub>A</sub>, as in the blue band. The neck length must include the <b>end corrections</b> (step 5): the air just outside each end moves with the plug.</p>
+    </details>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">5</div><div>
+    <h2>Radiation impedance: the air outside a piston</h2><div class="time">1:30</div>
+    <div class="two">
+      <div class="card">
+        <div class="fig" id="rfig" style="min-height:300px"><svg id="rsvg" role="img" aria-label="Real and imaginary radiation impedance of a baffled piston against ka"></svg></div>
+        <div class="ctrl"><label for="ka">ka</label><input id="ka" type="range" min="0" max="1000" value="300"><output id="kao"></output></div>
+        <p class="cap" id="kanote"></p>
+      </div>
+      <div>
+        <p>A piston of radius a in a wall pushes on the air in front of it. That air answers with an impedance Z = (ρc/S)·[R₁(2ka) + jX₁(2ka)]:</p>
+        <ul>
+          <li><b class="lit-m">Low ka (small piston, low frequency):</b> the air near the piston just sloshes back and forth, a <b>mass</b>: X ≈ 8ka/(3π). Very little sound leaves: R ≈ (ka)²/2.</li>
+          <li><b class="lit-r">High ka:</b> the piston launches a plane wave, R → 1 (Z → ρc/S), X → 0.</li>
+        </ul>
+        <p>That low-ka air mass <b>is the end correction</b>:</p>
+        <p class="eq">M<sub>A1</sub> = 8ρ/(3π²a) = ρΔl/S ⇒ Δl = 8a/(3π) ≈ 0.85a</p>
+        <p class="cap">0.85a for an end in a baffle (flanged), about 0.61a for a free pipe end (unflanged). The bottle uses 0.85a inside + 0.61a outside = 1.46a.</p>
+        <p class="quote"><b>Our woofer (System D, a = 10.55 cm):</b> M<sub>A1</sub> = 3.1 kg/m⁴, i.e. about <b>3.8 g of air per face</b> riding on the cone. Lumped network M<sub>A1</sub> ∥ [R<sub>A2</sub> + (R<sub>A1</sub> ∥ C<sub>A1</sub>)] follows the exact curve within about 1 dB.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">★</div><div>
+    <h2>Our own result: the Lab A silencer</h2>
+    <div class="scroll"><table><thead><tr><th>Element</th><th>Value</th></tr></thead><tbody>
+      <tr><td>Chamber compliances C<sub>A</sub></td><td class="n">1.125 · 10⁻¹⁰, 7.200 · 10⁻¹⁰, 3.037 · 10⁻¹⁰ m⁵/N</td></tr>
+      <tr><td>Tube masses M<sub>A</sub></td><td class="n">2.348 · 10³ … 9.390 · 10³ kg/m⁴</td></tr>
+      <tr><td>Peaks</td><td class="n">+38.6 / +40.9 / +41.1 dB at 47 / 176 / 191 Hz</td></tr>
+    </tbody></table></div>
+    <p class="cap">The last pipe’s effective length already includes the end correction, so its own mass is reduced by the radiation mass.</p>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">!</div><div>
+    <h2>Traps</h2>
+    <div class="trap"><b>Open tube = mass, closed volume = compliance.</b> Decided by the boundary, not the shape.</div>
+    <div class="trap"><b>Volume compliances go to ground:</b> one side is always the ambient pressure.</div>
+    <div class="trap"><b>Units:</b> write 1.125 · 10⁻¹⁰ m⁵/N, never “112.5 p m⁵/N” (Lab A Q10).</div>
+    <div class="trap"><b>Lumped only while kl ≲ 0.3.</b> Above that: a transmission line (L3) or FEM/BEM (L10).</div>
+  </div></div>
+</div></section>
+
+<section class="band turn"><div class="wrap">
+  <h2>Your turn: say it out loud</h2>
+  <ol><li>On paper: the tube with its air plug, the box with its squeezed air, both formulas.</li><li>Draw the bottle and its circuit; give f₀.</li><li>Sketch R and X against ka, mark where the end correction comes from.</li><li>Tell Claude “I explained topic 2” for the examiner’s follow-ups.</li></ol>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rho=1.18,c=343;
+const lin=(v,a,b)=>a+(b-a)*v/100, lg=(v,a,b)=>a*Math.pow(b/a,v/100);
+const P=()=>({V:lg($('V').value,0.1e-3,5e-3),l:lin($('L').value,0.01,0.15),a:lin($('A').value,0.004,0.02)});
+const sci=x=>{const e=Math.floor(Math.log10(Math.abs(x))),m=x/Math.pow(10,e);return m.toFixed(2)+' · 10'+String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])};
+let f0=110;
+function helm(){
+  const {V,l,a}=P(),S=Math.PI*a*a,le=l+1.46*a,MA=rho*le/S,CA=V/(rho*c*c);
+  f0=1/(2*Math.PI*Math.sqrt(MA*CA));
+  $('Vo').textContent=(V*1000).toFixed(2)+' L';$('Lo').textContent=(l*100).toFixed(1)+' cm';$('Ao').textContent=(a*100).toFixed(2)+' cm';
+  $('f0').textContent='f₀ = '+f0.toFixed(0)+' Hz';
+  $('ma').textContent=sci(MA)+' kg/m⁴';$('ca').textContent=sci(CA)+' m⁵/N';$('le').textContent=(le*100).toFixed(1)+' cm';
+}
+function bottle(t){
+  const s=$('bsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const {V,l,a}=P(),cx=W/2;
+  const bw=Math.min(W*0.62,60+140*Math.sqrt(V/5e-3)),bh=Math.min(H*0.55,40+130*Math.sqrt(V/5e-3));
+  const nl=20+l/0.15*(H*0.32),nw=8+a/0.02*30;
+  const by=H-14-bh,ny=by-nl;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ph=still?0:Math.sin(t/1000*2*Math.PI*0.8),dx=ph*nl*0.22;
+  let o=`<rect x="${cx-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="${Math.min(30,bw/5)}" fill="color-mix(in srgb,var(--k) ${14+12*ph}%,var(--panel))" stroke="currentColor" stroke-width="3"/>`;
+  o+=`<rect x="${cx-nw/2-1}" y="${by-4}" width="${nw+2}" height="10" fill="var(--panel)"/>`;
+  o+=`<path d="M${cx-nw/2} ${ny}V${by+2}M${cx+nw/2} ${ny}V${by+2}" stroke="currentColor" stroke-width="3" fill="none"/>`;
+  const py=ny+nl*0.15+dx,ph2=nl*0.7;
+  o+=`<rect x="${cx-nw/2+2}" y="${py}" width="${nw-4}" height="${ph2}" rx="3" fill="color-mix(in srgb,var(--m) 45%,transparent)" stroke="var(--m)" stroke-width="2"/>`;
+  const n=Math.round(10+bw*bh/900);for(let i=0;i<n;i++){const u=(i*0.618)%1,v=(i*0.381+0.13)%1;const sq=1-0.12*ph;o+=`<circle cx="${cx-bw/2+12+u*(bw-24)}" cy="${by+bh-10-v*(bh-20)*sq}" r="2.2" fill="var(--k)" opacity=".75"/>`}
+  o+=`<text x="${cx+nw/2+10}" y="${ny+nl/2}" font-size="13" fill="var(--m)">air plug = mass</text>`;
+  o+=`<text x="${cx}" y="${by+bh/2+5}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">trapped air = spring</text>`;
+  o+=`<text x="12" y="20" font-size="13" fill="var(--mute)">${ph>0?'plug down → air squeezed':'plug up → air expands'}</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.color=getComputedStyle(document.body).color;s.innerHTML=o;
+}
+const J=(n,x)=>{let s=0;const N=200;for(let i=0;i<N;i++){const t=(i+.5)*Math.PI/N;s+=Math.cos(n*t-x*Math.sin(t))}return s/N};
+const H1=x=>2/Math.PI-J(0,x)+(16/Math.PI-5)*Math.sin(x)/x+(12-36/Math.PI)*(1-Math.cos(x))/(x*x);
+const R1=x=>1-2*J(1,x)/x, X1=x=>2*H1(x)/x;
+const kmin=0.05,kmax=10,kaV=()=>kmin*Math.pow(kmax/kmin,$('ka').value/1000);
+const curve=[];for(let i=0;i<=200;i++){const k=kmin*Math.pow(kmax/kmin,i/200);curve.push([k,R1(2*k),X1(2*k)])}
+function rad(){
+  const s=$('rsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const pl=40,pr=12,pt=10,pb=34,lx=k=>pl+Math.log(k/kmin)/Math.log(kmax/kmin)*(W-pl-pr),ly=v=>pt+(1-v/1.2)*(H-pt-pb);
+  let o='';
+  [0.1,1,10].forEach(k=>o+=`<line x1="${lx(k)}" x2="${lx(k)}" y1="${pt}" y2="${H-pb}" stroke="var(--rule)"/><text x="${lx(k)}" y="${H-14}" text-anchor="middle" font-size="12" fill="var(--mute)">${k}</text>`);
+  [0,0.5,1].forEach(v=>o+=`<line x1="${pl}" x2="${W-pr}" y1="${ly(v)}" y2="${ly(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${ly(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`);
+  let lo1='',lo2='';for(let i=0;i<=60;i++){const k=kmin*Math.pow(1.6/kmin,i/60);lo1+=(i?'L':'M')+lx(k)+','+ly(Math.min(1.2,k*k/2));lo2+=(i?'L':'M')+lx(k)+','+ly(Math.min(1.2,8*k/(3*Math.PI)))}
+  o+=`<path d="${lo1}" fill="none" stroke="var(--r)" stroke-dasharray="4 4" opacity=".8"/><path d="${lo2}" fill="none" stroke="var(--m)" stroke-dasharray="4 4" opacity=".8"/>`;
+  const pr_=curve.map((p,i)=>(i?'L':'M')+lx(p[0])+','+ly(p[1])).join(''),px=curve.map((p,i)=>(i?'L':'M')+lx(p[0])+','+ly(p[2])).join('');
+  o+=`<path d="${pr_}" fill="none" stroke="var(--r)" stroke-width="2.6"/><path d="${px}" fill="none" stroke="var(--m)" stroke-width="2.6"/>`;
+  const k=kaV(),r=R1(2*k),x=X1(2*k);
+  o+=`<line x1="${lx(k)}" x2="${lx(k)}" y1="${pt}" y2="${H-pb}" stroke="currentColor" stroke-width="1.5"/><circle cx="${lx(k)}" cy="${ly(r)}" r="5.5" fill="var(--r)"/><circle cx="${lx(k)}" cy="${ly(x)}" r="5.5" fill="var(--m)"/>`;
+  o+=`<text x="${W-pr-4}" y="${ly(1)-8}" text-anchor="end" font-size="13" fill="var(--r)" font-weight="700">R (resistance)</text><text x="${lx(1.1)}" y="${ly(0.74)}" font-size="13" fill="var(--m)" font-weight="700">X (air mass)</text><text x="${W-pr}" y="${H-2}" text-anchor="end" font-size="12" fill="var(--mute)">ka</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.color=getComputedStyle(document.body).color;s.innerHTML=o;
+  $('kao').textContent=k.toFixed(2);
+  const fw=k*c/(2*Math.PI*0.1055);
+  $('kanote').innerHTML=`R = ${r.toFixed(3)}, X = ${x.toFixed(3)} (× ρc/S). For our woofer (a = 10.55 cm) ka = ${k.toFixed(2)} is ${fw<1000?fw.toFixed(0)+' Hz':(fw/1000).toFixed(2)+' kHz'}. ${k<0.5?'Mass-like: mostly sloshing air, little radiation.':k>2?'Plane-wave-like: R ≈ 1, the piston radiates efficiently.':'Transition: the mass part peaks and R climbs.'}`;
+}
+function dots(){let o='';for(let i=0;i<40;i++){const u=(i*0.618)%1,v=(i*0.381+0.07)%1;o+=`<circle cx="${130+u*180}" cy="${25+v*80}" r="2.4" opacity=".7"/>`}$('dots').innerHTML=o}
+['V','L','A'].forEach(id=>$(id).addEventListener('input',helm));
+$('ka').addEventListener('input',rad);
+const ro=new ResizeObserver(()=>rad());ro.observe($('rfig'));
+helm();dots();rad();
+const loop=t=>{bottle(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
