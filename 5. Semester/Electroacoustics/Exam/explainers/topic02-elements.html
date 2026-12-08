@@ -170,6 +170,62 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </div></div>
 
+  <div class="step band" style="padding-inline:0"><div class="num">6</div><div>
+    <h2>Watch the current choose its path in the radiation network</h2><div class="time">question bank E3</div>
+    <p>All four elements model the <b>air in front of the piston</b>, not the loudspeaker. Drag ka (the same slider as step 5): wire thickness = how much of the volume velocity U goes that way.</p>
+    <div class="two">
+      <div class="card">
+        <svg class="c" id="net" viewBox="0 0 520 250" role="img" aria-label="Radiation impedance network with current widths that follow ka"></svg>
+        <div class="ctrl"><label for="ka2">ka</label><input id="ka2" type="range" min="0" max="1000" value="300"><output id="ka2o"></output></div>
+      </div>
+      <div>
+        <div class="verdict" id="netsay" style="padding:12px 14px;border-radius:8px;border-left:4px solid var(--m);background:var(--panel)"></div>
+        <ul>
+          <li><b class="lit-m">Low ka:</b> the inductor M<sub>A1</sub> has almost no impedance, so it takes nearly all the current. The air just sloshes: Z ≈ jωM<sub>A1</sub>, the end correction.</li>
+          <li><b class="lit-r">High ka:</b> M<sub>A1</sub> blocks, C<sub>A1</sub> shorts R<sub>A1</sub>, so everything flows through R<sub>A2</sub> alone. It must equal <b>ρc/S</b>, the plane-wave value.</li>
+          <li>R<sub>A1</sub> and C<sub>A1</sub> only shape the hand-over around ka ≈ 1. Values: M<sub>A1</sub> = 8ρ/(3π²a), R<sub>A1</sub> = 0.1404ρc/a², R<sub>A2</sub> = ρc/(πa²), C<sub>A1</sub> = 5.94a³/(ρc²).</li>
+        </ul>
+        <p class="cap">The dashed lines in step 5’s chart are this network; the solid lines the exact piston.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">7</div><div>
+    <h2>Lab A trap: don’t count the outside air twice</h2><div class="time">question bank F1</div>
+    <div class="two">
+      <div class="card">
+        <svg class="c" viewBox="0 0 460 250" role="img" aria-label="Pipe with the inside air plug and the extra outside slice, and two bars showing the slice counted twice">
+          <path d="M20 40H260M20 100H260" stroke="currentColor" stroke-width="3"/>
+          <rect x="22" y="42" width="238" height="56" fill="color-mix(in srgb,var(--m) 30%,transparent)"/>
+          <path d="M260 42 h50 a28 28 0 0 1 0 56 h-50z" fill="color-mix(in srgb,var(--m) 14%,transparent)" stroke="var(--m)" stroke-dasharray="5 4"/>
+          <text x="140" y="75" text-anchor="middle" font-size="13" fill="currentColor">air inside the pipe, l</text>
+          <text x="300" y="30" text-anchor="middle" font-size="13" fill="var(--m)">outside slice Δl</text>
+          <g font-size="13" fill="currentColor">
+            <text x="20" y="145">Given effective length l′:</text>
+            <rect x="20" y="152" width="238" height="22" fill="color-mix(in srgb,var(--m) 30%,transparent)"/><rect x="258" y="152" width="60" height="22" fill="color-mix(in srgb,var(--m) 14%,transparent)" stroke="var(--m)" stroke-dasharray="4 3"/>
+            <text x="20" y="200">Radiation network at low f (M<tspan font-size="9" dy="3">A1</tspan><tspan dy="-3">):</tspan></text>
+            <rect x="258" y="207" width="60" height="22" fill="color-mix(in srgb,var(--m) 14%,transparent)" stroke="var(--m)" stroke-dasharray="4 3"/>
+            <text x="330" y="223" fill="var(--r)" font-weight="700">same slice again!</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p>In Lab A the last pipe’s <b>effective length</b> l′ = l + Δl was given. It already contains the outside slice of air.</p>
+        <p>The radiation network also contains that slice: at low frequency it <i>is</i> the mass M<sub>A1</sub>.</p>
+        <p class="quote">Use both unchanged and the slice is counted <b>twice</b>. So the pipe gets only the rest: M<sub>A,pipe</sub> = ρ(l′ − Δl)/S, and the radiation network supplies the slice.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="step band" style="padding-inline:0"><div class="num">8</div><div>
+    <h2>Units drill</h2><div class="time">question bank F2, Lab A feedback</div>
+    <p>Write a cavity of <b>15.71 cm³</b> as an acoustic compliance. Try it on paper first.</p>
+    <details><summary>Show the answer</summary>
+      <p>C<sub>A</sub> = V/(ρc²) = 15.71 · 10⁻⁶ / (1.2 · 343²) = <b>1.11 · 10⁻¹⁰ m⁵/N</b>.</p>
+      <p>Convert cm³ to m³ first (× 10⁻⁶). Write powers of ten, never “111 p m⁵/N”: LTspice prefixes cost points in the Lab A quiz.</p>
+    </details>
+  </div></div>
+
   <div class="step band" style="padding-inline:0"><div class="num">★</div><div>
     <h2>Our own result: the Lab A silencer</h2>
     <div class="scroll"><table><thead><tr><th>Element</th><th>Value</th></tr></thead><tbody>
@@ -243,6 +299,8 @@ function rad(){
   o+=`<path d="${lo1}" fill="none" stroke="var(--r)" stroke-dasharray="4 4" opacity=".8"/><path d="${lo2}" fill="none" stroke="var(--m)" stroke-dasharray="4 4" opacity=".8"/>`;
   const pr_=curve.map((p,i)=>(i?'L':'M')+lx(p[0])+','+ly(p[1])).join(''),px=curve.map((p,i)=>(i?'L':'M')+lx(p[0])+','+ly(p[2])).join('');
   o+=`<path d="${pr_}" fill="none" stroke="var(--r)" stroke-width="2.6"/><path d="${px}" fill="none" stroke="var(--m)" stroke-width="2.6"/>`;
+  const nr=curve.map((p,i)=>(i?'L':'M')+lx(p[0])+','+ly(net(p[0]).z.re*Math.PI)).join(''),nx=curve.map((p,i)=>(i?'L':'M')+lx(p[0])+','+ly(net(p[0]).z.im*Math.PI)).join('');
+  o+=`<path d="${nr}" fill="none" stroke="var(--r)" stroke-width="1.6" stroke-dasharray="2 5"/><path d="${nx}" fill="none" stroke="var(--m)" stroke-width="1.6" stroke-dasharray="2 5"/>`;
   const k=kaV(),r=R1(2*k),x=X1(2*k);
   o+=`<line x1="${lx(k)}" x2="${lx(k)}" y1="${pt}" y2="${H-pb}" stroke="currentColor" stroke-width="1.5"/><circle cx="${lx(k)}" cy="${ly(r)}" r="5.5" fill="var(--r)"/><circle cx="${lx(k)}" cy="${ly(x)}" r="5.5" fill="var(--m)"/>`;
   o+=`<text x="${W-pr-4}" y="${ly(1)-8}" text-anchor="end" font-size="13" fill="var(--r)" font-weight="700">R (resistance)</text><text x="${lx(1.1)}" y="${ly(0.74)}" font-size="13" fill="var(--m)" font-weight="700">X (air mass)</text><text x="${W-pr}" y="${H-2}" text-anchor="end" font-size="12" fill="var(--mute)">ka</text>`;
@@ -252,8 +310,43 @@ function rad(){
   $('kanote').innerHTML=`R = ${r.toFixed(3)}, X = ${x.toFixed(3)} (× ρc/S). For our woofer (a = 10.55 cm) ka = ${k.toFixed(2)} is ${fw<1000?fw.toFixed(0)+' Hz':(fw/1000).toFixed(2)+' kHz'}. ${k<0.5?'Mass-like: mostly sloshing air, little radiation.':k>2?'Plane-wave-like: R ≈ 1, the piston radiates efficiently.':'Transition: the mass part peaks and R climbs.'}`;
 }
 function dots(){let o='';for(let i=0;i<40;i++){const u=(i*0.618)%1,v=(i*0.381+0.07)%1;o+=`<circle cx="${130+u*180}" cy="${25+v*80}" r="2.4" opacity=".7"/>`}$('dots').innerHTML=o}
+const cx_=(re,im)=>({re,im}),cadd=(a,b)=>cx_(a.re+b.re,a.im+b.im),cmul=(a,b)=>cx_(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),
+  cdiv=(a,b)=>{const d=b.re*b.re+b.im*b.im;return cx_((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)},cpar=(a,b)=>cdiv(cmul(a,b),cadd(a,b)),cabs=a=>Math.hypot(a.re,a.im);
+function net(k){ // normalised a = rho = c = 1, so omega = ka; impedances in units of rho*c/a^2
+  const zm=cx_(0,k*8/(3*Math.PI**2)),zr1=cx_(0.1404,0),zr2=cx_(1/Math.PI,0),zc=cx_(0,-1/(k*5.94));
+  const zrc=cpar(zr1,zc),zb=cadd(zr2,zrc),z=cpar(zm,zb);
+  const iM=cdiv(zb,cadd(zm,zb)),iB=cdiv(zm,cadd(zm,zb)),iR1=cmul(iB,cdiv(zc,cadd(zr1,zc))),iC=cmul(iB,cdiv(zr1,cadd(zr1,zc)));
+  return{z,iM:cabs(iM),iB:cabs(iB),iR1:cabs(iR1),iC:cabs(iC)};
+}
+function drawNet(){
+  const k=kaV(),n=net(k),w=i=>(1.5+10*Math.min(1,i)).toFixed(1),pc=i=>Math.round(100*Math.min(1,i))+' %';
+  const zz=(x,y,h)=>{let p=`M${x},${y}`;for(let i=0;i<6;i++)p+=` L${x+(i%2?-9:9)},${y+(i+.5)*h/6}`;return p+` L${x},${y+h}`};
+  let o=`<g fill="none" stroke-linecap="round">
+   <path d="M50 40H160M160 40H300" stroke="currentColor" stroke-width="${w(1)}"/>
+   <path d="M50 40V100M50 140V220H160M160 220H300" stroke="currentColor" stroke-width="${w(1)}"/>
+   <circle cx="50" cy="120" r="20" stroke="currentColor" stroke-width="2"/><path d="M50 132V108M43 115l7-7 7 7" stroke="currentColor" stroke-width="2"/>
+   <path d="M160 40V80M160 160V220" stroke="var(--m)" stroke-width="${w(n.iM)}"/>
+   <path d="M160 80a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20" stroke="var(--m)" stroke-width="${Math.max(2.4,w(n.iM)/2)}"/>
+   <path d="M300 40V60M300 110V130" stroke="var(--r)" stroke-width="${w(n.iB)}"/><path d="${zz(300,60,50)}" stroke="var(--r)" stroke-width="${Math.max(2.4,w(n.iB)/2)}"/>
+   <path d="M300 130H260M300 130H400" stroke="currentColor" stroke-width="${w(n.iB)}"/>
+   <path d="M260 130V145M260 195V220" stroke="var(--r)" stroke-width="${w(n.iR1)}"/><path d="${zz(260,145,50)}" stroke="var(--r)" stroke-width="${Math.max(2.4,w(n.iR1)/2)}"/>
+   <path d="M400 130V164M400 176V220" stroke="var(--k)" stroke-width="${w(n.iC)}"/><path d="M382 164H418M382 176H418" stroke="var(--k)" stroke-width="3"/>
+   <path d="M300 220H400" stroke="currentColor" stroke-width="${w(n.iB)}"/></g>
+   <g font-size="13" fill="currentColor">
+   <text x="8" y="30">U from the piston</text>
+   <text x="176" y="115" fill="var(--m)" font-weight="700">M<tspan font-size="9" dy="3">A1</tspan></text><text x="176" y="134" fill="var(--m)">${pc(n.iM)}</text>
+   <text x="316" y="82" fill="var(--r)" font-weight="700">R<tspan font-size="9" dy="3">A2</tspan></text><text x="316" y="100" fill="var(--r)">${pc(n.iB)}</text>
+   <text x="200" y="168" fill="var(--r)" font-weight="700">R<tspan font-size="9" dy="3">A1</tspan></text><text x="200" y="186" fill="var(--r)">${pc(n.iR1)}</text>
+   <text x="428" y="168" fill="var(--k)" font-weight="700">C<tspan font-size="9" dy="3">A1</tspan></text><text x="428" y="186" fill="var(--k)">${pc(n.iC)}</text>
+   <text x="160" y="244" font-size="12" fill="var(--mute)">bottom rail = ground (ambient pressure)</text></g>`;
+  $('net').innerHTML=o;$('ka2o').textContent=k.toFixed(2);
+  const say=k<0.4?`<b class="lit-m">ka = ${k.toFixed(2)}: almost all current takes M<sub>A1</sub>.</b> The load is an air mass, little sound leaves.`:k>2.5?`<b class="lit-r">ka = ${k.toFixed(2)}: M<sub>A1</sub> blocks, C<sub>A1</sub> shorts R<sub>A1</sub>.</b> Everything goes through R<sub>A2</sub> = ρc/S: pure radiation.`:`<b>ka = ${k.toFixed(2)}: hand-over.</b> Current moves from the mass branch to the resistive branch; R<sub>A1</sub> and C<sub>A1</sub> shape this part.`;
+  $('netsay').innerHTML=say;
+}
 ['V','L','A'].forEach(id=>$(id).addEventListener('input',helm));
-$('ka').addEventListener('input',rad);
+const sync=src=>{const v=$(src).value;$('ka').value=v;$('ka2').value=v;rad();drawNet()};
+$('ka').addEventListener('input',()=>sync('ka'));$('ka2').addEventListener('input',()=>sync('ka2'));
+drawNet();
 const ro=new ResizeObserver(()=>rad());ro.observe($('rfig'));
 helm();dots();rad();
 const loop=t=>{bottle(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);

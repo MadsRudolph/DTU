@@ -56,7 +56,7 @@ Z = (ρc/S)·[R₁(2ka) + jX₁(2ka)]
 | X (mass) | ≈ 8ka/(3π), the end correction | → 0 |
 | R (radiation) | ≈ (ka)²/2, tiny: little sound leaves | → 1, i.e. Z → ρc/S |
 
-- **System D woofer**, a = 10.55 cm: M_A1 = 3.1 kg/m⁴ ⇒ **≈ 3.8 g of air per face**, already included in the data-sheet M_MS (Lecture 7 trap: M_MS 88.2 g includes the air; the bare cone M_MD = 74.6 g).
+- **System D woofer**, a = 10.55 cm: M_A1 = 3.1 kg/m⁴ ⇒ **≈ 3.8 g of air per face**, so about 7.5 g on a 36.7 g cone in a baffle (question bank F4). The same trap as Lecture 7: a data sheet's M_MS includes this air (Problems 7 driver: M_MS 88.2 g, bare cone M_MD 74.6 g).
 - Lumped network M_A1 ∥ [R_A2 + (R_A1 ∥ C_A1)] follows the exact curve within ~1 dB.
 
 ## 6. Our own result: Lab A silencer
